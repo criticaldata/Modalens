@@ -8,28 +8,20 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue.svg" alt="Apache-2.0 licence"></a>
 </p>
 
-> **ModaLens: Measuring and Mitigating Report Anchoring in Chest Radiography Vision-Language Models.** [How to cite](#citation).
-
-### What we found
-
-- **Reports override the image:** With a prior report present, MedGemma-27B changed its answer on a swapped chest X-ray of the same patient in 4.4% of questions, against 19.9% without the report (41,587 MIMIC-CXR questions). The effect repeats on IU X-Ray and in five of six open-weight models.
-- **One wrong finding is enough:** With the image held fixed, a single corrupted finding in the report lowered accuracy from 79.5% to 2.8%.
-- **Fixes without external classifiers:** Indication-only input, describing the X-ray first and a counterfactual LoRA restore answer changes, but accuracy on changed findings stays near chance.
+Do medical vision-language models still look at the chest X-ray once they have read the report? With a prior report present, MedGemma-27B changed its answer on a swapped X-ray in 4.4% of questions, against 19.9% without it (41,587 MIMIC-CXR questions), and one corrupted finding lowered fixed-image accuracy from 79.5% to 2.8%.
 
 ### Reproduce
 
-No GPU and no patient data are needed:
+No GPU or patient data needed:
 
 ```bash
 git clone https://github.com/criticaldata/Modalens.git && cd Modalens
 pip install -e ".[dev]" matplotlib pillow
 python scripts/summarize_primary_13q.py --out-dir /tmp/p13    # primary estimate
-for s in scripts/paper_figures/fig*.py; do python "$s"; done  # all paper figures
+for s in scripts/paper_figures/fig*.py; do python "$s"; done  # paper figures
 ```
 
-[`docs/REPRODUCE.md`](docs/REPRODUCE.md) maps every claim, table and figure to its script and run record. Model runs need a GPU and your own credentialed [MIMIC-CXR](https://physionet.org/content/mimic-cxr/) access. No patient data is redistributed here: run records use pseudonyms, seven per-case files with MIMIC-CXR identifiers are withheld, and LoRA adapters trained on MIMIC-CXR are not released (PhysioNet Credentialed Health Data License 1.5.0).
-
-Supported by the Anthropic AI for Science program and the NVIDIA Academic Grant Program, with compute from the MIT ORCD cluster.
+[`docs/REPRODUCE.md`](docs/REPRODUCE.md) maps every claim to its script and run record. Model runs need a GPU and credentialed [MIMIC-CXR](https://physionet.org/content/mimic-cxr/) access; files with MIMIC-CXR identifiers and MIMIC-trained LoRA adapters are not redistributed.
 
 ## Citation
 
