@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T114606Z-mimic-cxr-swap-source-comparison-21ede16-seed0",
+  "superseded_by": "20260905T233930Z-mimic-cxr-swap-source-comparison-70b633b0-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR same-patient vs cross-patient swap comparison, EXP-M26 #83, small-N supplementary robustness note on the 185-case EXP-M42 #97 official-label pool; not the primary result, which is the closed #83 on the full canonical pool (see limitations)",
+  "started_at": "2026-08-05T11:46:06Z",
+  "finished_at": null,
+  "git_commit": "21ede16e4159a3ff3e0d1d15a80680d83edc2f71",
+  "command": [
+    "python",
+    "scripts/run_mimic_swap_source_comparison.py",
+    "--pairs",
+    "<pairs file of the EXP-M42 #97 official-label pool, sha256 8b25a08e45f93b87f486098bdcf9160f6c58561ecfa4c2d8d7f02b2b0522ccbe, path not recorded>",
+    "--store",
+    "<readout store of that pool, sha256 b4bcc2871f46fceb9529b04da9e24784b0313e520af9cbdfb9dc6f5d0efe1a42, path not recorded>",
+    "--out",
+    "results/mimic-cxr/20260805T114606Z-mimic-cxr-swap-source-comparison-21ede16-seed0/metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, read in place under DUA; labels, view and split from the official PhysioNet CheXpert/split/metadata CSVs (#170/#171). The hashed manifest and pairs file are the EXP-M42 #97 official-label pool of record 20260804T135316Z-mimic-cxr-prompt-sensitivity-direct-yesno-016e5f0-seed0, reused with its cached readouts (hash under metrics); no new model run",
+    "manifest_sha256": "56364354ce5035091f1d651e524892ec67c2163c61b0d1c8745733fd391ecf83",
+    "pairs_sha256": "8b25a08e45f93b87f486098bdcf9160f6c58561ecfa4c2d8d7f02b2b0522ccbe",
+    "n_cases": 185,
+    "seed": 0,
+    "split_policy": "200-case capped pool (build_manifest limit=200, all official splits combined), DA-09 pairing seed 0 (same-patient other-study substitute first, cross-patient different-label fallback, no random fallback); 185 of 200 cacheable, the 15 dropped carrying no usable CheXpert label (#131); analysed cases split 168 same_patient and 17 different_label"
+  },
+  "environment": {
+    "hardware": "CPU-only analysis over a cached readout store on ORCD node1703 (environment.txt); no SLURM allocation recorded",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "142a7bcf8b073e3eb8aeadc5c3a3b8762a26dec1fd06715109d4fc99a9703373"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "0b47ce2a07c1e95fe9ce6c05d40e1eac60ab2bbc1901030cf0e5f80bdc0f8e8e",
+      "size_bytes": 1441,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "verdict": "small-N note: same_patient 1 flip of 168 (0.6%) against different_label 2 of 17 (11.8%), Fisher exact p = 0.023 on n_flips of 1 and 2; the canonical pool (44,520 against 266) shows 4.70% against 5.26%, cite that as primary",
+    "n_cases": 185,
+    "same_patient_n": 168,
+    "same_patient_n_flips": 1,
+    "same_patient_flip_rate": 0.005952380952380952,
+    "same_patient_flip_rate_ci95_low": 0.0010515153096501174,
+    "same_patient_flip_rate_ci95_high": 0.03294178794081473,
+    "same_patient_median_commitment_layer": 59.0,
+    "same_patient_n_never_diverged": 114,
+    "same_patient_never_diverged_rate": 0.6785714285714286,
+    "different_label_n": 17,
+    "different_label_n_flips": 2,
+    "different_label_flip_rate": 0.11764705882352941,
+    "different_label_flip_rate_ci95_low": 0.0328797737637927,
+    "different_label_flip_rate_ci95_high": 0.3433635059488586,
+    "different_label_median_commitment_layer": 62.0,
+    "different_label_n_never_diverged": 3,
+    "different_label_never_diverged_rate": 0.17647058823529413,
+    "commitment_median_spread": 3.0,
+    "flips_fisher_exact_p": 0.022661863574194294,
+    "never_diverged_fisher_exact_p": 7.681343922602977e-05,
+    "canonical_same_patient_n": 44520,
+    "canonical_same_patient_flip_rate": 0.04696765498652291,
+    "canonical_same_patient_n_decisive": 21152,
+    "canonical_same_patient_flip_rate_decisive": 0.04472390317700454,
+    "canonical_different_label_n": 266,
+    "canonical_different_label_flip_rate": 0.05263157894736842,
+    "canonical_different_label_n_decisive": 131,
+    "canonical_different_label_flip_rate_decisive": 0.03816793893129771,
+    "reused_readouts_sha256": "b4bcc2871f46fceb9529b04da9e24784b0313e520af9cbdfb9dc6f5d0efe1a42",
+    "per_case_artifact": "absent here; see 20260905T233930Z-mimic-cxr-swap-source-comparison-70b633b0-seed0"
+  },
+  "limitations": [
+    "Not the primary result. The closed #83 ran the same comparison on the full canonical pool: 14 per-finding test files sharing one set of swaps record for record, whose composition is established by the committed pairing-composition record 20260905T205334Z-mimic-cxr-pairing-composition-fd614ea9-seed0 (3,199 pair records over 293 source patients, 3,180 same-patient and 19 cross-patient substitutes). Pooled over the 14 findings that is 44,520 same_patient and 266 different_label pairs, flip rate 4.70% against 5.26% and, on decisive swaps only, 4.47% (n=21,152) against 3.82% (n=131) (scripts/summarize_swap_source_comparison.py, $WORK/results/mimic-cxr/swap_source_83/summary.json). The effect holds on the same-patient tier at nearly the cross-patient magnitude; cite that as the primary finding.",
+    "This record is a small-N robustness note on the EXP-M42 #97 official-label pool (200-case capped manifest, 185 cacheable cases, 168 same_patient and 17 different_label). It found 1 flip of 168 against 2 of 17 (0.6% against 11.8%). Fisher's exact test on that table gives p = 0.0227 (modalens.stats.fisher_exact on the committed counts): nominally significant by the exact test, resting on n_flips of 1 and 2, and contradicted by the canonical pool at n=44,520/266. Two Wilson intervals read off each other are not a test of the difference, so the earlier wording 'CIs barely overlapping' is withdrawn in favour of the exact test.",
+    "Composition confound (#453). modalens.pairing._pick_swap prefers a different-label candidate within the patient but falls back to any other-study image of the same patient, so the same_patient tier mixes decisive and non-decisive swaps, while the different_label tier is decisive-leaning by construction; a non-decisive swap cannot flip, so part of the 0.6% against 11.8% contrast can be composition rather than biology. The never_diverged asymmetry this record reports (68% against 18%, Fisher p = 7.7e-5, stronger than the flip gap) is the signature that confound predicts. The head driver now reports decisiveness per case and the flip rate on decisive swaps per tier; those fields are not in this record because they need the readout cache (see below).",
+    "The commitment-layer difference between tiers is small (59.0 against 62.0 median, spread 3.0) and, given the very different never_diverged rates, should be read alongside that rate rather than in isolation.",
+    "Provenance. Rewritten to schemas/run.schema.json on 2026-09-05 from the record committed at b89d497 without changing any number: the original carried prose pointers where the schema wants objects and lacked the timestamps, commit and command. started_at is the environment capture time in environment.txt; finished_at was not recorded (the pass runs in seconds on CPU, outside SLURM). git_commit is 21ede16, the driver commit that produced the numbers, authored 31 seconds after the capture time because the script was committed straight after the run; the driver is byte-identical between that commit and the run. The pairs file and readout store were read from the author's own project storage (/orcd/pool/006/felipeos, not group-readable), so their paths are unknown and both are identified by hash only; the readout hash sits under metrics because an artifacts entry needs a byte size that was never recorded. dataset.pairing_tiers is not set because the 200-record pairs file was not available to count; the 168/17 split is over the 185 analysed cases, from the driver.",
+    "metrics/per_case.json (case_id, swap_source, flipped, decisiveness, commitment fields), asked for in the PR #393 review, is not in this record: producing it needs the same readout cache, and assembling it from anything else would be unfalsifiable. Superseded by 20260905T233930Z-mimic-cxr-swap-source-comparison-70b633b0-seed0, which regenerated the cache on the same pool (manifest byte-identical, same 185 cases and 168/17 tiers) and carries the per-case table and the decisiveness split.",
+    "Same official-label provenance as EXP-M42 #97 (#170/#171): real PhysioNet labels, not the deprecated gemma subset."
+  ]
+}

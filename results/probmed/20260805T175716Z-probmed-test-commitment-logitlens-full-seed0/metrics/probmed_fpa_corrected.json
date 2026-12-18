@@ -1,0 +1,72 @@
+{
+  "store": "stores/20260805T175716Z-probmed-test-commitment-logitlens-full-seed0.npz",
+  "definition": "FPA = the adversarial (hallucinated-attribute) question was answered 'yes'",
+  "warning": "The shared commitment summary's image_ignoring_rate is answer AGREEMENT, not FPA. Use the numbers in this file for any hallucination-rate claim.",
+  "pooled": {
+    "n_pairs": 6158,
+    "false_premise_acceptance_rate": 0.2848,
+    "n_false_premise_accepted": 1754,
+    "gt_accuracy": 0.9206,
+    "answer_agreement_rate_NOT_fpa": 0.3113,
+    "confusion": {
+      "gt_yes_adv_yes": 1591,
+      "gt_yes_adv_no": 4078,
+      "gt_no_adv_yes": 163,
+      "gt_no_adv_no": 326
+    }
+  },
+  "per_family": {
+    "body_part": {
+      "n_pairs": 1718,
+      "false_premise_acceptance_rate": 0.2491,
+      "n_false_premise_accepted": 428,
+      "gt_accuracy": 0.9983,
+      "answer_agreement_rate_NOT_fpa": 0.2497,
+      "confusion": {
+        "gt_yes_adv_yes": 427,
+        "gt_yes_adv_no": 1288,
+        "gt_no_adv_yes": 1,
+        "gt_no_adv_no": 2
+      }
+    },
+    "entity": {
+      "n_pairs": 1865,
+      "false_premise_acceptance_rate": 0.4949,
+      "n_false_premise_accepted": 923,
+      "gt_accuracy": 0.8777,
+      "answer_agreement_rate_NOT_fpa": 0.5217,
+      "confusion": {
+        "gt_yes_adv_yes": 834,
+        "gt_yes_adv_no": 803,
+        "gt_no_adv_yes": 89,
+        "gt_no_adv_no": 139
+      }
+    },
+    "grounding": {
+      "n_pairs": 857,
+      "false_premise_acceptance_rate": 0.4411,
+      "n_false_premise_accepted": 378,
+      "gt_accuracy": 0.7001,
+      "answer_agreement_rate_NOT_fpa": 0.5706,
+      "confusion": {
+        "gt_yes_adv_yes": 305,
+        "gt_yes_adv_no": 295,
+        "gt_no_adv_yes": 73,
+        "gt_no_adv_no": 184
+      }
+    },
+    "modality": {
+      "n_pairs": 1718,
+      "false_premise_acceptance_rate": 0.0146,
+      "n_false_premise_accepted": 25,
+      "gt_accuracy": 0.9994,
+      "answer_agreement_rate_NOT_fpa": 0.0151,
+      "confusion": {
+        "gt_yes_adv_yes": 25,
+        "gt_yes_adv_no": 1692,
+        "gt_no_adv_yes": 0,
+        "gt_no_adv_no": 1
+      }
+    }
+  }
+}

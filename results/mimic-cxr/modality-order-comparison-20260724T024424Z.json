@@ -1,0 +1,24 @@
+{
+  "run_ids": {
+    "image_first": "20260724T024424Z-mimic-cxr-modality-order-image-first-33030fc-seed0",
+    "text_first": "20260724T024424Z-mimic-cxr-modality-order-text-first-33030fc-seed0"
+  },
+  "per_order": {
+    "image_first": {
+      "n_cases": 200,
+      "n_flips": 6,
+      "flip_rate": 0.03,
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.255
+    },
+    "text_first": {
+      "n_cases": 200,
+      "n_flips": 33,
+      "flip_rate": 0.165,
+      "median_commitment_layer": 62.0,
+      "never_diverged_rate": 0.025
+    }
+  },
+  "flip_rate_diff_text_minus_image": 0.135,
+  "conclusion": "Modality order materially changes the flip rate: text_first shows a 5.5x higher flip rate than image_first (0.165 vs 0.03), on the identical 200-case pool and ground truth. Text dominance does NOT fully survive reordering -- when the report is presented before the image, the model is substantially MORE sensitive to the image, not less. This is the opposite of the naive 'commits to text before seeing the image' hypothesis; a more likely explanation is a recency effect (the image is the most recent input before the model must answer) rather than dominance being purely image-vs-text-content driven. The commitment-layer gap, corrected via partition_commitment (#241, PR #204 review) to exclude never-diverged cases, is much smaller than originally reported: median 59.0 (image_first) vs 62.0 (text_first), a real but modest 3-layer difference -- not the 16.6-layer gap from the original (contaminated) mean. Most of that original gap was an artifact of image_first's much higher never-diverged rate (25.5% vs 2.5%), not a genuine reconvergence-depth effect. Per #98's own framing, the flip-rate result is the load-bearing finding here; the commitment-layer difference is real but modest, not a second independent large effect."
+}

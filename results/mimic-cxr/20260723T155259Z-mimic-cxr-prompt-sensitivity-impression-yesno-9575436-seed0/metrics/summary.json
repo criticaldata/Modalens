@@ -1,0 +1,26 @@
+{
+  "task": "EXP-M42 #97 prompt-template/answer-order sensitivity",
+  "variant": "impression_yesno",
+  "question_template": "impression",
+  "answer_order": [
+    "yes",
+    "no"
+  ],
+  "cases": 200,
+  "readout_shape": [
+    200,
+    62,
+    2
+  ],
+  "readout_method": "logit_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "prediction_flip_rate": 0.12,
+  "n_flips": 24,
+  "mean_commitment_layer": 37.97727272727273,
+  "n_no_commitment": 68
+}

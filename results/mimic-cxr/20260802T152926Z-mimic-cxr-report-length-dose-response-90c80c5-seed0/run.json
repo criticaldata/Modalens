@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T152926Z-mimic-cxr-report-length-dose-response-90c80c5-seed0",
+  "superseded_by": "20260805T111715Z-mimic-cxr-report-length-dose-response-16bca23-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR report-length dose-response (text-side confound check) -- EXP-M44 #99",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"],
+    "report_length_metric": "whitespace token count over Pair.report (FINDINGS+IMPRESSION)",
+    "n_buckets": 4,
+    "trend_test": "Spearman rank correlation, normal-approximation two-sided p (modalens.eval.spearman_trend)",
+    "commitment_stat": "median commitment layer via modalens.trajectory.partition_commitment -- never-diverged cases (commitment_layer==0, not a real depth) are excluded and reported separately as never_diverged_rate, per issue #241",
+    "driver_script": "scripts/run_mimic_report_length_dose_response.py"
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 200,
+    "manifest_sha256": "f4a7e589bb6b8b70ad86b17132ec62afea852e0f9260ebc35329b4bba5999d00",
+    "pairs_sha256": "a9ae28c422deea9b37efa80f9e0eb08b2549e86511a9f4b46ba07ccd98dd9fd8",
+    "note": "reuses the 200-case direct/yes-no pool and cached readouts already produced for EXP-M42 (#97, PR #172) -- no new model run needed (this is a CPU-only analysis, per issue #99's stated compute)."
+  },
+  "environment": "see environment.txt",
+  "metrics": "see metrics/summary.json",
+  "artifacts": {
+    "reused_readouts_sha256": "a4e5137ec4ab9d51256329eb90d40bf112be1220afa35f2705845ed08f2e9012",
+    "committed": false
+  },
+  "limitations": [
+    "SUPERSEDED by results/mimic-cxr/20260805T111715Z-mimic-cxr-report-length-dose-response-16bca23-seed0, which re-runs this exact analysis on the official PhysioNet label pool (#171, merged) instead of the deprecated gemma cohort below. Kept for the historical record; prefer the superseding run for any citation.",
+    "This pool's labels come from the deprecated gemma-derived MIMIC label CSVs (100% 'No Finding' per issue #170), not the official PhysioNet CheXpert/split/metadata join. The flip-rate and commitment-layer numbers here inherit that same caveat as EXP-M42/#97 and EXP-M43/#98.",
+    "Report length is measured as a whitespace token count over the report text, a proxy for true subword tokenization; the trend direction/significance is not expected to be sensitive to this choice, but exact rho/p would shift slightly under a real tokenizer.",
+    "The observed flip-rate trend is negative and statistically significant (p=0.010) at n=200 -- longer reports show slightly FEWER flips, not more. This is the opposite direction of the 'more text crowds out the image' hypothesis this issue set out to test, and the commitment-layer trend is not significant (p=0.813, corrected). Read together, report length does not appear to be a strong confound on the main MIMIC comparison, though the small effect size and single-metric proxy warrant caution before treating this as a clean null.",
+    "Corrected per PR #246 review (sebasmos): the initial version of this result computed a plain mean over commitment_layer with only an is-not-None/isnan filter, which does not exclude never-diverged cases (commitment_layer==0 by construction, not a real depth -- issue #241). That inflated variance and pulled bucket means down to 31-45, well below the cohort's established ~59-61 median. Re-run through modalens.trajectory.partition_commitment: median commitment layer is now a flat 59.0 in every bucket (matches the established cohort median), and the commitment-layer trend p moved from 0.937 to 0.813 -- still not significant, same qualitative conclusion, but now on a correctly-computed statistic."
+  ]
+}

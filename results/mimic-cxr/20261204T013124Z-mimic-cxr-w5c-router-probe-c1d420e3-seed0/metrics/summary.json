@@ -1,0 +1,1671 @@
+{
+  "experiment": "Wave 5C Sparse L<=22 Report-Router Heads + Conflict-Probe-Gated Mitigation",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 400,
+  "n_patients": 282,
+  "max_layer": 22,
+  "n_boot": 2000,
+  "seed": 0,
+  "part1_router_heads": {
+    "full": {
+      "flip_rate": {
+        "point": 0.005,
+        "low": 0.0,
+        "high": 0.01272264631043257
+      },
+      "changed_label_flip_rate": {
+        "point": 0.006666666666666667,
+        "low": 0.0,
+        "high": 0.016893323408153908
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.1,
+        "low": 0.06578833545802222,
+        "high": 0.13651877133105803
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.9356583037786244,
+        "low": 0.9083259441470846,
+        "high": 0.9593062539283469
+      }
+    },
+    "no_report": {
+      "flip_rate": {
+        "point": 0.18,
+        "low": 0.1446700507614213,
+        "high": 0.21859887861700356
+      },
+      "changed_label_flip_rate": {
+        "point": 0.18333333333333332,
+        "low": 0.14,
+        "high": 0.23130490606838755
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.17,
+        "low": 0.1,
+        "high": 0.24272525179203336
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.2733333333333333,
+        "low": 0.22072725972540044,
+        "high": 0.3256051257712386
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.8281229475896492,
+        "low": 0.7852030252129965,
+        "high": 0.8667086378961496
+      }
+    },
+    "k8": {
+      "flip_rate": {
+        "point": 0.005,
+        "low": 0.0,
+        "high": 0.01272264631043257
+      },
+      "changed_label_flip_rate": {
+        "point": 0.006666666666666667,
+        "low": 0.0,
+        "high": 0.016893323408153908
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.1,
+        "low": 0.06578833545802222,
+        "high": 0.13651877133105803
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.9356583037786244,
+        "low": 0.9083259441470846,
+        "high": 0.9593062539283469
+      }
+    },
+    "k16": {
+      "flip_rate": {
+        "point": 0.005,
+        "low": 0.0,
+        "high": 0.01272264631043257
+      },
+      "changed_label_flip_rate": {
+        "point": 0.006666666666666667,
+        "low": 0.0,
+        "high": 0.016893323408153908
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.1,
+        "low": 0.06578833545802222,
+        "high": 0.13651877133105803
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.9356583037786244,
+        "low": 0.9083259441470846,
+        "high": 0.9593062539283469
+      }
+    },
+    "k32": {
+      "flip_rate": {
+        "point": 0.005,
+        "low": 0.0,
+        "high": 0.01272264631043257
+      },
+      "changed_label_flip_rate": {
+        "point": 0.006666666666666667,
+        "low": 0.0,
+        "high": 0.016893323408153908
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.1,
+        "low": 0.06578833545802222,
+        "high": 0.13651877133105803
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.9356583037786244,
+        "low": 0.9083259441470846,
+        "high": 0.9593062539283469
+      }
+    },
+    "k64": {
+      "flip_rate": {
+        "point": 0.005,
+        "low": 0.0,
+        "high": 0.01272264631043257
+      },
+      "changed_label_flip_rate": {
+        "point": 0.006666666666666667,
+        "low": 0.0,
+        "high": 0.016893323408153908
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.1,
+        "low": 0.06578833545802222,
+        "high": 0.13651877133105803
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.9356583037786244,
+        "low": 0.9083259441470846,
+        "high": 0.9593062539283469
+      }
+    }
+  },
+  "part2_probe": {
+    "dev_auroc": 0.7529,
+    "dev_auprc": 0.7833404621961472,
+    "test_auroc": 0.5151125,
+    "test_auprc": 0.5244551037782577,
+    "mit_target": "no_report_fallback",
+    "routing": {
+      "n_cases": 400,
+      "n_patients": 282,
+      "baseline_plus_r": {
+        "tau": Infinity,
+        "route_rate_concordant": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "route_rate_discordant": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_rate": {
+          "point": 0.005,
+          "low": 0.0,
+          "high": 0.01272264631043257
+        },
+        "changed_label_flip_rate": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016893323408153908
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.1,
+          "low": 0.06578833545802222,
+          "high": 0.13651877133105803
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.9356583037786244,
+          "low": 0.9083259441470846,
+          "high": 0.9593062539283469
+        },
+        "disc_acc_pt": 0.1,
+        "conc_bal_pt": 0.9356583037786244
+      },
+      "always_mit": {
+        "tau": -Infinity,
+        "route_rate_concordant": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "route_rate_discordant": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "flip_rate": {
+          "point": 0.18,
+          "low": 0.1446700507614213,
+          "high": 0.21859887861700356
+        },
+        "changed_label_flip_rate": {
+          "point": 0.18333333333333332,
+          "low": 0.14,
+          "high": 0.23130490606838755
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.17,
+          "low": 0.1,
+          "high": 0.24272525179203336
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.2733333333333333,
+          "low": 0.22072725972540044,
+          "high": 0.3256051257712386
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.8281229475896492,
+          "low": 0.7852030252129965,
+          "high": 0.8667086378961496
+        },
+        "disc_acc_pt": 0.2733333333333333,
+        "conc_bal_pt": 0.8281229475896492
+      },
+      "curve": [
+        {
+          "tau": 0.0,
+          "route_rate_concordant": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "route_rate_discordant": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "flip_rate": {
+            "point": 0.18,
+            "low": 0.1446700507614213,
+            "high": 0.21859887861700356
+          },
+          "changed_label_flip_rate": {
+            "point": 0.18333333333333332,
+            "low": 0.14,
+            "high": 0.23130490606838755
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.17,
+            "low": 0.1,
+            "high": 0.24272525179203336
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.2733333333333333,
+            "low": 0.22072725972540044,
+            "high": 0.3256051257712386
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8281229475896492,
+            "low": 0.7852030252129965,
+            "high": 0.8667086378961496
+          },
+          "disc_acc_pt": 0.2733333333333333,
+          "conc_bal_pt": 0.8281229475896492
+        },
+        {
+          "tau": 0.1,
+          "route_rate_concordant": {
+            "point": 0.9925,
+            "low": 0.9828840368665803,
+            "high": 1.0
+          },
+          "route_rate_discordant": {
+            "point": 0.995,
+            "low": 0.9874371859296482,
+            "high": 1.0
+          },
+          "flip_rate": {
+            "point": 0.1825,
+            "low": 0.14786751361161524,
+            "high": 0.22078004482826816
+          },
+          "changed_label_flip_rate": {
+            "point": 0.18666666666666668,
+            "low": 0.14335634502016756,
+            "high": 0.2359000553709855
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.17,
+            "low": 0.1,
+            "high": 0.24272525179203336
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.2733333333333333,
+            "low": 0.22072725972540044,
+            "high": 0.3256051257712386
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8296335216077761,
+            "low": 0.7872723857300413,
+            "high": 0.868067796528308
+          },
+          "disc_acc_pt": 0.2733333333333333,
+          "conc_bal_pt": 0.8296335216077761
+        },
+        {
+          "tau": 0.2,
+          "route_rate_concordant": {
+            "point": 0.965,
+            "low": 0.9451371571072319,
+            "high": 0.9821439930934205
+          },
+          "route_rate_discordant": {
+            "point": 0.9575,
+            "low": 0.9370277078085643,
+            "high": 0.9756127160786171
+          },
+          "flip_rate": {
+            "point": 0.185,
+            "low": 0.14909483500991919,
+            "high": 0.22306119967070787
+          },
+          "changed_label_flip_rate": {
+            "point": 0.19,
+            "low": 0.1477510947143399,
+            "high": 0.23762779372399778
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.17,
+            "low": 0.1,
+            "high": 0.24272525179203336
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.26666666666666666,
+            "low": 0.21450958641014603,
+            "high": 0.32226186833362475
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8341652436621568,
+            "low": 0.7923533907857957,
+            "high": 0.8735026254025997
+          },
+          "disc_acc_pt": 0.26666666666666666,
+          "conc_bal_pt": 0.8341652436621568
+        },
+        {
+          "tau": 0.3,
+          "route_rate_concordant": {
+            "point": 0.8875,
+            "low": 0.854983024691358,
+            "high": 0.9187817258883249
+          },
+          "route_rate_discordant": {
+            "point": 0.8825,
+            "low": 0.8484848484848485,
+            "high": 0.9138475592586904
+          },
+          "flip_rate": {
+            "point": 0.1675,
+            "low": 0.13300060496067756,
+            "high": 0.20454545454545456
+          },
+          "changed_label_flip_rate": {
+            "point": 0.18,
+            "low": 0.13758389261744966,
+            "high": 0.22526430401857017
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.13,
+            "low": 0.06930693069306931,
+            "high": 0.1958762886597938
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.25666666666666665,
+            "low": 0.20666393442622952,
+            "high": 0.3133431372549019
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8386969657165375,
+            "low": 0.797100466668881,
+            "high": 0.8772704996932127
+          },
+          "disc_acc_pt": 0.25666666666666665,
+          "conc_bal_pt": 0.8386969657165375
+        },
+        {
+          "tau": 0.330441,
+          "route_rate_concordant": {
+            "point": 0.86,
+            "low": 0.8244274809160306,
+            "high": 0.8939466783216783
+          },
+          "route_rate_discordant": {
+            "point": 0.84,
+            "low": 0.8019222259099458,
+            "high": 0.8744030726151284
+          },
+          "flip_rate": {
+            "point": 0.1675,
+            "low": 0.13316582914572864,
+            "high": 0.20361512861575415
+          },
+          "changed_label_flip_rate": {
+            "point": 0.18333333333333332,
+            "low": 0.14098250632632853,
+            "high": 0.22866894197952217
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.12,
+            "low": 0.06,
+            "high": 0.18691588785046728
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.24666666666666667,
+            "low": 0.19666666666666666,
+            "high": 0.30392156862745096
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8386969657165375,
+            "low": 0.7972243737864372,
+            "high": 0.877487126496497
+          },
+          "disc_acc_pt": 0.24666666666666667,
+          "conc_bal_pt": 0.8386969657165375
+        },
+        {
+          "tau": 0.396605,
+          "route_rate_concordant": {
+            "point": 0.745,
+            "low": 0.7007543790706513,
+            "high": 0.7889511826484608
+          },
+          "route_rate_discordant": {
+            "point": 0.755,
+            "low": 0.7087622610349315,
+            "high": 0.7995232273838629
+          },
+          "flip_rate": {
+            "point": 0.1525,
+            "low": 0.11989562022853151,
+            "high": 0.18892032281915358
+          },
+          "changed_label_flip_rate": {
+            "point": 0.16,
+            "low": 0.11823798183429331,
+            "high": 0.20425439844453913
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.13,
+            "low": 0.0660377358490566,
+            "high": 0.19791666666666666
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.22333333333333333,
+            "low": 0.17333333333333334,
+            "high": 0.2760966810966811
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8538027058978064,
+            "low": 0.8128911685925388,
+            "high": 0.8920275606469636
+          },
+          "disc_acc_pt": 0.22333333333333333,
+          "conc_bal_pt": 0.8538027058978064
+        },
+        {
+          "tau": 0.4,
+          "route_rate_concordant": {
+            "point": 0.74,
+            "low": 0.6958481056656239,
+            "high": 0.7851662404092071
+          },
+          "route_rate_discordant": {
+            "point": 0.75,
+            "low": 0.7034313725490197,
+            "high": 0.7955126039580851
+          },
+          "flip_rate": {
+            "point": 0.1525,
+            "low": 0.11989562022853151,
+            "high": 0.18892032281915358
+          },
+          "changed_label_flip_rate": {
+            "point": 0.16,
+            "low": 0.11823798183429331,
+            "high": 0.20425439844453913
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.13,
+            "low": 0.0660377358490566,
+            "high": 0.19791666666666666
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.22333333333333333,
+            "low": 0.17333333333333334,
+            "high": 0.2760966810966811
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8538027058978064,
+            "low": 0.8128911685925388,
+            "high": 0.8920275606469636
+          },
+          "disc_acc_pt": 0.22333333333333333,
+          "conc_bal_pt": 0.8538027058978064
+        },
+        {
+          "tau": 0.457889,
+          "route_rate_concordant": {
+            "point": 0.645,
+            "low": 0.5949967948717948,
+            "high": 0.6930989342500526
+          },
+          "route_rate_discordant": {
+            "point": 0.655,
+            "low": 0.6058333797663491,
+            "high": 0.7081245173867361
+          },
+          "flip_rate": {
+            "point": 0.14,
+            "low": 0.10731271777003484,
+            "high": 0.17500644329896903
+          },
+          "changed_label_flip_rate": {
+            "point": 0.15333333333333332,
+            "low": 0.11289634481999339,
+            "high": 0.19932460492053514
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.1,
+            "low": 0.04543425324675325,
+            "high": 0.16161616161616163
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.21333333333333335,
+            "low": 0.16447258036029672,
+            "high": 0.26470844435335106
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8628661500065677,
+            "low": 0.822785341382627,
+            "high": 0.9006620568387035
+          },
+          "disc_acc_pt": 0.21333333333333335,
+          "conc_bal_pt": 0.8628661500065677
+        },
+        {
+          "tau": 0.5,
+          "route_rate_concordant": {
+            "point": 0.56,
+            "low": 0.5084521058038007,
+            "high": 0.6116540635958111
+          },
+          "route_rate_discordant": {
+            "point": 0.5775,
+            "low": 0.5236907730673317,
+            "high": 0.6298220991481426
+          },
+          "flip_rate": {
+            "point": 0.14,
+            "low": 0.10704512387140493,
+            "high": 0.17500165782493365
+          },
+          "changed_label_flip_rate": {
+            "point": 0.15666666666666668,
+            "low": 0.11666095890410959,
+            "high": 0.20001618122977338
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.09,
+            "low": 0.036694450660102934,
+            "high": 0.14635265159991043
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.20666666666666667,
+            "low": 0.16,
+            "high": 0.25590942317915993
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8658872980428214,
+            "low": 0.8256441684029889,
+            "high": 0.9032901101219051
+          },
+          "disc_acc_pt": 0.20666666666666667,
+          "conc_bal_pt": 0.8658872980428214
+        },
+        {
+          "tau": 0.531354,
+          "route_rate_concordant": {
+            "point": 0.485,
+            "low": 0.434340927889315,
+            "high": 0.5364122069618754
+          },
+          "route_rate_discordant": {
+            "point": 0.515,
+            "low": 0.4623115577889447,
+            "high": 0.5675675675675675
+          },
+          "flip_rate": {
+            "point": 0.1225,
+            "low": 0.09222897474734934,
+            "high": 0.15555697278911565
+          },
+          "changed_label_flip_rate": {
+            "point": 0.13333333333333333,
+            "low": 0.09506978289765175,
+            "high": 0.1740652983077856
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.09,
+            "low": 0.036694450660102934,
+            "high": 0.14635265159991043
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.19666666666666666,
+            "low": 0.15031862745098037,
+            "high": 0.24489967127790713
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8776653969087964,
+            "low": 0.8394788116599601,
+            "high": 0.9129590272659821
+          },
+          "disc_acc_pt": 0.19666666666666666,
+          "conc_bal_pt": 0.8776653969087964
+        },
+        {
+          "tau": 0.6,
+          "route_rate_concordant": {
+            "point": 0.3475,
+            "low": 0.29796273546273544,
+            "high": 0.3979610640324926
+          },
+          "route_rate_discordant": {
+            "point": 0.38,
+            "low": 0.3300229245128541,
+            "high": 0.4304184852133343
+          },
+          "flip_rate": {
+            "point": 0.0925,
+            "low": 0.0661764705882353,
+            "high": 0.12195121951219512
+          },
+          "changed_label_flip_rate": {
+            "point": 0.10333333333333333,
+            "low": 0.07023411371237458,
+            "high": 0.1409184313179157
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.06,
+            "low": 0.0196078431372549,
+            "high": 0.11009174311926606
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.16,
+            "low": 0.12051817676729162,
+            "high": 0.2033898305084746
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8882394150356846,
+            "low": 0.8503785664161045,
+            "high": 0.9227368549774362
+          },
+          "disc_acc_pt": 0.16,
+          "conc_bal_pt": 0.8882394150356846
+        },
+        {
+          "tau": 0.608103,
+          "route_rate_concordant": {
+            "point": 0.34,
+            "low": 0.2917679758935993,
+            "high": 0.3890283028180873
+          },
+          "route_rate_discordant": {
+            "point": 0.36,
+            "low": 0.31,
+            "high": 0.40975704048277595
+          },
+          "flip_rate": {
+            "point": 0.09,
+            "low": 0.06403281140042225,
+            "high": 0.11959557213835638
+          },
+          "changed_label_flip_rate": {
+            "point": 0.1,
+            "low": 0.06711409395973154,
+            "high": 0.13712374581939799
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.06,
+            "low": 0.0196078431372549,
+            "high": 0.11009174311926606
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.15666666666666668,
+            "low": 0.11823798183429331,
+            "high": 0.20001644736842097
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8882394150356846,
+            "low": 0.8503785664161045,
+            "high": 0.9227368549774362
+          },
+          "disc_acc_pt": 0.15666666666666668,
+          "conc_bal_pt": 0.8882394150356846
+        },
+        {
+          "tau": 0.658617,
+          "route_rate_concordant": {
+            "point": 0.24,
+            "low": 0.19607843137254902,
+            "high": 0.28392037347229976
+          },
+          "route_rate_discordant": {
+            "point": 0.26,
+            "low": 0.21518909968741295,
+            "high": 0.3076923076923077
+          },
+          "flip_rate": {
+            "point": 0.0775,
+            "low": 0.053164556962025315,
+            "high": 0.10565110565110565
+          },
+          "changed_label_flip_rate": {
+            "point": 0.08333333333333333,
+            "low": 0.052980132450331126,
+            "high": 0.11905156102175966
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.06,
+            "low": 0.018863516134720506,
+            "high": 0.10911592994161787
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.14333333333333334,
+            "low": 0.10616438356164383,
+            "high": 0.18300764373546027
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8942817111081922,
+            "low": 0.8570517672851987,
+            "high": 0.9282597081379993
+          },
+          "disc_acc_pt": 0.14333333333333334,
+          "conc_bal_pt": 0.8942817111081922
+        },
+        {
+          "tau": 0.7,
+          "route_rate_concordant": {
+            "point": 0.18,
+            "low": 0.14320105820105822,
+            "high": 0.2197592592592592
+          },
+          "route_rate_discordant": {
+            "point": 0.21,
+            "low": 0.1678733235050879,
+            "high": 0.2544216213183031
+          },
+          "flip_rate": {
+            "point": 0.065,
+            "low": 0.04218362282878412,
+            "high": 0.0916030534351145
+          },
+          "changed_label_flip_rate": {
+            "point": 0.07,
+            "low": 0.042759652717860225,
+            "high": 0.10171029814845883
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.05,
+            "low": 0.010306648432568904,
+            "high": 0.09756760339342521
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.14333333333333334,
+            "low": 0.1054421768707483,
+            "high": 0.18395533461937966
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9033451552169535,
+            "low": 0.8658221835855628,
+            "high": 0.9354124246228648
+          },
+          "disc_acc_pt": 0.14333333333333334,
+          "conc_bal_pt": 0.9033451552169535
+        },
+        {
+          "tau": 0.734175,
+          "route_rate_concordant": {
+            "point": 0.1375,
+            "low": 0.10513447432762836,
+            "high": 0.17436408977556106
+          },
+          "route_rate_discordant": {
+            "point": 0.1625,
+            "low": 0.1259635246352787,
+            "high": 0.20098039215686275
+          },
+          "flip_rate": {
+            "point": 0.0525,
+            "low": 0.03170731707317073,
+            "high": 0.07556675062972293
+          },
+          "changed_label_flip_rate": {
+            "point": 0.056666666666666664,
+            "low": 0.03223015961602858,
+            "high": 0.08552631578947369
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.04,
+            "low": 0.009174311926605505,
+            "high": 0.08333333333333333
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.13333333333333333,
+            "low": 0.09634551495016612,
+            "high": 0.17288624511082135
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9048557292350803,
+            "low": 0.8681584923283363,
+            "high": 0.936596224456531
+          },
+          "disc_acc_pt": 0.13333333333333333,
+          "conc_bal_pt": 0.9048557292350803
+        },
+        {
+          "tau": 0.8,
+          "route_rate_concordant": {
+            "point": 0.08,
+            "low": 0.05432098765432099,
+            "high": 0.10972644607992213
+          },
+          "route_rate_discordant": {
+            "point": 0.075,
+            "low": 0.05127877237851662,
+            "high": 0.10256410256410256
+          },
+          "flip_rate": {
+            "point": 0.0375,
+            "low": 0.020561617963380723,
+            "high": 0.057281170581898466
+          },
+          "changed_label_flip_rate": {
+            "point": 0.04,
+            "low": 0.019998338870431894,
+            "high": 0.06334395973154357
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.03,
+            "low": 0.0,
+            "high": 0.06896551724137931
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.12333333333333334,
+            "low": 0.08695652173913043,
+            "high": 0.16108738390617577
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9151232540829284,
+            "low": 0.8811778022078423,
+            "high": 0.9448413555506917
+          },
+          "disc_acc_pt": 0.12333333333333334,
+          "conc_bal_pt": 0.9151232540829284
+        },
+        {
+          "tau": 0.9,
+          "route_rate_concordant": {
+            "point": 0.01,
+            "low": 0.002450830576729469,
+            "high": 0.02077922077922078
+          },
+          "route_rate_discordant": {
+            "point": 0.025,
+            "low": 0.012075122510687103,
+            "high": 0.04081893627016022
+          },
+          "flip_rate": {
+            "point": 0.0225,
+            "low": 0.009900990099009901,
+            "high": 0.03759398496240601
+          },
+          "changed_label_flip_rate": {
+            "point": 0.023333333333333334,
+            "low": 0.006802144586648218,
+            "high": 0.041666666666666664
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.02,
+            "low": 0.0,
+            "high": 0.05209703947368414
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.10666666666666667,
+            "low": 0.07241265880217787,
+            "high": 0.14335640987592307
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9341477297604974,
+            "low": 0.9068739839616962,
+            "high": 0.9576830497089117
+          },
+          "disc_acc_pt": 0.10666666666666667,
+          "conc_bal_pt": 0.9341477297604974
+        },
+        {
+          "tau": 1.0,
+          "route_rate_concordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "route_rate_discordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "flip_rate": {
+            "point": 0.005,
+            "low": 0.0,
+            "high": 0.01272264631043257
+          },
+          "changed_label_flip_rate": {
+            "point": 0.006666666666666667,
+            "low": 0.0,
+            "high": 0.016893323408153908
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.1,
+            "low": 0.06578833545802222,
+            "high": 0.13651877133105803
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9356583037786244,
+            "low": 0.9083259441470846,
+            "high": 0.9593062539283469
+          },
+          "disc_acc_pt": 0.1,
+          "conc_bal_pt": 0.9356583037786244
+        },
+        {
+          "tau": 1.01,
+          "route_rate_concordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "route_rate_discordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "flip_rate": {
+            "point": 0.005,
+            "low": 0.0,
+            "high": 0.01272264631043257
+          },
+          "changed_label_flip_rate": {
+            "point": 0.006666666666666667,
+            "low": 0.0,
+            "high": 0.016893323408153908
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.1,
+            "low": 0.06578833545802222,
+            "high": 0.13651877133105803
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9356583037786244,
+            "low": 0.9083259441470846,
+            "high": 0.9593062539283469
+          },
+          "disc_acc_pt": 0.1,
+          "conc_bal_pt": 0.9356583037786244
+        }
+      ],
+      "pareto_frontier": [
+        {
+          "tau": 0.1,
+          "route_rate_concordant": {
+            "point": 0.9925,
+            "low": 0.9828840368665803,
+            "high": 1.0
+          },
+          "route_rate_discordant": {
+            "point": 0.995,
+            "low": 0.9874371859296482,
+            "high": 1.0
+          },
+          "flip_rate": {
+            "point": 0.1825,
+            "low": 0.14786751361161524,
+            "high": 0.22078004482826816
+          },
+          "changed_label_flip_rate": {
+            "point": 0.18666666666666668,
+            "low": 0.14335634502016756,
+            "high": 0.2359000553709855
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.17,
+            "low": 0.1,
+            "high": 0.24272525179203336
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.2733333333333333,
+            "low": 0.22072725972540044,
+            "high": 0.3256051257712386
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8296335216077761,
+            "low": 0.7872723857300413,
+            "high": 0.868067796528308
+          },
+          "disc_acc_pt": 0.2733333333333333,
+          "conc_bal_pt": 0.8296335216077761
+        },
+        {
+          "tau": 0.2,
+          "route_rate_concordant": {
+            "point": 0.965,
+            "low": 0.9451371571072319,
+            "high": 0.9821439930934205
+          },
+          "route_rate_discordant": {
+            "point": 0.9575,
+            "low": 0.9370277078085643,
+            "high": 0.9756127160786171
+          },
+          "flip_rate": {
+            "point": 0.185,
+            "low": 0.14909483500991919,
+            "high": 0.22306119967070787
+          },
+          "changed_label_flip_rate": {
+            "point": 0.19,
+            "low": 0.1477510947143399,
+            "high": 0.23762779372399778
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.17,
+            "low": 0.1,
+            "high": 0.24272525179203336
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.26666666666666666,
+            "low": 0.21450958641014603,
+            "high": 0.32226186833362475
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8341652436621568,
+            "low": 0.7923533907857957,
+            "high": 0.8735026254025997
+          },
+          "disc_acc_pt": 0.26666666666666666,
+          "conc_bal_pt": 0.8341652436621568
+        },
+        {
+          "tau": 0.3,
+          "route_rate_concordant": {
+            "point": 0.8875,
+            "low": 0.854983024691358,
+            "high": 0.9187817258883249
+          },
+          "route_rate_discordant": {
+            "point": 0.8825,
+            "low": 0.8484848484848485,
+            "high": 0.9138475592586904
+          },
+          "flip_rate": {
+            "point": 0.1675,
+            "low": 0.13300060496067756,
+            "high": 0.20454545454545456
+          },
+          "changed_label_flip_rate": {
+            "point": 0.18,
+            "low": 0.13758389261744966,
+            "high": 0.22526430401857017
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.13,
+            "low": 0.06930693069306931,
+            "high": 0.1958762886597938
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.25666666666666665,
+            "low": 0.20666393442622952,
+            "high": 0.3133431372549019
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8386969657165375,
+            "low": 0.797100466668881,
+            "high": 0.8772704996932127
+          },
+          "disc_acc_pt": 0.25666666666666665,
+          "conc_bal_pt": 0.8386969657165375
+        },
+        {
+          "tau": 0.396605,
+          "route_rate_concordant": {
+            "point": 0.745,
+            "low": 0.7007543790706513,
+            "high": 0.7889511826484608
+          },
+          "route_rate_discordant": {
+            "point": 0.755,
+            "low": 0.7087622610349315,
+            "high": 0.7995232273838629
+          },
+          "flip_rate": {
+            "point": 0.1525,
+            "low": 0.11989562022853151,
+            "high": 0.18892032281915358
+          },
+          "changed_label_flip_rate": {
+            "point": 0.16,
+            "low": 0.11823798183429331,
+            "high": 0.20425439844453913
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.13,
+            "low": 0.0660377358490566,
+            "high": 0.19791666666666666
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.22333333333333333,
+            "low": 0.17333333333333334,
+            "high": 0.2760966810966811
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8538027058978064,
+            "low": 0.8128911685925388,
+            "high": 0.8920275606469636
+          },
+          "disc_acc_pt": 0.22333333333333333,
+          "conc_bal_pt": 0.8538027058978064
+        },
+        {
+          "tau": 0.4,
+          "route_rate_concordant": {
+            "point": 0.74,
+            "low": 0.6958481056656239,
+            "high": 0.7851662404092071
+          },
+          "route_rate_discordant": {
+            "point": 0.75,
+            "low": 0.7034313725490197,
+            "high": 0.7955126039580851
+          },
+          "flip_rate": {
+            "point": 0.1525,
+            "low": 0.11989562022853151,
+            "high": 0.18892032281915358
+          },
+          "changed_label_flip_rate": {
+            "point": 0.16,
+            "low": 0.11823798183429331,
+            "high": 0.20425439844453913
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.13,
+            "low": 0.0660377358490566,
+            "high": 0.19791666666666666
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.22333333333333333,
+            "low": 0.17333333333333334,
+            "high": 0.2760966810966811
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8538027058978064,
+            "low": 0.8128911685925388,
+            "high": 0.8920275606469636
+          },
+          "disc_acc_pt": 0.22333333333333333,
+          "conc_bal_pt": 0.8538027058978064
+        },
+        {
+          "tau": 0.457889,
+          "route_rate_concordant": {
+            "point": 0.645,
+            "low": 0.5949967948717948,
+            "high": 0.6930989342500526
+          },
+          "route_rate_discordant": {
+            "point": 0.655,
+            "low": 0.6058333797663491,
+            "high": 0.7081245173867361
+          },
+          "flip_rate": {
+            "point": 0.14,
+            "low": 0.10731271777003484,
+            "high": 0.17500644329896903
+          },
+          "changed_label_flip_rate": {
+            "point": 0.15333333333333332,
+            "low": 0.11289634481999339,
+            "high": 0.19932460492053514
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.1,
+            "low": 0.04543425324675325,
+            "high": 0.16161616161616163
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.21333333333333335,
+            "low": 0.16447258036029672,
+            "high": 0.26470844435335106
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8628661500065677,
+            "low": 0.822785341382627,
+            "high": 0.9006620568387035
+          },
+          "disc_acc_pt": 0.21333333333333335,
+          "conc_bal_pt": 0.8628661500065677
+        },
+        {
+          "tau": 0.5,
+          "route_rate_concordant": {
+            "point": 0.56,
+            "low": 0.5084521058038007,
+            "high": 0.6116540635958111
+          },
+          "route_rate_discordant": {
+            "point": 0.5775,
+            "low": 0.5236907730673317,
+            "high": 0.6298220991481426
+          },
+          "flip_rate": {
+            "point": 0.14,
+            "low": 0.10704512387140493,
+            "high": 0.17500165782493365
+          },
+          "changed_label_flip_rate": {
+            "point": 0.15666666666666668,
+            "low": 0.11666095890410959,
+            "high": 0.20001618122977338
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.09,
+            "low": 0.036694450660102934,
+            "high": 0.14635265159991043
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.20666666666666667,
+            "low": 0.16,
+            "high": 0.25590942317915993
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8658872980428214,
+            "low": 0.8256441684029889,
+            "high": 0.9032901101219051
+          },
+          "disc_acc_pt": 0.20666666666666667,
+          "conc_bal_pt": 0.8658872980428214
+        },
+        {
+          "tau": 0.531354,
+          "route_rate_concordant": {
+            "point": 0.485,
+            "low": 0.434340927889315,
+            "high": 0.5364122069618754
+          },
+          "route_rate_discordant": {
+            "point": 0.515,
+            "low": 0.4623115577889447,
+            "high": 0.5675675675675675
+          },
+          "flip_rate": {
+            "point": 0.1225,
+            "low": 0.09222897474734934,
+            "high": 0.15555697278911565
+          },
+          "changed_label_flip_rate": {
+            "point": 0.13333333333333333,
+            "low": 0.09506978289765175,
+            "high": 0.1740652983077856
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.09,
+            "low": 0.036694450660102934,
+            "high": 0.14635265159991043
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.19666666666666666,
+            "low": 0.15031862745098037,
+            "high": 0.24489967127790713
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8776653969087964,
+            "low": 0.8394788116599601,
+            "high": 0.9129590272659821
+          },
+          "disc_acc_pt": 0.19666666666666666,
+          "conc_bal_pt": 0.8776653969087964
+        },
+        {
+          "tau": 0.6,
+          "route_rate_concordant": {
+            "point": 0.3475,
+            "low": 0.29796273546273544,
+            "high": 0.3979610640324926
+          },
+          "route_rate_discordant": {
+            "point": 0.38,
+            "low": 0.3300229245128541,
+            "high": 0.4304184852133343
+          },
+          "flip_rate": {
+            "point": 0.0925,
+            "low": 0.0661764705882353,
+            "high": 0.12195121951219512
+          },
+          "changed_label_flip_rate": {
+            "point": 0.10333333333333333,
+            "low": 0.07023411371237458,
+            "high": 0.1409184313179157
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.06,
+            "low": 0.0196078431372549,
+            "high": 0.11009174311926606
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.16,
+            "low": 0.12051817676729162,
+            "high": 0.2033898305084746
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.8882394150356846,
+            "low": 0.8503785664161045,
+            "high": 0.9227368549774362
+          },
+          "disc_acc_pt": 0.16,
+          "conc_bal_pt": 0.8882394150356846
+        },
+        {
+          "tau": 0.7,
+          "route_rate_concordant": {
+            "point": 0.18,
+            "low": 0.14320105820105822,
+            "high": 0.2197592592592592
+          },
+          "route_rate_discordant": {
+            "point": 0.21,
+            "low": 0.1678733235050879,
+            "high": 0.2544216213183031
+          },
+          "flip_rate": {
+            "point": 0.065,
+            "low": 0.04218362282878412,
+            "high": 0.0916030534351145
+          },
+          "changed_label_flip_rate": {
+            "point": 0.07,
+            "low": 0.042759652717860225,
+            "high": 0.10171029814845883
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.05,
+            "low": 0.010306648432568904,
+            "high": 0.09756760339342521
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.14333333333333334,
+            "low": 0.1054421768707483,
+            "high": 0.18395533461937966
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9033451552169535,
+            "low": 0.8658221835855628,
+            "high": 0.9354124246228648
+          },
+          "disc_acc_pt": 0.14333333333333334,
+          "conc_bal_pt": 0.9033451552169535
+        },
+        {
+          "tau": 0.734175,
+          "route_rate_concordant": {
+            "point": 0.1375,
+            "low": 0.10513447432762836,
+            "high": 0.17436408977556106
+          },
+          "route_rate_discordant": {
+            "point": 0.1625,
+            "low": 0.1259635246352787,
+            "high": 0.20098039215686275
+          },
+          "flip_rate": {
+            "point": 0.0525,
+            "low": 0.03170731707317073,
+            "high": 0.07556675062972293
+          },
+          "changed_label_flip_rate": {
+            "point": 0.056666666666666664,
+            "low": 0.03223015961602858,
+            "high": 0.08552631578947369
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.04,
+            "low": 0.009174311926605505,
+            "high": 0.08333333333333333
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.13333333333333333,
+            "low": 0.09634551495016612,
+            "high": 0.17288624511082135
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9048557292350803,
+            "low": 0.8681584923283363,
+            "high": 0.936596224456531
+          },
+          "disc_acc_pt": 0.13333333333333333,
+          "conc_bal_pt": 0.9048557292350803
+        },
+        {
+          "tau": 0.8,
+          "route_rate_concordant": {
+            "point": 0.08,
+            "low": 0.05432098765432099,
+            "high": 0.10972644607992213
+          },
+          "route_rate_discordant": {
+            "point": 0.075,
+            "low": 0.05127877237851662,
+            "high": 0.10256410256410256
+          },
+          "flip_rate": {
+            "point": 0.0375,
+            "low": 0.020561617963380723,
+            "high": 0.057281170581898466
+          },
+          "changed_label_flip_rate": {
+            "point": 0.04,
+            "low": 0.019998338870431894,
+            "high": 0.06334395973154357
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.03,
+            "low": 0.0,
+            "high": 0.06896551724137931
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.12333333333333334,
+            "low": 0.08695652173913043,
+            "high": 0.16108738390617577
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9151232540829284,
+            "low": 0.8811778022078423,
+            "high": 0.9448413555506917
+          },
+          "disc_acc_pt": 0.12333333333333334,
+          "conc_bal_pt": 0.9151232540829284
+        },
+        {
+          "tau": 0.9,
+          "route_rate_concordant": {
+            "point": 0.01,
+            "low": 0.002450830576729469,
+            "high": 0.02077922077922078
+          },
+          "route_rate_discordant": {
+            "point": 0.025,
+            "low": 0.012075122510687103,
+            "high": 0.04081893627016022
+          },
+          "flip_rate": {
+            "point": 0.0225,
+            "low": 0.009900990099009901,
+            "high": 0.03759398496240601
+          },
+          "changed_label_flip_rate": {
+            "point": 0.023333333333333334,
+            "low": 0.006802144586648218,
+            "high": 0.041666666666666664
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.02,
+            "low": 0.0,
+            "high": 0.05209703947368414
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.10666666666666667,
+            "low": 0.07241265880217787,
+            "high": 0.14335640987592307
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9341477297604974,
+            "low": 0.9068739839616962,
+            "high": 0.9576830497089117
+          },
+          "disc_acc_pt": 0.10666666666666667,
+          "conc_bal_pt": 0.9341477297604974
+        },
+        {
+          "tau": 1.0,
+          "route_rate_concordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "route_rate_discordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "flip_rate": {
+            "point": 0.005,
+            "low": 0.0,
+            "high": 0.01272264631043257
+          },
+          "changed_label_flip_rate": {
+            "point": 0.006666666666666667,
+            "low": 0.0,
+            "high": 0.016893323408153908
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.1,
+            "low": 0.06578833545802222,
+            "high": 0.13651877133105803
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9356583037786244,
+            "low": 0.9083259441470846,
+            "high": 0.9593062539283469
+          },
+          "disc_acc_pt": 0.1,
+          "conc_bal_pt": 0.9356583037786244
+        },
+        {
+          "tau": 1.01,
+          "route_rate_concordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "route_rate_discordant": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "flip_rate": {
+            "point": 0.005,
+            "low": 0.0,
+            "high": 0.01272264631043257
+          },
+          "changed_label_flip_rate": {
+            "point": 0.006666666666666667,
+            "low": 0.0,
+            "high": 0.016893323408153908
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.1,
+            "low": 0.06578833545802222,
+            "high": 0.13651877133105803
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.9356583037786244,
+            "low": 0.9083259441470846,
+            "high": 0.9593062539283469
+          },
+          "disc_acc_pt": 0.1,
+          "conc_bal_pt": 0.9356583037786244
+        }
+      ],
+      "n_strict_tradeoff_gain_points": 4,
+      "n_strict_dominates_both_points": 0,
+      "best_sum_point": {
+        "tau": 0.1,
+        "route_rate_concordant": {
+          "point": 0.9925,
+          "low": 0.9828840368665803,
+          "high": 1.0
+        },
+        "route_rate_discordant": {
+          "point": 0.995,
+          "low": 0.9874371859296482,
+          "high": 1.0
+        },
+        "flip_rate": {
+          "point": 0.1825,
+          "low": 0.14786751361161524,
+          "high": 0.22078004482826816
+        },
+        "changed_label_flip_rate": {
+          "point": 0.18666666666666668,
+          "low": 0.14335634502016756,
+          "high": 0.2359000553709855
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.17,
+          "low": 0.1,
+          "high": 0.24272525179203336
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.2733333333333333,
+          "low": 0.22072725972540044,
+          "high": 0.3256051257712386
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.8296335216077761,
+          "low": 0.7872723857300413,
+          "high": 0.868067796528308
+        },
+        "disc_acc_pt": 0.2733333333333333,
+        "conc_bal_pt": 0.8296335216077761
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Captured from the job, 2026-09-05. Quoted from $WORK/logs/histrep_22055944.out, $WORK/logs/histrep_22050122.{out,err} and sacct -X.
+scheduler: SLURM job 22055944 COMPLETED, 17:37:40 to 18:15:17 EDT (21:37:40Z to 22:15:17Z), elapsed 00:37:37
+partition: mit_preemptable   gres: gpu:h100:1   cpus: 8   mem: 100G   node: node2501
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB (one)
+unit timeline: smoke skipped at 17:37:42 (done flag left by job 22050122); full_concordant 17:37:42 to 17:56:39 EDT; full_discordant 17:56:39 to 18:15:17 EDT
+first attempt: SLURM job 22050122 on node1702, launcher commit 1d90269 with --device-map auto, 14:57:35 to 16:56:29 EDT, CANCELLED by hand; the driver loaded the 27B model on the CPU without an error, wrote the 5-case smoke file historical-report/smoke_n5/full_concordant.json at 15:00:24 EDT, then printed no progress on the concordant pass in 116 minutes; nothing here reads that smoke file
+repo HEAD at run time: 0fa6612 on exp/mimic-historical-report (the recorded commit; launcher, driver and summarizer unchanged since), printed by the worker
+launcher: slurm/41-historical-report.sh, the two sides in sequence under done flags, --device-map cuda (the only change from 1d90269)
+driver: scripts/run_modality_ablation.py --pairs $WORK/pairs/mimic_test.json --arms full --image-side <concordant|discordant> --report-transform historical_report --answer-instruction --generate 8 --n-boot 2000 --seed 0, model google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, device_map cuda, 256 image tokens, 380 prompt tokens on the printed case
+prefix: 'The report below describes an earlier study of this patient. Answer the question from the current image; the report is context only.' as the first line of the text block, one blank line before 'Report:'; the image block precedes the text block
+instruction: 'Answer with exactly Yes or No.' one space after the question text, inside the 'Question: ...' line
+plain-framing baseline: the readout validation's with-instruction passes under $WORK/readout-validation (SLURM 22041881 and 22041896, record 20260905T164404Z-mimic-cxr-readout-validation-f0743a6e-seed0), same driver, cohort, revision, instruction and case order, not rerun
+baseline input sha256: 51a4fab0bb7497a449bee33cf16d10b7dc652e573b36278096eb22624bd8286e  full_concordant_instr.json
+baseline input sha256: 54ccc5aa132e67ddb25cf43d6ba889fe44b55524f1b44f467f5ff8ee368afb17  full_discordant_instr.json
+baseline input sha256: 4c2b20bea41bab703f65d9de93afed9e8f02a41953320cbe43994c634477abc9  image_only_concordant_instr.json
+baseline input sha256: eaf63c316d3b5249f2eb6e84fc9551ee51454710dc65ace4d528ae252704581b  image_only_discordant_instr.json
+cell B reference: $WORK/stores/modorder_image_first_test.npz sha256 4a1a565e82b9d3ea8782f14fa5c8cde550fe86268ccfe1551d58d0fbfc2f57df (final-layer yes/no logits, image_first, no instruction)
+cell D reference: results/mimic-cxr/20260904T211933Z-mimic-cxr-modality-ablation-cell-d-78ed7fbf-seed0/metrics (committed; forced-choice argmax, image + question, no instruction)
+summarizer: scripts/summarize_historical_report.py --n-boot 2000 --seed 0, run on the login node
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

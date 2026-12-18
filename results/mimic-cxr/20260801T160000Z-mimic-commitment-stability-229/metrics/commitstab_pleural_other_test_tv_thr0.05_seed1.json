@@ -1,0 +1,43 @@
+{
+  "issue": 229,
+  "task": "MIMIC commitment-layer seed + subsample stability",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_pleural_other_test_n3199_27b.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout_method": "logit_lens",
+  "n_cases": 3199,
+  "n_layers": 62,
+  "n_diverged": 2010,
+  "threshold": 0.05,
+  "metric": "tv",
+  "n_resamples": 200,
+  "seed": 1,
+  "observed": {
+    "median_commitment_layer_diverged_only": 59.0,
+    "never_diverged_rate": 0.3716786495779931,
+    "image_ignoring_rate": 0.9556111284776493
+  },
+  "bands": {
+    "median_commitment_layer_diverged_only": {
+      "point": 59.0,
+      "ci_low": 59.0,
+      "ci_high": 60.0,
+      "sign_stable": true,
+      "ci_width": 1.0
+    },
+    "never_diverged_rate": {
+      "point": 0.372772741481713,
+      "ci_low": 0.35633791809940607,
+      "ci_high": 0.3869959362300719,
+      "sign_stable": true,
+      "ci_width": 0.03065801813066582
+    },
+    "image_ignoring_rate": {
+      "point": 0.9556111284776493,
+      "ci_low": 0.9487261644263832,
+      "ci_high": 0.9628086902156924,
+      "sign_stable": true,
+      "ci_width": 0.01408252578930913
+    }
+  }
+}

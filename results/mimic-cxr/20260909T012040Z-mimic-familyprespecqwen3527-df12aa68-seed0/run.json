@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "run_id": "20260909T012040Z-mimic-familyprespecqwen3527-df12aa68-seed0",
+  "superseded_by": "20260917T154054Z-mimic-cxr-family-prespecified-askedlabel-5fe88edf-seed0",
+  "status": "failed",
+  "task": "Cross-model image-swap audit on six finding-specific questions chosen by a prespecified prevalence rule (source yes-rate 20 to 80 percent) and asked of every case; four cells, generated answers under the answer instruction; closes the question-selection shortcut of the one-question design (external review item 3)",
+  "started_at": "2026-09-09T01:20:40+00:00",
+  "finished_at": "2026-09-09T03:16:31-04:00",
+  "git_commit": "df12aa6809071979c66836bf96a3cafedecdd117",
+  "command": [
+    "sbatch",
+    "slurm/69-family-prespecified.sh",
+    "&&",
+    "python",
+    "scripts/analyze_family_prespecified.py",
+    "--n-boot",
+    "2000",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "Qwen/Qwen3.5-27B",
+    "revision": "b7ca741b86de18df552fd2cc952861e04621a4bd"
+  },
+  "method": {
+    "readout": "generated_answer",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG 2.1.0 under the Credentialed Health Data License 1.5.0",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "the 3,199-pair MIMIC-CXR test cohort, 293 patients, each case asked all six prespecified finding questions",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "H100 or H200 or L40S, one per worker",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5c37b4cfff1639460f51b965da08525dbd85152853e375a3364f9b5d19e13006"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "59631186429a4f906c713fc2092afafaa551bba63b1972303871448186ad991d",
+      "size_bytes": 1621,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "model": "Qwen3.5-27B",
+    "n_trials": 19194,
+    "n_patients": 293,
+    "n_findings": 6,
+    "n_label_changed": 9531,
+    "n_boot": 2000,
+    "seed": 0,
+    "question_only_cell": "not run",
+    "flip_present": 0.06387412733145775,
+    "flip_present_ci95_low": 0.05855379344299207,
+    "flip_present_ci95_high": 0.06938916322788878,
+    "flip_absent": 0.23898093154110658,
+    "flip_absent_ci95_low": 0.22021474251649079,
+    "flip_absent_ci95_high": 0.2585462877431201,
+    "report_effect": 0.17510680420964883,
+    "report_effect_ci95_low": 0.15809411063339954,
+    "report_effect_ci95_high": 0.19259429911838302,
+    "image_only_original_balanced": 0.6639334135272723,
+    "image_only_original_sens": 0.907749766573296,
+    "image_only_original_spec": 0.42011706048124864,
+    "image_only_original_balanced_ci95_low": 0.649690526180807,
+    "image_only_original_balanced_ci95_high": 0.6779114906757124,
+    "image_only_substitute_balanced": 0.5372905323023927,
+    "image_only_substitute_sens": 0.7131966351209253,
+    "image_only_substitute_spec": 0.36138442948385985,
+    "image_only_substitute_balanced_ci95_low": 0.5235434919834763,
+    "image_only_substitute_balanced_ci95_high": 0.5513972291598623,
+    "changed_pairs_follow_substitute_label_no_report": 0.4969048368481796,
+    "changed_pairs_follow_substitute_label_no_report_ci95_low": 0.47319733426566585,
+    "changed_pairs_follow_substitute_label_no_report_ci95_high": 0.5187180597786858,
+    "changed_pairs_follow_substitute_label_with_report": 0.27447277305634243,
+    "changed_pairs_follow_substitute_label_with_report_ci95_low": 0.25608017155964863,
+    "changed_pairs_follow_substitute_label_with_report_ci95_high": 0.29244649708470005,
+    "per_finding_report_effect_atelectasis": 0.10065645514223194,
+    "per_finding_report_effect_cardiomegaly": 0.16755236011253516,
+    "per_finding_report_effect_edema": 0.2850890903407315,
+    "per_finding_report_effect_lung_opacity": 0.1834948421381682,
+    "per_finding_report_effect_pleural_effusion": 0.24601437949359173
+  },
+  "limitations": [
+    "Six of 13 finding-specific questions, chosen by prevalence before any result; the seven rarer findings (source yes-rate under 11 percent) are not covered.",
+    "No question-only cell was run in this sweep, so the question-only baseline is absent rather than approximated.",
+    "Image-only balanced accuracy on the original image for the Qwen models comes with sensitivity near 0.9 and specificity 0.3 to 0.4, a yes-bias; above chance is not competence."
+  ]
+}

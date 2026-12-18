@@ -1,0 +1,174 @@
+{
+  "issue": 180,
+  "task": "SLAKE swap-severity dose-response",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "n_cases": 186,
+  "severity_definition": {
+    "primary": "pixel_mse_224",
+    "secondary": "meta_location_modality_mismatch_count"
+  },
+  "pixel_mse": {
+    "mean": 0.10576829546561806,
+    "std": 0.09389795047064572,
+    "min": 0.012533390894532204,
+    "max": 0.39420294761657715,
+    "quartile_edges": [
+      0.012533390894532204,
+      0.04083427041769028,
+      0.05395082011818886,
+      0.15934909880161285,
+      0.39420294761657715
+    ],
+    "buckets": {
+      "Q1": {
+        "n": 46,
+        "flip_rate": 0.4782608695652174,
+        "flip_rate_ci": [
+          0.32608695652173914,
+          0.6304347826086957
+        ],
+        "concordant_accuracy": 0.6521739130434783,
+        "image_ignoring_rate": 0.5217391304347826,
+        "n_ignoring": 24,
+        "n_ignoring_never_diverged": 14,
+        "n_ignoring_with_commitment": 10,
+        "never_diverged_rate_ignoring": 0.5833333333333334,
+        "median_commitment_layer_ignoring": 62.0,
+        "mean_severity": 0.026736184630704964,
+        "severity_lo": 0.012533390894532204,
+        "severity_hi": 0.04083427041769028
+      },
+      "Q2": {
+        "n": 46,
+        "flip_rate": 0.43478260869565216,
+        "flip_rate_ci": [
+          0.2826086956521739,
+          0.5869565217391305
+        ],
+        "concordant_accuracy": 0.6739130434782609,
+        "image_ignoring_rate": 0.5652173913043479,
+        "n_ignoring": 26,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 24,
+        "never_diverged_rate_ignoring": 0.07692307692307693,
+        "median_commitment_layer_ignoring": 59.0,
+        "mean_severity": 0.04788489704546721,
+        "severity_lo": 0.04083427041769028,
+        "severity_hi": 0.05395082011818886
+      },
+      "Q3": {
+        "n": 46,
+        "flip_rate": 0.391304347826087,
+        "flip_rate_ci": [
+          0.2608695652173913,
+          0.5434782608695652
+        ],
+        "concordant_accuracy": 0.6956521739130435,
+        "image_ignoring_rate": 0.6086956521739131,
+        "n_ignoring": 28,
+        "n_ignoring_never_diverged": 4,
+        "n_ignoring_with_commitment": 24,
+        "never_diverged_rate_ignoring": 0.14285714285714285,
+        "median_commitment_layer_ignoring": 62.0,
+        "mean_severity": 0.097459618812022,
+        "severity_lo": 0.05395082011818886,
+        "severity_hi": 0.15934909880161285
+      },
+      "Q4": {
+        "n": 48,
+        "flip_rate": 0.625,
+        "flip_rate_ci": [
+          0.4791666666666667,
+          0.75
+        ],
+        "concordant_accuracy": 0.8125,
+        "image_ignoring_rate": 0.375,
+        "n_ignoring": 18,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 16,
+        "never_diverged_rate_ignoring": 0.1111111111111111,
+        "median_commitment_layer_ignoring": 62.0,
+        "mean_severity": 0.24494147362808386,
+        "severity_lo": 0.15934909880161285,
+        "severity_hi": 0.39420294761657715
+      }
+    },
+    "spearman_vs_flip": {
+      "rho": 0.115416632574905,
+      "p_two_sided": 0.11499807718197674
+    },
+    "spearman_vs_diverged_ignoring": {
+      "rho": 0.38821846458597403,
+      "p_two_sided": 4.4218140338614376e-05
+    },
+    "spearman_vs_commitment_given_divergence_ignoring": {
+      "rho": 0.05430656506364236,
+      "p_two_sided": 0.6444488891501512,
+      "n": 74
+    },
+    "quartile_flip_monotone_nondecreasing": false
+  },
+  "meta_conflict": {
+    "buckets": {
+      "meta_0": {
+        "n": 64,
+        "flip_rate": 0.40625,
+        "flip_rate_ci": [
+          0.296875,
+          0.53125
+        ],
+        "concordant_accuracy": 0.640625,
+        "image_ignoring_rate": 0.59375,
+        "n_ignoring": 38,
+        "n_ignoring_never_diverged": 16,
+        "n_ignoring_with_commitment": 22,
+        "never_diverged_rate_ignoring": 0.42105263157894735,
+        "median_commitment_layer_ignoring": 62.0,
+        "mean_severity": 0.0
+      },
+      "meta_1": {
+        "n": 70,
+        "flip_rate": 0.42857142857142855,
+        "flip_rate_ci": [
+          0.3142857142857143,
+          0.5428571428571428
+        ],
+        "concordant_accuracy": 0.6857142857142857,
+        "image_ignoring_rate": 0.5714285714285714,
+        "n_ignoring": 40,
+        "n_ignoring_never_diverged": 4,
+        "n_ignoring_with_commitment": 36,
+        "never_diverged_rate_ignoring": 0.1,
+        "median_commitment_layer_ignoring": 61.0,
+        "mean_severity": 1.0
+      },
+      "meta_2": {
+        "n": 52,
+        "flip_rate": 0.6538461538461539,
+        "flip_rate_ci": [
+          0.5192307692307693,
+          0.7884615384615384
+        ],
+        "concordant_accuracy": 0.8269230769230769,
+        "image_ignoring_rate": 0.34615384615384615,
+        "n_ignoring": 18,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 16,
+        "never_diverged_rate_ignoring": 0.1111111111111111,
+        "median_commitment_layer_ignoring": 62.0,
+        "mean_severity": 2.0
+      }
+    },
+    "spearman_vs_flip": {
+      "rho": 0.1858167125574196,
+      "p_two_sided": 0.010311182417225284
+    }
+  },
+  "overall_flip_rate": 0.4838709677419355,
+  "notes": [
+    "Severity is image/metadata-side, not peak readout TV (avoids circularity with flip).",
+    "MIMIC #80 uses CheXpert Hamming; SLAKE uses pixel MSE + location/modality mismatch.",
+    "Positive rho(severity, flip) supports the causal dose-response story.",
+    "Commitment medians use partition_commitment (never-diverged excluded). Commitment Spearman is severity vs depth given divergence; a separate Spearman covers severity vs P(diverged) among image-ignoring cases."
+  ]
+}

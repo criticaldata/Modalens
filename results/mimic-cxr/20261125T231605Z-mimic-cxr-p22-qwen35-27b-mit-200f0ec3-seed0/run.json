@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T231605Z-mimic-cxr-p22-qwen35-27b-mit-200f0ec3-seed0",
+  "status": "completed",
+  "task": "Cross-model mitigation generalization (P2.2) on Qwen/Qwen3.5-27B across 603 patient-complete MIMIC-CXR test cases x 6 prespecified findings (3618 trials): MIT-2 (INDICATION/HISTORY-only, fail-closed), MIT-3a (stale-prior prompt), and MIT-3b (two-step describe-first), compared directly against +R and -R on identical cases with 2,000-rep patient-clustered bootstrap 95% CIs.",
+  "started_at": "2026-11-25T23:16:05Z",
+  "finished_at": "2026-11-25T23:16:08Z",
+  "git_commit": "200f0ec36daf8874d19492d485970110506446ab",
+  "command": [
+    "sbatch slurm/87-wave3-p22-qwen.sh",
+    "python scripts/run_wave3_p22_qwen.py --summarize --dir work/modalens-runs/wave3/p22/qwen35-27b --write-record --n-boot 2000 --seed 0"
+  ],
+  "model": {
+    "name": "Qwen/Qwen3.5-27B",
+    "revision": "b7ca741b86de18df552fd2cc952861e04621a4bd"
+  },
+  "method": {
+    "readout": "forced_choice_family_sum_argmax",
+    "prompt_version": "Qwen3.5-27B (enable_thinking=False, max_pixels=802816) 6-finding mitigation audit with 'Answer with exactly Yes or No.' greedy 8 tokens: MIT-2 (INDICATION/HISTORY only), MIT-3a (stale-prior prefix), MIT-3b (two-step describe-first)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split, 6 prespecified findings (work/modalens-runs/pairs/mimic_test_<finding>.json)",
+    "manifest_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 603,
+    "seed": 0,
+    "split_policy": "Deterministic patient-complete subset (seed=0, 603 cases x 6 findings) matched identically to family-prespecified/qwen35-27b; MIT-2 drops cases lacking INDICATION/HISTORY fail-closed"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B200 (mit_normal_gpu, jobs 30487074, 30492146) and NVIDIA B300 3g.135gb (mit_preemptable, job 30490863), bfloat16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "477fc62b5fe72add64154bd0122626ade15e18cb7dcf3a539b20bf948504b970"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "10fd15159691e551199bbd76eaaca28e1ef3c8d891c9f32cf1c480c758fd74b1",
+      "size_bytes": 26991,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "b3c6580806f4d1c490817ecbaba289272ebc53f5c85bed76b4a36e7350febfb9",
+      "size_bytes": 594,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "61c7ab99e4c861d02a587a05654f27b97a2f18d842acd1d65eefb6c3e1b58bc5",
+      "size_bytes": 4415,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "477fc62b5fe72add64154bd0122626ade15e18cb7dcf3a539b20bf948504b970",
+      "size_bytes": 232,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases_subset": 603,
+    "n_trials_subset": 3618,
+    "n_boot": 2000,
+    "seed": 0,
+    "full_flip": 0.06578220011055833,
+    "no_report_flip": 0.2728026533996683,
+    "mit2_indication_flip": 0.23942028985507247,
+    "mit2_indication_flip_ci95_low": 0.20369073768991397,
+    "mit2_indication_flip_ci95_high": 0.2793713105076741,
+    "mit2_indication_bal_acc_c": 0.683727384833974,
+    "mit2_indication_changed_disc_acc": 0.5062287655719139,
+    "mit2_indication_gap_recovered": 0.8181818181818181,
+    "mit3_stale_prior_flip": 0.18131564400221117,
+    "mit3_stale_prior_flip_ci95_low": 0.15626810383244205,
+    "mit3_stale_prior_flip_ci95_high": 0.21231802254328275,
+    "mit3_stale_prior_bal_acc_c": 0.7356745451591943,
+    "mit3_stale_prior_changed_disc_acc": 0.40403489640130863,
+    "mit3_stale_prior_gap_recovered": 0.5580774365821095,
+    "mit3_describe_first_flip": 0.27197346600331673,
+    "mit3_describe_first_flip_ci95_low": 0.226794389754475,
+    "mit3_describe_first_flip_ci95_high": 0.3190601072402816,
+    "mit3_describe_first_bal_acc_c": 0.6971653671215075,
+    "mit3_describe_first_changed_disc_acc": 0.4743729552889858,
+    "mit3_describe_first_gap_recovered": 0.9959946595460615
+  },
+  "limitations": [
+    "Evaluated on a deterministic patient-complete subset (>=600 cases x 6 findings = >=3,600 trials) matched identically to the +R/-R baseline in family-prespecified/qwen35-27b/.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123222Z-mimic-cxr-rv5-asked-label-sixfinding-b379b469-seed0 (models.qwen35_27b)."
+  ]
+}

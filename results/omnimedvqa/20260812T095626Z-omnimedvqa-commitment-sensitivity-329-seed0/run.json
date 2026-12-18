@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T095626Z-omnimedvqa-commitment-sensitivity-329-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA commitment-layer definition sensitivity, metric x threshold grid (#329; mirrors VQA-RAD #344 / EXP-M37)",
+  "started_at": "2026-08-26T19:29:18Z",
+  "finished_at": "2026-08-26T19:29:22Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_commitment_sensitivity.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_commitment_sensitivity.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "cpu on mit-critical-data-1 (cache-only)",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "75909828bbad99859996a2db68890cd69bdcd4a1a562ae9b417aa78324dad274"
+  },
+  "artifacts": [],
+  "metrics": {
+    "n": 427,
+    "as_logits": true,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "headline_definition.metric": "tv",
+    "headline_definition.threshold": 0.05,
+    "headline_cell.metric": "tv",
+    "headline_cell.threshold": 0.05,
+    "headline_cell.n_ignoring": 334,
+    "headline_cell.n_grounded": 0,
+    "headline_cell.median_ignoring": 45.0,
+    "headline_cell.median_grounded": null,
+    "headline_cell.p_less_ev01": null,
+    "commitment_median_at_headline_partitioned": 45.0,
+    "never_diverged_rate_at_headline": 0.0468,
+    "grid": "[{\"metric\": \"tv\", \"threshold\": 0.01, \"n_ignoring\": 306, \"n_grounded\": 0, \"median_ignoring\": 52.0, \"median_grounded\": null, \"p_less_ev01\": null}, {\"metric\": \"tv\", \"threshold\": 0.025, \"n_ignoring\": 336, \"n_grounded\": 0, \"median_ignoring\": 45.0, \"median_grounded\": null, \"p_less_ev01\": null}, {\"metric\": \"tv\", \"threshold\": 0.05, \"n_ignoring\": 334, \"n_grounded\": 0, \"median_ignoring\": 45.0, \"median_groun",
+    "n_cells": 24,
+    "n_cells_computable": 15,
+    "n_cells_ev01_significant": 7,
+    "max_n_grounded_in_any_cell": 16,
+    "p_min": 0.0021,
+    "p_max": 0.9857,
+    "verdict": "EV-01 is definition-dependent: significant in 7 of 15 computable cells (24 total; p range 0.0021-0.9857), ignoring-median band 42.0-59.5. A claim quoted at TV/0.05 alone is not supported by the grid, and the swing is itself the finding."
+  },
+  "limitations": [
+    "The image-ignoring label is held at the headline definition (TV/0.05) so the sweep varies only the commitment layer.",
+    "9 of 24 cells are untestable outright (no reconverged cases in one group); with at most 16 grounded cases per cell the computable p values are low-powered and the grid is a robustness band, not 24 tests.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T095626Z-omnimedvqa-commitment-sensitivity-329-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name."
+  ]
+}

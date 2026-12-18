@@ -1,0 +1,136 @@
+{
+  "issue": "#266",
+  "experiment": "EXP-M60 modality ablation, combined",
+  "inputs": [
+    "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_full_test.json",
+    "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_text_only_test.json",
+    "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_image_only_test.json",
+    "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_question_only_test.json"
+  ],
+  "arms": {
+    "full": {
+      "accuracy": 0.9306033135354799,
+      "accuracy_ci95": [
+        0.919222066568213,
+        0.941308319388261
+      ],
+      "n_scored": 3199
+    },
+    "image_only": {
+      "accuracy": 0.7730540793998124,
+      "accuracy_ci95": [
+        0.7443342615683727,
+        0.7991402454161127
+      ],
+      "n_scored": 3199
+    },
+    "question_only": {
+      "accuracy": 0.846201938105658,
+      "accuracy_ci95": [
+        0.8219129241641728,
+        0.868549087995279
+      ],
+      "n_scored": 3199
+    },
+    "text_only": {
+      "accuracy": 0.9134104407627384,
+      "accuracy_ci95": [
+        0.8998806999916021,
+        0.9255847749320039
+      ],
+      "n_scored": 3199
+    }
+  },
+  "gaps": {
+    "full_minus_image_only": {
+      "gap": 0.15754923413566746,
+      "gap_ci95": [
+        0.13350371012262788,
+        0.18410646035853523
+      ],
+      "significant": true
+    },
+    "full_minus_question_only": {
+      "gap": 0.08440137542982185,
+      "gap_ci95": [
+        0.061724338913820294,
+        0.10934520881261421
+      ],
+      "significant": true
+    },
+    "full_minus_text_only": {
+      "gap": 0.017192872772741508,
+      "gap_ci95": [
+        0.008637719749173683,
+        0.026022390200260884
+      ],
+      "significant": true
+    },
+    "image_only_minus_question_only": {
+      "gap": -0.07314785870584561,
+      "gap_ci95": [
+        -0.08891957984487496,
+        -0.058518239116560955
+      ],
+      "significant": true
+    },
+    "image_only_minus_text_only": {
+      "gap": -0.14035636136292595,
+      "gap_ci95": [
+        -0.16761297555179552,
+        -0.11564930849279076
+      ],
+      "significant": true
+    },
+    "question_only_minus_text_only": {
+      "gap": -0.06720850265708034,
+      "gap_ci95": [
+        -0.09366017957810023,
+        -0.04275824671298336
+      ],
+      "significant": true
+    }
+  },
+  "headline": "full input beats the question-only prior with a CI excluding zero, so the cohort carries information beyond the question set.",
+  "n_cases": 3199,
+  "n_patients": 293,
+  "n_boot": 10000,
+  "seed": 0,
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "prompt_templates": {
+    "full": [
+      {
+        "type": "image",
+        "image": null
+      },
+      {
+        "type": "text",
+        "text": "Report: <REPORT TEXT>\n\nQuestion: <QUESTION>"
+      }
+    ],
+    "text_only": [
+      {
+        "type": "text",
+        "text": "Report: <REPORT TEXT>\n\nQuestion: <QUESTION>"
+      }
+    ],
+    "image_only": [
+      {
+        "type": "image",
+        "image": null
+      },
+      {
+        "type": "text",
+        "text": "Question: <QUESTION>"
+      }
+    ],
+    "question_only": [
+      {
+        "type": "text",
+        "text": "Question: <QUESTION>"
+      }
+    ]
+  }
+}

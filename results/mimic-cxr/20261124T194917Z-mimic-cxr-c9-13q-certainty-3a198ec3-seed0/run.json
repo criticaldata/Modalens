@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "20261124T194917Z-mimic-cxr-c9-13q-certainty-3a198ec3-seed0",
+  "status": "completed",
+  "task": "P1.2 (C9): Report certainty and directional split on 13q instructed generated-answer trials",
+  "started_at": "2026-11-24T19:49:17.312282+00:00",
+  "finished_at": "2026-11-24T19:51:02.962052+00:00",
+  "git_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "command": [
+    "python3",
+    "scripts/run_c9_13q_certainty.py",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated_answer",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "all14-instructed-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "ORCD CPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "2de659ac33f75e640613d325d4a0b6d8c2c1cc9c88fc67c3f6deaa7258710279"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261124T194917Z-mimic-cxr-c9-13q-certainty-3a198ec3-seed0/metrics/summary.json",
+      "sha256": "16528893f803acf8193421b4036fcd013b99eefdbde24f4afe9d36bdb39124b7",
+      "size_bytes": 156806,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261124T194917Z-mimic-cxr-c9-13q-certainty-3a198ec3-seed0/inputs.sha256",
+      "sha256": "422fb243b6e7b40de6cc8cd6589d892c35b3dc9cec2910de75098ede75e7ffff",
+      "size_bytes": 10841,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "hedged_chexpert_present_flip_13q": 0.022673964034401875,
+    "hedged_chexpert_absent_flip_13q": 0.308835027365129,
+    "hedged_lexicon_present_flip_13q": 0.016320474777448073,
+    "neg_to_pos_follows_sub_present_13q": 0.5753098188751191,
+    "pos_to_neg_follows_sub_present_13q": 0.12109004739336493
+  },
+  "limitations": [
+    "Evaluated on report-derived CheXpert labels; clinical ground-truth validation awaits reader study."
+  ]
+}

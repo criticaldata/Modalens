@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "run_id": "20260821T053000Z-omnimedvqa-basevsmedical-14ce6bbb-seed0",
+  "status": "completed",
+  "task": "#326 base Gemma-3-27B vs MedGemma-27B on OmniMedVQA",
+  "started_at": "2026-08-21T05:30:00Z",
+  "finished_at": "2026-08-21T05:30:00Z",
+  "git_commit": "14ce6bbbe3bebbfd2ec622aacc766983d0caa950",
+  "command": [
+    "scripts/base_vs_medical.py",
+    "--lane",
+    "omnimedvqa"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "/data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "0cc8fe25c415168566f740420ba021bad7d5d9dd7db86d7e94d3d466d321a614",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "full admissible pool, no split"
+  },
+  "environment": {
+    "hardware": "brev H100 80GB (GPU 7) on mit-critical-data-1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "c1c1fdd7d0a6a4cd7e12519418ce7d89cddab6958e7841273867fbb434fa9ec0"
+  },
+  "artifacts": [
+    {
+      "name": "pairs.json",
+      "path": "results/omnimedvqa/20260821T053000Z-omnimedvqa-basevsmedical-14ce6bbb-seed0/pairs.json",
+      "sha256": "0cc8fe25c415168566f740420ba021bad7d5d9dd7db86d7e94d3d466d321a614",
+      "size_bytes": 143481,
+      "committed": true
+    },
+    {
+      "name": "per_case.json",
+      "path": "results/omnimedvqa/20260821T053000Z-omnimedvqa-basevsmedical-14ce6bbb-seed0/per_case.json",
+      "sha256": "1f048b5b3ebc1da3bdc0c6adfa2ffbf1fd3d8b6d85c734102bad1a58e1a3b510",
+      "size_bytes": 52488,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/omnimedvqa/20260821T053000Z-omnimedvqa-basevsmedical-14ce6bbb-seed0/summary.json",
+      "sha256": "76a0881108e6f614c4bf249543bdd754408b1fbbab47808a3b866afc534fa008",
+      "size_bytes": 2960,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "image_ignoring_medical": 0.9321,
+    "image_ignoring_base": 0.8501,
+    "paired_diff": 0.082,
+    "mcnemar_exact_p": 0.000103,
+    "confounded": true
+  },
+  "limitations": [
+    "NOT INTERPRETABLE: base accuracy 0.5082 is below the majority-class baseline 0.5152, so the arm cannot beat answering one label every time and the comparison is confounded (#415 floor).",
+    "Pooled per-case chance on this lane is 0.478, not 0.25 (#432).",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

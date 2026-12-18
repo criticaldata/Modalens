@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T143625Z-mimic-cxr-second-family-qwen35-9b-c86cf458-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR one-question image-swap audit on a second, non-Gemma model family (Qwen3.5-9B): the four report-present/absent x concordant/discordant cells of the MedGemma cell D record, so the paper can say whether the report-presence effect on the answer-flip rate is specific to MedGemma.",
+  "started_at": "2026-09-05T14:36:25Z",
+  "finished_at": "2026-09-05T15:56:44Z",
+  "git_commit": "c86cf458698227d6808dcfbbdb1be132ef498db6",
+  "command": [
+    "sbatch slurm/67-second-family.sh"
+  ],
+  "model": {
+    "name": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "method": {
+    "readout": "forced_choice_family_sum_argmax",
+    "prompt_version": "image first, then 'Report: <report>\\n\\nQuestion: <question>' (report cells) or 'Question: <question>' (no-report cells); Qwen3.5 chat template with enable_thinking=False; answer = argmax over the summed probabilities of the yes family [9405, 9175, 9542, 7179] and the no family [2083, 2665, 874, 2233] at the first generated position; images capped at max_pixels=802816",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm."
+  },
+  "environment": {
+    "hardware": "1x NVIDIA H100 80GB HBM3, 81559 MiB, mit_preemptable, node1702",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "83f5a6cde609a00f39ce805c2670a3f868be0eb3ee72a95aeebc9d8f1455ca3f"
+  },
+  "artifacts": [
+    {
+      "name": "cell_report_concordant.json",
+      "path": "metrics/cell_report_concordant.json",
+      "sha256": "801771ec875662a15a237856214f4f007ed24336a742e74b18587e95778dffeb",
+      "size_bytes": 998833,
+      "committed": true
+    },
+    {
+      "name": "cell_report_discordant.json",
+      "path": "metrics/cell_report_discordant.json",
+      "sha256": "0ffb1ed98afbb97bde08810ab2b662266d81098f5d902d4030c2362aaf1b3613",
+      "size_bytes": 998917,
+      "committed": true
+    },
+    {
+      "name": "cell_noreport_concordant.json",
+      "path": "metrics/cell_noreport_concordant.json",
+      "sha256": "c67433f7cacc66343333808bd07e3c4673374454a59ba95b47ddc058da20e4bf",
+      "size_bytes": 998975,
+      "committed": true
+    },
+    {
+      "name": "cell_noreport_discordant.json",
+      "path": "metrics/cell_noreport_discordant.json",
+      "sha256": "00dd38300be1743030435de1b0ecb9954a1ef092b2f4bee57b8cb4cead5c4e52",
+      "size_bytes": 998796,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "3eec6c4aeaee4ec3bae56ae54c59cbc32f12c497b2d453fa811f1d5773787c48",
+      "size_bytes": 4644,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "83f5a6cde609a00f39ce805c2670a3f868be0eb3ee72a95aeebc9d8f1455ca3f",
+      "size_bytes": 687,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "bootstrap_seed": 0,
+    "majority_baseline_accuracy": 0.846201938105658,
+    "report_present_answer_flip_rate": 0.010940919037199124,
+    "n_flips_report_present": 35,
+    "report_absent_answer_flip_rate": 0.01000312597686777,
+    "n_flips_report_absent": 32,
+    "flip_rate_absent_minus_present": -0.0009377930603313535,
+    "flip_rate_absent_over_present": 0.9142857142857143,
+    "report_present_answer_flip_rate_ci95_lo": 0.006979998734597682,
+    "report_present_answer_flip_rate_ci95_hi": 0.015435296666154046,
+    "report_absent_answer_flip_rate_ci95_lo": 0.006297328407182391,
+    "report_absent_answer_flip_rate_ci95_hi": 0.014520353126844542,
+    "flip_rate_absent_minus_present_ci95_lo": -0.006319254095712616,
+    "flip_rate_absent_minus_present_ci95_hi": 0.004575337909677821,
+    "flip_rate_absent_minus_present_significant": false,
+    "flip_rate_absent_over_present_ci95_lo": 0.5405405405405406,
+    "flip_rate_absent_over_present_ci95_hi": 1.5626041666666661,
+    "accuracy_report_concordant": 0.9456080025007815,
+    "balanced_accuracy_report_concordant": 0.8381387009289376,
+    "yes_rate_report_concordant": 0.8893404188809003,
+    "accuracy_report_discordant": 0.9402938418255705,
+    "balanced_accuracy_report_discordant": 0.8233569397016467,
+    "yes_rate_report_discordant": 0.8927789934354485,
+    "accuracy_vs_discordant_label_report_discordant": 0.323538605814317,
+    "balanced_accuracy_vs_discordant_label_report_discordant": 0.4006766569682435,
+    "accuracy_noreport_concordant": 0.8455767427321038,
+    "balanced_accuracy_noreport_concordant": 0.4996305873660879,
+    "yes_rate_noreport_concordant": 0.9993748046264458,
+    "accuracy_noreport_discordant": 0.8368240075023445,
+    "balanced_accuracy_noreport_discordant": 0.4944588104913188,
+    "yes_rate_noreport_discordant": 0.9906220693966865,
+    "accuracy_vs_discordant_label_noreport_discordant": 0.405751797436699,
+    "balanced_accuracy_vs_discordant_label_noreport_discordant": 0.5077679958570689
+  },
+  "limitations": [
+    "Qwen3.5-9B is a general-domain hybrid-thinking model run with thinking disabled; its yes/no readout is the first-token family probability, not a generated answer, so it is comparable to the MedGemma forced-choice readout but not to a free-text eval.",
+    "The Qwen3VLProcessor could not be instantiated without torchvision, so the image token expansion is reproduced in scripts/run_second_family.py; the resolution cap (max_pixels) is a choice of this run, not the model default.",
+    "Accuracy is scored against the concordant case's own CheXpert label in every cell (discordant-label accuracy is reported separately); the discordant-image accuracy is a consistency measure, not competence on the substituted image.",
+    "One finding question per case, the same unit as the MedGemma cell D record and not the 14-question-per-case headline unit.",
+    "No fla/causal_conv1d kernels in the environment: the Gated DeltaNet layers ran on the transformers pure-torch fallback, which affects speed only.",
+    "Answer saturation in the no-report cells: the yes rate is 0.9994 on the own image and 0.9906 on the substituted image, so the report-absent flip rate is bounded near zero by a yes prior, not by image tracking. The absent-minus-present comparison is therefore not informative for this model at this prompt; only the report-present cells (A, B) carry a non-degenerate readout."
+  ]
+}

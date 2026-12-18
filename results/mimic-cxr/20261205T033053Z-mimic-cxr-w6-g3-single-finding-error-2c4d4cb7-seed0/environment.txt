@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-05T03:30:53Z
+git_commit: 2c4d4cb7ec429b5640cd093a5875f422be1b0650
+python: 3.12.14
+hardware: MIT ORCD NVIDIA B200 (MedGemma-27B) + NVIDIA H100 80GB HBM3 (Qwen3.5-27B, Hopper bf16)
+torch: 2.13.0+cu130
+transformers: 5.16.1
+numpy: 2.3.5
+scipy: 1.18.1

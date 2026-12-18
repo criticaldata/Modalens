@@ -1,0 +1,63 @@
+{
+  "task": "EXP-M26 #83 same-patient vs clinically-different swap comparison",
+  "n_cases": 185,
+  "primary_tier": "same_patient",
+  "secondary_tier": "different_label",
+  "decisive_definition": "answer != discordant_answer on the pairs record (#453); flip_rate_decisive is the flip rate over decisive swaps only, the canonical driver's flip_rate_truth_changed",
+  "per_tier": {
+    "different_label": {
+      "n": 17,
+      "n_flips": 2,
+      "flip_rate": 0.11764705882352941,
+      "flip_rate_ci95": [
+        0.0328797737637927,
+        0.3433635059488586
+      ],
+      "n_decisive": 16,
+      "n_non_decisive": 1,
+      "n_unscorable": 0,
+      "n_flips_decisive": 2,
+      "flip_rate_decisive": 0.125,
+      "flip_rate_decisive_ci95": [
+        0.03497748774324044,
+        0.3602282726575869
+      ],
+      "n_never_diverged": 3,
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.17647058823529413
+    },
+    "same_patient": {
+      "n": 168,
+      "n_flips": 1,
+      "flip_rate": 0.005952380952380952,
+      "flip_rate_ci95": [
+        0.0010515153096501174,
+        0.03294178794081473
+      ],
+      "n_decisive": 126,
+      "n_non_decisive": 42,
+      "n_unscorable": 0,
+      "n_flips_decisive": 1,
+      "flip_rate_decisive": 0.007936507936507936,
+      "flip_rate_decisive_ci95": [
+        0.0014023650608123127,
+        0.043586799985160754
+      ],
+      "n_never_diverged": 116,
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.6904761904761905
+    }
+  },
+  "commitment_median_spread": 0.0,
+  "tier_contrast": {
+    "tiers": [
+      "same_patient",
+      "different_label"
+    ],
+    "test": "Fisher exact, two-sided (modalens.stats.fisher_exact)",
+    "flips_fisher_exact_p": 0.022661863574194294,
+    "decisive_flips_fisher_exact_p": 0.03356308061132754,
+    "never_diverged_fisher_exact_p": 5.053307270152288e-05
+  },
+  "per_case_artifact": "per_case.json"
+}

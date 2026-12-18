@@ -1,0 +1,26 @@
+{
+  "task": "EXP-M33 #88 + EXP-M34 #89, full-scale pooled (train+test, n up to 1952), logit lens",
+  "per_model": {
+    "MedGemma-4B": {
+      "pooled_n": 1952,
+      "pooled_flip_rate": 0.11168032786885246
+    },
+    "MedGemma-27B": {
+      "pooled_n": 1952,
+      "pooled_flip_rate": 0.0117827868852459
+    },
+    "base-Gemma-3-27B": {
+      "pooled_n": 976,
+      "pooled_flip_rate": 0.04918032786885246
+    }
+  },
+  "findings": {
+    "M89_scale": "4B pooled flip 11.2% (n=1952) vs 27B 1.2% (n=1952): ~9.5x, strongest evidence yet",
+    "M88_finetuning": "base Gemma-3-27B pooled flip 4.9% (n=976, test only) vs MedGemma-27B 1.2%: ~4.2x"
+  },
+  "limitations": [
+    "logit lens not tuned lens",
+    "base-Gemma val pending (test-only pool so far)",
+    "still no formal significance test"
+  ]
+}

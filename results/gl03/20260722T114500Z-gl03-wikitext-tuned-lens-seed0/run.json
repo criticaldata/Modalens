@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "task": "GL-03 MedGemma tuned lens training",
+  "status": "completed",
+  "started_at": "2026-07-22T10:45:26Z",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "tuned_lens",
+    "prompt_version": "text-corpus-v1",
+    "answer_labels": [
+      "n/a-next-token"
+    ]
+  },
+  "dataset": {
+    "name": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "role": "lens_training_corpus_not_modalens_eval_dataset",
+    "train_split": "train",
+    "val_split": "validation",
+    "seed": 0,
+    "note": "Independent of VQA-RAD evaluation pairs",
+    "train_sha256": "e8c555c9d1cf2bce7e498610b291e767a260467830509ec5733dcbf36172cc28",
+    "val_sha256": "cbe947f304a01570306c9a463cd7a236e42ee519f00da47a778d2f1ce7967413",
+    "n_train_rows": 2000,
+    "n_val_rows": 64
+  },
+  "hyperparameters": {
+    "seq_len": 256,
+    "batch_size": 1,
+    "num_steps": 100,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "train_limit": 2000,
+    "val_limit": 64
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "cuda_visible_devices": "7"
+  },
+  "metrics": {
+    "best_val_kl": 829.1204981573167,
+    "best_step": 100,
+    "num_steps": 100,
+    "wall_seconds": 207.95579292601906
+  },
+  "limitations": [
+    "Bounded first training run for GL-03; scale steps/corpus after validation.",
+    "WikiText is a public text corpus for lens fitting, not a MODALENS dataset ownership claim."
+  ],
+  "finished_at": "2026-07-22T10:49:24Z",
+  "artifacts": [
+    {
+      "name": "best_lens",
+      "path": "/data/PROJECTS/modalens/runs/20260722T114500Z-gl03-wikitext-tuned-lens-seed0/checkpoints/best",
+      "committed": false
+    },
+    {
+      "name": "train_metrics",
+      "path": "/data/PROJECTS/modalens/runs/20260722T114500Z-gl03-wikitext-tuned-lens-seed0/metrics/train.jsonl",
+      "sha256": "5ab0ec0d35660beb2781c54a0a96d337ed25caba485d87f8bc4cae1a452bb19f",
+      "committed": false
+    }
+  ]
+}

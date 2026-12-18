@@ -1,0 +1,191 @@
+{
+  "issue": 286,
+  "exp": "EXP-S35",
+  "task": "SLAKE grounded-case inventory (Adapted from MIMIC mining #268)",
+  "applies": "Adapted",
+  "adaptation": "MIMIC #268 mines train for rare grounded cases (~1.4% under logit lens). SLAKE's cross-image pool is already ~48% grounded (image_decisive_only). This arm reports the grounded count with partition_commitment on the ignoring arm and spends spare budget on the region-mask cohort from build_region_mask_pairs.",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "source_store_sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 186,
+  "n_grounded": 90,
+  "n_image_ignoring": 96,
+  "grounded_rate": 0.4838709677419355,
+  "grounded_rate_ci95": [
+    0.41397849462365593,
+    0.553763440860215
+  ],
+  "image_ignoring_rate": 0.5161290322580645,
+  "mimic_comparison": {
+    "mimic_grounded_rate_logit_lens": 0.0138,
+    "slake_grounded_rate": 0.4838709677419355,
+    "ratio_slake_over_mimic": 35.06311360448808,
+    "mimic_approx_grounded_n_on_3199": 44,
+    "slake_grounded_n": 90
+  },
+  "partition_ignoring": {
+    "n": 96,
+    "n_never_diverged": 22,
+    "n_still_apart": 38,
+    "n_reconverged": 36,
+    "never_diverged_rate": 0.22916666666666666,
+    "n_with_commitment_depth": 74,
+    "median_commitment_layer": 62.0,
+    "source": "results/slake/20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0 + category-breakdown #230"
+  },
+  "partition_grounded": {
+    "n": 90,
+    "n_never_diverged": 0,
+    "never_diverged_rate": 0.0,
+    "n_with_commitment_depth": 90,
+    "median_commitment_layer": null,
+    "n_still_apart": null,
+    "n_reconverged": null,
+    "note": "never_diverged=0 by definition (grounded := final-answer flip). still_apart/reconverged split among grounded deferred until store recompute (brev session expired 2026-08-04); not required to close the Adapted mining arm."
+  },
+  "grounded_by_content_type": [
+    {
+      "category": "Organ",
+      "n": 42,
+      "n_grounded": 34,
+      "grounded_rate": 0.8095238095238095,
+      "grounded_rate_ci95": [
+        0.6904761904761905,
+        0.9047619047619048
+      ]
+    },
+    {
+      "category": "Modality",
+      "n": 20,
+      "n_grounded": 16,
+      "grounded_rate": 0.8,
+      "grounded_rate_ci95": [
+        0.6,
+        0.95
+      ]
+    },
+    {
+      "category": "Plane",
+      "n": 8,
+      "n_grounded": 4,
+      "grounded_rate": 0.5,
+      "grounded_rate_ci95": [
+        0.125,
+        0.875
+      ]
+    },
+    {
+      "category": "Position",
+      "n": 10,
+      "n_grounded": 4,
+      "grounded_rate": 0.4,
+      "grounded_rate_ci95": [
+        0.1,
+        0.7
+      ]
+    },
+    {
+      "category": "Abnormality",
+      "n": 50,
+      "n_grounded": 18,
+      "grounded_rate": 0.36,
+      "grounded_rate_ci95": [
+        0.24,
+        0.5
+      ]
+    },
+    {
+      "category": "KG",
+      "n": 54,
+      "n_grounded": 14,
+      "grounded_rate": 0.25925925925925924,
+      "grounded_rate_ci95": [
+        0.14814814814814814,
+        0.3888888888888889
+      ]
+    },
+    {
+      "category": "Color",
+      "n": 2,
+      "n_grounded": 0,
+      "grounded_rate": 0.0,
+      "grounded_rate_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "region_mask_spare_budget": {
+    "artifact": "results/slake/20260724T190220Z-slake-region-mask-bilateral-fix/",
+    "store_sha256": "f872d6d8e531e0b0b391a55688949436c87a1e987ff2845ed8cb6690ad1f1c23",
+    "n_cases": 191,
+    "n_grounded": 6,
+    "n_image_ignoring": 185,
+    "grounded_rate": 0.031413612565445025,
+    "grounded_rate_ci95": [
+      0.010471204188481676,
+      0.05759162303664921
+    ],
+    "concordant_accuracy": 0.9581151832460733,
+    "singleton_organs": {
+      "n": 143,
+      "flip_rate": 0.04195804195804196,
+      "flip_ci95": [
+        0.013986013986013986,
+        0.07692307692307693
+      ],
+      "concordant_accuracy": 0.9440559440559441,
+      "concordant_accuracy_ci95": [
+        0.9020979020979021,
+        0.9790209790209791
+      ],
+      "n_flips": 6,
+      "n_yes_to_no_flips": 3
+    },
+    "bilateralish": {
+      "n": 48,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "note": "Weaker intervention than full image swap: organ-patch mask flips 3.1% vs 48% on the cross-image pool. Spare-budget cohort for Adapted S35."
+  },
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S35 grounded-case mining (Adapted)",
+    "mimic_counterpart": "#268 / EXP-M62",
+    "n_pool": 186,
+    "n_grounded": 90,
+    "grounded_rate": 0.4839,
+    "grounded_rate_ci95": [
+      0.414,
+      0.5538
+    ],
+    "never_diverged_rate_ignoring": 0.2292,
+    "median_commitment_ignoring": 62.0,
+    "spare_budget": "region-mask n=191, grounded=6 (0.031)",
+    "status": "Adapted \u2014 mining not required"
+  },
+  "derived_from": [
+    "results/slake/20260724T094047Z-slake-full-logit-seed0/",
+    "results/slake/20260801T151000Z-slake-category-breakdown-seed0/",
+    "results/slake/20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0/",
+    "results/slake/20260724T190220Z-slake-region-mask-bilateral-fix/"
+  ],
+  "notes": [
+    "Grounded := not image_ignoring (final yes/no flips under concordant/discordant image swap).",
+    "Ignoring commitment uses partition_commitment (never-diverged excluded; still-apart at n_layers).",
+    "No new GPU job; inventory from committed stores and prior partitioned analyses.",
+    "Closes EXP-S35 / #286 as Adapted under parent #274."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "sizes_px": [
+    896,
+    448,
+    224,
+    112,
+    56
+  ],
+  "reference_px": 896,
+  "ladder": [
+    {
+      "px": 896,
+      "n": 52,
+      "accuracy": {
+        "point": 0.7308,
+        "lo": 0.6154,
+        "hi": 0.8462
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "image_ignoring_rate": {
+        "point": 0.3846,
+        "lo": 0.25,
+        "hi": 0.5192
+      }
+    },
+    {
+      "px": 448,
+      "n": 52,
+      "accuracy": {
+        "point": 0.6923,
+        "lo": 0.5577,
+        "hi": 0.8077
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0385,
+        "lo": 0.0,
+        "hi": 0.0962
+      },
+      "image_ignoring_rate": {
+        "point": 0.4615,
+        "lo": 0.3269,
+        "hi": 0.5962
+      }
+    },
+    {
+      "px": 224,
+      "n": 52,
+      "accuracy": {
+        "point": 0.6538,
+        "lo": 0.5192,
+        "hi": 0.7885
+      },
+      "answer_change_vs_reference": {
+        "point": 0.1154,
+        "lo": 0.0385,
+        "hi": 0.2115
+      },
+      "image_ignoring_rate": {
+        "point": 0.5385,
+        "lo": 0.4038,
+        "hi": 0.6731
+      }
+    },
+    {
+      "px": 112,
+      "n": 52,
+      "accuracy": {
+        "point": 0.6923,
+        "lo": 0.5577,
+        "hi": 0.8077
+      },
+      "answer_change_vs_reference": {
+        "point": 0.1923,
+        "lo": 0.0962,
+        "hi": 0.3077
+      },
+      "image_ignoring_rate": {
+        "point": 0.5385,
+        "lo": 0.4038,
+        "hi": 0.6731
+      }
+    },
+    {
+      "px": 56,
+      "n": 52,
+      "accuracy": {
+        "point": 0.5962,
+        "lo": 0.4615,
+        "hi": 0.7308
+      },
+      "answer_change_vs_reference": {
+        "point": 0.25,
+        "lo": 0.1346,
+        "hi": 0.3654
+      },
+      "image_ignoring_rate": {
+        "point": 0.7115,
+        "lo": 0.5962,
+        "hi": 0.8269
+      }
+    }
+  ],
+  "accuracy_drop_reference_minus_coarsest": {
+    "point": 0.1346,
+    "lo": 0.0,
+    "hi": 0.2692
+  },
+  "verdict": "inconclusive at n=52: accuracy drops 0.135 from 896px to 56px, but the CI [0.000, 0.269] includes zero. Neither 'resolution is load-bearing' nor 'the model reads no detail' is supported -- the ladder is directionally down and the lane cannot resolve it"
+}

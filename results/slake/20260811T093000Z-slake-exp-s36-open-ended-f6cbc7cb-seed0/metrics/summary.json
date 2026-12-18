@@ -1,0 +1,95 @@
+{
+  "issue": 287,
+  "exp": "EXP-S36",
+  "task": "SLAKE open-ended generation (mirrors #269 / EXP-M63)",
+  "applies": "Yes",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 186,
+  "floor": 0.5,
+  "max_new_tokens": 12,
+  "valid_for_claims": false,
+  "invalidation_reason": "The 12-token generation cap produced a truncation-prone diagnostic; rerun with the corrected explicit token cap before interpreting mapped accuracy.",
+  "decoding": "greedy",
+  "frozen_rule": "leading yes | leading no/not | 'not' anywhere | else UNMAPPED",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "source_pairs": "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+  "n_answered": 0,
+  "accuracy_answered": {
+    "rate": null,
+    "ci95": null,
+    "n": 0
+  },
+  "abstention_rate": {
+    "rate": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "n": 186
+  },
+  "unmapped_rate": {
+    "rate": 0.5645161290322581,
+    "ci95": [
+      0.4946236559139785,
+      0.6344086021505376
+    ],
+    "n": 186
+  },
+  "n_hit_token_cap": null,
+  "hit_token_cap_rate": null,
+  "agreement_with_greedy": {
+    "rate": 0.9876543209876543,
+    "ci95": [
+      0.9629629629629629,
+      1.0
+    ],
+    "n": 81
+  },
+  "greedy_accuracy": {
+    "rate": 0.7096774193548387,
+    "ci95": [
+      0.6451612903225806,
+      0.7741935483870968
+    ],
+    "n": 186
+  },
+  "greedy_agrees_with_cache": 1.0,
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S36 open-ended generation",
+    "mimic_counterpart": "#269 / EXP-M63",
+    "n": 186,
+    "accuracy_mapped": 0.7777777777777778,
+    "accuracy_mapped_ci95": [
+      0.6790123456790124,
+      0.8641975308641975
+    ],
+    "n_mapped": 81,
+    "abstention_rate_pos0_floor": 1.0,
+    "unmapped_rate": 0.5645161290322581,
+    "agreement_with_greedy": 0.9876543209876543,
+    "primary_metric": "accuracy_mapped",
+    "status": "pending_rerun",
+    "note": "Primary is keyword-mapped accuracy; pos-0 floor abstains everyone under free prose."
+  },
+  "notes": [
+    "Frozen keyword rule matches VQA-RAD #269 / OmniMed #297 (never tuned on SLAKE).",
+    "Position-0 yes/no floor (0.5) is unusable for free prose (always abstains); kept as diagnostic.",
+    "Primary matrix cell = accuracy_mapped (keyword rule), not accuracy_answered under the floor.",
+    "Floor vs keyword contradict on every mapped case \u2014 report both, gate accuracy on mapping only.",
+    "Greedy constrained readout from generate() scores[0] (no second forward)."
+  ],
+  "accuracy_mapped": {
+    "rate": 0.7777777777777778,
+    "ci95": [
+      0.6790123456790124,
+      0.8641975308641975
+    ],
+    "n": 81
+  },
+  "n_mapped": 81,
+  "n_mapped_but_abstained_by_floor": 81,
+  "primary_metric": "accuracy_mapped",
+  "finding": "Position-0 yes/no floor (0.5) abstains all 186 cases because free generation opens with prose (max p_ans=2.78e-04). That floor therefore cannot be the answered gate: it contradicts the frozen keyword rule on all 81 mapped cases. Primary cell is accuracy among keyword-mapped texts: 77.8% [67.9%, 86.4%] (n=81). accuracy_answered under the floor remains null (n=0) and is reported only to document that the VQA-RAD #269 floor is unusable for free-prose MedGemma. Mapped labels agree with constrained greedy on 98.8%."
+}

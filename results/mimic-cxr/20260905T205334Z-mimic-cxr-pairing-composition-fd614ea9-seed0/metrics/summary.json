@@ -1,0 +1,137 @@
+{
+  "config": {
+    "pairs_file": "mimic_test.json",
+    "metadata_files": [
+      "mimic-cxr-2.0.0-metadata.csv.gz",
+      "mimic-cxr-2.0.0-chexpert.csv.gz"
+    ],
+    "n_records": 3199,
+    "seed": 0,
+    "label_rule": "positive iff CheXpert 1.0; No Finding dropped when another column is positive",
+    "gap_rule": "substitute StudyDate+StudyTime minus source, days, same-patient pairs only",
+    "view_rule": "metadata ViewPosition, blank reported as unknown"
+  },
+  "tiers": {
+    "different_label": 19,
+    "same_patient": 3180
+  },
+  "cohort": {
+    "n_pairs": 3199,
+    "n_source_patients": 293,
+    "n_patients_including_substitutes": 293,
+    "n_same_patient": 3180,
+    "n_cross_patient": 19,
+    "n_same_study": 0,
+    "n_source_images": 3199,
+    "n_source_studies": 2816,
+    "n_source_studies_with_gt1_pair": 344,
+    "pairs_per_source_study_hist": {
+      "1": 2472,
+      "2": 309,
+      "3": 31,
+      "4": 4
+    }
+  },
+  "time_gap_days": {
+    "n": 3180,
+    "min": 0.0070023148148148145,
+    "q1": 14.985104166666666,
+    "median": 141.33408564814815,
+    "q3": 542.1185387731482,
+    "mean": 341.9715388313825,
+    "max": 1829.3535069444445,
+    "n_lt_1d": 102,
+    "frac_lt_1d": 0.03207547169811321,
+    "n_lt_7d": 570,
+    "frac_lt_7d": 0.1792452830188679,
+    "n_lt_30d": 1042,
+    "frac_lt_30d": 0.32767295597484275,
+    "n_gt_365d": 1072,
+    "frac_gt_365d": 0.3371069182389937,
+    "substitute_earlier": 1612,
+    "substitute_later": 1568,
+    "identical_timestamp": 0,
+    "same_calendar_day": 44,
+    "signed_min": -1829.3535069444445,
+    "signed_median": -0.48835069444444446,
+    "signed_mean": -1.081350130299324,
+    "signed_max": 1794.5660416666667
+  },
+  "views": {
+    "crosstab": {
+      "AP_to_AP": 1546,
+      "AP_to_PA": 406,
+      "AP_to_unknown": 121,
+      "PA_to_AP": 431,
+      "PA_to_PA": 363,
+      "PA_to_unknown": 75,
+      "unknown_to_AP": 118,
+      "unknown_to_PA": 66,
+      "unknown_to_unknown": 73
+    },
+    "source_views": {
+      "AP": 2073,
+      "PA": 869,
+      "unknown": 257
+    },
+    "n_known_both": 2746,
+    "n_same_view_known": 1909,
+    "frac_same_view_known": 0.6951930080116533,
+    "n_known_mismatch": 837,
+    "n_unknown_either": 453
+  },
+  "labels_differing": {
+    "n0": 22,
+    "n1": 402,
+    "n2": 937,
+    "n3plus": 1838,
+    "min": 0,
+    "median": 3,
+    "mean": 2.8890278211941234,
+    "max": 8,
+    "hist": {
+      "0": 22,
+      "1": 402,
+      "2": 937,
+      "3": 931,
+      "4": 495,
+      "5": 299,
+      "6": 94,
+      "7": 18,
+      "8": 1
+    },
+    "n_substitute_unlabelled": 171,
+    "n_answer_changes": 2321,
+    "frac_answer_changes": 0.7255392310096905
+  },
+  "reuse": {
+    "n_distinct_substitute_images": 2093,
+    "n_distinct_substitute_studies": 1953,
+    "max_image_reuse": 6,
+    "max_study_reuse": 8,
+    "image_reuse_hist": {
+      "1": 1279,
+      "2": 585,
+      "3": 179,
+      "4": 39,
+      "5": 9,
+      "6": 2
+    },
+    "study_reuse_hist": {
+      "1": 1109,
+      "2": 560,
+      "3": 200,
+      "4": 58,
+      "5": 21,
+      "6": 3,
+      "7": 1,
+      "8": 1
+    },
+    "n_substitute_images_also_sources": 1992,
+    "n_reciprocal_records": 376,
+    "n_reciprocal_unordered_pairs": 188,
+    "n_reciprocal_study_pairs_unordered": 252
+  },
+  "headline": "3,199 pair records over 293 source patients: 3,180 same-patient and 19 cross-patient substitutes, 0 same-study. Same-patient time gap in days: median 141.3 (Q1 15.0, Q3 542.1, mean 342.0, min 0.007, max 1,829.4); substitute earlier in 1,612 and later in 1,568; under 1 day 3.2%, under 7 days 17.9%, under 30 days 32.8%, over 365 days 33.7%. Views: AP-AP 1,546, AP-PA 406, PA-PA 363, PA-AP 431, unknown on either side 453; same view 1,909 of 2,746 with both known. CheXpert positive labels differing: none 22, one 402, two 937, three or more 1,838 (median 3, mean 2.89); asked-finding answer changes in 2,321 of 3,199. Reuse: 2,093 distinct substitute images and 1,953 substitute studies, one image serving up to 6 records and one study up to 8, 376 records with a reciprocal record; 2,816 source studies, 344 with more than one pair record.",
+  "verdict": "same-patient substitutes in 3,180 of 3,199 records, median 141 days from the source study, same view in 69.5% of known-view pairs, three or more labels differing in 57.5%"
+}

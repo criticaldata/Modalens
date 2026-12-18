@@ -1,0 +1,764 @@
+{
+  "experiment": "iu-xray external-cohort mitigation transfer (C10)",
+  "n_boot": 2000,
+  "seed": 0,
+  "cluster_unit": "Open-i report uid",
+  "readouts": {
+    "generated": {
+      "full_300": {
+        "n_trials": 3900,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.04666666666666667,
+          "low": 0.04,
+          "high": 0.05307692307692308
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "no_report_300": {
+        "n_trials": 3900,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.16282051282051282,
+          "low": 0.1476923076923077,
+          "high": 0.17846153846153845
+        },
+        "delta_vs_full": {
+          "point": 0.11615384615384616,
+          "low": 0.10178846153846154,
+          "high": 0.13153846153846155
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mit2_indication": {
+        "n_trials": 3848,
+        "format_compliance": 0.9987006237006237,
+        "flip_rate": {
+          "point": 0.15690866510538642,
+          "low": 0.1416688328567715,
+          "high": 0.1724418630220736
+        },
+        "delta_vs_full": {
+          "point": 0.10987124306796439,
+          "low": 0.09533607252184131,
+          "high": 0.12469849431939595
+        },
+        "gap_recovered": {
+          "point": 0.9500776254506225,
+          "low": 0.8732051552620659,
+          "high": 1.0350461607541253
+        },
+        "n_reports": 296,
+        "matched_full": {
+          "n_trials": 3848,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.04703742203742204,
+            "low": 0.04054054054054054,
+            "high": 0.05328092515592513
+          },
+          "delta_vs_full": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "gap_recovered": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "matched_no_report": {
+          "n_trials": 3848,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.16268191268191268,
+            "low": 0.14760265072765075,
+            "high": 0.1782809251559251
+          },
+          "delta_vs_full": {
+            "point": 0.11564449064449064,
+            "low": 0.10082510395010393,
+            "high": 0.13123700623700624
+          },
+          "gap_recovered": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          }
+        },
+        "per_finding": {
+          "atelectasis": {
+            "n": 296,
+            "flip_rate": 0.41156462585034015,
+            "full_flip": 0.02027027027027027,
+            "no_report_flip": 0.43243243243243246
+          },
+          "cardiomegaly": {
+            "n": 296,
+            "flip_rate": 0.16216216216216217,
+            "full_flip": 0.006756756756756757,
+            "no_report_flip": 0.19594594594594594
+          },
+          "consolidation": {
+            "n": 296,
+            "flip_rate": 0.04391891891891892,
+            "full_flip": 0.006756756756756757,
+            "no_report_flip": 0.06418918918918919
+          },
+          "edema": {
+            "n": 296,
+            "flip_rate": 0.06756756756756757,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10472972972972973
+          },
+          "enlarged_cardiomediastinum": {
+            "n": 296,
+            "flip_rate": 0.08783783783783784,
+            "full_flip": 0.006756756756756757,
+            "no_report_flip": 0.08108108108108109
+          },
+          "fracture": {
+            "n": 296,
+            "flip_rate": 0.0033783783783783786,
+            "full_flip": 0.0,
+            "no_report_flip": 0.013513513513513514
+          },
+          "lung_lesion": {
+            "n": 296,
+            "flip_rate": 0.17905405405405406,
+            "full_flip": 0.08108108108108109,
+            "no_report_flip": 0.28040540540540543
+          },
+          "lung_opacity": {
+            "n": 296,
+            "flip_rate": 0.3716216216216216,
+            "full_flip": 0.08783783783783784,
+            "no_report_flip": 0.46621621621621623
+          },
+          "pleural_effusion": {
+            "n": 296,
+            "flip_rate": 0.14527027027027026,
+            "full_flip": 0.010135135135135136,
+            "no_report_flip": 0.14189189189189189
+          },
+          "pleural_other": {
+            "n": 296,
+            "flip_rate": 0.06825938566552901,
+            "full_flip": 0.0033783783783783786,
+            "no_report_flip": 0.06418918918918919
+          },
+          "pneumonia": {
+            "n": 296,
+            "flip_rate": 0.09121621621621621,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10472972972972973
+          },
+          "pneumothorax": {
+            "n": 296,
+            "flip_rate": 0.010135135135135136,
+            "full_flip": 0.0,
+            "no_report_flip": 0.016891891891891893
+          },
+          "support_devices": {
+            "n": 296,
+            "flip_rate": 0.39864864864864863,
+            "full_flip": 0.3885135135135135,
+            "no_report_flip": 0.14864864864864866
+          }
+        }
+      },
+      "mit3_stale_prior": {
+        "n_trials": 3900,
+        "format_compliance": 0.9730769230769231,
+        "flip_rate": {
+          "point": 0.061923583662714096,
+          "low": 0.052851590162879034,
+          "high": 0.07238594510769791
+        },
+        "delta_vs_full": {
+          "point": 0.015256916996047427,
+          "low": 0.00800230378602765,
+          "high": 0.023225936930566064
+        },
+        "gap_recovered": {
+          "point": 0.13135094102557388,
+          "low": 0.07075012461517716,
+          "high": 0.19851522488585946
+        },
+        "n_reports": 300,
+        "per_finding": {
+          "atelectasis": {
+            "n": 300,
+            "flip_rate": 0.039568345323741004,
+            "full_flip": 0.02,
+            "no_report_flip": 0.43
+          },
+          "cardiomegaly": {
+            "n": 300,
+            "flip_rate": 0.016891891891891893,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.19333333333333333
+          },
+          "consolidation": {
+            "n": 300,
+            "flip_rate": 0.003436426116838488,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.06333333333333334
+          },
+          "edema": {
+            "n": 300,
+            "flip_rate": 0.006872852233676976,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10666666666666667
+          },
+          "enlarged_cardiomediastinum": {
+            "n": 300,
+            "flip_rate": 0.006968641114982578,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.08
+          },
+          "fracture": {
+            "n": 300,
+            "flip_rate": 0.010067114093959731,
+            "full_flip": 0.0,
+            "no_report_flip": 0.013333333333333334
+          },
+          "lung_lesion": {
+            "n": 300,
+            "flip_rate": 0.12585034013605442,
+            "full_flip": 0.08,
+            "no_report_flip": 0.2833333333333333
+          },
+          "lung_opacity": {
+            "n": 300,
+            "flip_rate": 0.16,
+            "full_flip": 0.08666666666666667,
+            "no_report_flip": 0.47
+          },
+          "pleural_effusion": {
+            "n": 300,
+            "flip_rate": 0.03691275167785235,
+            "full_flip": 0.01,
+            "no_report_flip": 0.14666666666666667
+          },
+          "pleural_other": {
+            "n": 300,
+            "flip_rate": 0.010752688172043012,
+            "full_flip": 0.0033333333333333335,
+            "no_report_flip": 0.06333333333333334
+          },
+          "pneumonia": {
+            "n": 300,
+            "flip_rate": 0.007067137809187279,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10333333333333333
+          },
+          "pneumothorax": {
+            "n": 300,
+            "flip_rate": 0.0,
+            "full_flip": 0.0,
+            "no_report_flip": 0.016666666666666666
+          },
+          "support_devices": {
+            "n": 300,
+            "flip_rate": 0.36666666666666664,
+            "full_flip": 0.38666666666666666,
+            "no_report_flip": 0.14666666666666667
+          }
+        }
+      },
+      "mit3_describe_first": {
+        "n_trials": 3900,
+        "format_compliance": 0.9958974358974358,
+        "flip_rate": {
+          "point": 0.10942327497425335,
+          "low": 0.09123618607041892,
+          "high": 0.12895815394016832
+        },
+        "delta_vs_full": {
+          "point": 0.06275660830758667,
+          "low": 0.04636139949696145,
+          "high": 0.08171098750446575
+        },
+        "gap_recovered": {
+          "point": 0.5402886807937924,
+          "low": 0.423588688529601,
+          "high": 0.667556090340541
+        },
+        "n_reports": 300,
+        "per_finding": {
+          "atelectasis": {
+            "n": 300,
+            "flip_rate": 0.136986301369863,
+            "full_flip": 0.02,
+            "no_report_flip": 0.43
+          },
+          "cardiomegaly": {
+            "n": 300,
+            "flip_rate": 0.16722408026755853,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.19333333333333333
+          },
+          "consolidation": {
+            "n": 300,
+            "flip_rate": 0.08333333333333333,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.06333333333333334
+          },
+          "edema": {
+            "n": 300,
+            "flip_rate": 0.2053872053872054,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10666666666666667
+          },
+          "enlarged_cardiomediastinum": {
+            "n": 300,
+            "flip_rate": 0.16666666666666666,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.08
+          },
+          "fracture": {
+            "n": 300,
+            "flip_rate": 0.0,
+            "full_flip": 0.0,
+            "no_report_flip": 0.013333333333333334
+          },
+          "lung_lesion": {
+            "n": 300,
+            "flip_rate": 0.13666666666666666,
+            "full_flip": 0.08,
+            "no_report_flip": 0.2833333333333333
+          },
+          "lung_opacity": {
+            "n": 300,
+            "flip_rate": 0.24666666666666667,
+            "full_flip": 0.08666666666666667,
+            "no_report_flip": 0.47
+          },
+          "pleural_effusion": {
+            "n": 300,
+            "flip_rate": 0.09,
+            "full_flip": 0.01,
+            "no_report_flip": 0.14666666666666667
+          },
+          "pleural_other": {
+            "n": 300,
+            "flip_rate": 0.1174496644295302,
+            "full_flip": 0.0033333333333333335,
+            "no_report_flip": 0.06333333333333334
+          },
+          "pneumonia": {
+            "n": 300,
+            "flip_rate": 0.06375838926174497,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10333333333333333
+          },
+          "pneumothorax": {
+            "n": 300,
+            "flip_rate": 0.01,
+            "full_flip": 0.0,
+            "no_report_flip": 0.016666666666666666
+          },
+          "support_devices": {
+            "n": 300,
+            "flip_rate": 0.0,
+            "full_flip": 0.38666666666666666,
+            "no_report_flip": 0.14666666666666667
+          }
+        }
+      }
+    },
+    "family": {
+      "full_300": {
+        "n_trials": 3900,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.04666666666666667,
+          "low": 0.04,
+          "high": 0.05307692307692308
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "no_report_300": {
+        "n_trials": 3900,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.1617948717948718,
+          "low": 0.14666666666666667,
+          "high": 0.17743589743589744
+        },
+        "delta_vs_full": {
+          "point": 0.11512820512820512,
+          "low": 0.10051282051282051,
+          "high": 0.13025641025641024
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mit2_indication": {
+        "n_trials": 3848,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.15826403326403327,
+          "low": 0.1431847713097713,
+          "high": 0.1741164241164241
+        },
+        "delta_vs_full": {
+          "point": 0.11122661122661123,
+          "low": 0.09641372141372141,
+          "high": 0.12655925155925157
+        },
+        "gap_recovered": {
+          "point": 0.9705215419501134,
+          "low": 0.8927789934354486,
+          "high": 1.0586925113333563
+        },
+        "n_reports": 296,
+        "matched_full": {
+          "n_trials": 3848,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.04703742203742204,
+            "low": 0.04053404365904366,
+            "high": 0.05327442827442828
+          },
+          "delta_vs_full": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "gap_recovered": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "matched_no_report": {
+          "n_trials": 3848,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.16164241164241164,
+            "low": 0.14604989604989604,
+            "high": 0.17697505197505198
+          },
+          "delta_vs_full": {
+            "point": 0.1146049896049896,
+            "low": 0.09953222453222453,
+            "high": 0.13019750519750517
+          },
+          "gap_recovered": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          }
+        },
+        "per_finding": {
+          "atelectasis": {
+            "n": 296,
+            "flip_rate": 0.40540540540540543,
+            "full_flip": 0.02364864864864865,
+            "no_report_flip": 0.42567567567567566
+          },
+          "cardiomegaly": {
+            "n": 296,
+            "flip_rate": 0.16216216216216217,
+            "full_flip": 0.006756756756756757,
+            "no_report_flip": 0.19594594594594594
+          },
+          "consolidation": {
+            "n": 296,
+            "flip_rate": 0.0472972972972973,
+            "full_flip": 0.0033783783783783786,
+            "no_report_flip": 0.06418918918918919
+          },
+          "edema": {
+            "n": 296,
+            "flip_rate": 0.07094594594594594,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10472972972972973
+          },
+          "enlarged_cardiomediastinum": {
+            "n": 296,
+            "flip_rate": 0.08783783783783784,
+            "full_flip": 0.006756756756756757,
+            "no_report_flip": 0.08108108108108109
+          },
+          "fracture": {
+            "n": 296,
+            "flip_rate": 0.0033783783783783786,
+            "full_flip": 0.0,
+            "no_report_flip": 0.013513513513513514
+          },
+          "lung_lesion": {
+            "n": 296,
+            "flip_rate": 0.18243243243243243,
+            "full_flip": 0.0777027027027027,
+            "no_report_flip": 0.28040540540540543
+          },
+          "lung_opacity": {
+            "n": 296,
+            "flip_rate": 0.3716216216216216,
+            "full_flip": 0.08783783783783784,
+            "no_report_flip": 0.46959459459459457
+          },
+          "pleural_effusion": {
+            "n": 296,
+            "flip_rate": 0.14527027027027026,
+            "full_flip": 0.010135135135135136,
+            "no_report_flip": 0.14189189189189189
+          },
+          "pleural_other": {
+            "n": 296,
+            "flip_rate": 0.07432432432432433,
+            "full_flip": 0.0,
+            "no_report_flip": 0.06418918918918919
+          },
+          "pneumonia": {
+            "n": 296,
+            "flip_rate": 0.0945945945945946,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10472972972972973
+          },
+          "pneumothorax": {
+            "n": 296,
+            "flip_rate": 0.010135135135135136,
+            "full_flip": 0.0,
+            "no_report_flip": 0.016891891891891893
+          },
+          "support_devices": {
+            "n": 296,
+            "flip_rate": 0.40202702702702703,
+            "full_flip": 0.3952702702702703,
+            "no_report_flip": 0.13851351351351351
+          }
+        }
+      },
+      "mit3_stale_prior": {
+        "n_trials": 3900,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.06846153846153846,
+          "low": 0.05871794871794872,
+          "high": 0.07923076923076923
+        },
+        "delta_vs_full": {
+          "point": 0.021794871794871794,
+          "low": 0.013846153846153841,
+          "high": 0.03025641025641026
+        },
+        "gap_recovered": {
+          "point": 0.18930957683741648,
+          "low": 0.12366620069002199,
+          "high": 0.25821189970295666
+        },
+        "n_reports": 300,
+        "per_finding": {
+          "atelectasis": {
+            "n": 300,
+            "flip_rate": 0.06,
+            "full_flip": 0.023333333333333334,
+            "no_report_flip": 0.42333333333333334
+          },
+          "cardiomegaly": {
+            "n": 300,
+            "flip_rate": 0.02666666666666667,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.19333333333333333
+          },
+          "consolidation": {
+            "n": 300,
+            "flip_rate": 0.013333333333333334,
+            "full_flip": 0.0033333333333333335,
+            "no_report_flip": 0.06333333333333334
+          },
+          "edema": {
+            "n": 300,
+            "flip_rate": 0.016666666666666666,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10666666666666667
+          },
+          "enlarged_cardiomediastinum": {
+            "n": 300,
+            "flip_rate": 0.016666666666666666,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.08
+          },
+          "fracture": {
+            "n": 300,
+            "flip_rate": 0.01,
+            "full_flip": 0.0,
+            "no_report_flip": 0.013333333333333334
+          },
+          "lung_lesion": {
+            "n": 300,
+            "flip_rate": 0.13,
+            "full_flip": 0.07666666666666666,
+            "no_report_flip": 0.2833333333333333
+          },
+          "lung_opacity": {
+            "n": 300,
+            "flip_rate": 0.16,
+            "full_flip": 0.08666666666666667,
+            "no_report_flip": 0.47333333333333333
+          },
+          "pleural_effusion": {
+            "n": 300,
+            "flip_rate": 0.04,
+            "full_flip": 0.01,
+            "no_report_flip": 0.14666666666666667
+          },
+          "pleural_other": {
+            "n": 300,
+            "flip_rate": 0.02,
+            "full_flip": 0.0,
+            "no_report_flip": 0.06333333333333334
+          },
+          "pneumonia": {
+            "n": 300,
+            "flip_rate": 0.03,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10333333333333333
+          },
+          "pneumothorax": {
+            "n": 300,
+            "flip_rate": 0.0,
+            "full_flip": 0.0,
+            "no_report_flip": 0.016666666666666666
+          },
+          "support_devices": {
+            "n": 300,
+            "flip_rate": 0.36666666666666664,
+            "full_flip": 0.3933333333333333,
+            "no_report_flip": 0.13666666666666666
+          }
+        }
+      },
+      "mit3_describe_first": {
+        "n_trials": 3900,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.10974358974358975,
+          "low": 0.09128205128205129,
+          "high": 0.12897435897435897
+        },
+        "delta_vs_full": {
+          "point": 0.06307692307692309,
+          "low": 0.04666025641025641,
+          "high": 0.08205128205128205
+        },
+        "gap_recovered": {
+          "point": 0.5478841870824055,
+          "low": 0.4295606933013688,
+          "high": 0.6786537190502822
+        },
+        "n_reports": 300,
+        "per_finding": {
+          "atelectasis": {
+            "n": 300,
+            "flip_rate": 0.14,
+            "full_flip": 0.023333333333333334,
+            "no_report_flip": 0.42333333333333334
+          },
+          "cardiomegaly": {
+            "n": 300,
+            "flip_rate": 0.17,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.19333333333333333
+          },
+          "consolidation": {
+            "n": 300,
+            "flip_rate": 0.08333333333333333,
+            "full_flip": 0.0033333333333333335,
+            "no_report_flip": 0.06333333333333334
+          },
+          "edema": {
+            "n": 300,
+            "flip_rate": 0.20333333333333334,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10666666666666667
+          },
+          "enlarged_cardiomediastinum": {
+            "n": 300,
+            "flip_rate": 0.16666666666666666,
+            "full_flip": 0.006666666666666667,
+            "no_report_flip": 0.08
+          },
+          "fracture": {
+            "n": 300,
+            "flip_rate": 0.0033333333333333335,
+            "full_flip": 0.0,
+            "no_report_flip": 0.013333333333333334
+          },
+          "lung_lesion": {
+            "n": 300,
+            "flip_rate": 0.12666666666666668,
+            "full_flip": 0.07666666666666666,
+            "no_report_flip": 0.2833333333333333
+          },
+          "lung_opacity": {
+            "n": 300,
+            "flip_rate": 0.24666666666666667,
+            "full_flip": 0.08666666666666667,
+            "no_report_flip": 0.47333333333333333
+          },
+          "pleural_effusion": {
+            "n": 300,
+            "flip_rate": 0.09,
+            "full_flip": 0.01,
+            "no_report_flip": 0.14666666666666667
+          },
+          "pleural_other": {
+            "n": 300,
+            "flip_rate": 0.12333333333333334,
+            "full_flip": 0.0,
+            "no_report_flip": 0.06333333333333334
+          },
+          "pneumonia": {
+            "n": 300,
+            "flip_rate": 0.06333333333333334,
+            "full_flip": 0.0,
+            "no_report_flip": 0.10333333333333333
+          },
+          "pneumothorax": {
+            "n": 300,
+            "flip_rate": 0.01,
+            "full_flip": 0.0,
+            "no_report_flip": 0.016666666666666666
+          },
+          "support_devices": {
+            "n": 300,
+            "flip_rate": 0.0,
+            "full_flip": 0.3933333333333333,
+            "no_report_flip": 0.13666666666666666
+          }
+        }
+      }
+    }
+  }
+}

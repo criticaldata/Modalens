@@ -1,0 +1,571 @@
+{
+  "issue": 282,
+  "exp": "EXP-S31",
+  "task": "SLAKE steering positive control (mirrors #264 / EXP-M58)",
+  "applies": "Yes",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 186,
+  "n_steered": 186,
+  "n_image_ignoring": 96,
+  "n_grounded": 90,
+  "steer_layer": 61,
+  "layer_source": "partition_median_clamped",
+  "never_diverged_rate_ignoring": 0.22916666666666666,
+  "still_apart_rate_ignoring": 0.3958333333333333,
+  "n_never_diverged_ignoring": 22,
+  "n_still_apart_ignoring": 38,
+  "median_residual_norm": 121.9873275756836,
+  "mean_residual_norm": 121.69129943847656,
+  "scale_mode": "relative_to_median_residual_norm",
+  "scales_relative": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "scales_absolute": [
+    0.0,
+    30.4968318939209,
+    60.9936637878418,
+    121.9873275756836,
+    243.9746551513672,
+    487.9493103027344,
+    975.8986206054688
+  ],
+  "unsteered_agrees_with_cache": 0.7526881720430108,
+  "probe_train_accuracy": 1.0,
+  "arms": {
+    "answer_axis_dom": [
+      {
+        "scale_relative": 0.0,
+        "scale_absolute": 0.0,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.25,
+        "scale_absolute": 30.4968318939209,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.5,
+        "scale_absolute": 60.9936637878418,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 1.0,
+        "scale_absolute": 121.9873275756836,
+        "n": 186,
+        "flip_rate": 0.005376344086021506,
+        "flip_rate_ci95": [
+          0.0,
+          0.016129032258064516
+        ],
+        "degradation_rate": 0.0078125,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0234375
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 2.0,
+        "scale_absolute": 243.9746551513672,
+        "n": 186,
+        "flip_rate": 0.010752688172043012,
+        "flip_rate_ci95": [
+          0.0,
+          0.026881720430107527
+        ],
+        "degradation_rate": 0.015625,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0390625
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 4.0,
+        "scale_absolute": 487.9493103027344,
+        "n": 186,
+        "flip_rate": 0.043010752688172046,
+        "flip_rate_ci95": [
+          0.016129032258064516,
+          0.07526881720430108
+        ],
+        "degradation_rate": 0.0546875,
+        "degradation_rate_ci95": [
+          0.015625,
+          0.09375
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 8.0,
+        "scale_absolute": 975.8986206054688,
+        "n": 186,
+        "flip_rate": 0.05913978494623656,
+        "flip_rate_ci95": [
+          0.026881720430107527,
+          0.0967741935483871
+        ],
+        "degradation_rate": 0.078125,
+        "degradation_rate_ci95": [
+          0.03125,
+          0.125
+        ],
+        "n_degrade_eligible": 128
+      }
+    ],
+    "probe_direction_positive": [
+      {
+        "scale_relative": 0.0,
+        "scale_absolute": 0.0,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.25,
+        "scale_absolute": 30.4968318939209,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.5,
+        "scale_absolute": 60.9936637878418,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 1.0,
+        "scale_absolute": 121.9873275756836,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 2.0,
+        "scale_absolute": 243.9746551513672,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 4.0,
+        "scale_absolute": 487.9493103027344,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 8.0,
+        "scale_absolute": 975.8986206054688,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      }
+    ],
+    "probe_direction_negative": [
+      {
+        "scale_relative": 0.0,
+        "scale_absolute": 0.0,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.25,
+        "scale_absolute": 30.4968318939209,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.5,
+        "scale_absolute": 60.9936637878418,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 1.0,
+        "scale_absolute": 121.9873275756836,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 2.0,
+        "scale_absolute": 243.9746551513672,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 4.0,
+        "scale_absolute": 487.9493103027344,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 8.0,
+        "scale_absolute": 975.8986206054688,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      }
+    ],
+    "directional_ablation_answer_axis": [
+      {
+        "scale_relative": 0.0,
+        "scale_absolute": 0.0,
+        "n": 186,
+        "flip_rate": 0.0,
+        "flip_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "degradation_rate": 0.0,
+        "degradation_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.25,
+        "scale_absolute": 30.4968318939209,
+        "n": 186,
+        "flip_rate": 0.053763440860215055,
+        "flip_rate_ci95": [
+          0.026881720430107527,
+          0.08602150537634409
+        ],
+        "degradation_rate": 0.0625,
+        "degradation_rate_ci95": [
+          0.0234375,
+          0.109375
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 0.5,
+        "scale_absolute": 60.9936637878418,
+        "n": 186,
+        "flip_rate": 0.1827956989247312,
+        "flip_rate_ci95": [
+          0.12903225806451613,
+          0.23655913978494625
+        ],
+        "degradation_rate": 0.1796875,
+        "degradation_rate_ci95": [
+          0.1171875,
+          0.25
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 1.0,
+        "scale_absolute": 121.9873275756836,
+        "n": 186,
+        "flip_rate": 0.7204301075268817,
+        "flip_rate_ci95": [
+          0.6559139784946236,
+          0.7849462365591398
+        ],
+        "degradation_rate": 0.6875,
+        "degradation_rate_ci95": [
+          0.609375,
+          0.765625
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 2.0,
+        "scale_absolute": 243.9746551513672,
+        "n": 186,
+        "flip_rate": 0.8172043010752689,
+        "flip_rate_ci95": [
+          0.7580645161290323,
+          0.8709677419354839
+        ],
+        "degradation_rate": 0.796875,
+        "degradation_rate_ci95": [
+          0.7265625,
+          0.8671875
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 4.0,
+        "scale_absolute": 487.9493103027344,
+        "n": 186,
+        "flip_rate": 0.8817204301075269,
+        "flip_rate_ci95": [
+          0.8333333333333334,
+          0.9247311827956989
+        ],
+        "degradation_rate": 0.8671875,
+        "degradation_rate_ci95": [
+          0.8046875,
+          0.921875
+        ],
+        "n_degrade_eligible": 128
+      },
+      {
+        "scale_relative": 8.0,
+        "scale_absolute": 975.8986206054688,
+        "n": 186,
+        "flip_rate": 0.8978494623655914,
+        "flip_rate_ci95": [
+          0.8548387096774194,
+          0.9408602150537635
+        ],
+        "degradation_rate": 0.890625,
+        "degradation_rate_ci95": [
+          0.8359375,
+          0.9375
+        ],
+        "n_degrade_eligible": 128
+      }
+    ]
+  },
+  "best": {
+    "answer_axis_dom": {
+      "scale_relative": 8.0,
+      "scale_absolute": 975.8986206054688,
+      "n": 186,
+      "flip_rate": 0.05913978494623656,
+      "flip_rate_ci95": [
+        0.026881720430107527,
+        0.0967741935483871
+      ],
+      "degradation_rate": 0.078125,
+      "degradation_rate_ci95": [
+        0.03125,
+        0.125
+      ],
+      "n_degrade_eligible": 128
+    },
+    "probe_direction": {
+      "scale_relative": 0.0,
+      "scale_absolute": 0.0,
+      "n": 186,
+      "flip_rate": 0.0,
+      "flip_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "degradation_rate": 0.0,
+      "degradation_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "n_degrade_eligible": 128
+    },
+    "directional_ablation": {
+      "scale_relative": 8.0,
+      "scale_absolute": 975.8986206054688,
+      "n": 186,
+      "flip_rate": 0.8978494623655914,
+      "flip_rate_ci95": [
+        0.8548387096774194,
+        0.9408602150537635
+      ],
+      "degradation_rate": 0.890625,
+      "degradation_rate_ci95": [
+        0.8359375,
+        0.9375
+      ],
+      "n_degrade_eligible": 128
+    }
+  },
+  "ceiling_fires_ge_20pct": false,
+  "injection_path": "broken_or_underpowered",
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S31 steering positive control",
+    "mimic_counterpart": "#264 / EXP-M58",
+    "steer_layer": 61,
+    "answer_axis_best_flip": 0.05913978494623656,
+    "answer_axis_best_scale_rel": 8.0,
+    "answer_axis_best_degradation": 0.078125,
+    "probe_best_flip": 0.0,
+    "ablation_best_flip": 0.8978494623655914,
+    "ceiling_fires_ge_20pct": false,
+    "status": "Yes"
+  },
+  "notes": [
+    "Answer-axis sign is per-case anti-prediction along yes\u2212no DOM.",
+    "Probe \u00b1 reported separately; best taken over both signs.",
+    "Ablation scale is projection-removal strength (rel=1 full ablate).",
+    "Norm reference is median residual L2 (issue #264/#282), not mean."
+  ]
+}

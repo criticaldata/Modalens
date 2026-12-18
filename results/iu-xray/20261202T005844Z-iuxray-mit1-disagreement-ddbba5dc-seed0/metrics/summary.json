@@ -1,0 +1,2381 @@
+{
+  "experiment": "Wave 4 P0: External-cohort MIT-1 two-pass image-first disagreement gating on IU X-Ray",
+  "config": {
+    "n_trials": 3900,
+    "n_reports": 300,
+    "n_findings": 13,
+    "n_boot": 2000,
+    "seed": 0,
+    "cluster_unit": "Open-i report uid",
+    "units": {
+      "full_concordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      },
+      "full_discordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      },
+      "image_only_concordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      },
+      "image_only_discordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      }
+    }
+  },
+  "unscoreable": {
+    "generated": {
+      "full_concordant": 0,
+      "full_discordant": 0,
+      "image_only_concordant": 0,
+      "image_only_discordant": 0
+    },
+    "family": {
+      "full_concordant": 0,
+      "full_discordant": 0,
+      "image_only_concordant": 0,
+      "image_only_discordant": 0
+    },
+    "readout": {
+      "full_concordant": 0,
+      "full_discordant": 0,
+      "image_only_concordant": 0,
+      "image_only_discordant": 0
+    }
+  },
+  "readouts": {
+    "generated": {
+      "n_trials": 3900,
+      "n_valid_all4": 3900,
+      "n_suppressed_flips": 571,
+      "full_flip": {
+        "point": 0.04666666666666667,
+        "low": 0.04,
+        "high": 0.05307692307692308
+      },
+      "no_report_flip": {
+        "point": 0.16282051282051282,
+        "low": 0.1476923076923077,
+        "high": 0.17846153846153845
+      },
+      "flag_rate_discordant": {
+        "point": 0.1941025641025641,
+        "low": 0.17743589743589744,
+        "high": 0.21076923076923076
+      },
+      "flag_rate_concordant_false_alarm": {
+        "point": 0.16153846153846155,
+        "low": 0.14922435897435896,
+        "high": 0.17358974358974358
+      },
+      "paired_flag_lift": {
+        "point": 0.032564102564102554,
+        "low": 0.01589743589743589,
+        "high": 0.048461538461538445
+      },
+      "suppressed_flip_capture": {
+        "point": 0.6514886164623468,
+        "low": 0.599628186254739,
+        "high": 0.7006811864530759
+      },
+      "nonflip_flag_rate": {
+        "point": 0.19365250134480905,
+        "low": 0.17676747041570823,
+        "high": 0.21091138526213027
+      },
+      "suppressed_flip_rate_baseline": {
+        "point": 0.1464102564102564,
+        "low": 0.1317948717948718,
+        "high": 0.16128205128205128
+      },
+      "suppressed_flip_rate_unflagged": {
+        "point": 0.05102564102564103,
+        "low": 0.043076923076923075,
+        "high": 0.05923076923076923
+      },
+      "suppressed_flip_relative_reduction": {
+        "point": 0.6514886164623467,
+        "low": 0.599628186254739,
+        "high": 0.7006811864530759
+      },
+      "label": "generated answer"
+    },
+    "family": {
+      "n_trials": 3900,
+      "n_valid_all4": 3900,
+      "n_suppressed_flips": 570,
+      "full_flip": {
+        "point": 0.04666666666666667,
+        "low": 0.04,
+        "high": 0.05307692307692308
+      },
+      "no_report_flip": {
+        "point": 0.1617948717948718,
+        "low": 0.14666666666666667,
+        "high": 0.17743589743589744
+      },
+      "flag_rate_discordant": {
+        "point": 0.19512820512820514,
+        "low": 0.17846153846153845,
+        "high": 0.211801282051282
+      },
+      "flag_rate_concordant_false_alarm": {
+        "point": 0.16307692307692306,
+        "low": 0.15101923076923077,
+        "high": 0.17487179487179488
+      },
+      "paired_flag_lift": {
+        "point": 0.032051282051282076,
+        "low": 0.015384615384615385,
+        "high": 0.047435897435897434
+      },
+      "suppressed_flip_capture": {
+        "point": 0.6491228070175439,
+        "low": 0.5977586172434814,
+        "high": 0.6986352654252046
+      },
+      "nonflip_flag_rate": {
+        "point": 0.19419042495965572,
+        "low": 0.1772399310917741,
+        "high": 0.21142567758744804
+      },
+      "suppressed_flip_rate_baseline": {
+        "point": 0.14615384615384616,
+        "low": 0.13153846153846155,
+        "high": 0.16102564102564101
+      },
+      "suppressed_flip_rate_unflagged": {
+        "point": 0.05128205128205128,
+        "low": 0.04358974358974359,
+        "high": 0.059487179487179485
+      },
+      "suppressed_flip_relative_reduction": {
+        "point": 0.6491228070175439,
+        "low": 0.5977586172434814,
+        "high": 0.6986352654252046
+      },
+      "label": "token family"
+    },
+    "readout": {
+      "n_trials": 3900,
+      "n_valid_all4": 3900,
+      "n_suppressed_flips": 542,
+      "full_flip": {
+        "point": 0.05871794871794872,
+        "low": 0.05102564102564103,
+        "high": 0.06717948717948719
+      },
+      "no_report_flip": {
+        "point": 0.15384615384615385,
+        "low": 0.1371794871794872,
+        "high": 0.17103205128205123
+      },
+      "flag_rate_discordant": {
+        "point": 0.21846153846153846,
+        "low": 0.20256410256410257,
+        "high": 0.23436538461538456
+      },
+      "flag_rate_concordant_false_alarm": {
+        "point": 0.19153846153846155,
+        "low": 0.17923076923076922,
+        "high": 0.20308333333333328
+      },
+      "paired_flag_lift": {
+        "point": 0.02692307692307691,
+        "low": 0.008205128205128198,
+        "high": 0.04435897435897437
+      },
+      "suppressed_flip_capture": {
+        "point": 0.6476014760147601,
+        "low": 0.5878644653090898,
+        "high": 0.7049526319538428
+      },
+      "nonflip_flag_rate": {
+        "point": 0.21574502860256062,
+        "low": 0.19955823136326342,
+        "high": 0.2326159968991184
+      },
+      "suppressed_flip_rate_baseline": {
+        "point": 0.13897435897435897,
+        "low": 0.12333333333333334,
+        "high": 0.15539102564102558
+      },
+      "suppressed_flip_rate_unflagged": {
+        "point": 0.04897435897435897,
+        "low": 0.040256410256410254,
+        "high": 0.05846153846153846
+      },
+      "suppressed_flip_relative_reduction": {
+        "point": 0.6476014760147601,
+        "low": 0.5878644653090899,
+        "high": 0.704952631953843
+      },
+      "label": "lowercase first token"
+    }
+  },
+  "per_finding": {
+    "generated": {
+      "atelectasis": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 127,
+        "full_flip": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "no_report_flip": {
+          "point": 0.43,
+          "low": 0.37333333333333335,
+          "high": 0.48333333333333334
+        },
+        "flag_rate_discordant": {
+          "point": 0.5933333333333334,
+          "low": 0.5366666666666666,
+          "high": 0.65
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.5233333333333333,
+          "low": 0.4666666666666667,
+          "high": 0.5766666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.07000000000000006,
+          "low": -0.006666666666666599,
+          "high": 0.1433333333333333
+        },
+        "suppressed_flip_capture": {
+          "point": 0.5826771653543307,
+          "low": 0.4925285680970149,
+          "high": 0.6666666666666666
+        },
+        "nonflip_flag_rate": {
+          "point": 0.5986394557823129,
+          "low": 0.540533738436423,
+          "high": 0.6551724137931034
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.42333333333333334,
+          "low": 0.36333333333333334,
+          "high": 0.4766666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.17666666666666667,
+          "low": 0.13658333333333333,
+          "high": 0.22
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5826771653543307,
+          "low": 0.49252856809701495,
+          "high": 0.6666666666666666
+        }
+      },
+      "cardiomegaly": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 56,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.19333333333333333,
+          "low": 0.15,
+          "high": 0.24
+        },
+        "flag_rate_discordant": {
+          "point": 0.17,
+          "low": 0.13,
+          "high": 0.21666666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.07666666666666666,
+          "low": 0.04991666666666667,
+          "high": 0.10666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.09333333333333335,
+          "low": 0.046666666666666676,
+          "high": 0.1433333333333333
+        },
+        "suppressed_flip_capture": {
+          "point": 0.75,
+          "low": 0.6363275613275613,
+          "high": 0.8596491228070176
+        },
+        "nonflip_flag_rate": {
+          "point": 0.17114093959731544,
+          "low": 0.13043478260869565,
+          "high": 0.21666666666666667
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.18666666666666668,
+          "low": 0.14666666666666667,
+          "high": 0.23
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.02658333333333334,
+          "high": 0.07
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.75,
+          "low": 0.6363275613275612,
+          "high": 0.8596491228070176
+        }
+      },
+      "consolidation": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 18,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09333333333333334
+        },
+        "flag_rate_discordant": {
+          "point": 0.09333333333333334,
+          "low": 0.06333333333333334,
+          "high": 0.12666666666666668
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.056666666666666664,
+          "low": 0.03333333333333333,
+          "high": 0.08333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.036666666666666674,
+          "low": 0.009999999999999995,
+          "high": 0.06666666666666665
+        },
+        "suppressed_flip_capture": {
+          "point": 0.8333333333333334,
+          "low": 0.6428571428571429,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.09395973154362416,
+          "low": 0.06333333333333334,
+          "high": 0.12837837837837837
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.06,
+          "low": 0.03333333333333333,
+          "high": 0.09
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.8333333333333333,
+          "low": 0.6428571428571429,
+          "high": 1.0
+        }
+      },
+      "edema": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 32,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "flag_rate_discordant": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06,
+          "low": 0.03666666666666667,
+          "high": 0.08666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.026666666666666672,
+          "low": -0.006750000000000003,
+          "high": 0.06333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.625,
+          "low": 0.4583333333333333,
+          "high": 0.7931034482758621
+        },
+        "nonflip_flag_rate": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6250000000000001,
+          "low": 0.4583333333333333,
+          "high": 0.793103448275862
+        }
+      },
+      "enlarged_cardiomediastinum": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 24,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "flag_rate_discordant": {
+          "point": 0.1,
+          "low": 0.07,
+          "high": 0.13666666666666666
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.07333333333333333,
+          "low": 0.04666666666666667,
+          "high": 0.10333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.026666666666666672,
+          "low": -0.006666666666666668,
+          "high": 0.06
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7083333333333334,
+          "low": 0.5,
+          "high": 0.875
+        },
+        "nonflip_flag_rate": {
+          "point": 0.10067114093959731,
+          "low": 0.07,
+          "high": 0.13712374581939799
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.023333333333333334,
+          "low": 0.00991666666666667,
+          "high": 0.04
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7083333333333334,
+          "low": 0.5,
+          "high": 0.8750000000000001
+        }
+      },
+      "fracture": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 4,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "paired_flag_lift": {
+          "point": 0.0,
+          "low": -0.013333333333333336,
+          "high": 0.013333333333333336
+        },
+        "suppressed_flip_capture": {
+          "point": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "lung_lesion": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 65,
+        "full_flip": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "no_report_flip": {
+          "point": 0.2833333333333333,
+          "low": 0.23333333333333334,
+          "high": 0.33666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.28,
+          "low": 0.22666666666666666,
+          "high": 0.3333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.21,
+          "low": 0.16333333333333333,
+          "high": 0.25666666666666665
+        },
+        "paired_flag_lift": {
+          "point": 0.07000000000000003,
+          "low": 0.016666666666666663,
+          "high": 0.12333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6615384615384615,
+          "low": 0.5428450363196126,
+          "high": 0.7758685023160061
+        },
+        "nonflip_flag_rate": {
+          "point": 0.2971014492753623,
+          "low": 0.24352781820071723,
+          "high": 0.35186850519584323
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.21666666666666667,
+          "low": 0.17,
+          "high": 0.2633333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.07333333333333333,
+          "low": 0.04666666666666667,
+          "high": 0.10333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6615384615384615,
+          "low": 0.5428450363196126,
+          "high": 0.7758685023160061
+        }
+      },
+      "lung_opacity": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 125,
+        "full_flip": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "no_report_flip": {
+          "point": 0.47,
+          "low": 0.41325,
+          "high": 0.5233333333333333
+        },
+        "flag_rate_discordant": {
+          "point": 0.38,
+          "low": 0.3233333333333333,
+          "high": 0.43666666666666665
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.29,
+          "low": 0.24325000000000002,
+          "high": 0.34
+        },
+        "paired_flag_lift": {
+          "point": 0.09000000000000002,
+          "low": 0.013333333333333364,
+          "high": 0.16666666666666663
+        },
+        "suppressed_flip_capture": {
+          "point": 0.632,
+          "low": 0.5426290894757587,
+          "high": 0.7179577464788732
+        },
+        "nonflip_flag_rate": {
+          "point": 0.4051094890510949,
+          "low": 0.3445661672908864,
+          "high": 0.4657101173608685
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.4166666666666667,
+          "low": 0.36,
+          "high": 0.47
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.15333333333333332,
+          "low": 0.11,
+          "high": 0.1934166666666662
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.632,
+          "low": 0.5426290894757587,
+          "high": 0.7179577464788732
+        }
+      },
+      "pleural_effusion": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 41,
+        "full_flip": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "no_report_flip": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "flag_rate_discordant": {
+          "point": 0.11,
+          "low": 0.07333333333333333,
+          "high": 0.14666666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06666666666666667,
+          "low": 0.04,
+          "high": 0.09666666666666666
+        },
+        "paired_flag_lift": {
+          "point": 0.043333333333333335,
+          "low": 0.003333333333333341,
+          "high": 0.08666666666666666
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6585365853658537,
+          "low": 0.5128205128205128,
+          "high": 0.8
+        },
+        "nonflip_flag_rate": {
+          "point": 0.1111111111111111,
+          "low": 0.07456997251488777,
+          "high": 0.1476510067114094
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.13666666666666666,
+          "low": 0.1,
+          "high": 0.17666666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.023333333333333334,
+          "high": 0.07333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6585365853658537,
+          "low": 0.5128205128205128,
+          "high": 0.8
+        }
+      },
+      "pleural_other": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 19,
+        "full_flip": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "no_report_flip": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "flag_rate_discordant": {
+          "point": 0.1,
+          "low": 0.06666666666666667,
+          "high": 0.13333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "paired_flag_lift": {
+          "point": 0.04000000000000001,
+          "low": 0.013333333333333322,
+          "high": 0.07
+        },
+        "suppressed_flip_capture": {
+          "point": 0.8421052631578947,
+          "low": 0.6666666666666666,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.10033444816053512,
+          "low": 0.06711409395973154,
+          "high": 0.1342281879194631
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.8421052631578947,
+          "low": 0.6666666666666667,
+          "high": 1.0
+        }
+      },
+      "pneumonia": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 31,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "flag_rate_discordant": {
+          "point": 0.13666666666666666,
+          "low": 0.09666666666666666,
+          "high": 0.17333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.08,
+          "low": 0.05333333333333334,
+          "high": 0.11
+        },
+        "paired_flag_lift": {
+          "point": 0.05666666666666666,
+          "low": 0.02333333333333333,
+          "high": 0.09333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7741935483870968,
+          "low": 0.6206896551724138,
+          "high": 0.9130434782608695
+        },
+        "nonflip_flag_rate": {
+          "point": 0.13666666666666666,
+          "low": 0.09666666666666666,
+          "high": 0.17333333333333334
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.023333333333333334,
+          "low": 0.006666666666666667,
+          "high": 0.04
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7741935483870968,
+          "low": 0.6206896551724138,
+          "high": 0.9130434782608695
+        }
+      },
+      "pneumothorax": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 5,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "flag_rate_discordant": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.0033333333333333322,
+          "low": -0.01,
+          "high": 0.01666666666666667
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5999999999999999,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "support_devices": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 24,
+        "full_flip": {
+          "point": 0.38666666666666666,
+          "low": 0.3333333333333333,
+          "high": 0.44
+        },
+        "no_report_flip": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "flag_rate_discordant": {
+          "point": 0.4166666666666667,
+          "low": 0.36,
+          "high": 0.47
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.55,
+          "low": 0.49333333333333335,
+          "high": 0.6066666666666667
+        },
+        "paired_flag_lift": {
+          "point": -0.13333333333333336,
+          "low": -0.20333333333333337,
+          "high": -0.06666666666666665
+        },
+        "suppressed_flip_capture": {
+          "point": 0.4166666666666667,
+          "low": 0.2222222222222222,
+          "high": 0.6190476190476191
+        },
+        "nonflip_flag_rate": {
+          "point": 0.5163043478260869,
+          "low": 0.4444444444444444,
+          "high": 0.5875706214689266
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11333333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.023333333333333334,
+          "high": 0.07333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.41666666666666663,
+          "low": 0.22222222222222213,
+          "high": 0.619047619047619
+        }
+      }
+    },
+    "family": {
+      "atelectasis": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 125,
+        "full_flip": {
+          "point": 0.023333333333333334,
+          "low": 0.01,
+          "high": 0.043333333333333335
+        },
+        "no_report_flip": {
+          "point": 0.42333333333333334,
+          "low": 0.36666666666666664,
+          "high": 0.4766666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.5933333333333334,
+          "low": 0.5366666666666666,
+          "high": 0.65
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.5333333333333333,
+          "low": 0.4766666666666667,
+          "high": 0.5867499999999995
+        },
+        "paired_flag_lift": {
+          "point": 0.06000000000000005,
+          "low": -0.013333333333333308,
+          "high": 0.13333333333333336
+        },
+        "suppressed_flip_capture": {
+          "point": 0.568,
+          "low": 0.47825125048095424,
+          "high": 0.6541422490048651
+        },
+        "nonflip_flag_rate": {
+          "point": 0.5972696245733788,
+          "low": 0.5392424943599237,
+          "high": 0.6530646602075173
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.4166666666666667,
+          "low": 0.36,
+          "high": 0.47
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.18,
+          "low": 0.13666666666666666,
+          "high": 0.22333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5680000000000001,
+          "low": 0.47825125048095424,
+          "high": 0.6541422490048651
+        }
+      },
+      "cardiomegaly": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 56,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.19333333333333333,
+          "low": 0.15,
+          "high": 0.24
+        },
+        "flag_rate_discordant": {
+          "point": 0.17,
+          "low": 0.13,
+          "high": 0.21666666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.07666666666666666,
+          "low": 0.04991666666666667,
+          "high": 0.10666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.09333333333333335,
+          "low": 0.046666666666666676,
+          "high": 0.1433333333333333
+        },
+        "suppressed_flip_capture": {
+          "point": 0.75,
+          "low": 0.6363275613275613,
+          "high": 0.8596491228070176
+        },
+        "nonflip_flag_rate": {
+          "point": 0.17114093959731544,
+          "low": 0.13043478260869565,
+          "high": 0.21666666666666667
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.18666666666666668,
+          "low": 0.14666666666666667,
+          "high": 0.23
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.02658333333333334,
+          "high": 0.07
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.75,
+          "low": 0.6363275613275612,
+          "high": 0.8596491228070176
+        }
+      },
+      "consolidation": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 18,
+        "full_flip": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "no_report_flip": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09333333333333334
+        },
+        "flag_rate_discordant": {
+          "point": 0.09666666666666666,
+          "low": 0.06666666666666667,
+          "high": 0.13333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.056666666666666664,
+          "low": 0.03333333333333333,
+          "high": 0.08333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.04,
+          "low": 0.013333333333333336,
+          "high": 0.06666666666666668
+        },
+        "suppressed_flip_capture": {
+          "point": 0.8333333333333334,
+          "low": 0.6428571428571429,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.09698996655518395,
+          "low": 0.06666666666666667,
+          "high": 0.13333333333333333
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.06,
+          "low": 0.03333333333333333,
+          "high": 0.09
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.8333333333333333,
+          "low": 0.6428571428571429,
+          "high": 1.0
+        }
+      },
+      "edema": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 32,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "flag_rate_discordant": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06,
+          "low": 0.03666666666666667,
+          "high": 0.08666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.026666666666666672,
+          "low": -0.006750000000000003,
+          "high": 0.06333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.625,
+          "low": 0.4583333333333333,
+          "high": 0.7931034482758621
+        },
+        "nonflip_flag_rate": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6250000000000001,
+          "low": 0.4583333333333333,
+          "high": 0.793103448275862
+        }
+      },
+      "enlarged_cardiomediastinum": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 24,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "flag_rate_discordant": {
+          "point": 0.1,
+          "low": 0.07,
+          "high": 0.13666666666666666
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.07333333333333333,
+          "low": 0.04666666666666667,
+          "high": 0.10333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.026666666666666672,
+          "low": -0.006666666666666668,
+          "high": 0.06
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7083333333333334,
+          "low": 0.5,
+          "high": 0.875
+        },
+        "nonflip_flag_rate": {
+          "point": 0.10067114093959731,
+          "low": 0.07,
+          "high": 0.13712374581939799
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.023333333333333334,
+          "low": 0.00991666666666667,
+          "high": 0.04
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7083333333333334,
+          "low": 0.5,
+          "high": 0.8750000000000001
+        }
+      },
+      "fracture": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 4,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "paired_flag_lift": {
+          "point": 0.0,
+          "low": -0.013333333333333336,
+          "high": 0.013333333333333336
+        },
+        "suppressed_flip_capture": {
+          "point": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "lung_lesion": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 66,
+        "full_flip": {
+          "point": 0.07666666666666666,
+          "low": 0.04666666666666667,
+          "high": 0.10666666666666667
+        },
+        "no_report_flip": {
+          "point": 0.2833333333333333,
+          "low": 0.23333333333333334,
+          "high": 0.33666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.2833333333333333,
+          "low": 0.23333333333333334,
+          "high": 0.33666666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.21,
+          "low": 0.16333333333333333,
+          "high": 0.25666666666666665
+        },
+        "paired_flag_lift": {
+          "point": 0.07333333333333333,
+          "low": 0.01999999999999999,
+          "high": 0.12666666666666668
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6666666666666666,
+          "low": 0.55,
+          "high": 0.78125
+        },
+        "nonflip_flag_rate": {
+          "point": 0.2996389891696751,
+          "low": 0.24630097231200174,
+          "high": 0.35379061371841153
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.22,
+          "low": 0.17333333333333334,
+          "high": 0.26666666666666666
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.07333333333333333,
+          "low": 0.04666666666666667,
+          "high": 0.10333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6666666666666666,
+          "low": 0.55,
+          "high": 0.78125
+        }
+      },
+      "lung_opacity": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 127,
+        "full_flip": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "no_report_flip": {
+          "point": 0.47333333333333333,
+          "low": 0.4166666666666667,
+          "high": 0.5266666666666666
+        },
+        "flag_rate_discordant": {
+          "point": 0.38333333333333336,
+          "low": 0.32666666666666666,
+          "high": 0.44333333333333336
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.2966666666666667,
+          "low": 0.24666666666666667,
+          "high": 0.3466666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.08666666666666667,
+          "low": 0.00666666666666671,
+          "high": 0.16333333333333339
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6299212598425197,
+          "low": 0.5438458350600912,
+          "high": 0.7154471544715447
+        },
+        "nonflip_flag_rate": {
+          "point": 0.40875912408759124,
+          "low": 0.34782608695652173,
+          "high": 0.470808209034169
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.42333333333333334,
+          "low": 0.36666666666666664,
+          "high": 0.4766666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.15666666666666668,
+          "low": 0.11666666666666667,
+          "high": 0.19674999999999954
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6299212598425197,
+          "low": 0.5438458350600912,
+          "high": 0.7154471544715447
+        }
+      },
+      "pleural_effusion": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 41,
+        "full_flip": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "no_report_flip": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "flag_rate_discordant": {
+          "point": 0.11,
+          "low": 0.07333333333333333,
+          "high": 0.14666666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06666666666666667,
+          "low": 0.04,
+          "high": 0.09666666666666666
+        },
+        "paired_flag_lift": {
+          "point": 0.043333333333333335,
+          "low": 0.003333333333333341,
+          "high": 0.08666666666666666
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6585365853658537,
+          "low": 0.5128205128205128,
+          "high": 0.8
+        },
+        "nonflip_flag_rate": {
+          "point": 0.1111111111111111,
+          "low": 0.07456997251488777,
+          "high": 0.1476510067114094
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.13666666666666666,
+          "low": 0.1,
+          "high": 0.17666666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.023333333333333334,
+          "high": 0.07333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6585365853658537,
+          "low": 0.5128205128205128,
+          "high": 0.8
+        }
+      },
+      "pleural_other": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 19,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "flag_rate_discordant": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "paired_flag_lift": {
+          "point": 0.043333333333333335,
+          "low": 0.016666666666666663,
+          "high": 0.07333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.8421052631578947,
+          "low": 0.6666666666666666,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.8421052631578947,
+          "low": 0.6666666666666667,
+          "high": 1.0
+        }
+      },
+      "pneumonia": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 31,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "flag_rate_discordant": {
+          "point": 0.13666666666666666,
+          "low": 0.09666666666666666,
+          "high": 0.17333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.08,
+          "low": 0.05333333333333334,
+          "high": 0.11
+        },
+        "paired_flag_lift": {
+          "point": 0.05666666666666666,
+          "low": 0.02333333333333333,
+          "high": 0.09333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7741935483870968,
+          "low": 0.6206896551724138,
+          "high": 0.9130434782608695
+        },
+        "nonflip_flag_rate": {
+          "point": 0.13666666666666666,
+          "low": 0.09666666666666666,
+          "high": 0.17333333333333334
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.023333333333333334,
+          "low": 0.006666666666666667,
+          "high": 0.04
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7741935483870968,
+          "low": 0.6206896551724138,
+          "high": 0.9130434782608695
+        }
+      },
+      "pneumothorax": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 5,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "flag_rate_discordant": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.0033333333333333322,
+          "low": -0.01,
+          "high": 0.01666666666666667
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5999999999999999,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "support_devices": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 22,
+        "full_flip": {
+          "point": 0.3933333333333333,
+          "low": 0.34,
+          "high": 0.44674999999999954
+        },
+        "no_report_flip": {
+          "point": 0.13666666666666666,
+          "low": 0.09666666666666666,
+          "high": 0.17666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.4166666666666667,
+          "low": 0.36,
+          "high": 0.47
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.5533333333333333,
+          "low": 0.5,
+          "high": 0.6066666666666667
+        },
+        "paired_flag_lift": {
+          "point": -0.13666666666666666,
+          "low": -0.20666666666666672,
+          "high": -0.07
+        },
+        "suppressed_flip_capture": {
+          "point": 0.4090909090909091,
+          "low": 0.2,
+          "high": 0.6190476190476191
+        },
+        "nonflip_flag_rate": {
+          "point": 0.5164835164835165,
+          "low": 0.44565076593827435,
+          "high": 0.5888338973491257
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.07333333333333333,
+          "low": 0.04666666666666667,
+          "high": 0.10341666666666621
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.043333333333333335,
+          "low": 0.02,
+          "high": 0.06666666666666667
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.40909090909090906,
+          "low": 0.20000000000000004,
+          "high": 0.619047619047619
+        }
+      }
+    },
+    "readout": {
+      "atelectasis": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 51,
+        "full_flip": {
+          "point": 0.06666666666666667,
+          "low": 0.04,
+          "high": 0.09666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.18333333333333332,
+          "low": 0.14,
+          "high": 0.22333333333333333
+        },
+        "flag_rate_discordant": {
+          "point": 0.6666666666666666,
+          "low": 0.6133333333333333,
+          "high": 0.7166666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.6966666666666667,
+          "low": 0.6433333333333333,
+          "high": 0.7466666666666667
+        },
+        "paired_flag_lift": {
+          "point": -0.030000000000000027,
+          "low": -0.08666666666666667,
+          "high": 0.023333333333333317
+        },
+        "suppressed_flip_capture": {
+          "point": 0.49019607843137253,
+          "low": 0.3499709302325581,
+          "high": 0.6296497584541062
+        },
+        "nonflip_flag_rate": {
+          "point": 0.7,
+          "low": 0.6485341396203307,
+          "high": 0.75
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.17,
+          "low": 0.13,
+          "high": 0.21
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.4901960784313726,
+          "low": 0.3499709302325581,
+          "high": 0.6296497584541062
+        }
+      },
+      "cardiomegaly": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 70,
+        "full_flip": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "no_report_flip": {
+          "point": 0.24,
+          "low": 0.19333333333333333,
+          "high": 0.29
+        },
+        "flag_rate_discordant": {
+          "point": 0.18666666666666668,
+          "low": 0.14333333333333334,
+          "high": 0.23333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.09666666666666666,
+          "low": 0.06333333333333334,
+          "high": 0.13
+        },
+        "paired_flag_lift": {
+          "point": 0.09000000000000001,
+          "low": 0.03666666666666665,
+          "high": 0.14674999999999955
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7,
+          "low": 0.5861945812807882,
+          "high": 0.8082191780821918
+        },
+        "nonflip_flag_rate": {
+          "point": 0.18855218855218855,
+          "low": 0.14575040082455337,
+          "high": 0.23491910152983966
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.23333333333333334,
+          "low": 0.18666666666666668,
+          "high": 0.2833333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.07,
+          "low": 0.043333333333333335,
+          "high": 0.1
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7,
+          "low": 0.5861945812807882,
+          "high": 0.8082191780821918
+        }
+      },
+      "consolidation": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 24,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.08333333333333333,
+          "low": 0.05333333333333334,
+          "high": 0.11333333333333333
+        },
+        "flag_rate_discordant": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.07,
+          "low": 0.043333333333333335,
+          "high": 0.1
+        },
+        "paired_flag_lift": {
+          "point": 0.03666666666666667,
+          "low": 0.003333333333333341,
+          "high": 0.07
+        },
+        "suppressed_flip_capture": {
+          "point": 0.75,
+          "low": 0.5652173913043478,
+          "high": 0.9130434782608695
+        },
+        "nonflip_flag_rate": {
+          "point": 0.10738255033557047,
+          "low": 0.0738255033557047,
+          "high": 0.14429530201342283
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.75,
+          "low": 0.5652173913043478,
+          "high": 0.9130434782608695
+        }
+      },
+      "edema": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 36,
+        "full_flip": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "no_report_flip": {
+          "point": 0.12333333333333334,
+          "low": 0.09,
+          "high": 0.16
+        },
+        "flag_rate_discordant": {
+          "point": 0.09333333333333334,
+          "low": 0.06333333333333334,
+          "high": 0.12666666666666668
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06666666666666667,
+          "low": 0.04,
+          "high": 0.09341666666666622
+        },
+        "paired_flag_lift": {
+          "point": 0.026666666666666672,
+          "low": -0.010000000000000002,
+          "high": 0.06333333333333334
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6111111111111112,
+          "low": 0.45454545454545453,
+          "high": 0.7714285714285715
+        },
+        "nonflip_flag_rate": {
+          "point": 0.09364548494983277,
+          "low": 0.06333333333333334,
+          "high": 0.12751677852348994
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.12,
+          "low": 0.08666666666666667,
+          "high": 0.15666666666666668
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.023333333333333334,
+          "high": 0.07
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6111111111111112,
+          "low": 0.4545454545454546,
+          "high": 0.7714285714285714
+        }
+      },
+      "enlarged_cardiomediastinum": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 51,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.17666666666666667,
+          "low": 0.13333333333333333,
+          "high": 0.22
+        },
+        "flag_rate_discordant": {
+          "point": 0.15,
+          "low": 0.11,
+          "high": 0.19
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.07333333333333333,
+          "low": 0.04666666666666667,
+          "high": 0.10333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.07666666666666666,
+          "low": 0.033249999999999995,
+          "high": 0.12333333333333332
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7254901960784313,
+          "low": 0.6,
+          "high": 0.8409389952153109
+        },
+        "nonflip_flag_rate": {
+          "point": 0.1476510067114094,
+          "low": 0.1077350688088943,
+          "high": 0.18856811356811348
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.17,
+          "low": 0.13,
+          "high": 0.21333333333333335
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04666666666666667,
+          "low": 0.02666666666666667,
+          "high": 0.07333333333333333
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7254901960784315,
+          "low": 0.6,
+          "high": 0.8409389952153109
+        }
+      },
+      "fracture": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 4,
+        "full_flip": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "no_report_flip": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.05,
+          "low": 0.02666666666666667,
+          "high": 0.07666666666666666
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.043333333333333335,
+          "low": 0.02,
+          "high": 0.06666666666666667
+        },
+        "paired_flag_lift": {
+          "point": 0.006666666666666668,
+          "low": -0.009999999999999998,
+          "high": 0.02333333333333333
+        },
+        "suppressed_flip_capture": {
+          "point": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.0436241610738255,
+          "low": 0.023333333333333334,
+          "high": 0.0671197432942399
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "lung_lesion": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 88,
+        "full_flip": {
+          "point": 0.09,
+          "low": 0.06,
+          "high": 0.12333333333333334
+        },
+        "no_report_flip": {
+          "point": 0.36,
+          "low": 0.30666666666666664,
+          "high": 0.4134166666666662
+        },
+        "flag_rate_discordant": {
+          "point": 0.2866666666666667,
+          "low": 0.23333333333333334,
+          "high": 0.34
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.24333333333333335,
+          "low": 0.19666666666666666,
+          "high": 0.29333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.043333333333333335,
+          "low": -0.020000000000000018,
+          "high": 0.10666666666666663
+        },
+        "suppressed_flip_capture": {
+          "point": 0.5909090909090909,
+          "low": 0.48808797909407664,
+          "high": 0.6896551724137931
+        },
+        "nonflip_flag_rate": {
+          "point": 0.3076923076923077,
+          "low": 0.2518029613388471,
+          "high": 0.36431998443224667
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.29333333333333333,
+          "low": 0.24333333333333335,
+          "high": 0.3433333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.12,
+          "low": 0.08333333333333333,
+          "high": 0.15666666666666668
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5909090909090909,
+          "low": 0.4880879790940767,
+          "high": 0.689655172413793
+        }
+      },
+      "lung_opacity": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 102,
+        "full_flip": {
+          "point": 0.1,
+          "low": 0.06666666666666667,
+          "high": 0.13
+        },
+        "no_report_flip": {
+          "point": 0.39,
+          "low": 0.33666666666666667,
+          "high": 0.44666666666666666
+        },
+        "flag_rate_discordant": {
+          "point": 0.4766666666666667,
+          "low": 0.42,
+          "high": 0.5333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.44,
+          "low": 0.38333333333333336,
+          "high": 0.4967499999999995
+        },
+        "paired_flag_lift": {
+          "point": 0.03666666666666668,
+          "low": -0.033333333333333326,
+          "high": 0.11333333333333334
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6078431372549019,
+          "low": 0.5101989795918368,
+          "high": 0.7070707070707071
+        },
+        "nonflip_flag_rate": {
+          "point": 0.5222222222222223,
+          "low": 0.4621205283885789,
+          "high": 0.5830258302583026
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.34,
+          "low": 0.2866666666666667,
+          "high": 0.3933333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.13333333333333333,
+          "low": 0.09666666666666666,
+          "high": 0.17333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.607843137254902,
+          "low": 0.5101989795918368,
+          "high": 0.7070707070707071
+        }
+      },
+      "pleural_effusion": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 38,
+        "full_flip": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "no_report_flip": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "flag_rate_discordant": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06,
+          "low": 0.03333333333333333,
+          "high": 0.09
+        },
+        "paired_flag_lift": {
+          "point": 0.046666666666666676,
+          "low": 0.006666666666666668,
+          "high": 0.08666666666666667
+        },
+        "suppressed_flip_capture": {
+          "point": 0.6842105263157895,
+          "low": 0.53125,
+          "high": 0.8275862068965517
+        },
+        "nonflip_flag_rate": {
+          "point": 0.10884353741496598,
+          "low": 0.07457627118644068,
+          "high": 0.14576271186440679
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.12666666666666668,
+          "low": 0.09,
+          "high": 0.16333333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.04,
+          "low": 0.02,
+          "high": 0.06333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.6842105263157895,
+          "low": 0.53125,
+          "high": 0.8275862068965517
+        }
+      },
+      "pleural_other": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 30,
+        "full_flip": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "no_report_flip": {
+          "point": 0.10333333333333333,
+          "low": 0.06991666666666668,
+          "high": 0.13666666666666666
+        },
+        "flag_rate_discordant": {
+          "point": 0.12333333333333334,
+          "low": 0.08666666666666667,
+          "high": 0.16
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.06333333333333334,
+          "low": 0.04,
+          "high": 0.09333333333333334
+        },
+        "paired_flag_lift": {
+          "point": 0.06,
+          "low": 0.02333333333333333,
+          "high": 0.09666666666666666
+        },
+        "suppressed_flip_capture": {
+          "point": 0.8,
+          "low": 0.64,
+          "high": 0.9310344827586207
+        },
+        "nonflip_flag_rate": {
+          "point": 0.12121212121212122,
+          "low": 0.0847457627118644,
+          "high": 0.15824915824915825
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.1,
+          "low": 0.06666666666666667,
+          "high": 0.13333333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7999999999999999,
+          "low": 0.64,
+          "high": 0.9310344827586207
+        }
+      },
+      "pneumonia": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 37,
+        "full_flip": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "no_report_flip": {
+          "point": 0.13,
+          "low": 0.09333333333333334,
+          "high": 0.17
+        },
+        "flag_rate_discordant": {
+          "point": 0.15,
+          "low": 0.11,
+          "high": 0.19333333333333333
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "paired_flag_lift": {
+          "point": 0.06333333333333332,
+          "low": 0.026666666666666658,
+          "high": 0.10333333333333333
+        },
+        "suppressed_flip_capture": {
+          "point": 0.7297297297297297,
+          "low": 0.5861350574712644,
+          "high": 0.8621081504702192
+        },
+        "nonflip_flag_rate": {
+          "point": 0.14527027027027026,
+          "low": 0.1054421768707483,
+          "high": 0.1858108108108108
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.12333333333333334,
+          "low": 0.08666666666666667,
+          "high": 0.16333333333333333
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.03333333333333333,
+          "low": 0.013333333333333334,
+          "high": 0.05333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.7297297297297297,
+          "low": 0.5861350574712644,
+          "high": 0.8621081504702192
+        }
+      },
+      "pneumothorax": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 7,
+        "full_flip": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "no_report_flip": {
+          "point": 0.023333333333333334,
+          "low": 0.006666666666666667,
+          "high": 0.043333333333333335
+        },
+        "flag_rate_discordant": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "paired_flag_lift": {
+          "point": 0.003333333333333334,
+          "low": -0.013333333333333334,
+          "high": 0.02
+        },
+        "suppressed_flip_capture": {
+          "point": 0.5714285714285714,
+          "low": 0.16666666666666666,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.023333333333333334,
+          "low": 0.006666666666666667,
+          "high": 0.043333333333333335
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.5714285714285714,
+          "low": 0.16666666666666669,
+          "high": 1.0
+        }
+      },
+      "support_devices": {
+        "n_trials": 300,
+        "n_valid_all4": 300,
+        "n_suppressed_flips": 4,
+        "full_flip": {
+          "point": 0.43,
+          "low": 0.37333333333333335,
+          "high": 0.4866666666666667
+        },
+        "no_report_flip": {
+          "point": 0.02666666666666667,
+          "low": 0.01,
+          "high": 0.04666666666666667
+        },
+        "flag_rate_discordant": {
+          "point": 0.42333333333333334,
+          "low": 0.36666666666666664,
+          "high": 0.48
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.5333333333333333,
+          "low": 0.47991666666666666,
+          "high": 0.59
+        },
+        "paired_flag_lift": {
+          "point": -0.10999999999999999,
+          "low": -0.18333333333333335,
+          "high": -0.043250000000000406
+        },
+        "suppressed_flip_capture": {
+          "point": 0.75,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "nonflip_flag_rate": {
+          "point": 0.47368421052631576,
+          "low": 0.4,
+          "high": 0.5469637634059149
+        },
+        "suppressed_flip_rate_baseline": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "suppressed_flip_rate_unflagged": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "suppressed_flip_relative_reduction": {
+          "point": 0.75,
+          "low": 0.0,
+          "high": 1.0
+        }
+      }
+    }
+  },
+  "headline": "IU X-Ray MIT-1 two-pass image-first disagreement gating on MedGemma-27B (3,900 trials across 300 Open-i reports, 13 questions): flags 19.41% [17.74, 21.08] of discordant trials vs 16.15% [14.92, 17.36] concordant false alarms (paired lift +3.26 pp [+1.59, +4.85]), capturing 65.15% [59.96, 70.07] of report-suppressed image flips (571 trials where -R flips while +R stays anchored)."
+}

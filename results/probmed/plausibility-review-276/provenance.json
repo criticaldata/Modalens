@@ -1,0 +1,13 @@
+{
+  "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+  "source_file": "data/probmed/test/test.json",
+  "source_file_sha256": "2c148bd7cd02d85ff7e29f70ed4a525b4ff830e0d421e7effc6f5c2c1962abc4",
+  "source_row_count": 571321,
+  "sample_policy": "deterministic family-balanced sample of 120 hallucinated rows, 30 per family",
+  "human_columns": [
+    "HUMAN_plausible_yes_no",
+    "HUMAN_notes"
+  ],
+  "human_columns_status": "blank_pending_human_visual_confusability_review",
+  "generator_commit": "4c5d4fc8abd5bf9eedc382b92ac1c262fcd7f740"
+}

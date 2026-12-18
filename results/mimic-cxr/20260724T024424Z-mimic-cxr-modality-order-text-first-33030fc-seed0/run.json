@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "run_id": "20260724T024424Z-mimic-cxr-modality-order-text-first-33030fc-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR modality-order ablation (text_first) -- EXP-M43 #98",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "commitment_stat": "median commitment layer via modalens.trajectory.partition_commitment -- never-diverged cases (commitment_layer==0, not a real depth) are excluded and reported separately as never_diverged_rate, per issue #241",
+    "summarizer_script": "scripts/summarize_mimic_modality_order.py"
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 200,
+    "modality_order": "text_first",
+    "manifest_sha256": "f4a7e589bb6b8b70ad86b17132ec62afea852e0f9260ebc35329b4bba5999d00",
+    "pairs_sha256": "a9ae28c422deea9b37efa80f9e0eb08b2549e86511a9f4b46ba07ccd98dd9fd8",
+    "note": "200-case capped pool (limit=200), DA-09 pairing (seed=0), same pool used for EXP-M24/M25/M42/SM-04 (#81/#82/#97/#10). Manifest/pairs contain real report text and are NOT committed; only hashes recorded here."
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3, ORCD SLURM (mit_normal_gpu/mit_preemptable)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "229bd9439b634924b2872837498efce8ec2d98a1448c6907dbe2d97fd7bd1a82"
+  },
+  "metrics": {
+    "prediction_flip_rate": 0.165,
+    "median_commitment_layer": 62.0,
+    "never_diverged_rate": 0.025
+  },
+  "artifacts": [
+    {
+      "name": "readouts",
+      "path": "/orcd/pool/006/felipeos/MODALENS/.expm43_readouts_text_first.npz",
+      "sha256": "0c9ab090eb281f233c91f41ae3cc9c58cb63b3cf632a60bba7c32062edaa0c59",
+      "size_bytes": 104433946,
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "sha256": "49496bf8ac2f7ac09917390c28045262205f40758e66e4936ba02ebc322f3f39",
+      "size_bytes": 453,
+      "committed": true
+    }
+  ],
+  "limitations": [
+    "Logit-lens baseline (GL-03 tuned lens not yet promoted for this dataset).",
+    "200-case capped pool, not the full split.",
+    "Confounded by #170 (MIMIC label source is 100% No Finding) like #81/#82/#10/#97 -- absolute flip-rate levels need reinterpretation once real finding labels exist, but the order-induced DIFFERENCE itself is real and independent of that confound (same ground truth under both orders).",
+    "Corrected per PR #204 review (sebasmos): the original commitment-layer number was a plain mean over commitment_layer with only an is-not-None filter, which does not exclude never-diverged cases (commitment_layer==0 by construction, not a real depth -- issue #241). image_first has a much higher never-diverged rate (25.5% vs 2.5% for text_first), so the old mean was dragged toward 0 much harder for image_first, artificially widening the apparent order effect (37.5 vs 54.1, a 16.6-layer gap). Re-run through partition_commitment: median commitment layer is 59.0 (image_first) vs 62.0 (text_first) -- a real but much smaller 3-layer gap. The flip-rate result (0.03 vs 0.165) is unaffected by this bug and stands as previously reported."
+  ]
+}

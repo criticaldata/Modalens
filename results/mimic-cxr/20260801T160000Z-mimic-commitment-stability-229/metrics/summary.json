@@ -1,0 +1,459 @@
+{
+  "issue": 229,
+  "task": "MIMIC commitment-layer seed + subsample stability, pooled",
+  "n_runs": 39,
+  "n_findings": 13,
+  "pooled": {
+    "median_commitment_layer_diverged_only": {
+      "case_weighted_mean": 60.76923076923077,
+      "min_over_findings": 56.0,
+      "max_over_findings": 62.0,
+      "n_findings": 13,
+      "worst_band_width": 3.0,
+      "worst_seed_spread": 0.0
+    },
+    "never_diverged_rate": {
+      "case_weighted_mean": 0.6229831437708899,
+      "min_over_findings": 0.3716786495779931,
+      "max_over_findings": 0.7774304470146921,
+      "n_findings": 13,
+      "worst_band_width": 0.03566218609982286,
+      "worst_seed_spread": 0.0025007814942169526
+    },
+    "image_ignoring_rate": {
+      "case_weighted_mean": 0.952172553923101,
+      "min_over_findings": 0.9143482338230697,
+      "max_over_findings": 0.9918724601437949,
+      "n_findings": 13,
+      "worst_band_width": 0.018979889548817352,
+      "worst_seed_spread": 0.0017192872772741064
+    }
+  },
+  "per_finding": {
+    "atelectasis": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1230,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 62.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.6155048452641451,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.6000729394602481,
+        "band_high_mean": 0.632598728769407,
+        "band_width_mean": 0.03252578930915906,
+        "band_point_spread_across_seeds": 0.0012503907471085318
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9512347608627696,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9436177972283005,
+        "band_high_mean": 0.958638116077941,
+        "band_width_mean": 0.015020318849640502,
+        "band_point_spread_across_seeds": 0.0009377930603312601
+      }
+    },
+    "cardiomegaly": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1219,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 61.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 1.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.6189434198186934,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.6032848806918829,
+        "band_high_mean": 0.6362717515890383,
+        "band_width_mean": 0.032986870897155386,
+        "band_point_spread_across_seeds": 0.0009377930603313711
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9356048765239138,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9276727102219443,
+        "band_high_mean": 0.9437350213608419,
+        "band_width_mean": 0.016062311138897594,
+        "band_point_spread_across_seeds": 0.0003125976867770497
+      }
+    },
+    "consolidation": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1366,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 62.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.572991559862457,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.5555720537668021,
+        "band_high_mean": 0.5912342398666249,
+        "band_width_mean": 0.03566218609982286,
+        "band_point_spread_across_seeds": 0.0003125976867770497
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9315411065958112,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9229811399395644,
+        "band_high_mean": 0.9399864541002397,
+        "band_width_mean": 0.01700531416067519,
+        "band_point_spread_across_seeds": 0.00046889653016568555
+      }
+    },
+    "edema": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1099,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 59.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 59.0,
+        "band_high_mean": 59.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.6564551422319475,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.6404996353026988,
+        "band_high_mean": 0.6721970407418986,
+        "band_width_mean": 0.031697405439199744,
+        "band_point_spread_across_seeds": 0.0014066895904970567
+      },
+      "image_ignoring_rate": {
+        "observed": 0.962800875273523,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9563353131186828,
+        "band_high_mean": 0.9692820673127018,
+        "band_width_mean": 0.012946754194018991,
+        "band_point_spread_across_seeds": 0.0006251953735542104
+      }
+    },
+    "enlarged_cardiomediastinum": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1420,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 61.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 1.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.5561112847764926,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.539843180160467,
+        "band_high_mean": 0.571657809732208,
+        "band_width_mean": 0.03181462957174108,
+        "band_point_spread_across_seeds": 0.0012503907471084208
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9512347608627696,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9436230071897468,
+        "band_high_mean": 0.9581275398562049,
+        "band_width_mean": 0.014504532666458236,
+        "band_point_spread_across_seeds": 0.0007814942169427352
+      }
+    },
+    "fracture": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1035,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 56.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 56.0,
+        "band_high_mean": 59.0,
+        "band_width_mean": 3.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.6764613941856831,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.6616390538710013,
+        "band_high_mean": 0.6916979264353443,
+        "band_width_mean": 0.030058872564342993,
+        "band_point_spread_across_seeds": 0.0009377930603313711
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9874960925289152,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.983528706887569,
+        "band_high_mean": 0.9910414712931125,
+        "band_width_mean": 0.007512764405543419,
+        "band_point_spread_across_seeds": 0.00015629884338863587
+      }
+    },
+    "lung_lesion": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1567,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 62.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.5101594248202563,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.4942820673127019,
+        "band_high_mean": 0.5280947170990934,
+        "band_width_mean": 0.03381264978639157,
+        "band_point_spread_across_seeds": 0.0003125976867771607
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9143482338230697,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9047540898197353,
+        "band_high_mean": 0.9237339793685527,
+        "band_width_mean": 0.018979889548817352,
+        "band_point_spread_across_seeds": 0.0006251953735543214
+      }
+    },
+    "lung_opacity": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 766,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 62.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.7605501719287278,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.7474132541419194,
+        "band_high_mean": 0.7752474731686986,
+        "band_width_mean": 0.027834219026779145,
+        "band_point_spread_across_seeds": 0.0009377930603313711
+      },
+      "image_ignoring_rate": {
+        "observed": 0.960300093779306,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9539361258726685,
+        "band_high_mean": 0.9665598624570179,
+        "band_width_mean": 0.012623736584349269,
+        "band_point_spread_across_seeds": 0.0006251953735543214
+      }
+    },
+    "pleural_effusion": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1060,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 61.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 59.333333333333336,
+        "band_high_mean": 62.0,
+        "band_width_mean": 2.6666666666666665,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.668646452016255,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.6525893508388038,
+        "band_high_mean": 0.6859513389600916,
+        "band_width_mean": 0.03336198812128784,
+        "band_point_spread_across_seeds": 0.0015629884338855815
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9402938418255705,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9327888923621965,
+        "band_high_mean": 0.948848598520371,
+        "band_width_mean": 0.016059706158174425,
+        "band_point_spread_across_seeds": 0.00015629884338852484
+      }
+    },
+    "pleural_other": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 2010,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 59.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 59.0,
+        "band_high_mean": 60.0,
+        "band_width_mean": 1.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.3716786495779931,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.35696832343440654,
+        "band_high_mean": 0.38772793581327497,
+        "band_width_mean": 0.03075961237886841,
+        "band_point_spread_across_seeds": 0.0006251953735542104
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9556111284776493,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9487209544649371,
+        "band_high_mean": 0.9632254871313952,
+        "band_width_mean": 0.014504532666458236,
+        "band_point_spread_across_seeds": 0.0003125976867770497
+      }
+    },
+    "pneumonia": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 1210,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 61.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 1.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.6217567989996874,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.605387100135459,
+        "band_high_mean": 0.6399004897363759,
+        "band_width_mean": 0.034513389600916954,
+        "band_point_spread_across_seeds": 0.0006251953735542104
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9499843701156612,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9434146087318953,
+        "band_high_mean": 0.956976138376576,
+        "band_width_mean": 0.013561529644680603,
+        "band_point_spread_across_seeds": 0.0006251953735542104
+      }
+    },
+    "pneumothorax": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 985,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 59.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 59.0,
+        "band_high_mean": 59.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.6920912785245389,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.6777039699906221,
+        "band_high_mean": 0.7078488069188289,
+        "band_width_mean": 0.03014483692820676,
+        "band_point_spread_across_seeds": 0.0025007814942169526
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9918724601437949,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9885354798374492,
+        "band_high_mean": 0.9946910492862354,
+        "band_width_mean": 0.006155569448786036,
+        "band_point_spread_across_seeds": 0.0003125976867771607
+      }
+    },
+    "support_devices": {
+      "n_cases": 3199,
+      "n_layers": 62,
+      "n_diverged": 712,
+      "threshold": 0.05,
+      "metric": "tv",
+      "n_seeds": 3,
+      "median_commitment_layer_diverged_only": {
+        "observed": 62.0,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 62.0,
+        "band_high_mean": 62.0,
+        "band_width_mean": 0.0,
+        "band_point_spread_across_seeds": 0.0
+      },
+      "never_diverged_rate": {
+        "observed": 0.7774304470146921,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.76375169323747,
+        "band_high_mean": 0.7916093570907575,
+        "band_width_mean": 0.027857663853287473,
+        "band_point_spread_across_seeds": 0.0018755861206627422
+      },
+      "image_ignoring_rate": {
+        "observed": 0.9459206001875586,
+        "observed_spread_across_seeds": 0.0,
+        "band_low_mean": 0.9379910388663123,
+        "band_high_mean": 0.9528081692195478,
+        "band_width_mean": 0.01481713035323536,
+        "band_point_spread_across_seeds": 0.0017192872772741064
+      }
+    }
+  },
+  "seed_spread_over_band_width": {
+    "median_commitment_layer_diverged_only": 0.0,
+    "never_diverged_rate": 0.07012417823228663,
+    "image_ignoring_rate": 0.09058468295360739
+  },
+  "worst_seed_spread_over_band_width": 0.09058468295360739,
+  "seed_noise_dominated_by_sampling": true,
+  "observed_drift_across_seeds": 0.0,
+  "observed_seed_independent": true
+}

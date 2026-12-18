@@ -1,0 +1,4 @@
+python=3.12.14
+numpy=2.3.5
+platform=Linux-5.14.0-687.39.1.el9_8.x86_64-x86_64-with-glibc2.28
+git_commit=ddbba5dcdfef58fdad0829ad106f64e0f5084bea

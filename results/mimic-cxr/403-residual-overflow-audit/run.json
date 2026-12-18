@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "run_id": "20260806T084613Z-mimic-residual-overflow-277e6e85-seed0",
+  "status": "completed",
+  "task": "#403: float16 residual stores overflow to inf at the deep layers. Store bfloat16 as uint16 (same 2 bytes, float32 range), add a write-time finiteness guard and an audit tool, and re-cache both MIMIC stores on real data.",
+  "started_at": "2026-08-06T04:46:13-04:00",
+  "finished_at": "2026-08-06T20:10:39-04:00",
+  "git_commit": "277e6e856d3fc69e861cabb2f658c1634e8cc12e",
+  "command": [
+    "python3",
+    "-m",
+    "modalens.cli",
+    "cache",
+    "--dataset",
+    "mimic-cxr",
+    "--finding",
+    "atelectasis",
+    "--residuals",
+    "(re-cache",
+    "under",
+    "the",
+    "bfloat16",
+    "storage",
+    "fix),",
+    "then",
+    "python3",
+    "scripts/audit_residual_stores.py",
+    "<store>",
+    "--json",
+    "<audit>"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "out.logits, uncalibrated logit lens; residuals stored as bfloat16-as-uint16",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-perfinding-v1: Report {FINDINGS+IMPRESSION} then Question: Does this chest X-ray show {finding}?",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, atelectasis per-finding cohort, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "re-cache of the existing test and train stores; no split decision is made here"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "8432200e4f21729f1f3bfaecc4846a7f4e228c1c56a5b8f2dacb38af6055c8a7"
+  },
+  "artifacts": [
+    {
+      "name": "post_fix_audit_27b.json",
+      "path": "results/mimic-cxr/403-residual-overflow-audit/post_fix_audit_27b.json",
+      "sha256": "deee88ad6b8fd1ead7793545d94dde5a68d0246c316b4fa6e4d604d40f74796f",
+      "size_bytes": 507,
+      "committed": true
+    },
+    {
+      "name": "post_fix_audit_4b.json",
+      "path": "results/mimic-cxr/403-residual-overflow-audit/post_fix_audit_4b.json",
+      "sha256": "68c36a2851896d7e481fd94486733231c7ac857b37c70958f90677eb715dff80",
+      "size_bytes": 506,
+      "committed": true
+    },
+    {
+      "name": "pre_fix_audit.json",
+      "path": "results/mimic-cxr/403-residual-overflow-audit/pre_fix_audit.json",
+      "sha256": "7d519d3640aaf660bbe7066f96ad560b15eabc8324341bd59498552197208339",
+      "size_bytes": 3083,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "layers_audited_27b": 62,
+    "layers_audited_4b": 34,
+    "n_cases": 3199,
+    "nonfinite_values_after_fix": 0,
+    "codec_values_cross_validated": 40009
+  },
+  "limitations": [
+    "The audit proves the stores are finite and the codec is bit-identical to torch bfloat16; it does not prove any downstream consumer reads them correctly. That was a real gap: read_layer_residual and commitment_layer_residual sliced the raw bit pattern until this PR wired them through the decode path.",
+    "Only the two MIMIC atelectasis stores were re-cached. Any other legacy float16 store in modalens-runs is still affected and will now warn loudly rather than fail.",
+    "The run-time git HEAD was not captured into this bundle; git_commit is the commit the artifacts and code are committed at."
+  ]
+}

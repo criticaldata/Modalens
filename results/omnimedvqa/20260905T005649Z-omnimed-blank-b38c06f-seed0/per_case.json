@@ -1,0 +1,3845 @@
+[
+  {
+    "case_id": "OLIVES_0154",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0156",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0158",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0159",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0163",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0164",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0166",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0167",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0168",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0169",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0170",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0172",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0175",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0179",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0180",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0181",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0182",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0183",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0184",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0186",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0187",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0188",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0190",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0191",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0192",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0193",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0194",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0195",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0196",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0198",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0199",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0200",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0201",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0206",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0208",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0209",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0210",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0211",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0212",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0213",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0214",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0215",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0216",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0217",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0218",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0219",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0221",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0222",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0225",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0227",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0228",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0229",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0230",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0231",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0233",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0234",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0235",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0236",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0237",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0238",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0239",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0240",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0241",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0245",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0246",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0247",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0249",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0250",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0251",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0252",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0253",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0254",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0256",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0257",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0258",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0259",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0260",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0262",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0263",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0264",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0267",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0268",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0269",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0270",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0271",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0272",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0273",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0274",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0277",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0278",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0279",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0280",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0281",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0285",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0287",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0288",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0289",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0290",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0291",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0292",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0294",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0295",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0296",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0297",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0300",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0301",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0303",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0304",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0305",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0308",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0309",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0311",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0313",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0314",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0315",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0316",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0317",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0318",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0319",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0320",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0321",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0322",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0323",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0324",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0326",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0327",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0329",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0330",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0331",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0333",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0334",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0335",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0336",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0338",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0339",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0340",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0342",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0343",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0346",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0348",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0349",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0350",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0351",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0352",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0354",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0355",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0356",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0357",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0358",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0359",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0360",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0361",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0362",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0363",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0365",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0366",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0368",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0369",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0370",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0371",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0372",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0375",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0376",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0377",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0378",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0380",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0381",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0383",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0386",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0387",
+    "modality": "Fundus Photography",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0388",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0390",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0391",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0392",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0393",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0394",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0395",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0396",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0397",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0398",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0399",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0400",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0401",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0403",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0404",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0405",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0406",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0407",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0409",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0410",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0411",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0413",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0414",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0415",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0417",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0418",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0422",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0423",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0424",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0425",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0427",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0429",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0430",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0431",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0433",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0434",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0435",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0437",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0438",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0439",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0442",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0443",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0444",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0445",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0446",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0447",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "B",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0448",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0449",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0450",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0451",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0452",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0454",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0455",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0457",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0458",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0461",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0463",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0464",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0465",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0467",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0468",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0469",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0470",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0471",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0472",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0473",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0474",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0475",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0476",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0477",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0478",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0479",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0480",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0481",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0482",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0483",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0484",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0485",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0486",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0488",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0489",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0491",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0493",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0494",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0495",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0496",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0497",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "B",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0498",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0499",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0500",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0501",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0502",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "D",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0503",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0504",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0505",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0506",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0507",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0509",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0510",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0512",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0513",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0514",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0517",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0518",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0519",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0520",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0521",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0522",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0523",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0524",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0525",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0527",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0528",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0529",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0530",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0531",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0532",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0533",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0534",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0535",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0536",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0538",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0539",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0540",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0541",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0542",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0543",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0544",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0545",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0546",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0550",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0551",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0552",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0553",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0554",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0555",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0557",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0559",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0561",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0562",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0563",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0564",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0565",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0566",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "D",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0568",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0569",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0570",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0571",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0572",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0573",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0574",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "B",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0575",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0578",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0579",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0580",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0581",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0582",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0583",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0584",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0585",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0586",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0587",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0588",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0590",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0591",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "OLIVES_0592",
+    "modality": "Fundus Photography",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_0416",
+    "modality": "X-Ray",
+    "gt": "A",
+    "concordant": "C",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_0425",
+    "modality": "X-Ray",
+    "gt": "A",
+    "concordant": "C",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_0514",
+    "modality": "X-Ray",
+    "gt": "B",
+    "concordant": "C",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_0720",
+    "modality": "X-Ray",
+    "gt": "C",
+    "concordant": "B",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_0764",
+    "modality": "X-Ray",
+    "gt": "B",
+    "concordant": "C",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_0956",
+    "modality": "X-Ray",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_1022",
+    "modality": "X-Ray",
+    "gt": "C",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_1149",
+    "modality": "X-Ray",
+    "gt": "C",
+    "concordant": "C",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_1321",
+    "modality": "X-Ray",
+    "gt": "C",
+    "concordant": "C",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RUS CHN_1467",
+    "modality": "X-Ray",
+    "gt": "C",
+    "concordant": "C",
+    "question_only": "C",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38279",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38282",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38315",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38317",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38340",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38362",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "A",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38613",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38615",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38634",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38682",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38690",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38696",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38745",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38751",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38754",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38758",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38766",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38771",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38809",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38821",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38822",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38828",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38830",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38846",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38854",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38860",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "RadImageNet_38866",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "B",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0175",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0206",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "B",
+    "question_only": "A",
+    "image_only": "D",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0256",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "D",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0288",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0293",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "D",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0294",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "B",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0306",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0310",
+    "modality": "CT(Computed Tomography)",
+    "gt": "B",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "B",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0592",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0596",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0601",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0603",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0605",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0607",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0609",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0611",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0613",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0615",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0616",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0622",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0628",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0629",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0631",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0633",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0634",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0635",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0637",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0638",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0639",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0641",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0646",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0652",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0653",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0656",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0663",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0673",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0674",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0679",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0691",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0692",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0695",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0703",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0706",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0720",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0733",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0734",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0735",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0744",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0747",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0750",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0751",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0752",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0753",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0754",
+    "modality": "CT(Computed Tomography)",
+    "gt": "A",
+    "concordant": "A",
+    "question_only": "A",
+    "image_only": "A",
+    "both_dropped": "A"
+  }
+]

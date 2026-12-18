@@ -1,0 +1,120 @@
+{
+  "experiment": "MIT-3 longitudinal stale-prior prompting and Describe-Image-First (P1.4 / R6)",
+  "r11_prespec_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "variants_evaluated": [
+    "stale_prior",
+    "describe_first"
+  ],
+  "n_trials": 41587,
+  "n_patients": 293,
+  "arms": {
+    "full_report": {
+      "n_trials": 41587,
+      "n_scoreable_both": 41583,
+      "flip_rate": {
+        "point": 0.04420075511627348,
+        "ci95_low": 0.04086689032151486,
+        "ci95_high": 0.04789294640437596
+      },
+      "flip_rate_changed_label": {
+        "point": 0.04451007277713322,
+        "ci95_low": 0.04049744901951578,
+        "ci95_high": 0.04882703915095697
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.7965468741278079,
+        "ci95_low": 0.7890588651476008,
+        "ci95_high": 0.8040372278283678
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.2571458706887459,
+        "ci95_low": 0.2433296012574302,
+        "ci95_high": 0.27022469698376056
+      }
+    },
+    "no_report": {
+      "n_trials": 41587,
+      "n_scoreable_both": 41587,
+      "flip_rate": {
+        "point": 0.19931709428427152,
+        "ci95_low": 0.18758124539522344,
+        "ci95_high": 0.2107085944133376
+      },
+      "flip_rate_changed_label": {
+        "point": 0.19618183735892838,
+        "ci95_low": 0.18277046221031953,
+        "ci95_high": 0.2092971930653757
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.6980460765133729,
+        "ci95_low": 0.6899804742354694,
+        "ci95_high": 0.7063930326509655
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.41556797806138596,
+        "ci95_low": 0.39903068814239107,
+        "ci95_high": 0.4318764280347152
+      }
+    },
+    "stale_prior": {
+      "n_trials": 41587,
+      "n_scoreable_both": 38403,
+      "flip_rate": {
+        "point": 0.0398406374501992,
+        "ci95_low": 0.036268722851541764,
+        "ci95_high": 0.04362999547384356
+      },
+      "flip_rate_changed_label": {
+        "point": 0.043379899326961145,
+        "ci95_low": 0.03772596707286499,
+        "ci95_high": 0.04947416363820484
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.8046905843599298,
+        "ci95_low": 0.797513737650377,
+        "ci95_high": 0.8120221002163382
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.2572667148335464,
+        "ci95_low": 0.24345299428524414,
+        "ci95_high": 0.2705089967745677
+      }
+    },
+    "describe_first": {
+      "n_trials": 41587,
+      "n_scoreable_both": 41015,
+      "flip_rate": {
+        "point": 0.182786785322443,
+        "ci95_low": 0.17111210603897978,
+        "ci95_high": 0.1944091285373817
+      },
+      "flip_rate_changed_label": {
+        "point": 0.17748040731460255,
+        "ci95_low": 0.16503021902773904,
+        "ci95_high": 0.1906994782828831
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.7241702002928005,
+        "ci95_low": 0.7154370568260158,
+        "ci95_high": 0.7323971283778259
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.36586012947044466,
+        "ci95_low": 0.35103821644550615,
+        "ci95_high": 0.3798594044317818
+      }
+    }
+  },
+  "paired_deltas": {
+    "stale_prior_minus_full_flip": {
+      "point": -0.004360117666074276,
+      "ci95_low": -0.0068222595564141125,
+      "ci95_high": -0.0017880625163506723
+    },
+    "describe_first_minus_full_flip": {
+      "point": 0.13858603020616952,
+      "ci95_low": 0.12753105650462823,
+      "ci95_high": 0.14948625807206972
+    }
+  }
+}

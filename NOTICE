@@ -1,0 +1,7 @@
+MODALENS
+Copyright 2026 MODALENS contributors
+
+This product reuses released research code and model checkpoints. See docs/REUSE.md for
+the full list, versions, and licenses. Notably it builds on Natural Language Autoencoders
+(https://github.com/kitft/natural_language_autoencoders, Apache-2.0) and released Gemma /
+MedGemma checkpoints (which carry their own model licenses).

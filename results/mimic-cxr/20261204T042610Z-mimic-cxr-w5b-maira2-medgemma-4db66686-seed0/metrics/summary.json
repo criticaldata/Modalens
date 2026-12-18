@@ -1,0 +1,324 @@
+{
+  "experiment": "Wave 5B MAIRA-2 two-image longitudinal & 3-way interval-change",
+  "arch": "medgemma",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "lora_used": false,
+  "n_boot": 2000,
+  "seed": 0,
+  "arms": {
+    "no_report": {
+      "n_cases": 400,
+      "n_patients": 266,
+      "binary_flip_rate": {
+        "point": 0.1925,
+        "low": 0.1544299143708116,
+        "high": 0.2339345865994656
+      },
+      "binary_changed_discordant_accuracy": {
+        "point": 0.31,
+        "low": 0.2576271186440678,
+        "high": 0.36302168949771685
+      },
+      "binary_concordant_balanced_accuracy": {
+        "point": 0.849751930847527,
+        "low": 0.8080739386771321,
+        "high": 0.8863310991179201
+      }
+    },
+    "single_prior_report": {
+      "n_cases": 400,
+      "n_patients": 266,
+      "binary_flip_rate": {
+        "point": 0.0075,
+        "low": 0.0,
+        "high": 0.01741402091785461
+      },
+      "binary_changed_discordant_accuracy": {
+        "point": 0.11333333333333333,
+        "low": 0.0798579388150609,
+        "high": 0.14828183680437004
+      },
+      "binary_concordant_balanced_accuracy": {
+        "point": 0.9431486880466473,
+        "low": 0.9272427392009436,
+        "high": 0.9597229747162022
+      },
+      "interval_change_3way": {
+        "n_cases": 400,
+        "n_valid": 45,
+        "format_compliance": 0.1125,
+        "accuracy": {
+          "point": 0.3333333333333333,
+          "low": 0.20511363636363636,
+          "high": 0.46944551405467816
+        },
+        "balanced_accuracy": {
+          "point": 0.28046594982078854,
+          "low": 0.17454037081339716,
+          "high": 0.5034811165845647
+        },
+        "macro_f1": {
+          "point": 0.42845528455284554,
+          "low": 0.2724066091954023,
+          "high": 0.5669395063870012
+        },
+        "per_class": {
+          "new_or_worsened": {
+            "n_true": 2,
+            "n_pred": 17,
+            "recall": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "precision": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "f1": {
+              "point": NaN,
+              "low": NaN,
+              "high": NaN
+            }
+          },
+          "resolved_or_improved": {
+            "n_true": 31,
+            "n_pred": 10,
+            "recall": {
+              "point": 0.25806451612903225,
+              "low": 0.10714285714285714,
+              "high": 0.4230769230769231
+            },
+            "precision": {
+              "point": 0.8,
+              "low": 0.5,
+              "high": 1.0
+            },
+            "f1": {
+              "point": 0.3902439024390244,
+              "low": 0.1872159090909091,
+              "high": 0.5714285714285715
+            }
+          },
+          "unchanged": {
+            "n_true": 12,
+            "n_pred": 18,
+            "recall": {
+              "point": 0.5833333333333334,
+              "low": 0.2857142857142857,
+              "high": 0.8571428571428571
+            },
+            "precision": {
+              "point": 0.3888888888888889,
+              "low": 0.18181818181818182,
+              "high": 0.6
+            },
+            "f1": {
+              "point": 0.4666666666666666,
+              "low": 0.23076923076923078,
+              "high": 0.6666666666666665
+            }
+          }
+        }
+      }
+    },
+    "describe_first": {
+      "n_cases": 400,
+      "n_patients": 266,
+      "binary_flip_rate": {
+        "point": 0.2340966921119593,
+        "low": 0.19239543546197796,
+        "high": 0.2758642514185945
+      },
+      "binary_changed_discordant_accuracy": {
+        "point": 0.29591836734693877,
+        "low": 0.24398625429553264,
+        "high": 0.34844608657016574
+      },
+      "binary_concordant_balanced_accuracy": {
+        "point": 0.7406346749226007,
+        "low": 0.6731998647605643,
+        "high": 0.8063007130842546
+      },
+      "interval_change_3way": {
+        "n_cases": 400,
+        "n_valid": 17,
+        "format_compliance": 0.0425,
+        "accuracy": {
+          "point": 0.23529411764705882,
+          "low": 0.05555555555555555,
+          "high": 0.4666666666666667
+        },
+        "balanced_accuracy": {
+          "point": 0.39999999999999997,
+          "low": 0.03333333333333333,
+          "high": 0.6666666666666666
+        },
+        "macro_f1": {
+          "point": 0.2578947368421053,
+          "low": 0.125,
+          "high": 0.5555555555555556
+        },
+        "per_class": {
+          "new_or_worsened": {
+            "n_true": 1,
+            "n_pred": 9,
+            "recall": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            },
+            "precision": {
+              "point": 0.1111111111111111,
+              "low": 0.0,
+              "high": 0.4
+            },
+            "f1": {
+              "point": 0.19999999999999998,
+              "low": 0.13333333333333333,
+              "high": 0.6
+            }
+          },
+          "resolved_or_improved": {
+            "n_true": 15,
+            "n_pred": 4,
+            "recall": {
+              "point": 0.2,
+              "low": 0.0,
+              "high": 0.42857142857142855
+            },
+            "precision": {
+              "point": 0.75,
+              "low": 0.0,
+              "high": 1.0
+            },
+            "f1": {
+              "point": 0.31578947368421056,
+              "low": 0.1111111111111111,
+              "high": 0.5714285714285715
+            }
+          },
+          "unchanged": {
+            "n_true": 1,
+            "n_pred": 4,
+            "recall": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "precision": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "f1": {
+              "point": NaN,
+              "low": NaN,
+              "high": NaN
+            }
+          }
+        }
+      }
+    },
+    "two_image": {
+      "n_cases": 400,
+      "n_patients": 266,
+      "binary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "binary_changed_discordant_accuracy": {
+        "point": 0.032,
+        "low": 0.007575757575757576,
+        "high": 0.06716417910447761
+      },
+      "binary_concordant_balanced_accuracy": {
+        "point": 0.9694444444444444,
+        "low": 0.951280487804878,
+        "high": 0.985632183908046
+      },
+      "interval_change_3way": {
+        "n_cases": 400,
+        "n_valid": 9,
+        "format_compliance": 0.0225,
+        "accuracy": {
+          "point": 0.3333333333333333,
+          "low": 0.0,
+          "high": 0.6671874999999972
+        },
+        "balanced_accuracy": {
+          "point": 0.39285714285714285,
+          "low": 0.0,
+          "high": 0.75
+        },
+        "macro_f1": {
+          "point": 0.4,
+          "low": 0.2,
+          "high": 0.810824175824173
+        },
+        "per_class": {
+          "new_or_worsened": {
+            "n_true": 0,
+            "n_pred": 3,
+            "recall": {
+              "point": NaN,
+              "low": NaN,
+              "high": NaN
+            },
+            "precision": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "f1": {
+              "point": NaN,
+              "low": NaN,
+              "high": NaN
+            }
+          },
+          "resolved_or_improved": {
+            "n_true": 7,
+            "n_pred": 3,
+            "recall": {
+              "point": 0.2857142857142857,
+              "low": 0.0,
+              "high": 0.7169642857142874
+            },
+            "precision": {
+              "point": 0.6666666666666666,
+              "low": 0.0,
+              "high": 1.0
+            },
+            "f1": {
+              "point": 0.4,
+              "low": 0.16666666666666669,
+              "high": 0.8
+            }
+          },
+          "unchanged": {
+            "n_true": 2,
+            "n_pred": 3,
+            "recall": {
+              "point": 0.5,
+              "low": 0.0,
+              "high": 1.0
+            },
+            "precision": {
+              "point": 0.3333333333333333,
+              "low": 0.0,
+              "high": 1.0
+            },
+            "f1": {
+              "point": 0.4,
+              "low": 0.25,
+              "high": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

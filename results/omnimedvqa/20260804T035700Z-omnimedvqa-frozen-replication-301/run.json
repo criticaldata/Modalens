@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T035700Z-omnimedvqa-frozen-replication-301",
+  "status": "completed",
+  "task": "OmniMedVQA frozen-protocol replication (#301, arm 10 of 10; mirrors MIMIC #273)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens probabilities over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "source": "cache-only re-analysis of outputs/omnimedvqa_cache/cache.npz (no fresh forward pass)",
+    "mimic_counterpart": "#273"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "CPU on mit-critical-data-1 (brev 8xH100); no GPU",
+    "driver": "scripts/omnimedvqa_frozen_replication.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "source_cache": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+    "model": "google/medgemma-27b-it",
+    "n": 427,
+    "n_swap_groups": 40,
+    "case_ids_not_joined_to_a_swap_group": 0,
+    "preregistered_split": {
+      "fraction": 0.5,
+      "seed": 0,
+      "unit": "swap group (Case.patient_id = question + option set)",
+      "fixed_before_inspecting_outcomes": true
+    },
+    "answer_space": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "chance": {
+      "image_ignoring": 0.25,
+      "gen_flip": 0.75
+    },
+    "commitment_convention": "partition_commitment (#241): never-diverged layer-0 sentinels excluded, still-apart mapped to n_layers",
+    "dev": {
+      "n": 175,
+      "n_swap_groups": 20,
+      "n_grounded_readout": 9,
+      "n_grounded_gen": 5,
+      "image_ignoring_rate": {
+        "rate": [
+          0.9486,
+          0.9143,
+          0.9771
+        ],
+        "chance": 0.25,
+        "chance_adjusted": [
+          0.9315,
+          0.8857,
+          0.9695
+        ]
+      },
+      "gen_flip_rate": {
+        "rate": [
+          0.0286,
+          0.0057,
+          0.0571
+        ],
+        "chance": 0.75,
+        "chance_adjusted": [
+          -0.9619,
+          -0.9924,
+          -0.9239
+        ]
+      },
+      "never_diverged_rate": 0.0,
+      "n_never_diverged": 0,
+      "median_commitment_layer_diverged_only": [
+        45.0,
+        45.0,
+        52.0
+      ],
+      "per_modality": {
+        "CT(Computed Tomography)": {
+          "n": 3,
+          "n_grounded_readout": 0,
+          "median_commitment_layer_diverged_only": [
+            62.0,
+            40.0,
+            62.0
+          ],
+          "underpowered": true
+        },
+        "Fundus Photography": {
+          "n": 152,
+          "n_grounded_readout": 7,
+          "median_commitment_layer_diverged_only": [
+            45.0,
+            45.0,
+            52.0
+          ],
+          "underpowered": false
+        },
+        "MR (Mag-netic Resonance Imaging)": {
+          "n": 16,
+          "n_grounded_readout": 2,
+          "median_commitment_layer_diverged_only": [
+            52.0,
+            45.0,
+            61.0
+          ],
+          "underpowered": false
+        },
+        "X-Ray": {
+          "n": 4,
+          "n_grounded_readout": 0,
+          "median_commitment_layer_diverged_only": [
+            49.5,
+            46.0,
+            53.0
+          ],
+          "underpowered": true
+        }
+      }
+    },
+    "replication": {
+      "n": 252,
+      "n_swap_groups": 20,
+      "n_grounded_readout": 24,
+      "n_grounded_gen": 24,
+      "image_ignoring_rate": {
+        "rate": [
+          0.9048,
+          0.8651,
+          0.9405
+        ],
+        "chance": 0.25,
+        "chance_adjusted": [
+          0.8731,
+          0.8201,
+          0.9207
+        ]
+      },
+      "gen_flip_rate": {
+        "rate": [
+          0.0952,
+          0.0595,
+          0.1349
+        ],
+        "chance": 0.75,
+        "chance_adjusted": [
+          -0.8731,
+          -0.9207,
+          -0.8201
+        ]
+      },
+      "never_diverged_rate": 0.0476,
+      "n_never_diverged": 12,
+      "median_commitment_layer_diverged_only": [
+        45.0,
+        45.0,
+        45.0
+      ],
+      "per_modality": {
+        "CT(Computed Tomography)": {
+          "n": 51,
+          "n_grounded_readout": 2,
+          "median_commitment_layer_diverged_only": [
+            40.0,
+            40.0,
+            46.0
+          ],
+          "underpowered": false
+        },
+        "Fundus Photography": {
+          "n": 184,
+          "n_grounded_readout": 20,
+          "median_commitment_layer_diverged_only": [
+            45.0,
+            45.0,
+            45.0
+          ],
+          "underpowered": false
+        },
+        "MR (Mag-netic Resonance Imaging)": {
+          "n": 11,
+          "n_grounded_readout": 0,
+          "median_commitment_layer_diverged_only": [
+            47.0,
+            45.0,
+            52.0
+          ],
+          "underpowered": false
+        },
+        "X-Ray": {
+          "n": 6,
+          "n_grounded_readout": 2,
+          "median_commitment_layer_diverged_only": [
+            61.5,
+            46.0,
+            62.0
+          ],
+          "underpowered": false
+        }
+      }
+    },
+    "replication_check": {
+      "image_ignoring_rate": {
+        "dev_point": 0.9486,
+        "replication_ci": [
+          0.9048,
+          0.8651,
+          0.9405
+        ],
+        "dev_inside_replication_ci": false
+      },
+      "gen_flip_rate": {
+        "dev_point": 0.0286,
+        "replication_ci": [
+          0.0952,
+          0.0595,
+          0.1349
+        ],
+        "dev_inside_replication_ci": false
+      },
+      "median_commitment_layer_diverged_only": {
+        "dev_point": 45.0,
+        "replication_ci": [
+          45.0,
+          45.0,
+          45.0
+        ],
+        "dev_inside_replication_ci": true
+      }
+    },
+    "per_modality_replication_check": {
+      "CT(Computed Tomography)": {
+        "dev_point": 62.0,
+        "replication_ci": [
+          40.0,
+          40.0,
+          46.0
+        ],
+        "dev_inside_replication_ci": false,
+        "n_dev": 3,
+        "n_replication": 51,
+        "underpowered": true
+      },
+      "Fundus Photography": {
+        "dev_point": 45.0,
+        "replication_ci": [
+          45.0,
+          45.0,
+          45.0
+        ],
+        "dev_inside_replication_ci": true,
+        "n_dev": 152,
+        "n_replication": 184,
+        "underpowered": false
+      },
+      "MR (Mag-netic Resonance Imaging)": {
+        "dev_point": 52.0,
+        "replication_ci": [
+          47.0,
+          45.0,
+          52.0
+        ],
+        "dev_inside_replication_ci": true,
+        "n_dev": 16,
+        "n_replication": 11,
+        "underpowered": false
+      },
+      "X-Ray": {
+        "dev_point": 49.5,
+        "replication_ci": [
+          61.5,
+          46.0,
+          62.0
+        ],
+        "dev_inside_replication_ci": true,
+        "n_dev": 4,
+        "n_replication": 6,
+        "underpowered": true
+      }
+    },
+    "power": {
+      "admissible_pool_ceiling": 427,
+      "grounded_per_half": [
+        9,
+        24
+      ],
+      "underpowered_modality_cells": [
+        "CT(Computed Tomography)",
+        "X-Ray"
+      ]
+    },
+    "verdict": "1/3 headline statistics replicate (dev point inside the replication half's 95% CI), and 2/2 of the per-modality commitment medians that clear n>=5 on both sides. Read that against the power, not on its own: arm 5 (#296) showed 427 admissible pairs is the ENTIRE release, so this split is 175/252 cases and only 9/24 of them are readout-grounded. Every grounded statistic here rests on ~9 cases per side, which is why the CIs are wide enough to swallow most point estimates -- a cell that replicates is weak evidence of stability, and a cell that does not is at least as likely to be power as instability. There is no more data to add: the ceiling is the dataset, not the compute. Report each row with its CI and its n, never as a bare pass/fail."
+  },
+  "headline": "1/3 headline statistics replicate (dev point inside the replication half's 95% CI), and 2/2 of the per-modality commitment medians that clear n>=5 on both sides. Read that against the power, not on its own: arm 5 (#296) showed 427 admissible pairs is the ENTIRE release, so this split is 175/252 cases and only 9/24 of them are readout-grounded. Every grounded statistic here rests on ~9 cases per side, which is why the CIs are wide enough to swallow most point estimates -- a cell that replicates is weak evidence of stability, and a cell that does not is at least as likely to be power as instability. There is no more data to add: the ceiling is the dataset, not the compute. Report each row with its CI and its n, never as a bare pass/fail.",
+  "limitations": [
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296), so every grounded statistic is power-limited; read each cell with its CI.",
+    "4-way answer space: compare rates to chance 0.25, not to zero.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves.",
+    "Chance-adjusted fields in THIS record are scored against the wrong baseline. Each is corrected below using the SAME formula the driver used for it, inferred from the value it stored -- the families here use different formulas and assuming one produced wrong corrections (#444 review). metrics.dev.image_ignoring_rate: 0.9315 -> 0.9015 [(rate-c)/(1-c), baseline 0.25 -> 0.478337, overstated]. metrics.dev.gen_flip_rate: -0.9619 -> -0.9452 [(rate-c)/c, baseline 0.75 -> 0.521663, understated]. metrics.replication.image_ignoring_rate: 0.8731 -> 0.8175 [(rate-c)/(1-c), baseline 0.25 -> 0.478337, overstated]. metrics.replication.gen_flip_rate: -0.8731 -> -0.8175 [(rate-c)/c, baseline 0.75 -> 0.521663, understated]. Raw rates are unchanged. The drivers' CHANCE constant is still 0.25, so re-running reproduces these until the per-case 1/k fix on #432 lands."
+  ],
+  "superseded_by": "20260812T023344Z-omnimedvqa-frozen-replication-301"
+}

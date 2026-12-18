@@ -1,0 +1,2673 @@
+{
+ "experiment": "Asked-finding-label pack: changed accuracy, balanced changed accuracy, unchanged accuracy and flips for every MedGemma-27B arm on the 13-question cohort, and the 400-case decoding baselines",
+ "n_boot": 2000,
+ "seed": 0,
+ "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+ "n_trials": 41587,
+ "n_patients": 293,
+ "arm_labels": {
+  "full": "report present",
+  "no_report": "report absent",
+  "mit2": "indication-only, trials with an indication section",
+  "mit2_fallback": "indication-only, report present where no indication section",
+  "mit3b": "describe-first",
+  "stale_prior": "stale-prior warning",
+  "lora_full": "counterfactual LoRA (MedGemma-27B, 13-question run), report present",
+  "lora_no_report": "counterfactual LoRA (MedGemma-27B, 13-question run), report absent"
+ },
+ "labels": {
+  "asked_finding_label": "primary here: the swapped image is labelled yes when the asked finding is in that image's own CheXpert positive set (manifest label column), the same rule that labels the original image; this is the label of results/mimic-cxr/20260905T235737Z-mimic-cxr-asked-finding-rescoring-38b117a6-seed0",
+  "pairs_record_flag": "the discordant_answer field stored with the per-trial outputs. In the per-finding pairs files it is not recomputed for the asked finding: it is the same value for all 13 questions of a pair. The Wave 5 to Wave 7 drivers (decision curve, 13-question LoRA, subgroups) read this field, so manuscript numbers such as report-absent changed accuracy 41.6% are on this flag. Reported for reconciliation only."
+ },
+ "primary_label": "asked_finding_label",
+ "convention": "flips over trials with both answers parsed; original-image accuracy over parsed original answers; swapped-image accuracy over parsed swapped answers (the convention of the mitigation records); for report present and report absent every trial is scored and an unparsed answer counts as no (the convention of the primary record)",
+ "asked_finding_label": {
+  "n_label_changed": 8416,
+  "n_neg_to_pos": 4196,
+  "n_pos_to_neg": 4220,
+  "always_yes_changed_accuracy": {
+   "point": 0.498574144486692,
+   "low": 0.4886419443379431,
+   "high": 0.5080256460795549,
+   "n": 8416,
+   "num": 4196.0
+  },
+  "arms": {
+   "full": {
+    "flip_rate": {
+     "point": 0.04426864164282107,
+     "low": 0.04095886128260229,
+     "high": 0.0479193187801064,
+     "n": 41587,
+     "num": 1841.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.04990494296577947,
+     "low": 0.043935446966364235,
+     "high": 0.05641753158611249,
+     "n": 8416,
+     "num": 420.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.042838624099363905,
+     "low": 0.039339635455601,
+     "high": 0.04656613006205651,
+     "n": 33171,
+     "num": 1421.0
+    },
+    "changed_accuracy": {
+     "point": 0.34755228136882127,
+     "low": 0.3354390931608072,
+     "high": 0.35954321482137985,
+     "n": 8416,
+     "num": 2925.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.5753098188751191,
+     "low": 0.549050036961915,
+     "high": 0.5989056122243658,
+     "n": 4196,
+     "num": 2414.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.12109004739336493,
+     "low": 0.10767575218762371,
+     "high": 0.13699896074826126,
+     "n": 4220,
+     "num": 511.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.348199933134242,
+     "low": 0.33679682730160626,
+     "high": 0.3593880395433485
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7964896146856133,
+     "low": 0.7889471285018054,
+     "high": 0.8040199790745574
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.7213071392502465,
+     "low": 0.7089611964349997,
+     "high": 0.7342894124336851,
+     "n": 41587,
+     "num": 29997.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.8373917643898998,
+     "low": 0.8289996634426755,
+     "high": 0.8461733534984117
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.8376404197792058,
+     "low": 0.8292593830219879,
+     "high": 0.8463353413339072
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7275427756653993,
+     "low": 0.7086436711688457,
+     "high": 0.7440674331518237,
+     "n": 8416,
+     "num": 6123.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220
+   },
+   "no_report": {
+    "flip_rate": {
+     "point": 0.19931709428427152,
+     "low": 0.18758124539522344,
+     "high": 0.2107085944133376,
+     "n": 41587,
+     "num": 8289.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.21708650190114068,
+     "low": 0.20040357265801978,
+     "high": 0.23492619417420577,
+     "n": 8416,
+     "num": 1827.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.19480871845889483,
+     "low": 0.18184191706410066,
+     "high": 0.20712472420640776,
+     "n": 33171,
+     "num": 6462.0
+    },
+    "changed_accuracy": {
+     "point": 0.5474096958174905,
+     "low": 0.5367541752890244,
+     "high": 0.5581920221962016,
+     "n": 8416,
+     "num": 4607.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.7695424213536701,
+     "low": 0.7434287431318681,
+     "high": 0.7937315299265163,
+     "n": 4196,
+     "num": 3229.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.32654028436018956,
+     "low": 0.30480628276991195,
+     "high": 0.3509319238557013,
+     "n": 4220,
+     "num": 1378.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.5480413528569299,
+     "low": 0.5380781944233536,
+     "high": 0.5578916378233717
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.6980460765133729,
+     "low": 0.6899804742354694,
+     "high": 0.7063930326509655
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6205545002043908,
+     "low": 0.6061393678878731,
+     "high": 0.6359103279028434,
+     "n": 41587,
+     "num": 25807.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7499738609841059,
+     "low": 0.7377114649589619,
+     "high": 0.761276335073603
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7488439904349888,
+     "low": 0.7375529081712279,
+     "high": 0.7601815086930676
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7213640684410646,
+     "low": 0.6980148781630741,
+     "high": 0.7425132754270403,
+     "n": 8416,
+     "num": 6071.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.19985741444866928,
+      "low": 0.18480485601369975,
+      "high": 0.21537162234399818
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.19984141972268787,
+      "low": 0.18481883163185353,
+      "high": 0.21535400361137028
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.194232602478551,
+      "low": 0.17413964951958172,
+      "high": 0.2139329840926648
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.20545023696682463,
+      "low": 0.18526566487882948,
+      "high": 0.2266158737454991
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.09844353817224039,
+      "low": -0.10572301721184123,
+      "high": -0.09157907265798396
+     },
+     "flip_rate": {
+      "point": 0.15504845264145045,
+      "low": 0.14472865914676028,
+      "high": 0.1647513693228912
+     }
+    }
+   },
+   "mit2": {
+    "flip_rate": {
+     "point": 0.14559251296319717,
+     "low": 0.1375491903973686,
+     "high": 0.15355743863754784,
+     "n": 39535,
+     "num": 5756.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.17371185592796398,
+     "low": 0.1605057700177804,
+     "high": 0.18730331762219643,
+     "n": 7996,
+     "num": 1389.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.13846348964773772,
+     "low": 0.12977907121431548,
+     "high": 0.14647499929255292,
+     "n": 31539,
+     "num": 4367.0
+    },
+    "changed_accuracy": {
+     "point": 0.5267566891722931,
+     "low": 0.5158792580938041,
+     "high": 0.5377747944905645,
+     "n": 7998,
+     "num": 4213.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.7415674603174603,
+     "low": 0.7161471442896024,
+     "high": 0.7638860243632336,
+     "n": 4032,
+     "num": 2990.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.30837115481593547,
+     "low": 0.28738835619750597,
+     "high": 0.33217269628641605,
+     "n": 3966,
+     "num": 1223.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.5249693075666979,
+     "low": 0.5148121393477412,
+     "high": 0.5354152246161923
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7110147170424801,
+     "low": 0.7027146626139841,
+     "high": 0.7192171055536621
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6451376425086579,
+     "low": 0.6328004966877827,
+     "high": 0.6585081621718003,
+     "n": 39559,
+     "num": 25521.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7633318004355086,
+     "low": 0.7520652223458304,
+     "high": 0.7743814688354922
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7642698928275673,
+     "low": 0.7531671152571052,
+     "high": 0.7754621890845133
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7168042010502625,
+     "low": 0.6938926344038269,
+     "high": 0.7357821190074111,
+     "n": 7998,
+     "num": 5733.0
+    },
+    "n_trials": 39598,
+    "n_both_answers_scored": 39535,
+    "n_label_changed": 7998,
+    "n_neg_to_pos": 4032,
+    "n_pos_to_neg": 3966,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.1769192298074519,
+      "low": 0.1640974245464233,
+      "high": 0.19155364495840657
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.17700453857791232,
+      "low": 0.16415206170638988,
+      "high": 0.19161015401273107
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.16666666666666674,
+      "low": 0.14841255301844386,
+      "high": 0.18481945290169738
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.18734241048915784,
+      "low": 0.1671027669901505,
+      "high": 0.20829862144584638
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.08531108811601795,
+      "low": -0.09333135324498613,
+      "high": -0.07832454476015067
+     },
+     "flip_rate": {
+      "point": 0.10081752432740748,
+      "low": 0.09384854034020894,
+      "high": 0.10758478558489305
+     }
+    }
+   },
+   "mit3b": {
+    "flip_rate": {
+     "point": 0.182786785322443,
+     "low": 0.17111210603897978,
+     "high": 0.1944091285373817,
+     "n": 41015,
+     "num": 7497.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.2015195369030391,
+     "low": 0.18486174555112986,
+     "high": 0.2184854122216943,
+     "n": 8292,
+     "num": 1671.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.1780399107661278,
+     "low": 0.16628927367978097,
+     "high": 0.18945443746471596,
+     "n": 32723,
+     "num": 5826.0
+    },
+    "changed_accuracy": {
+     "point": 0.48161015933868456,
+     "low": 0.46970808757786847,
+     "high": 0.4932875295201706,
+     "n": 8347,
+     "num": 4020.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.6988472622478387,
+     "low": 0.6728909925019334,
+     "high": 0.7224918901062136,
+     "n": 4164,
+     "num": 2910.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.26535978962467127,
+     "low": 0.24189085250477027,
+     "high": 0.29068291310928374,
+     "n": 4183,
+     "num": 1110.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.48210352593625494,
+     "low": 0.4708995100643322,
+     "high": 0.49285077842025243
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7241702002928005,
+     "low": 0.7154370568260158,
+     "high": 0.7323971283778259
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6443502482741916,
+     "low": 0.6315065981940836,
+     "high": 0.6586514443130914,
+     "n": 41285,
+     "num": 26602.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7742800842047964,
+     "low": 0.7631123365533697,
+     "high": 0.7854934522327192
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7726269083707434,
+     "low": 0.761421203628614,
+     "high": 0.7835598132746755
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7167844734635198,
+     "low": 0.6934005654661198,
+     "high": 0.7376039950559137,
+     "n": 8347,
+     "num": 5983.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41015,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.1340578779698633,
+      "low": 0.12051356926625793,
+      "high": 0.1476696759211548
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.13390359280201292,
+      "low": 0.12018626501432998,
+      "high": 0.14758290494512066
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.12353744337271955,
+      "low": 0.10438993153882994,
+      "high": 0.14247967880652024
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.14426974223130634,
+      "low": 0.124725263760776,
+      "high": 0.1657691788503421
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.07231941439281275,
+      "low": -0.07991262487536233,
+      "high": -0.06565727440199429
+     },
+     "flip_rate": {
+      "point": 0.13851814367962192,
+      "low": 0.12749913186503303,
+      "high": 0.14942250076377073
+     }
+    }
+   },
+   "stale_prior": {
+    "flip_rate": {
+     "point": 0.0398406374501992,
+     "low": 0.036268722851541764,
+     "high": 0.04362999547384356,
+     "n": 38403,
+     "num": 1530.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.05143586470963625,
+     "low": 0.04432974934242673,
+     "high": 0.05907186641994312,
+     "n": 7835,
+     "num": 403.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.03686862077990055,
+     "low": 0.033370498647385984,
+     "high": 0.040414857990170035,
+     "n": 30568,
+     "num": 1127.0
+    },
+    "changed_accuracy": {
+     "point": 0.3649699097291876,
+     "low": 0.35242635381448334,
+     "high": 0.3768972425565208,
+     "n": 7976,
+     "num": 2911.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.610454888162855,
+     "low": 0.5828967998432119,
+     "high": 0.6361645208111745,
+     "n": 3979,
+     "num": 2429.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.1205904428321241,
+     "low": 0.1066222267022221,
+     "high": 0.13721477838671362,
+     "n": 3997,
+     "num": 482.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.3655226654974895,
+     "low": 0.3548556881214435,
+     "high": 0.3768734635087319
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.8046905843599298,
+     "low": 0.797513737650377,
+     "high": 0.8120221002163382
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.7341308220921354,
+     "low": 0.7215273893714226,
+     "high": 0.7467357148133807,
+     "n": 39290,
+     "num": 28844.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.8444920827844853,
+     "low": 0.8360698162785369,
+     "high": 0.8533989088677252
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.8427418596685319,
+     "low": 0.834202698662978,
+     "high": 0.8514295435327356
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7452357071213641,
+     "low": 0.7250069485993227,
+     "high": 0.7627935942817219,
+     "n": 7976,
+     "num": 5944.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 38403,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.01741762836036631,
+      "low": 0.012192326562560158,
+      "high": 0.02258361972437385
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.017322732363247495,
+      "low": 0.01223265882970172,
+      "high": 0.022561625726635906
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.035145069287735864,
+      "low": 0.02688562996062701,
+      "high": 0.04372830663529893
+     },
+     "accuracy_pos_to_neg": {
+      "point": -0.0004996045612408323,
+      "low": -0.006917475839719993,
+      "high": 0.0065187142901950235
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": 0.008200969674316494,
+      "low": 0.005589158675491715,
+      "high": 0.010730381804958266
+     },
+     "flip_rate": {
+      "point": -0.004428004192621869,
+      "low": -0.006933777358707429,
+      "high": -0.0018387334304572679
+     }
+    }
+   },
+   "lora_full": {
+    "flip_rate": {
+     "point": 0.27975088368961454,
+     "low": 0.2620008263880439,
+     "high": 0.29865489197863604,
+     "n": 41587,
+     "num": 11634.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.30774714828897337,
+     "low": 0.2805724843933418,
+     "high": 0.33749497091576247,
+     "n": 8416,
+     "num": 2590.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.27264779476048356,
+     "low": 0.25408205706936654,
+     "high": 0.2912055180959897,
+     "n": 33171,
+     "num": 9044.0
+    },
+    "changed_accuracy": {
+     "point": 0.5224572243346007,
+     "low": 0.5056498062040745,
+     "high": 0.5388555367418733,
+     "n": 8416,
+     "num": 4397.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.7137750238322211,
+     "low": 0.6741887095251365,
+     "high": 0.7478806196292206,
+     "n": 4196,
+     "num": 2995.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.33222748815165876,
+     "low": 0.29395083010553336,
+     "high": 0.3733949862450433,
+     "n": 4220,
+     "num": 1402.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.5230012559919399,
+     "low": 0.5066047502520319,
+     "high": 0.5384411536923659
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7442802962675177,
+     "low": 0.7340791327776968,
+     "high": 0.7543644508669631
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6647990958713059,
+     "low": 0.6400703393363143,
+     "high": 0.6917499054942495,
+     "n": 41587,
+     "num": 27647.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7755649212964753,
+     "low": 0.7621481418842675,
+     "high": 0.7887126665751398
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7885188304940804,
+     "low": 0.7750635254532763,
+     "high": 0.8015714027796867
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.690708174904943,
+     "low": 0.6551317480655013,
+     "high": 0.7236636137901981,
+     "n": 8416,
+     "num": 5813.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.17490494296577946,
+      "low": 0.15545372398685658,
+      "high": 0.1959821466469702
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.1748013228576979,
+      "low": 0.15525985284983504,
+      "high": 0.19550040458626325
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.13846520495710202,
+      "low": 0.11067222919867978,
+      "high": 0.1640889977357793
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.21113744075829383,
+      "low": 0.17598974014454946,
+      "high": 0.24957762274535983
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.05220931841809562,
+      "low": -0.06174146978821237,
+      "high": -0.04236603309929697
+     },
+     "flip_rate": {
+      "point": 0.23548224204679347,
+      "low": 0.21940001370349962,
+      "high": 0.2528878152648612
+     }
+    }
+   },
+   "lora_no_report": {
+    "flip_rate": {
+     "point": 0.2734267920263544,
+     "low": 0.2522561270151599,
+     "high": 0.2961944990915061,
+     "n": 41587,
+     "num": 11371.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.2729325095057034,
+     "low": 0.24465105870613568,
+     "high": 0.30453411213976433,
+     "n": 8416,
+     "num": 2297.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.27355219921015345,
+     "low": 0.2532008683435965,
+     "high": 0.2961242457722479,
+     "n": 33171,
+     "num": 9074.0
+    },
+    "changed_accuracy": {
+     "point": 0.5691539923954373,
+     "low": 0.5545792373673414,
+     "high": 0.5849863141801636,
+     "n": 8416,
+     "num": 4790.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.8295996186844614,
+     "low": 0.7953240636616177,
+     "high": 0.8598000883792963,
+     "n": 4196,
+     "num": 3481.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.31018957345971565,
+     "low": 0.2727696378314431,
+     "high": 0.35170150389814087,
+     "n": 4220,
+     "num": 1309.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.5698945960720885,
+     "low": 0.5554687790130853,
+     "high": 0.5845562212646724
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.6418020062108083,
+     "low": 0.6284551154118938,
+     "high": 0.655085465413181
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.4885420924808233,
+     "low": 0.4585607703989163,
+     "high": 0.5226692363823777,
+     "n": 41587,
+     "num": 20317.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.6775113591055251,
+     "low": 0.6586182563129936,
+     "high": 0.6962140048133861
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.6742601157697234,
+     "low": 0.656828855858944,
+     "high": 0.692412930046562
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7595057034220533,
+     "low": 0.7241819565735058,
+     "high": 0.7906973288044583,
+     "n": 8416,
+     "num": 6392.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.22160171102661602,
+      "low": 0.20313430020234663,
+      "high": 0.24131503375440866
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.22169466293784645,
+      "low": 0.20307961328357438,
+      "high": 0.24134329069164956
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.2542897998093423,
+      "low": 0.2303369610731273,
+      "high": 0.2775316736224256
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.18909952606635072,
+      "low": 0.1551885548650274,
+      "high": 0.227620349241733
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.154687608474805,
+      "low": -0.16558702120331775,
+      "high": -0.1435706293076605
+     },
+     "flip_rate": {
+      "point": 0.22915815038353332,
+      "low": 0.2083173919431229,
+      "high": 0.25084246636526125
+     }
+    }
+   },
+   "mit2_fallback": {
+    "flip_rate": {
+     "point": 0.14025623735670936,
+     "low": 0.13255476884496284,
+     "high": 0.14765129148807718,
+     "n": 41524,
+     "num": 5824.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.16650820061801758,
+     "low": 0.1537850971522884,
+     "high": 0.1799135915242662,
+     "n": 8414,
+     "num": 1401.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.13358501963153127,
+     "low": 0.12538546719974883,
+     "high": 0.1410939637541817,
+     "n": 33110,
+     "num": 4423.0
+    },
+    "changed_accuracy": {
+     "point": 0.5156844106463878,
+     "low": 0.5053473114718624,
+     "high": 0.5258294172949369,
+     "n": 8416,
+     "num": 4340.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.7354623450905624,
+     "low": 0.7102084058503813,
+     "high": 0.7582206441789495,
+     "n": 4196,
+     "num": 3086.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.2971563981042654,
+     "low": 0.27654950595863986,
+     "high": 0.3202481022964293,
+     "n": 4220,
+     "num": 1254.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.5163093715974139,
+     "low": 0.506303254402359,
+     "high": 0.5260492568880175
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7159444680227306,
+     "low": 0.7077966336201551,
+     "high": 0.7240758167473831
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6490565129488785,
+     "low": 0.6366906099741121,
+     "high": 0.6622460089748256,
+     "n": 41548,
+     "num": 26967.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7679263310930975,
+     "low": 0.7572494727698669,
+     "high": 0.7783185113260268
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7691672181108612,
+     "low": 0.7587014613258557,
+     "high": 0.779996059360207
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.719106463878327,
+     "low": 0.6964276639379267,
+     "high": 0.7382311957924267,
+     "n": 8416,
+     "num": 6052.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41524,
+    "n_label_changed": 8416,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.16813212927756654,
+      "low": 0.15548069474807635,
+      "high": 0.1824193779143359
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.16810943846317183,
+      "low": 0.15547803801851784,
+      "high": 0.18238730205725345
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.1601525262154433,
+      "low": 0.14246736018040437,
+      "high": 0.17763142251889005
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.1760663507109005,
+      "low": 0.15644642328042677,
+      "high": 0.1957189069197177
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.0805451466628827,
+      "low": -0.08824536560260117,
+      "high": -0.07384880353907465
+     },
+     "flip_rate": {
+      "point": 0.09598759571388829,
+      "low": 0.08953154029216838,
+      "high": 0.10240615682968443
+     }
+    }
+   }
+  }
+ },
+ "pairs_record_flag": {
+  "n_label_changed": 18962,
+  "n_neg_to_pos": 14516,
+  "n_pos_to_neg": 4446,
+  "always_yes_changed_accuracy": {
+   "point": 0.7655310621242485,
+   "low": 0.7478432345582684,
+   "high": 0.7824605758170643,
+   "n": 18962,
+   "num": 14516.0
+  },
+  "arms": {
+   "full": {
+    "flip_rate": {
+     "point": 0.04426864164282107,
+     "low": 0.04095886128260229,
+     "high": 0.0479193187801064,
+     "n": 41587,
+     "num": 1841.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.04451007277713322,
+     "low": 0.04049744901951578,
+     "high": 0.04882703915095697,
+     "n": 18962,
+     "num": 844.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.044066298342541436,
+     "low": 0.039639364343264386,
+     "high": 0.04882916732248766,
+     "n": 22625,
+     "num": 997.0
+    },
+    "changed_accuracy": {
+     "point": 0.2571458706887459,
+     "low": 0.2433296012574302,
+     "high": 0.27022469698376056,
+     "n": 18962,
+     "num": 4876.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.3054560484982089,
+     "low": 0.28428877312569606,
+     "high": 0.3258225953643131,
+     "n": 14516,
+     "num": 4434.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.09941520467836257,
+     "low": 0.08688978615920437,
+     "high": 0.11491897352545388,
+     "n": 4446,
+     "num": 442.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.20243562658828573,
+     "low": 0.1930133987235003,
+     "high": 0.2118427415938608
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7964896146856133,
+     "low": 0.7889471285018054,
+     "high": 0.8040199790745574
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.7213071392502465,
+     "low": 0.7089611964349997,
+     "high": 0.7342894124336851,
+     "n": 41587,
+     "num": 29997.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7950586077634267,
+     "low": 0.7840202160948212,
+     "high": 0.8059030944164997
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7948895180515198,
+     "low": 0.7844365658746759,
+     "high": 0.8050367182454768
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.4449952536652252,
+     "low": 0.41993332886669893,
+     "high": 0.4690820222619271,
+     "n": 18962,
+     "num": 8438.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446
+   },
+   "no_report": {
+    "flip_rate": {
+     "point": 0.19931709428427152,
+     "low": 0.18758124539522344,
+     "high": 0.2107085944133376,
+     "n": 41587,
+     "num": 8289.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.19618183735892838,
+     "low": 0.18277046221031953,
+     "high": 0.2092971930653757,
+     "n": 18962,
+     "num": 3720.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.20194475138121548,
+     "low": 0.18964248445632884,
+     "high": 0.21402164536014193,
+     "n": 22625,
+     "num": 4569.0
+    },
+    "changed_accuracy": {
+     "point": 0.41556797806138596,
+     "low": 0.39903068814239107,
+     "high": 0.4318764280347152,
+     "n": 18962,
+     "num": 7880.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.45467070818407274,
+     "low": 0.428688874542379,
+     "high": 0.4805875784038614,
+     "n": 14516,
+     "num": 6600.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.2878992352676563,
+     "low": 0.26258352331702256,
+     "high": 0.31500095372877185,
+     "n": 4446,
+     "num": 1280.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.3712849717258645,
+     "low": 0.3592839373620213,
+     "high": 0.38414068323892897
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.6980460765133729,
+     "low": 0.6899804742354694,
+     "high": 0.7063930326509655
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6205545002043908,
+     "low": 0.6061393678878731,
+     "high": 0.6359103279028434,
+     "n": 41587,
+     "num": 25807.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7054342097857731,
+     "low": 0.6909994707729069,
+     "high": 0.7194677521799151
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.705624232774496,
+     "low": 0.6923967859248746,
+     "high": 0.7181398389345354
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.5150300601202404,
+     "low": 0.4884580367778068,
+     "high": 0.5410119109698479,
+     "n": 18962,
+     "num": 9766.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.15842210737264006,
+      "low": 0.14506137536477917,
+      "high": 0.17210411321302646
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.16884934513757877,
+      "low": 0.15601427116372577,
+      "high": 0.18296273617206743
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.14921465968586384,
+      "low": 0.13237903757212163,
+      "high": 0.165718732553757
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.18848403058929375,
+      "low": 0.1665809574988979,
+      "high": 0.21247832323007967
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.09844353817224039,
+      "low": -0.10572301721184123,
+      "high": -0.09157907265798396
+     },
+     "flip_rate": {
+      "point": 0.15504845264145045,
+      "low": 0.14472865914676028,
+      "high": 0.1647513693228912
+     }
+    }
+   },
+   "mit2": {
+    "flip_rate": {
+     "point": 0.14559251296319717,
+     "low": 0.1375491903973686,
+     "high": 0.15355743863754784,
+     "n": 39535,
+     "num": 5756.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.14756637168141593,
+     "low": 0.13857774795807182,
+     "high": 0.15725664943440984,
+     "n": 18080,
+     "num": 2668.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.14392915404334655,
+     "low": 0.13506816304812153,
+     "high": 0.1525915117233429,
+     "n": 21455,
+     "num": 3088.0
+    },
+    "changed_accuracy": {
+     "point": 0.3848833351763795,
+     "low": 0.3703895649354216,
+     "high": 0.3988822177982376,
+     "n": 18086,
+     "num": 6961.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.41821708210617053,
+     "low": 0.39609233293350626,
+     "high": 0.4403900666879178,
+     "n": 13921,
+     "num": 5822.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.27346938775510204,
+     "low": 0.25180675724392776,
+     "high": 0.29829355234873084,
+     "n": 4165,
+     "num": 1139.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.3458432349306363,
+     "low": 0.33489263307580136,
+     "high": 0.3577883525832309
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7110147170424801,
+     "low": 0.7027146626139841,
+     "high": 0.7192171055536621
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6451376425086579,
+     "low": 0.6328004966877827,
+     "high": 0.6585081621718003,
+     "n": 39559,
+     "num": 25521.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7168936119089643,
+     "low": 0.7031128593313188,
+     "high": 0.7300674797249085
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7189678411487828,
+     "low": 0.7060583068547683,
+     "high": 0.7316252926225337
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.489218179807586,
+     "low": 0.4653969122304444,
+     "high": 0.511328402944025,
+     "n": 18086,
+     "num": 8848.0
+    },
+    "n_trials": 39598,
+    "n_both_answers_scored": 39535,
+    "n_label_changed": 18107,
+    "n_neg_to_pos": 13942,
+    "n_pos_to_neg": 4165,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.12768998453850466,
+      "low": 0.1165758783187606,
+      "high": 0.13934824147123945
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.14397723820918196,
+      "low": 0.1322377193868831,
+      "high": 0.1564637252523291
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.11388484856722347,
+      "low": 0.10057991676744062,
+      "high": 0.12730061018041636
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.17406962785114044,
+      "low": 0.15439364916235285,
+      "high": 0.1943393255616524
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.08531108811601795,
+      "low": -0.09333135324498613,
+      "high": -0.07832454476015067
+     },
+     "flip_rate": {
+      "point": 0.10081752432740748,
+      "low": 0.09384854034020894,
+      "high": 0.10758478558489305
+     }
+    }
+   },
+   "mit3b": {
+    "flip_rate": {
+     "point": 0.182786785322443,
+     "low": 0.17111210603897978,
+     "high": 0.1944091285373817,
+     "n": 41015,
+     "num": 7497.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.17748040731460255,
+     "low": 0.16503021902773904,
+     "high": 0.1906994782828831,
+     "n": 18757,
+     "num": 3329.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.1872585137927936,
+     "low": 0.17481975882874273,
+     "high": 0.19973893063263726,
+     "n": 22258,
+     "num": 4168.0
+    },
+    "changed_accuracy": {
+     "point": 0.36586012947044466,
+     "low": 0.35103821644550615,
+     "high": 0.3798594044317818,
+     "n": 18846,
+     "num": 6895.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.40680432372505543,
+     "low": 0.3833107816596861,
+     "high": 0.4297790173594713,
+     "n": 14432,
+     "num": 5871.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.23198912550974174,
+     "low": 0.20886041411222048,
+     "high": 0.25757058830901364,
+     "n": 4414,
+     "num": 1024.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.3193967246173986,
+     "low": 0.308284155300543,
+     "high": 0.3317773993806859
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7241702002928005,
+     "low": 0.7154370568260158,
+     "high": 0.7323971283778259
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6443502482741916,
+     "low": 0.6315065981940836,
+     "high": 0.6586514443130914,
+     "n": 41285,
+     "num": 26602.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7287197347943528,
+     "low": 0.7141790534049233,
+     "high": 0.7423975505139043
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.723328023697358,
+     "low": 0.7097306082557675,
+     "high": 0.7363539211842246
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.49140401146131807,
+     "low": 0.46577375576014235,
+     "high": 0.5156519975133504,
+     "n": 18846,
+     "num": 9261.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41015,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.10871425878169877,
+      "low": 0.09826707844844759,
+      "high": 0.11992092419441382
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.11696109802911286,
+      "low": 0.10571862537592741,
+      "high": 0.12946724247373692
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.10134827522684653,
+      "low": 0.08868080938219705,
+      "high": 0.11416249585310626
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.13257392083137917,
+      "low": 0.11366401200661931,
+      "high": 0.1529772446684341
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.07231941439281275,
+      "low": -0.07991262487536233,
+      "high": -0.06565727440199429
+     },
+     "flip_rate": {
+      "point": 0.13851814367962192,
+      "low": 0.12749913186503303,
+      "high": 0.14942250076377073
+     }
+    }
+   },
+   "stale_prior": {
+    "flip_rate": {
+     "point": 0.0398406374501992,
+     "low": 0.036268722851541764,
+     "high": 0.04362999547384356,
+     "n": 38403,
+     "num": 1530.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.043379899326961145,
+     "low": 0.03772596707286499,
+     "high": 0.04947416363820484,
+     "n": 17681,
+     "num": 767.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.036820770195927034,
+     "low": 0.03282841723201236,
+     "high": 0.04081804316343175,
+     "n": 20722,
+     "num": 763.0
+    },
+    "changed_accuracy": {
+     "point": 0.2572667148335464,
+     "low": 0.24345299428524414,
+     "high": 0.2705089967745677,
+     "n": 17993,
+     "num": 4629.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.30568099053168246,
+     "low": 0.28430326968194103,
+     "high": 0.3262001485650874,
+     "n": 13730,
+     "num": 4197.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.10133708655876143,
+     "low": 0.08860189332722357,
+     "high": 0.11669161574536092,
+     "n": 4263,
+     "num": 432.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.20350903854522195,
+     "low": 0.19375672449515735,
+     "high": 0.21227624017762897
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.8046905843599298,
+     "low": 0.797513737650377,
+     "high": 0.8120221002163382
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.7341308220921354,
+     "low": 0.7215273893714226,
+     "high": 0.7467357148133807,
+     "n": 39290,
+     "num": 28844.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.8058269662722626,
+     "low": 0.7956417026178215,
+     "high": 0.8162995538024145
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.8040180264294812,
+     "low": 0.7936549581523117,
+     "high": 0.8137600362039239
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.4461735119213027,
+     "low": 0.420152066548816,
+     "high": 0.47123514896053703,
+     "n": 17993,
+     "num": 8028.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 38403,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.00012084414480051375,
+      "low": -0.003913939790251064,
+      "high": 0.004510964870972893
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.001073411956936221,
+      "low": -0.002695600114724226,
+      "high": 0.005170214092626134
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.000224942033473563,
+      "low": -0.004768221461733295,
+      "high": 0.0053453575569971665
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.0019218818803988652,
+      "low": -0.0034246321005183167,
+      "high": 0.00798355856508609
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": 0.008200969674316494,
+      "low": 0.005589158675491715,
+      "high": 0.010730381804958266
+     },
+     "flip_rate": {
+      "point": -0.004428004192621869,
+      "low": -0.006933777358707429,
+      "high": -0.0018387334304572679
+     }
+    }
+   },
+   "lora_full": {
+    "flip_rate": {
+     "point": 0.27975088368961454,
+     "low": 0.2620008263880439,
+     "high": 0.29865489197863604,
+     "n": 41587,
+     "num": 11634.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.2882079949372429,
+     "low": 0.26635401846845774,
+     "high": 0.31237443236676266,
+     "n": 18962,
+     "num": 5465.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.27266298342541434,
+     "low": 0.2547067396216786,
+     "high": 0.29109923951144795,
+     "n": 22625,
+     "num": 6169.0
+    },
+    "changed_accuracy": {
+     "point": 0.4398270224659846,
+     "low": 0.41121644562969145,
+     "high": 0.46792706233836934,
+     "n": 18962,
+     "num": 8340.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.48291540369247726,
+     "low": 0.4384560366953746,
+     "high": 0.5262667530741392,
+     "n": 14516,
+     "num": 7010.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.29914529914529914,
+     "low": 0.26008197171818687,
+     "high": 0.34085312737858314,
+     "n": 4446,
+     "num": 1330.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.3910303514188882,
+     "low": 0.3708524816346028,
+     "high": 0.4128848393501347
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7442802962675177,
+     "low": 0.7340791327776968,
+     "high": 0.7543644508669631
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6647990958713059,
+     "low": 0.6400703393363143,
+     "high": 0.6917499054942495,
+     "n": 41587,
+     "num": 27647.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7582878311295094,
+     "low": 0.7412957167789448,
+     "high": 0.7747534367419656
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7566372508620278,
+     "low": 0.7426002003047332,
+     "high": 0.7707608426290382
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.5340153992194916,
+     "low": 0.4921371607417781,
+     "high": 0.573954359063794,
+     "n": 18962,
+     "num": 10126.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.1826811517772387,
+      "low": 0.1568806946571179,
+      "high": 0.20844549608429025
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.18859472483060247,
+      "low": 0.166735377053671,
+      "high": 0.2121384887267849
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.17745935519426836,
+      "low": 0.14299324429532922,
+      "high": 0.21099419815134
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.19973009446693657,
+      "low": 0.16444757284256542,
+      "high": 0.23867424632654538
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.05220931841809562,
+      "low": -0.06174146978821237,
+      "high": -0.04236603309929697
+     },
+     "flip_rate": {
+      "point": 0.23548224204679347,
+      "low": 0.21940001370349962,
+      "high": 0.2528878152648612
+     }
+    }
+   },
+   "lora_no_report": {
+    "flip_rate": {
+     "point": 0.2734267920263544,
+     "low": 0.2522561270151599,
+     "high": 0.2961944990915061,
+     "n": 41587,
+     "num": 11371.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.26600569560172976,
+     "low": 0.2423517434043345,
+     "high": 0.29191496184814375,
+     "n": 18962,
+     "num": 5044.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.279646408839779,
+     "low": 0.258224214918236,
+     "high": 0.3032802609097198,
+     "n": 22625,
+     "num": 6327.0
+    },
+    "changed_accuracy": {
+     "point": 0.5553739057061492,
+     "low": 0.5229922522898722,
+     "high": 0.5862241191053379,
+     "n": 18962,
+     "num": 10531.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.6401901350234225,
+     "low": 0.5879083309245688,
+     "high": 0.6890210875133582,
+     "n": 14516,
+     "num": 9293.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.27845254161043637,
+     "low": 0.24275005793071486,
+     "high": 0.32015098805406633,
+     "n": 4446,
+     "num": 1238.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.45932133831692945,
+     "low": 0.4405654875398478,
+     "high": 0.47749918186880846
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.6418020062108083,
+     "low": 0.6284551154118938,
+     "high": 0.655085465413181
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.4885420924808233,
+     "low": 0.4585607703989163,
+     "high": 0.5226692363823777,
+     "n": 41587,
+     "num": 20317.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.6541212259589556,
+     "low": 0.6319893282772162,
+     "high": 0.6757908421333018
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.6391715332230536,
+     "low": 0.6211019231000096,
+     "high": 0.6569915739346663
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.6592659002214957,
+     "low": 0.6106763850692383,
+     "high": 0.7028737336411789,
+     "n": 18962,
+     "num": 12501.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41587,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.2982280350174033,
+      "low": 0.2733356715138917,
+      "high": 0.3219086397537769
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.2568857117286437,
+      "low": 0.2378301403148817,
+      "high": 0.2752714074574391
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.3347340865252136,
+      "low": 0.2967428203305572,
+      "high": 0.3709185105788111
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.1790373369320738,
+      "low": 0.14638758823232215,
+      "high": 0.21546391307690563
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.154687608474805,
+      "low": -0.16558702120331775,
+      "high": -0.1435706293076605
+     },
+     "flip_rate": {
+      "point": 0.22915815038353332,
+      "low": 0.2083173919431229,
+      "high": 0.25084246636526125
+     }
+    }
+   },
+   "mit2_fallback": {
+    "flip_rate": {
+     "point": 0.14025623735670936,
+     "low": 0.13255476884496284,
+     "high": 0.14765129148807718,
+     "n": 41524,
+     "num": 5824.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.1421705835753895,
+     "low": 0.1334325571477604,
+     "high": 0.15146553530825277,
+     "n": 18935,
+     "num": 2692.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.13865155606711232,
+     "low": 0.13006929181364063,
+     "high": 0.14683670879931476,
+     "n": 22589,
+     "num": 3132.0
+    },
+    "changed_accuracy": {
+     "point": 0.3790718547067209,
+     "low": 0.36517702378937705,
+     "high": 0.39277451397931806,
+     "n": 18941,
+     "num": 7180.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.41483270093135566,
+     "low": 0.39326894929696343,
+     "high": 0.43718356983290596,
+     "n": 14495,
+     "num": 6013.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.2624831309041835,
+     "low": 0.24197735979095164,
+     "high": 0.2866754331790519,
+     "n": 4446,
+     "num": 1167.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.3386579159177696,
+     "low": 0.3279246690895844,
+     "high": 0.3503715574081766
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.7159444680227306,
+     "low": 0.7077966336201551,
+     "high": 0.7240758167473831
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.6490565129488785,
+     "low": 0.6366906099741121,
+     "high": 0.6622460089748256,
+     "n": 41548,
+     "num": 26967.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.7223755385356557,
+     "low": 0.7091043905182796,
+     "high": 0.7352344919033421
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.7245190054492505,
+     "low": 0.7122022226093885,
+     "high": 0.7370689319506628
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.4905759991552716,
+     "low": 0.46713344573926674,
+     "high": 0.5128021264882585,
+     "n": 18941,
+     "num": 9292.0
+    },
+    "n_trials": 41587,
+    "n_both_answers_scored": 41524,
+    "n_label_changed": 18962,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "paired_difference_from_report_present_same_trials": {
+     "changed_accuracy": {
+      "point": 0.121925984017975,
+      "low": 0.11105582750930072,
+      "high": 0.13312015636265995
+     },
+     "balanced_changed_accuracy": {
+      "point": 0.13622228932948388,
+      "low": 0.12503983466390153,
+      "high": 0.14836239322435807
+     },
+     "accuracy_neg_to_pos": {
+      "point": 0.10937665243314676,
+      "low": 0.0960962546592039,
+      "high": 0.1227576950231973
+     },
+     "accuracy_pos_to_neg": {
+      "point": 0.16306792622582095,
+      "low": 0.1444937614622383,
+      "high": 0.18196329588268775
+     },
+     "original_image_balanced_accuracy_all_trials": {
+      "point": -0.0805451466628827,
+      "low": -0.08824536560260117,
+      "high": -0.07384880353907465
+     },
+     "flip_rate": {
+      "point": 0.09598759571388829,
+      "low": 0.08953154029216838,
+      "high": 0.10240615682968443
+     }
+    }
+   }
+  }
+ },
+ "decoding_baselines_400": {
+  "arm_keys": "vcd_alpha_A is VCD with contrast weight A; pai_gamma_G_text_T is PAI with amplification G, with (T=1) or without (T=0) the text-only contrast",
+  "cohort": "400 one-question cases (MedGemma-27B), token-family margin readout, answer yes when the margin is at least zero",
+  "n_cases": 400,
+  "n_patients": 282,
+  "label_check": {
+   "n_pairs_in_one_question_file": 3199,
+   "n_pairs_where_stored_flag_equals_asked_label": 3199,
+   "n_cases_matched_to_the_pairs_file": 400,
+   "n_matched_cases_where_stored_flag_equals_asked_label": 400,
+   "note": "in the one-question pairs file the stored flag is the asked question's label of the swapped image, so these arms need no rescoring"
+  },
+  "arms": {
+   "full": {
+    "flip_rate": {
+     "point": 0.005,
+     "low": 0.0,
+     "high": 0.01272264631043257,
+     "n": 400,
+     "num": 2.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.006666666666666667,
+     "low": 0.0,
+     "high": 0.016893323408153908,
+     "n": 300,
+     "num": 2.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.1,
+     "low": 0.06578833545802222,
+     "high": 0.13651877133105803,
+     "n": 300,
+     "num": 30.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.034482758620689655,
+     "low": 0.0,
+     "high": 0.09090909090909091,
+     "n": 58,
+     "num": 2.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.11570247933884298,
+     "low": 0.07722795497185742,
+     "high": 0.15702479338842976,
+     "n": 242,
+     "num": 28.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.07509261897976632,
+     "low": 0.046,
+     "high": 0.10860727048741631
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9356583037786244,
+     "low": 0.9083259441470846,
+     "high": 0.9593062539283469
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.9125,
+     "low": 0.8850855745721271,
+     "high": 0.9396156507173549,
+     "n": 400,
+     "num": 365.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.72,
+     "low": 0.6712305782844534,
+     "high": 0.7676767676767676,
+     "n": 300,
+     "num": 216.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "no_report": {
+    "flip_rate": {
+     "point": 0.175,
+     "low": 0.13916302957333132,
+     "high": 0.2131979695431472,
+     "n": 400,
+     "num": 70.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.17666666666666667,
+     "low": 0.13377926421404682,
+     "high": 0.22408170914542727,
+     "n": 300,
+     "num": 53.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.17,
+     "low": 0.1,
+     "high": 0.24272525179203336,
+     "n": 100,
+     "num": 17.0
+    },
+    "changed_accuracy": {
+     "point": 0.2733333333333333,
+     "low": 0.22072725972540044,
+     "high": 0.3256051257712386,
+     "n": 300,
+     "num": 82.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.20689655172413793,
+     "low": 0.10905594405594406,
+     "high": 0.32727272727272727,
+     "n": 58,
+     "num": 12.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.2892561983471074,
+     "low": 0.226890756302521,
+     "high": 0.35043682795698916,
+     "n": 242,
+     "num": 70.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.2480763750356227,
+     "low": 0.19144693657960035,
+     "high": 0.3138704606467066
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.8426157012128377,
+     "low": 0.8041355314454018,
+     "high": 0.8777122765972417
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.7775,
+     "low": 0.7379092763059423,
+     "high": 0.8186401247699716,
+     "n": 400,
+     "num": 311.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.8932584269662922,
+     "low": 0.8516483516483517,
+     "high": 0.9345302795031055
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.8478038815117467,
+     "low": 0.7320075757575757,
+     "high": 0.9257471580491382
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.6133333333333333,
+     "low": 0.554776008885598,
+     "high": 0.6688558862169418,
+     "n": 300,
+     "num": 184.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "vcd_alpha_0.5": {
+    "flip_rate": {
+     "point": 0.01,
+     "low": 0.0024330900243309003,
+     "high": 0.020673173474715822,
+     "n": 400,
+     "num": 4.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.013333333333333334,
+     "low": 0.0032679738562091504,
+     "high": 0.0273972602739726,
+     "n": 300,
+     "num": 4.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.09333333333333334,
+     "low": 0.06163995655450636,
+     "high": 0.12751677852348994,
+     "n": 300,
+     "num": 28.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.034482758620689655,
+     "low": 0.0,
+     "high": 0.09090909090909091,
+     "n": 58,
+     "num": 2.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.10743801652892562,
+     "low": 0.07110324483775811,
+     "high": 0.14719501809665742,
+     "n": 242,
+     "num": 26.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.07096038757480763,
+     "low": 0.04337514757969304,
+     "high": 0.1043191566037791
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9356583037786244,
+     "low": 0.9083259441470846,
+     "high": 0.9593062539283469
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.9125,
+     "low": 0.8850855745721271,
+     "high": 0.9396156507173549,
+     "n": 400,
+     "num": 365.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7266666666666667,
+     "low": 0.6778278089759394,
+     "high": 0.7750885371914261,
+     "n": 300,
+     "num": 218.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "vcd_alpha_1": {
+    "flip_rate": {
+     "point": 0.0075,
+     "low": 0.0,
+     "high": 0.017677886459532024,
+     "n": 400,
+     "num": 3.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.01,
+     "low": 0.0,
+     "high": 0.02348993288590604,
+     "n": 300,
+     "num": 3.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.09,
+     "low": 0.057871546133304266,
+     "high": 0.1229326901196923,
+     "n": 300,
+     "num": 27.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.034482758620689655,
+     "low": 0.0,
+     "high": 0.09090909090909091,
+     "n": 58,
+     "num": 2.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.10330578512396695,
+     "low": 0.066383183018415,
+     "high": 0.14229094076655044,
+     "n": 242,
+     "num": 25.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.0688942718723283,
+     "low": 0.040982730858300766,
+     "high": 0.10242828583835847
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.938679451814878,
+     "low": 0.9102908636047068,
+     "high": 0.9616547371160854
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.9175,
+     "low": 0.8911891448212178,
+     "high": 0.9433521281041448,
+     "n": 400,
+     "num": 367.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.73,
+     "low": 0.679996699669967,
+     "high": 0.7785549921774184,
+     "n": 300,
+     "num": 219.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "pai_gamma_1.5_text_0": {
+    "flip_rate": {
+     "point": 0.0075,
+     "low": 0.0,
+     "high": 0.017501096491228066,
+     "n": 400,
+     "num": 3.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.01,
+     "low": 0.0,
+     "high": 0.023333333333333334,
+     "n": 300,
+     "num": 3.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.09666666666666666,
+     "low": 0.06440133989922125,
+     "high": 0.13132891414141407,
+     "n": 300,
+     "num": 29.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.034482758620689655,
+     "low": 0.0,
+     "high": 0.09090909090909091,
+     "n": 58,
+     "num": 2.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.1115702479338843,
+     "low": 0.07521570796460178,
+     "high": 0.15164836065573767,
+     "n": 242,
+     "num": 27.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.07302650327728698,
+     "low": 0.044919917334022216,
+     "high": 0.10641793769731754
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9356583037786244,
+     "low": 0.9083259441470846,
+     "high": 0.9593062539283469
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.9125,
+     "low": 0.8850855745721271,
+     "high": 0.9396156507173549,
+     "n": 400,
+     "num": 365.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7233333333333334,
+     "low": 0.6754945174248181,
+     "high": 0.7717068775761238,
+     "n": 300,
+     "num": 217.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "pai_gamma_1.5_text_1": {
+    "flip_rate": {
+     "point": 0.0125,
+     "low": 0.002493610501110408,
+     "high": 0.024633590206311257,
+     "n": 400,
+     "num": 5.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.016666666666666666,
+     "low": 0.0033222591362126247,
+     "high": 0.03322535991140641,
+     "n": 300,
+     "num": 5.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.08333333333333333,
+     "low": 0.05297141861275706,
+     "high": 0.11604095563139932,
+     "n": 300,
+     "num": 25.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.05172413793103448,
+     "low": 0.0,
+     "high": 0.11320754716981132,
+     "n": 58,
+     "num": 3.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.09090909090909091,
+     "low": 0.05668016194331984,
+     "high": 0.1281018224200042,
+     "n": 242,
+     "num": 22.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.0713166144200627,
+     "low": 0.03992375467297185,
+     "high": 0.10718749409394866
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.938679451814878,
+     "low": 0.9102908636047068,
+     "high": 0.9616547371160854
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.9175,
+     "low": 0.8911891448212178,
+     "high": 0.9433521281041448,
+     "n": 400,
+     "num": 367.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7433333333333333,
+     "low": 0.693332268370607,
+     "high": 0.7912633041827671,
+     "n": 300,
+     "num": 223.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "pai_gamma_2_text_0": {
+    "flip_rate": {
+     "point": 0.0075,
+     "low": 0.0,
+     "high": 0.017117016994767593,
+     "n": 400,
+     "num": 3.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.01,
+     "low": 0.0,
+     "high": 0.022729123482380802,
+     "n": 300,
+     "num": 3.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.09333333333333334,
+     "low": 0.061488673139158574,
+     "high": 0.1270371923785038,
+     "n": 300,
+     "num": 28.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.034482758620689655,
+     "low": 0.0,
+     "high": 0.09090909090909091,
+     "n": 58,
+     "num": 2.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.10743801652892562,
+     "low": 0.07079003414974479,
+     "high": 0.14719501809665742,
+     "n": 242,
+     "num": 26.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.07096038757480763,
+     "low": 0.04317517292284249,
+     "high": 0.10436788429141074
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9371688777967512,
+     "low": 0.9093816041888838,
+     "high": 0.960551749271137
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.915,
+     "low": 0.8880597014925373,
+     "high": 0.940886990648546,
+     "n": 400,
+     "num": 366.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7266666666666667,
+     "low": 0.6778523489932886,
+     "high": 0.7751677852348994,
+     "n": 300,
+     "num": 218.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "pai_gamma_2_text_1": {
+    "flip_rate": {
+     "point": 0.01,
+     "low": 0.0024153134276235374,
+     "high": 0.020512820512820513,
+     "n": 400,
+     "num": 4.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.013333333333333334,
+     "low": 0.003246753246753247,
+     "high": 0.027031623460194866,
+     "n": 300,
+     "num": 4.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.08333333333333333,
+     "low": 0.05297141861275706,
+     "high": 0.11604095563139932,
+     "n": 300,
+     "num": 25.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.05172413793103448,
+     "low": 0.0,
+     "high": 0.11320754716981132,
+     "n": 58,
+     "num": 3.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.09090909090909091,
+     "low": 0.05668016194331984,
+     "high": 0.1281018224200042,
+     "n": 242,
+     "num": 22.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.0713166144200627,
+     "low": 0.03992375467297185,
+     "high": 0.10718749409394866
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9314330750032839,
+     "low": 0.9014035595258504,
+     "high": 0.9578887739718197
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.915,
+     "low": 0.8878042698132718,
+     "high": 0.9413241817378699,
+     "n": 400,
+     "num": 366.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7433333333333333,
+     "low": 0.693332268370607,
+     "high": 0.7912633041827671,
+     "n": 300,
+     "num": 223.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "pai_gamma_3_text_0": {
+    "flip_rate": {
+     "point": 0.01,
+     "low": 0.0024154589371980675,
+     "high": 0.020462987922340043,
+     "n": 400,
+     "num": 4.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.013333333333333334,
+     "low": 0.003257328990228013,
+     "high": 0.027210884353741496,
+     "n": 300,
+     "num": 4.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.09,
+     "low": 0.05863192182410423,
+     "high": 0.12292358803986711,
+     "n": 300,
+     "num": 27.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.05172413793103448,
+     "low": 0.0,
+     "high": 0.11320754716981132,
+     "n": 58,
+     "num": 3.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.09917355371900827,
+     "low": 0.06324110671936758,
+     "high": 0.1375037955465587,
+     "n": 242,
+     "num": 24.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.07544884582502137,
+     "low": 0.043256209150326796,
+     "high": 0.11174982631868188
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9371688777967512,
+     "low": 0.9093816041888838,
+     "high": 0.960551749271137
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.915,
+     "low": 0.8880597014925373,
+     "high": 0.940886990648546,
+     "n": 400,
+     "num": 366.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7366666666666667,
+     "low": 0.6879089765100671,
+     "high": 0.7854674135233592,
+     "n": 300,
+     "num": 221.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   },
+   "pai_gamma_3_text_1": {
+    "flip_rate": {
+     "point": 0.015,
+     "low": 0.0049261083743842365,
+     "high": 0.027918781725888325,
+     "n": 400,
+     "num": 6.0
+    },
+    "flip_rate_label_changed": {
+     "point": 0.02,
+     "low": 0.006622516556291391,
+     "high": 0.037037037037037035,
+     "n": 300,
+     "num": 6.0
+    },
+    "flip_rate_label_unchanged": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 100,
+     "num": 0.0
+    },
+    "changed_accuracy": {
+     "point": 0.08666666666666667,
+     "low": 0.05647840531561462,
+     "high": 0.12027807468192944,
+     "n": 300,
+     "num": 26.0
+    },
+    "accuracy_neg_to_pos": {
+     "point": 0.06896551724137931,
+     "low": 0.01561316287878788,
+     "high": 0.14285714285714285,
+     "n": 58,
+     "num": 4.0
+    },
+    "accuracy_pos_to_neg": {
+     "point": 0.09090909090909091,
+     "low": 0.05668016194331984,
+     "high": 0.1281018224200042,
+     "n": 242,
+     "num": 22.0
+    },
+    "balanced_changed_accuracy": {
+     "point": 0.07993730407523511,
+     "low": 0.04449559602709995,
+     "high": 0.12082232384823847
+    },
+    "original_image_balanced_accuracy_all_trials": {
+     "point": 0.9329436490214107,
+     "low": 0.9029943285048873,
+     "high": 0.9588710253163208
+    },
+    "original_image_accuracy_all_trials": {
+     "point": 0.9175,
+     "low": 0.890818858560794,
+     "high": 0.9433532334394403,
+     "n": 400,
+     "num": 367.0
+    },
+    "unchanged_trials_swapped_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "unchanged_trials_original_image_balanced_accuracy": {
+     "point": 0.9606741573033708,
+     "low": 0.9315771449170872,
+     "high": 0.9873495858727925
+    },
+    "yes_rate_swapped_image_changed_trials": {
+     "point": 0.7466666666666667,
+     "low": 0.6973684210526315,
+     "high": 0.7941200113485908,
+     "n": 300,
+     "num": 224.0
+    },
+    "n_trials": 400,
+    "n_both_answers_scored": 400,
+    "n_label_changed": 300,
+    "n_neg_to_pos": 58,
+    "n_pos_to_neg": 242
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "task": "blank-image ablation (EXP-M25 #82): concordant vs blank-image answer agreement",
+  "dataset": "mimic-cxr",
+  "cases": 200,
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "pure_text_prior_rate": 0.975,
+  "n_agree": 195,
+  "n_disagree": 5,
+  "conclusion": "97.5% of cases (195/200) give the same answer with a blank-gray sentinel image as with the real concordant image -- consistent with EXP-M24's finding (results/mimic-cxr/section-ablation-comparison-20260723T014408Z.json) that this model is overwhelmingly text-dominant on MIMIC-CXR: it is not just insensitive to *which* image is shown (low swap flip rate), it is largely insensitive to whether a real image is present at all."
+}

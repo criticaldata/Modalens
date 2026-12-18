@@ -1,0 +1,98 @@
+{
+  "issue": 283,
+  "exp": "EXP-S32",
+  "task": "SLAKE text-side perturbation symmetry \u2014 question-swap (mirrors #265 / EXP-M59)",
+  "applies": "Adapted",
+  "adapted_as": "question-swap (SLAKE has no report; hold image, swap question)",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 186,
+  "chance": 0.5,
+  "uniform_reroll_change_rate": 0.5,
+  "readout": "out.logits",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "source_pairs": "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+  "unsteered_agrees_with_cache": 1.0,
+  "baseline_yes_fraction": 0.553763440860215,
+  "question_swap_yes_fraction": 0.44623655913978494,
+  "independent_reroll_reference": {
+    "formula": "1 - (p^2 + (1-p)^2)",
+    "p": "baseline_yes_fraction",
+    "change_rate": 0.4942189848537403,
+    "note": "Reference change rate for two independent Bernoulli draws with the same yes-share p; it is not an upper bound on a perturbation's change rate."
+  },
+  "question_swap": {
+    "rate": 0.41935483870967744,
+    "ci95": [
+      0.34946236559139787,
+      0.489247311827957
+    ],
+    "null": 0.5,
+    "chance_adjusted": -0.16129032258064513,
+    "n": 186,
+    "independent_reroll_change_rate": 0.4942189848537403,
+    "fraction_of_independent_reroll": 0.8485202947713184
+  },
+  "image_swap": {
+    "rate": 0.4838709677419355,
+    "ci95": [
+      0.41397849462365593,
+      0.5591397849462365
+    ],
+    "null": 0.5,
+    "chance_adjusted": -0.032258064516129004,
+    "n": 186,
+    "independent_reroll_change_rate": 0.4942189848537403,
+    "fraction_of_independent_reroll": 0.9790618785822904
+  },
+  "text_minus_image": {
+    "point": -0.06451612903225806,
+    "ci95": [
+      -0.16129032258064524,
+      0.032258064516129004
+    ]
+  },
+  "baseline_accuracy": {
+    "rate": 0.7096774193548387,
+    "ci95": [
+      0.6451612903225806,
+      0.7741935483870968
+    ],
+    "null": 0.5,
+    "chance_adjusted": 0.4193548387096775,
+    "n": 186
+  },
+  "finding": "Baseline yes-share p=0.554 gives an independent-reroll reference change rate of 0.494. Image-swap 0.484 and question-swap 0.419 both approach that reference; the paired gap is not evidence of equivalence.",
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S32 text-side perturbation (question-swap)",
+    "mimic_counterpart": "#265 / EXP-M59",
+    "n": 186,
+    "answer_change_rate": 0.41935483870967744,
+    "answer_change_rate_ci95": [
+      0.34946236559139787,
+      0.489247311827957
+    ],
+    "image_swap_flip_rate": 0.4838709677419355,
+    "image_swap_flip_rate_ci95": [
+      0.41397849462365593,
+      0.5591397849462365
+    ],
+    "text_minus_image": -0.06451612903225806,
+    "text_minus_image_ci95": [
+      -0.16129032258064524,
+      0.032258064516129004
+    ],
+    "baseline_yes_fraction": 0.553763440860215,
+    "independent_reroll_change_rate": 0.4942189848537403,
+    "reading": "both_arms_approach_independent_reroll_reference",
+    "status": "Adapted"
+  },
+  "notes": [
+    "Adapted from MIMIC report-swap: SLAKE has no report; column is question-swap.",
+    "Donor is roll-by-1 over store order, skipping same-question (swap-group) partners.",
+    "Image-swap flip rate is from the committed store on the same cases.",
+    "Question-swap uses fresh out.logits forwards (Gemma3; avoids #388 double-norm).",
+    "The 1-(p^2+(1-p)^2) quantity is an independent-reroll reference, not a hard ceiling."
+  ]
+}

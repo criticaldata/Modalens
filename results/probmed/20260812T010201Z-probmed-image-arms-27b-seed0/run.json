@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T010201Z-probmed-image-arms-27b-seed0",
+  "status": "completed",
+  "task": "ProbMed image-content arms: mismatched-image control, graded corruption (#310), modality ablation (#304)",
+  "started_at": "2026-08-12T01:02:01Z",
+  "finished_at": "2026-08-12T02:49:15Z",
+  "git_commit": "e94b8d1",
+  "command": [
+    "python",
+    "scripts/run_probmed_image_arms.py",
+    "--manifest",
+    "probmed_manifest_full.csv",
+    "--model",
+    "google/medgemma-27b-it",
+    "--results-dir",
+    "results/probmed/20260812T010201Z-probmed-image-arms-27b-seed0",
+    "--run-id",
+    "20260812T010201Z-probmed-image-arms-27b-seed0",
+    "--dose-n",
+    "1500",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "conditions": [
+      "mismatched_image",
+      "blur 1/2/4/8",
+      "noise 10/25/50/100",
+      "grayscale"
+    ],
+    "corruption_levels_match": "scripts/vqarad_corruption.py"
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "split": "test",
+    "n_pairs": 6158,
+    "n_distinct_images": 1718,
+    "dose_subsample_n": 1499,
+    "seed": 0,
+    "split_policy": "all adversarial cases get the mismatched render; the dose arms use a family-stratified subsample",
+    "manifest_sha256": "f60fcb532717a8934d6c4a43178cc9d6ff5237597225a8a217bcacec347c6f45",
+    "pairs_sha256": "see the commitment record"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      6
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "f364c97e4bddb373648d6a55c2fa2ad61a8f1fdb448e73a245a83dc38019ec4e"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "committed": true,
+      "size_bytes": 2799362,
+      "sha256": "a06efe3f1be13446b425d4024a66cff84ed99779b91cf868ab7ea0f728c9690e"
+    },
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "committed": true,
+      "size_bytes": 2236,
+      "sha256": "f4ea329cdd0807459b65f30095422a675700d92eb6f53f91ec0d4c0efd4d1a1e"
+    }
+  ],
+  "metrics": {
+    "blur:1": 0.2889,
+    "blur:2": 0.2635,
+    "blur:4": 0.2515,
+    "blur:8": 0.1775,
+    "grayscale:0": 0.3002,
+    "mismatched_image:None": 0.2472,
+    "noise:10": 0.2682,
+    "noise:25": 0.2408,
+    "noise:50": 0.1988,
+    "noise:100": 0.0941
+  },
+  "limitations": [
+    "TENTATIVE record: the run_id predates the merge of scripts/run_probmed_image_arms.py, so it lacks the <short-git-sha> component CONTRIBUTING section 10 requires. git_commit names the PR head carrying that code.",
+    "The greyscale modality-ablation arm is DEGENERATE on this lane: ProbMed PNGs are already 8-bit greyscale (PIL mode L), so the ablation is a near no-op. Its 0.3002 must not be read as a null grounding result.",
+    "The dose arms (blur/noise/greyscale) ran on a 1499-case family-stratified subsample, not all 6158; only the mismatched-image arm is full-n.",
+    "Logit-lens readout, not the GL-03 tuned lens (#226)."
+  ]
+}

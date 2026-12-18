@@ -1,0 +1,140 @@
+[
+  {
+    "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b_resid.npz",
+    "exists": true,
+    "has_residuals": true,
+    "shape": [
+      3199,
+      62,
+      5376
+    ],
+    "dtype": "float16",
+    "residual_storage": "(untagged, treat as legacy float16)",
+    "n_cases": 3199,
+    "n_layers": 62,
+    "non_finite_layers": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "per_layer_detail": [
+      {
+        "layer": 50,
+        "cases_affected": 10,
+        "fraction_of_cases": 0.0031
+      },
+      {
+        "layer": 51,
+        "cases_affected": 1851,
+        "fraction_of_cases": 0.5786
+      },
+      {
+        "layer": 52,
+        "cases_affected": 3196,
+        "fraction_of_cases": 0.9991
+      },
+      {
+        "layer": 53,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 54,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 55,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 56,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 57,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 58,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 59,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      },
+      {
+        "layer": 60,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      }
+    ],
+    "first_bad_layer": 50,
+    "clean": false,
+    "verdict": "CORRUPT: layers 50-60 of 62 carry non-finite values. Any probe fit at or above layer 50 is invalid. Layers below 50 are unaffected and remain usable."
+  },
+  {
+    "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_4b_resid.npz",
+    "exists": true,
+    "has_residuals": true,
+    "shape": [
+      3199,
+      34,
+      2560
+    ],
+    "dtype": "float16",
+    "residual_storage": "(untagged, treat as legacy float16)",
+    "n_cases": 3199,
+    "n_layers": 34,
+    "non_finite_layers": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "per_layer_detail": [
+      {
+        "layer": 28,
+        "cases_affected": 2142,
+        "fraction_of_cases": 0.6696
+      },
+      {
+        "layer": 29,
+        "cases_affected": 3041,
+        "fraction_of_cases": 0.9506
+      },
+      {
+        "layer": 30,
+        "cases_affected": 3079,
+        "fraction_of_cases": 0.9625
+      },
+      {
+        "layer": 31,
+        "cases_affected": 3192,
+        "fraction_of_cases": 0.9978
+      },
+      {
+        "layer": 32,
+        "cases_affected": 3199,
+        "fraction_of_cases": 1.0
+      }
+    ],
+    "first_bad_layer": 28,
+    "clean": false,
+    "verdict": "CORRUPT: layers 28-32 of 34 carry non-finite values. Any probe fit at or above layer 28 is invalid. Layers below 28 are unaffected and remain usable."
+  }
+]

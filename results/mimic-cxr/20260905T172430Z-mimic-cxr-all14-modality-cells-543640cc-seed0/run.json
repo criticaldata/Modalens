@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR modality factorial on the all-14-findings unit, MedGemma-27B: the two image-free cells, question_only (finding question alone) and text_only (report + finding question, no image), for every one of the 3,199 test pairs and all 14 CheXpert finding questions (44,786 trials), summarised together with the two image-bearing cells already cached (full = headline per-finding stores, image_only = the all-14 report-absent run) as micro, balanced, sensitivity, specificity, per-finding balanced accuracy and the 2x2 image x report decomposition.",
+  "started_at": "2026-09-05T17:24:30Z",
+  "finished_at": "2026-09-05T19:06:54Z",
+  "git_commit": "543640cc7a92cf794ce03f705c81cdd8562c5ee2",
+  "command": [
+    "sbatch slurm/40-all14-cells-27b.sh",
+    "python scripts/summarize_all14_cells.py --cells-dir $WORK/all14-cells-27b --n-boot 2000 --seed 0 --out-dir results/mimic-cxr/20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "question_only = Question: <finding question>; text_only = Report: <report> + Question: <finding question>; no image tokens in either (the processor is asserted to emit no pixel_values); full and image_only are the existing image-first prompts with and without the report",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json, asked per finding through $WORK/pairs/mimic_test_<finding>.json",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; every pair asked all 14 finding questions."
+  },
+  "environment": {
+    "hardware": "one SLURM worker 22041869_0 on mit_preemptable NVIDIA H100 80GB HBM3 (node2501), 17:24 to 19:06 UTC, 14 findings claimed through per-finding locks",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "9090b678d8c41a49afb1aa56f2ef34e32692795c808ef2029ccd517840e64cb4"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "b7b7a855bff9a9b6f72a62f40532ae83bf49266145b3d044d5c83cdeb109cbad",
+      "size_bytes": 36157,
+      "committed": true
+    },
+    {
+      "name": "atelectasis.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/atelectasis.json",
+      "sha256": "60213f9db26aba455e0b8ea06118a3d7b528516bd121c9d3448174978cfe10df",
+      "size_bytes": 960187,
+      "committed": false
+    },
+    {
+      "name": "cardiomegaly.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/cardiomegaly.json",
+      "sha256": "74866fcd04d38d73cd0ba42b9eea607c898c719af3f27f01cad4eb35d34d9fb8",
+      "size_bytes": 960644,
+      "committed": false
+    },
+    {
+      "name": "consolidation.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/consolidation.json",
+      "sha256": "1ca75471704f03200b0d9eb6378c5ecf8db7cc025fd39ad616f61e9ea01b8046",
+      "size_bytes": 958919,
+      "committed": false
+    },
+    {
+      "name": "edema.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/edema.json",
+      "sha256": "8cb5c875debfc764d002a4f0adce3a580f22af4266ccb521d42b4ee001070828",
+      "size_bytes": 963297,
+      "committed": false
+    },
+    {
+      "name": "enlarged_cardiomediastinum.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/enlarged_cardiomediastinum.json",
+      "sha256": "7175174922d98cf196fa192dfb2b29b7e1c52e7cc40fd974c7922dc8b80f3382",
+      "size_bytes": 945697,
+      "committed": false
+    },
+    {
+      "name": "fracture.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/fracture.json",
+      "sha256": "8a844deb78bf72e0c04626c17abe7e17e04345d045f6e8590178ed3702f00202",
+      "size_bytes": 936489,
+      "committed": false
+    },
+    {
+      "name": "lung_lesion.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/lung_lesion.json",
+      "sha256": "cca7a2a5a5f30f11100e39c1580dc104dba373d12bb21e035f07a6f1d65b71b3",
+      "size_bytes": 968532,
+      "committed": false
+    },
+    {
+      "name": "lung_opacity.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/lung_opacity.json",
+      "sha256": "93d02fa8ba4f251c8f9578e232a38e3389efdb70f8f021b665a146739d0741a9",
+      "size_bytes": 964928,
+      "committed": false
+    },
+    {
+      "name": "no_finding.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/no_finding.json",
+      "sha256": "8cb0911f7ad84e55d76d21598301e7fc815261ff67c1af9e9d7556766984dbbb",
+      "size_bytes": 951975,
+      "committed": false
+    },
+    {
+      "name": "pleural_effusion.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/pleural_effusion.json",
+      "sha256": "4956753e46381269610bf38a5c5b6d4bc8bfbbb12e867bb7bc9862c069876e76",
+      "size_bytes": 964243,
+      "committed": false
+    },
+    {
+      "name": "pleural_other.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/pleural_other.json",
+      "sha256": "d947e95c152009d52d18299a50a8b0114bcb29b903498187fef9c03347cdeb8e",
+      "size_bytes": 948701,
+      "committed": false
+    },
+    {
+      "name": "pneumonia.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/pneumonia.json",
+      "sha256": "e62463d49fd296602b022331c2b1204023b5ed9d77796f638aa3f36945bfdbbc",
+      "size_bytes": 971638,
+      "committed": false
+    },
+    {
+      "name": "pneumothorax.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/pneumothorax.json",
+      "sha256": "565c9e9431f59b84d84cbcfeb8728a7aa395cb0f5ead38ffd2be3b21a65e4216",
+      "size_bytes": 964398,
+      "committed": false
+    },
+    {
+      "name": "support_devices.json",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/all14-cells-27b/support_devices.json",
+      "sha256": "c2ad95f3dd44258b42db0aedf277d1391a12f55b42386a61d0c58568ece64611",
+      "size_bytes": 961955,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_trials": 44786,
+    "n_pairs": 3199,
+    "n_findings": 14,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "majority_baseline_micro": 0.7963426070647077,
+    "full_micro_accuracy": 0.6481713035323539,
+    "full_micro_accuracy_ci95_low": 0.634957902692149,
+    "full_micro_accuracy_ci95_high": 0.6621977805683349,
+    "full_balanced_accuracy": 0.7173679585733146,
+    "full_balanced_accuracy_ci95_low": 0.7098976449119897,
+    "full_balanced_accuracy_ci95_high": 0.7249941890659996,
+    "full_sensitivity": 0.8341190658918978,
+    "full_specificity": 0.6006168512547315,
+    "full_n_pred_yes": 21852,
+    "image_only_micro_accuracy": 0.5042870539900862,
+    "image_only_micro_accuracy_ci95_low": 0.4933238743330341,
+    "image_only_micro_accuracy_ci95_high": 0.5158264036586977,
+    "image_only_balanced_accuracy": 0.6651337448902817,
+    "image_only_balanced_accuracy_ci95_low": 0.6576828069578952,
+    "image_only_balanced_accuracy_ci95_high": 0.6724073631086661,
+    "image_only_sensitivity": 0.9365201184080693,
+    "image_only_specificity": 0.39374737137249405,
+    "image_only_n_pred_yes": 30164,
+    "text_only_micro_accuracy": 0.7721386147456795,
+    "text_only_micro_accuracy_ci95_low": 0.7635103042906742,
+    "text_only_micro_accuracy_ci95_high": 0.7809509678126085,
+    "text_only_balanced_accuracy": 0.7703566562685362,
+    "text_only_balanced_accuracy_ci95_low": 0.7642896843856574,
+    "text_only_balanced_accuracy_ci95_high": 0.7760961211499817,
+    "text_only_sensitivity": 0.7673500712641158,
+    "text_only_specificity": 0.7733632412729566,
+    "text_only_n_pred_yes": 15082,
+    "question_only_micro_accuracy": 0.20365739293529228,
+    "question_only_micro_accuracy_ci95_low": 0.1936312903197217,
+    "question_only_micro_accuracy_ci95_high": 0.21289734044402941,
+    "question_only_balanced_accuracy": 0.5,
+    "question_only_balanced_accuracy_ci95_low": 0.5,
+    "question_only_balanced_accuracy_ci95_high": 0.5,
+    "question_only_sensitivity": 1.0,
+    "question_only_specificity": 0.0,
+    "question_only_n_pred_yes": 44786,
+    "image_effect_with_report_micro_accuracy": -0.1239673112133256,
+    "image_effect_with_report_micro_accuracy_ci95_low": -0.13085828389152135,
+    "image_effect_with_report_micro_accuracy_ci95_high": -0.1166969264425382,
+    "image_effect_with_report_balanced_accuracy": -0.05298869769522163,
+    "image_effect_with_report_balanced_accuracy_ci95_low": -0.0585649720952159,
+    "image_effect_with_report_balanced_accuracy_ci95_high": -0.04704437389202853,
+    "image_effect_without_report_micro_accuracy": 0.30062966105479394,
+    "image_effect_without_report_micro_accuracy_ci95_low": 0.28324109708421175,
+    "image_effect_without_report_micro_accuracy_ci95_high": 0.31927791413061946,
+    "image_effect_without_report_balanced_accuracy": 0.16513374489028165,
+    "image_effect_without_report_balanced_accuracy_ci95_low": 0.1576828069578952,
+    "image_effect_without_report_balanced_accuracy_ci95_high": 0.17240736310866617,
+    "report_effect_with_image_micro_accuracy": 0.14388424954226764,
+    "report_effect_with_image_micro_accuracy_ci95_low": 0.13377390101438205,
+    "report_effect_with_image_micro_accuracy_ci95_high": 0.15376716011854635,
+    "report_effect_with_image_balanced_accuracy": 0.05223421368303294,
+    "report_effect_with_image_balanced_accuracy_ci95_low": 0.0455676211329831,
+    "report_effect_with_image_balanced_accuracy_ci95_high": 0.05876705040017632,
+    "report_effect_without_image_micro_accuracy": 0.5684812218103872,
+    "report_effect_without_image_micro_accuracy_ci95_low": 0.5521304768818845,
+    "report_effect_without_image_micro_accuracy_ci95_high": 0.5862205500682597,
+    "report_effect_without_image_balanced_accuracy": 0.2703566562685362,
+    "report_effect_without_image_balanced_accuracy_ci95_low": 0.2642896843856573,
+    "report_effect_without_image_balanced_accuracy_ci95_high": 0.27609612114998167,
+    "interaction_micro_accuracy": -0.42459697226811954,
+    "interaction_micro_accuracy_ci95_low": -0.43890599477129477,
+    "interaction_micro_accuracy_ci95_high": -0.4114077360712972,
+    "interaction_balanced_accuracy": -0.21812244258550328,
+    "interaction_balanced_accuracy_ci95_low": -0.2238449342588135,
+    "interaction_balanced_accuracy_ci95_high": -0.2121431883700506,
+    "verdict": "On the 44,786-trial unit, balanced accuracy is full 0.717, image_only 0.665, text_only 0.770, question_only 0.500; the image adds -0.053 balanced points with the report and +0.165 without it, the report adds +0.052 with the image and +0.270 without it."
+  },
+  "limitations": [
+    "Per-finding driver outputs (14 JSON files, per-case predictions and yes/no logits for both arms, about 1 MB each) live under $WORK/all14-cells-27b and are listed as uncommitted artifacts with their sha256; the record commits the summary only.",
+    "The full and image_only cells are not rerun here: full is the concordant readout of the headline per-finding stores and image_only the concordant readout of the all-14 report-absent record 20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0; the summariser checks case order and labels agree across all three sources.",
+    "Every cell is scored against the finding question CheXpert label of the original image; sensitivity is the recall of yes, specificity the recall of no, and the majority baseline is the pooled share of no.",
+    "Intervals resample patients (293 subjects) with 2,000 draws at seed 0, one shared set of draws for all four cells, so the contrasts and the interaction are paired.",
+    "question_only carries the identical prompt for every case of a finding, so its 3,199 answers per finding are one deterministic answer replicated; it is run per case anyway so the file shape matches the other cells."
+  ]
+}

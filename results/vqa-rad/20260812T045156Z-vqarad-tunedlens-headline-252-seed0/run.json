@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T045156Z-vqarad-tunedlens-headline-252-757d8cab-seed0",
+  "status": "completed",
+  "task": "EXP #252: VQA-RAD headline recomputed under the GL-03 tuned lens, side by side with the logit lens (mirrors MIMIC EXP-M55 #165)",
+  "started_at": "2026-08-12T04:51:56Z",
+  "finished_at": "2026-08-12T05:05:28Z",
+  "git_commit": "757d8cab0034ae8c83355adf4bdcd58b2416de07",
+  "command": [
+    "modalens cache --dataset vqa-rad --pairs /data/DATASETS/VQA-RAD/pairs.json --answers yes no --lens runs/20260722T133300Z-gl03-wikitext103-tuned-lens-2k-seed0/checkpoints/best --out <run>/vqarad_tuned_252.npz --limit 52",
+    "scripts/analyze_commitment.py --threshold 0.05  # on the tuned store",
+    "scripts/analyze_commitment.py --threshold 0.05  # on /data/DATASETS/VQA-RAD/vqarad_logit_full.npz",
+    "scripts/summarize_vqarad_readouts.py",
+    "VQARAD_CACHE=<tuned store> scripts/vqarad_lane.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "GL-03 tuned lens (wikitext103, 2k steps, checkpoints/best), fresh forwards with residuals kept; final row from the model's own logits per #382/#388. Commitment from scripts/analyze_commitment.py at threshold 0.05 under the partition_commitment convention (#241), applied identically to the tuned store and to the committed logit-lens store vqarad_logit_full.npz. Probe: scripts/vqarad_lane.py, patient-grouped CV with a matched shuffled null.",
+    "lens_checkpoint": "runs/20260722T133300Z-gl03-wikitext103-tuned-lens-2k-seed0/checkpoints/best",
+    "lens_checkpoint_sha256": "669caae28be66573f293b2844f38e65ac96a130fe39d908e9be8e8aa21104edc",
+    "prompt_version": "vqa-rad yes/no, the framing the committed lane cache was built with",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "VQA-RAD public release, read in place from /data/DATASETS/VQA-RAD",
+    "manifest_sha256": "d7ed26f630b1159688811d4b1fdea030837c29ccfeb2b5b006caa6f7acf07ed2",
+    "pairs_sha256": "518566d7f534a0b06eb4010ed22b8541909f736a067d29a34d4dd5830316c262",
+    "n_cases": 52,
+    "seed": 0,
+    "split_policy": "the full 52-case admissible pool (#124); no finer split is powered"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "gpu_ids": [
+      7
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "3d5fde125698b840bebf3ea15eb42fe44ec0791602a66dfa1b379154f27fe603"
+  },
+  "artifacts": [
+    {
+      "name": "tuned_readout_store",
+      "path": "/data/PROJECTS/modalens/runs/20260812T045156Z-vqarad-tunedlens-headline-252-seed0/vqarad_tuned_252.npz",
+      "sha256": "9005557de7cf82369b88b68306d89c8e507c3424a5c715b4323ea5634b7acfcb",
+      "size_bytes": 27825718,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "tuned_image_ignoring_rate": 0.6538461538461539,
+    "tuned_prediction_flip_rate": 0.34615384615384615,
+    "tuned_concordant_accuracy": 0.6730769230769231,
+    "tuned_never_diverged_rate": 0.11538461538461539,
+    "tuned_median_commitment_layer_all": 61.0,
+    "tuned_median_commitment_layer_ignoring": 59.0,
+    "tuned_ev01_p_less": 6.492791670975606e-08,
+    "tuned_probe_best_layer": 48,
+    "tuned_probe_frac_layers_above_chance": 1.0,
+    "tuned_probe_oof_balanced_acc_median_over_layers": 0.685,
+    "tuned_probe_oof_balanced_acc_range_over_layers_lo": 0.474,
+    "tuned_probe_oof_balanced_acc_range_over_layers_hi": 0.871,
+    "tuned_probe_max_layer_oof_balanced_acc_upward_biased": 0.871,
+    "logit_lens_image_ignoring_rate": 0.38461538461538464,
+    "logit_lens_never_diverged_rate": 0.038461538461538464,
+    "logit_lens_median_commitment_layer_all": 62.0,
+    "logit_lens_median_commitment_layer_ignoring": 62.0,
+    "logit_lens_ev01_p_less": 0.028379723193006745
+  },
+  "limitations": [
+    "n=52 is the whole admissible pool; one case is ~2 percentage points on any rate.",
+    "The tuned lens was trained on wikitext103 text only (GL-03); a domain-text lens could behave differently.",
+    "The logit-lens counterpart reuses the committed vqarad_logit_full.npz cache rather than fresh forwards; #382's closing evidence showed that cache is bit-identical to fresh passes.",
+    "The per-layer OOF max (0.871 at layer 48) is a maximum over ~62 layer scores and upward-biased; the median 0.685 is the number that describes the probe (#430 review).",
+    "started_at is the run_id stamp; finished_at is the mtime of the last artifact the run wrote (lane-tuned/flip_audit.json, 2026-08-12T05:05:28Z on mit-critical-data-1). The driver did not record a finish time, so this is the closest honest basis rather than a logged value.",
+    "run_id was committed as '20260812T045156Z-vqarad-tunedlens-headline-252-seed0', which omits the git-sha segment the naming convention and schema both require. Corrected here to include 757d8cab. The results/ directory keeps its original name so existing links resolve, and metrics/lane_tuned_analysis.json still records the store's real path on mit-critical-data-1, which is unaffected: that field is a filesystem path, not a run identifier (#457)."
+  ]
+}

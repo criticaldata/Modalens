@@ -1,0 +1,878 @@
+{
+  "task": "#412: multi-label commitment via the open-ended lexicon readout (#86/#91 follow-up)",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_sampled": 600,
+  "n_scored": 600,
+  "n_skipped": 0,
+  "seed": 0,
+  "max_new_tokens": 96,
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "consolidation",
+    "edema",
+    "enlarged_cardiomediastinum",
+    "fracture",
+    "lung_lesion",
+    "lung_opacity",
+    "no_finding",
+    "pleural_effusion",
+    "pleural_other",
+    "pneumonia",
+    "pneumothorax",
+    "support_devices"
+  ],
+  "per_finding": {
+    "atelectasis": {
+      "n_cases": 600,
+      "n_positive_flips": 12,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9755,
+          "diff_multilabel_minus_binary": 0.7415,
+          "diff_ci95": [
+            0.6688,
+            0.8092
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9642,
+          "diff_multilabel_minus_binary": 0.7302,
+          "diff_ci95": [
+            0.657,
+            0.7969
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9154,
+          "diff_multilabel_minus_binary": 0.6814,
+          "diff_ci95": [
+            0.549,
+            0.7782
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.7879,
+          "diff_multilabel_minus_binary": 0.5539,
+          "diff_ci95": [
+            0.3936,
+            0.6936
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 54.0,
+      "multilabel_never_diverged_rate": 0.8433333333333334,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.585,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.02,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9755,
+        "auroc_binary": 0.234,
+        "diff_multilabel_minus_binary": 0.7415,
+        "diff_ci95": [
+          0.6688,
+          0.8092
+        ]
+      }
+    },
+    "cardiomegaly": {
+      "n_cases": 600,
+      "n_positive_flips": 13,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9175,
+          "diff_multilabel_minus_binary": 0.2142,
+          "diff_ci95": [
+            0.0506,
+            0.3728
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.7943,
+          "diff_multilabel_minus_binary": 0.0909,
+          "diff_ci95": [
+            -0.1241,
+            0.3044
+          ],
+          "wins": false
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.6832,
+          "diff_multilabel_minus_binary": -0.0201,
+          "diff_ci95": [
+            -0.2412,
+            0.214
+          ],
+          "wins": false
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.6812,
+          "diff_multilabel_minus_binary": -0.0221,
+          "diff_ci95": [
+            -0.2406,
+            0.2125
+          ],
+          "wins": false
+        }
+      },
+      "multilabel_commitment_median": 58.0,
+      "multilabel_never_diverged_rate": 0.865,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.5933333333333334,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0217,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9175,
+        "auroc_binary": 0.7033,
+        "diff_multilabel_minus_binary": 0.2142,
+        "diff_ci95": [
+          0.0506,
+          0.3728
+        ]
+      }
+    },
+    "consolidation": {
+      "n_cases": 600,
+      "n_positive_flips": 17,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9567,
+          "diff_multilabel_minus_binary": 0.4882,
+          "diff_ci95": [
+            0.3639,
+            0.6117
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9548,
+          "diff_multilabel_minus_binary": 0.4864,
+          "diff_ci95": [
+            0.3606,
+            0.6098
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9498,
+          "diff_multilabel_minus_binary": 0.4813,
+          "diff_ci95": [
+            0.3569,
+            0.6025
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9341,
+          "diff_multilabel_minus_binary": 0.4656,
+          "diff_ci95": [
+            0.3444,
+            0.5848
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 48.0,
+      "multilabel_never_diverged_rate": 0.7633333333333333,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.58,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0283,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9567,
+        "auroc_binary": 0.4685,
+        "diff_multilabel_minus_binary": 0.4882,
+        "diff_ci95": [
+          0.3639,
+          0.6117
+        ]
+      }
+    },
+    "edema": {
+      "n_cases": 600,
+      "n_positive_flips": 13,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9988,
+          "diff_multilabel_minus_binary": 0.5311,
+          "diff_ci95": [
+            0.3581,
+            0.7004
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9982,
+          "diff_multilabel_minus_binary": 0.5305,
+          "diff_ci95": [
+            0.3577,
+            0.6995
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9975,
+          "diff_multilabel_minus_binary": 0.5298,
+          "diff_ci95": [
+            0.3579,
+            0.6985
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9942,
+          "diff_multilabel_minus_binary": 0.5265,
+          "diff_ci95": [
+            0.3558,
+            0.6939
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 42.0,
+      "multilabel_never_diverged_rate": 0.8683333333333333,
+      "binary_commitment_median": 59.0,
+      "binary_never_diverged_rate": 0.63,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0217,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9988,
+        "auroc_binary": 0.4677,
+        "diff_multilabel_minus_binary": 0.5311,
+        "diff_ci95": [
+          0.3581,
+          0.7004
+        ]
+      }
+    },
+    "enlarged_cardiomediastinum": {
+      "n_cases": 600,
+      "n_positive_flips": 2,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.7496,
+          "diff_multilabel_minus_binary": 0.2705,
+          "diff_ci95": [
+            0.0,
+            0.4749
+          ],
+          "wins": false
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.7492,
+          "diff_multilabel_minus_binary": 0.2701,
+          "diff_ci95": [
+            0.0,
+            0.4749
+          ],
+          "wins": false
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.4992,
+          "diff_multilabel_minus_binary": 0.0201,
+          "diff_ci95": [
+            -0.0726,
+            0.1187
+          ],
+          "wins": false
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.5,
+          "diff_multilabel_minus_binary": 0.0209,
+          "diff_ci95": [
+            -0.0719,
+            0.1194
+          ],
+          "wins": false
+        }
+      },
+      "multilabel_commitment_median": 62.0,
+      "multilabel_never_diverged_rate": 0.995,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.5566666666666666,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0033,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.7496,
+        "auroc_binary": 0.4791,
+        "diff_multilabel_minus_binary": 0.2705,
+        "diff_ci95": [
+          0.0,
+          0.4749
+        ]
+      }
+    },
+    "fracture": {
+      "n_cases": 600,
+      "n_positive_flips": 2,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9983,
+          "diff_multilabel_minus_binary": 0.7709,
+          "diff_ci95": [
+            0.0,
+            0.8662
+          ],
+          "wins": false
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9979,
+          "diff_multilabel_minus_binary": 0.7705,
+          "diff_ci95": [
+            0.0,
+            0.8662
+          ],
+          "wins": false
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9958,
+          "diff_multilabel_minus_binary": 0.7684,
+          "diff_ci95": [
+            0.0,
+            0.8654
+          ],
+          "wins": false
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9937,
+          "diff_multilabel_minus_binary": 0.7663,
+          "diff_ci95": [
+            0.0,
+            0.8623
+          ],
+          "wins": false
+        }
+      },
+      "multilabel_commitment_median": 46.5,
+      "multilabel_never_diverged_rate": 0.98,
+      "binary_commitment_median": 59.0,
+      "binary_never_diverged_rate": 0.6416666666666667,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0033,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9983,
+        "auroc_binary": 0.2274,
+        "diff_multilabel_minus_binary": 0.7709,
+        "diff_ci95": [
+          0.0,
+          0.8662
+        ]
+      }
+    },
+    "lung_lesion": {
+      "n_cases": 600,
+      "n_positive_flips": 2,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9975,
+          "diff_multilabel_minus_binary": 0.709,
+          "diff_ci95": [
+            0.0,
+            0.9397
+          ],
+          "wins": false
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9908,
+          "diff_multilabel_minus_binary": 0.7023,
+          "diff_ci95": [
+            0.0,
+            0.9332
+          ],
+          "wins": false
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9841,
+          "diff_multilabel_minus_binary": 0.6957,
+          "diff_ci95": [
+            0.0,
+            0.9265
+          ],
+          "wins": false
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.4824,
+          "diff_multilabel_minus_binary": 0.194,
+          "diff_ci95": [
+            -0.0477,
+            0.4249
+          ],
+          "wins": false
+        }
+      },
+      "multilabel_commitment_median": 51.0,
+      "multilabel_never_diverged_rate": 0.9533333333333334,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.5033333333333333,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0033,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9975,
+        "auroc_binary": 0.2885,
+        "diff_multilabel_minus_binary": 0.709,
+        "diff_ci95": [
+          0.0,
+          0.9397
+        ]
+      }
+    },
+    "lung_opacity": {
+      "n_cases": 600,
+      "n_positive_flips": 24,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9755,
+          "diff_multilabel_minus_binary": 0.5085,
+          "diff_ci95": [
+            0.4018,
+            0.6224
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9481,
+          "diff_multilabel_minus_binary": 0.4811,
+          "diff_ci95": [
+            0.3655,
+            0.6029
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9367,
+          "diff_multilabel_minus_binary": 0.4697,
+          "diff_ci95": [
+            0.3516,
+            0.5933
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9137,
+          "diff_multilabel_minus_binary": 0.4467,
+          "diff_ci95": [
+            0.3301,
+            0.5704
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 47.0,
+      "multilabel_never_diverged_rate": 0.6133333333333333,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.7383333333333333,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.04,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9755,
+        "auroc_binary": 0.467,
+        "diff_multilabel_minus_binary": 0.5085,
+        "diff_ci95": [
+          0.4018,
+          0.6224
+        ]
+      }
+    },
+    "no_finding": {
+      "n_cases": 600,
+      "n_positive_flips": 21,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9861,
+          "diff_multilabel_minus_binary": 0.5065,
+          "diff_ci95": [
+            0.3732,
+            0.6356
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9832,
+          "diff_multilabel_minus_binary": 0.5037,
+          "diff_ci95": [
+            0.3688,
+            0.6336
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9815,
+          "diff_multilabel_minus_binary": 0.5019,
+          "diff_ci95": [
+            0.3666,
+            0.6334
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9751,
+          "diff_multilabel_minus_binary": 0.4955,
+          "diff_ci95": [
+            0.3564,
+            0.6303
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 49.0,
+      "multilabel_never_diverged_rate": 0.7416666666666667,
+      "binary_commitment_median": 61.0,
+      "binary_never_diverged_rate": 0.43,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.035,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9861,
+        "auroc_binary": 0.4796,
+        "diff_multilabel_minus_binary": 0.5065,
+        "diff_ci95": [
+          0.3732,
+          0.6356
+        ]
+      }
+    },
+    "pleural_effusion": {
+      "n_cases": 600,
+      "n_positive_flips": 32,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.959,
+          "diff_multilabel_minus_binary": 0.5149,
+          "diff_ci95": [
+            0.3731,
+            0.6434
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9567,
+          "diff_multilabel_minus_binary": 0.5126,
+          "diff_ci95": [
+            0.3721,
+            0.6416
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9547,
+          "diff_multilabel_minus_binary": 0.5106,
+          "diff_ci95": [
+            0.3709,
+            0.6387
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9206,
+          "diff_multilabel_minus_binary": 0.4765,
+          "diff_ci95": [
+            0.326,
+            0.6134
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 58.0,
+      "multilabel_never_diverged_rate": 0.845,
+      "binary_commitment_median": 61.0,
+      "binary_never_diverged_rate": 0.6616666666666666,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0533,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.959,
+        "auroc_binary": 0.4441,
+        "diff_multilabel_minus_binary": 0.5149,
+        "diff_ci95": [
+          0.3731,
+          0.6434
+        ]
+      }
+    },
+    "pleural_other": {
+      "n_cases": 600,
+      "n_positive_flips": 1,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 1.0,
+          "diff_multilabel_minus_binary": 0.7746,
+          "diff_ci95": [
+            0.0,
+            0.803
+          ],
+          "wins": false
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 1.0,
+          "diff_multilabel_minus_binary": 0.7746,
+          "diff_ci95": [
+            0.0,
+            0.803
+          ],
+          "wins": false
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9983,
+          "diff_multilabel_minus_binary": 0.773,
+          "diff_ci95": [
+            0.0,
+            0.8022
+          ],
+          "wins": false
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.4992,
+          "diff_multilabel_minus_binary": 0.2738,
+          "diff_ci95": [
+            0.0,
+            0.303
+          ],
+          "wins": false
+        }
+      },
+      "multilabel_commitment_median": 61.0,
+      "multilabel_never_diverged_rate": 0.995,
+      "binary_commitment_median": 60.0,
+      "binary_never_diverged_rate": 0.3333333333333333,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0017,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 1.0,
+        "auroc_binary": 0.2254,
+        "diff_multilabel_minus_binary": 0.7746,
+        "diff_ci95": [
+          0.0,
+          0.803
+        ]
+      }
+    },
+    "pneumonia": {
+      "n_cases": 600,
+      "n_positive_flips": 28,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9938,
+          "diff_multilabel_minus_binary": 0.5275,
+          "diff_ci95": [
+            0.4359,
+            0.6146
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9909,
+          "diff_multilabel_minus_binary": 0.5246,
+          "diff_ci95": [
+            0.4332,
+            0.6122
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9877,
+          "diff_multilabel_minus_binary": 0.5215,
+          "diff_ci95": [
+            0.4303,
+            0.6078
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9798,
+          "diff_multilabel_minus_binary": 0.5135,
+          "diff_ci95": [
+            0.4228,
+            0.5991
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 43.0,
+      "multilabel_never_diverged_rate": 0.6766666666666666,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.6,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0467,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9938,
+        "auroc_binary": 0.4662,
+        "diff_multilabel_minus_binary": 0.5275,
+        "diff_ci95": [
+          0.4359,
+          0.6146
+        ]
+      }
+    },
+    "pneumothorax": {
+      "n_cases": 600,
+      "n_positive_flips": 10,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 0.9979,
+          "diff_multilabel_minus_binary": 0.426,
+          "diff_ci95": [
+            0.2977,
+            0.5842
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 0.9432,
+          "diff_multilabel_minus_binary": 0.3714,
+          "diff_ci95": [
+            0.2212,
+            0.5558
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.6944,
+          "diff_multilabel_minus_binary": 0.1225,
+          "diff_ci95": [
+            -0.1374,
+            0.431
+          ],
+          "wins": false
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.55,
+          "diff_multilabel_minus_binary": -0.0219,
+          "diff_ci95": [
+            -0.2015,
+            0.2534
+          ],
+          "wins": false
+        }
+      },
+      "multilabel_commitment_median": 59.0,
+      "multilabel_never_diverged_rate": 0.9583333333333334,
+      "binary_commitment_median": 59.0,
+      "binary_never_diverged_rate": 0.695,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0167,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9979,
+        "auroc_binary": 0.5719,
+        "diff_multilabel_minus_binary": 0.426,
+        "diff_ci95": [
+          0.2977,
+          0.5842
+        ]
+      }
+    },
+    "support_devices": {
+      "n_cases": 600,
+      "n_positive_flips": 8,
+      "leakage_sweep": {
+        "exclude_trailing_1": {
+          "auroc_multilabel": 1.0,
+          "diff_multilabel_minus_binary": 0.4143,
+          "diff_ci95": [
+            0.2498,
+            0.5927
+          ],
+          "wins": true
+        },
+        "exclude_trailing_3": {
+          "auroc_multilabel": 1.0,
+          "diff_multilabel_minus_binary": 0.4143,
+          "diff_ci95": [
+            0.2498,
+            0.5927
+          ],
+          "wins": true
+        },
+        "exclude_trailing_5": {
+          "auroc_multilabel": 0.9995,
+          "diff_multilabel_minus_binary": 0.4137,
+          "diff_ci95": [
+            0.2496,
+            0.5927
+          ],
+          "wins": true
+        },
+        "exclude_trailing_10": {
+          "auroc_multilabel": 0.9992,
+          "diff_multilabel_minus_binary": 0.4134,
+          "diff_ci95": [
+            0.2496,
+            0.5912
+          ],
+          "wins": true
+        }
+      },
+      "multilabel_commitment_median": 46.0,
+      "multilabel_never_diverged_rate": 0.7916666666666666,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.775,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0133,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 1.0,
+        "auroc_binary": 0.5857,
+        "diff_multilabel_minus_binary": 0.4143,
+        "diff_ci95": [
+          0.2498,
+          0.5927
+        ]
+      }
+    }
+  },
+  "depth_pearson_r": 0.011123630769792342,
+  "n_findings_paired_for_depth": 14,
+  "auroc_multilabel_wins": 10,
+  "auroc_binary_wins": 0,
+  "binary_median_auroc": 0.4674,
+  "binary_at_chance": true,
+  "leakage_sweep_summary": {
+    "exclude_trailing_1": {
+      "n_findings": 14,
+      "wins": 10,
+      "median_auroc_multilabel": 0.9899
+    },
+    "exclude_trailing_3": {
+      "n_findings": 14,
+      "wins": 9,
+      "median_auroc_multilabel": 0.9737
+    },
+    "exclude_trailing_5": {
+      "n_findings": 14,
+      "wins": 8,
+      "median_auroc_multilabel": 0.9681
+    },
+    "exclude_trailing_10": {
+      "n_findings": 14,
+      "wins": 8,
+      "median_auroc_multilabel": 0.9171
+    }
+  },
+  "leakage_sweep_signal_holds": true,
+  "verdict": "Per-finding commitment-depth correlation (multi-label vs binary, n=14 findings): r=0.011123630769792342. Predictive AUROC for the real open-ended flip, 14 findings with a paired binary comparator: multi-label's continuous divergence score wins with a CI excluding zero on 10, binary wins on 0. The binary framing sits AT CHANCE in absolute terms (median AUROC 0.467 over 14 findings), so this is not one predictor outperforming another: the multi-label divergence predicts the open-ended flip and the binary framing does not. Leakage sweep over trailing-layer exclusions (1, 3, 5, 10) (median multi-label AUROC; drop 1: 0.9899, drop 3: 0.9737, drop 5: 0.9681, drop 10: 0.9171): the signal SURVIVES removing the near-identity layers, not just the identity, so this is a trajectory result rather than an artifact of reading the answer off layers that already contain it. MULTI-LABEL framing's grounding signal predicts the real behavioral flip better on this evidence. The paper should report commitment depth via the multi-label framing, citing #412. Per-finding positives run from 1 to 32 of 600, so the per-finding wins are NOT equally powered and the count alone must not be read as that many comparable tests.",
+  "merged_from": [
+    "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard0of6_per_case.json",
+    "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard1of6_per_case.json",
+    "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard2of6_per_case.json",
+    "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard3of6_per_case.json",
+    "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard4of6_per_case.json",
+    "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard5of6_per_case.json"
+  ]
+}

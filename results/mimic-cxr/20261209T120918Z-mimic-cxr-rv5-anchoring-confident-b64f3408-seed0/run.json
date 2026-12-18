@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T120918Z-mimic-cxr-rv5-anchoring-confident-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (a): report anchoring on trials where the report-absent answer is correct and confident, and override of correct report-absent answers by single-finding report errors",
+  "started_at": "2026-12-09T12:09:18.334221+00:00",
+  "finished_at": "2026-12-09T12:09:21.627450+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "anchoring",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5689db15ea7f1da5002ee39db9a2881ecb9f1531080e83a0cd6853bd810fa0b2"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261209T120918Z-mimic-cxr-rv5-anchoring-confident-b64f3408-seed0/metrics/summary.json",
+      "sha256": "413546e2ecd878fd0469928c3ad6eb97f97f7312ba5584c69b92d38137bb8e76",
+      "size_bytes": 118794,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261209T120918Z-mimic-cxr-rv5-anchoring-confident-b64f3408-seed0/inputs.sha256",
+      "sha256": "343df4d80e7f29adca6f43dc1982568f364cfe5a89e9fe2f3f46425c27075feb",
+      "size_bytes": 12888,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_label_changed_asked": 8416,
+    "n_label_changed_flag": 18962,
+    "top_half_absent_flip": 0.223245,
+    "top_half_present_flip": 0.017645,
+    "top_half_absent_changed_acc": 0.223245,
+    "top_half_present_changed_acc": 0.047948,
+    "top_half_diff_changed_acc": 0.175297,
+    "top_quartile_absent_changed_acc": 0.185249,
+    "top_quartile_present_changed_acc": 0.041166,
+    "both_correct_present_changed_acc": 0.211078,
+    "n_changed_top_half": 2607,
+    "flag_top_half_absent_flip": 0.121364,
+    "flag_top_half_present_flip": 0.010312,
+    "flag_top_half_absent_changed_acc": 0.121364,
+    "flag_top_half_present_changed_acc": 0.034902,
+    "flag_top_half_diff_changed_acc": 0.086462,
+    "flag_top_quartile_absent_changed_acc": 0.087049,
+    "flag_top_quartile_present_changed_acc": 0.021939,
+    "flag_both_correct_present_changed_acc": 0.223496,
+    "flag_n_changed_top_half": 7564,
+    "synthetic_override_among_correct": 0.960317,
+    "synthetic_override_among_correct_top_half": 0.945205,
+    "synthetic_override_among_correct_omission": 0.959184,
+    "synthetic_override_among_correct_false_positive": 0.961905
+  },
+  "limitations": [
+    "The correct-and-confident subset is selected on the report-absent answer to the original image, against report-derived CheXpert labels; no clinician ground truth.",
+    "Margin thresholds are the pooled cohort median and upper quartile and are not re-estimated inside the bootstrap.",
+    "Two labels for the swapped image are scored. The asked-finding label is primary. The pairs-record flag is the one the Wave 5 to Wave 7 drivers read and is kept only to reconcile with numbers already in the manuscript.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T183434Z-mimic-model-scale-366fd3ce-seed0",
+  "status": "completed",
+  "task": "EXP-M56 #410: MIMIC model-scale ablation, MedGemma-4B against 27B relative commitment depth on the shared 3199-case atelectasis cohort",
+  "started_at": "2026-08-02T14:34:34-04:00",
+  "finished_at": "2026-08-06T05:31:56-04:00",
+  "git_commit": "366fd3cebda2d4b9409e284488ef2ccf7e31888c",
+  "command": [
+    "python3",
+    "scripts/mimic_model_scale_commitment.py",
+    "--small",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_4b.npz",
+    "--large",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+    "--out",
+    "results/mimic-cxr/410-model-scale/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-4b-it and google/medgemma-27b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+  },
+  "method": {
+    "readout": "uncalibrated logit lens over the cached per-layer answer distributions, both sizes",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-perfinding-v1: Report {FINDINGS+IMPRESSION} then Question: Does this chest X-ray show atelectasis?",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "official MIMIC-CXR test split, atelectasis cohort, identical case set in both stores and checked to be identical at load"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=16,cpu=16,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1; billing=4,cpu=4,mem=32G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "75797f4ca02fcedd51e82eab5b824cb4c21d7ea62d47cdd7948919eda9b88d39"
+  },
+  "artifacts": [
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/410-model-scale/inputs.sha256",
+      "sha256": "212aaf3f4ae42b285b2b34614f301a5922c234c24b61b2aab1e96ebfba0ca287",
+      "size_bytes": 584,
+      "committed": true
+    },
+    {
+      "name": "residual_audit.json",
+      "path": "results/mimic-cxr/410-model-scale/residual_audit.json",
+      "sha256": "f8bdce9bd46b1d027d5f760b1aae047084b8c10e21b6b61d76e86f627a208ce4",
+      "size_bytes": 1010,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/410-model-scale/summary.json",
+      "sha256": "7c8eae01ecc6856bd919bf1b54354ad8b4f4d8587be0d8e7121e0152d72c25a1",
+      "size_bytes": 4143,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 3199,
+    "relative_depth_4b": 0.7353,
+    "relative_depth_27b": 1.0,
+    "ceiling_sentinel_fraction_of_diverged_4b": 0.3318,
+    "ceiling_sentinel_fraction_of_diverged_27b": 0.587,
+    "never_diverged_rate_4b": 0.5836,
+    "never_diverged_rate_27b": 0.6155,
+    "verdict_class": "NOT TESTABLE"
+  },
+  "limitations": [
+    "The two relative depths are 0.7353 and 1.0, which is not agreement. The previous record described them as agreeing, which was wrong: 27B is pinned at its ceiling by the still-apart sentinel and the number is the mapping, not a measured depth.",
+    "Saturation is now diagnosed by the sentinel fractions, not by exact median == n_layers. Of the cases that diverge at all, 33.18% sit at the ceiling for 4B and 58.70% for 27B. Whether a fraction-based bar should replace the exact test as the trigger is a cross-lane convention call and is deliberately not decided here.",
+    "The direction of the still-apart against reconverged split differs by arm: 4B reconverges more (442 against 890), 27B stays apart more (722 against 508). The previous summary asserted the 27B direction of both.",
+    "No paired difference interval and no minimum detectable effect were computed, so the overlapping-marginal-intervals branch of this driver no longer claims a well-powered non-rejection. On this cohort that branch is not reached anyway, since 27B is saturated."
+  ]
+}

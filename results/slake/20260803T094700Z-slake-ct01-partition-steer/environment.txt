@@ -1,0 +1,11 @@
+# Written on 2026-09-05 when this record was rewritten to schemas/run.schema.json. Not a
+# capture taken at run time: the run predates the run-record gate and captured nothing.
+host: mit-critical-data-1 (brev), inferred from the /data/PROJECTS/modalens store path; not captured
+compute: cpu, no GPU (CPU logistic probes over a cached residual store; no model load)
+python: not captured at run time
+numpy: not captured at run time
+window: started 2026-08-03T09:47:00Z (run_id timestamp); finish not recorded
+code: 2b2c7f84f32f2ae2f5d7826de5d7424d7765444a (commit that added the driver and this record, authored 2026-08-03T09:51:57Z)
+driver: scripts/run_slake_ct01_nulls.py
+store: /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, 97129880 bytes)
+pairs: /data/PROJECTS/modalens/data/slake/pairs_full.json (186 rows; sha256 inherited from the source-store record, see run.json limitations)

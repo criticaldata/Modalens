@@ -1,0 +1,5 @@
+host: brev-pzwlliwrl (brev mit-critical-data-1)
+compute: cpu (cache-only re-summarize, no GPU lease)
+python: 3.12.3 | numpy: 2.5.1
+code: exp/omnimedvqa-wave-333-334 (#325 enforcement commit)
+store: stores/omnimedvqa_27b_lanerender.npz (sha256 47ecd3d91b46828b79e5ef34f36e2ae69717d527d5054b0c6f6ceeaacec71e63)

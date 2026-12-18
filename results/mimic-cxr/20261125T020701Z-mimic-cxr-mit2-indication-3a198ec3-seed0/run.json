@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T020701Z-mimic-cxr-mit2-indication-3a198ec3-seed0",
+  "status": "completed",
+  "task": "MIT-2 (P1.3 / R5) section-selective indication-only conditioning on MIMIC-CXR held-out test split (13 finding-specific CheXpert questions, explicit Yes/No instruction, greedy 8-token generated-answer primary readout, NO_RESIDUALS=1, R11 pre-spec 3a198ec3, repo HEAD d7cb20b6): 3046/3,199 cases retained with non-empty INDICATION/HISTORY (153 dropped fail-closed), 39598 paired trials across 291 patients, 2,000-draw patient-clustered percentile bootstrap.",
+  "started_at": "2026-11-25T02:07:01Z",
+  "finished_at": "2026-11-25T02:07:08Z",
+  "git_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "command": [
+    "python scripts/run_mit2_indication.py --summarize --dir work/modalens-runs/mitigation-gpu/mit2 --out-dir results/mimic-cxr/20261125T020701Z-mimic-cxr-mit2-indication-3a198ec3-seed0 --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "three readouts compared on the same generations: forced_choice_argmax over the exact tokens yes=4443 and no=1904 (the paper's); argmax over the first-position mass of the yes family (4443, 10784, 11262, 8438) against the no family (1904, 3771, 951, 2301); and the greedy 8-token generation parsed as yes/no when it opens with that word",
+    "prompt_version": "MIT-2 indication-only conditioning: image + 'Report: <INDICATION/HISTORY only, FINDINGS and IMPRESSION stripped>\\n\\nQuestion: <question> Answer with exactly Yes or No.' across the 13 finding-specific CheXpert questions on concordant and substituted images",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3046,
+    "seed": 0,
+    "split": "test",
+    "split_policy": "Held-out MIMIC-CXR test split filtered fail-closed to 3046/3,199 cases with non-empty INDICATION or HISTORY sections (153 cases without indication/history dropped and reported); paired case-by-case against full-report and no-report arms on the identical retained trials."
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA H200 (mit_normal_gpu) and NVIDIA H100/B300 (mit_preemptable), bfloat16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "53420b7abb7ba1027109024dc0717ec6ca8da187188b08117c0bce82bed2ed67"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "79fe6b15b1ddbc2dde9cddf19287f9ca497761e98befac3591657fd85f9a648b",
+      "size_bytes": 29065,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "6b60c8f7b50aa5dfa43536032b294fcac92d91de00f257d33b2032b7277b0f23",
+      "size_bytes": 544,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "1206a54291735c805f48ca5edc23590496f9ebf17ac5e3d74bb27b943e4f6830",
+      "size_bytes": 1771,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "53420b7abb7ba1027109024dc0717ec6ca8da187188b08117c0bce82bed2ed67",
+      "size_bytes": 699,
+      "committed": true
+    },
+    {
+      "name": "mit2_atelectasis.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/atelectasis.json",
+      "sha256": "5a699b5053dcaa18eedd31744d2fe7bcc412dc6e7a6ec9829a84589a2521351c",
+      "size_bytes": 3834084,
+      "committed": false
+    },
+    {
+      "name": "mit2_cardiomegaly.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/cardiomegaly.json",
+      "sha256": "19671a3d6bf609696f035f5028db9c7296d2d74a1a9fc348d34b6642fe6cbfae",
+      "size_bytes": 3887288,
+      "committed": false
+    },
+    {
+      "name": "mit2_consolidation.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/consolidation.json",
+      "sha256": "c94cefa06bd2dfbc25512f50b8e647f8d408a1cda6e3df4ee506b7b19284cb3d",
+      "size_bytes": 3890216,
+      "committed": false
+    },
+    {
+      "name": "mit2_edema.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/edema.json",
+      "sha256": "cf29adcb7389edd0fee37746a44724aaedcd4178fbfb22dd3ff1de402fdb0454",
+      "size_bytes": 3884995,
+      "committed": false
+    },
+    {
+      "name": "mit2_enlarged_cardiomediastinum.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/enlarged_cardiomediastinum.json",
+      "sha256": "c9bcb0fdc31a31f876a1e89105554178f2518b2c681d4a75248b0341a76e91fb",
+      "size_bytes": 3864094,
+      "committed": false
+    },
+    {
+      "name": "mit2_fracture.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/fracture.json",
+      "sha256": "e8928c6dadbaaa1adc49d129f6dea2a813d1b23b619968aa0ede2b6af0d0aff3",
+      "size_bytes": 3895773,
+      "committed": false
+    },
+    {
+      "name": "mit2_lung_lesion.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/lung_lesion.json",
+      "sha256": "351eb8652784cc10e1dbbc40cfa45dd5b9bf68af62e69f979aa8c720ec4ea6bc",
+      "size_bytes": 3852871,
+      "committed": false
+    },
+    {
+      "name": "mit2_lung_opacity.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/lung_opacity.json",
+      "sha256": "2af99d56d0cd0d1f4371ab930b4e4af1010c02edab9646ce72534ea9cefa10e2",
+      "size_bytes": 3824330,
+      "committed": false
+    },
+    {
+      "name": "mit2_pleural_effusion.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/pleural_effusion.json",
+      "sha256": "a30dd601ee54fe281d0ed1266b28fd7c4648d9be61a22a91464120582718ba7a",
+      "size_bytes": 3897356,
+      "committed": false
+    },
+    {
+      "name": "mit2_pleural_other.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/pleural_other.json",
+      "sha256": "8018608d4420475aa18e6412d39af37f7a751dfe04b0d95494a738929ad22b94",
+      "size_bytes": 3933374,
+      "committed": false
+    },
+    {
+      "name": "mit2_pneumonia.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/pneumonia.json",
+      "sha256": "9f2c5777d30764a4859b8f141b2a4fe236ae7a80874631055b04c9bd5522379e",
+      "size_bytes": 3923544,
+      "committed": false
+    },
+    {
+      "name": "mit2_pneumothorax.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/pneumothorax.json",
+      "sha256": "c85e85ce932c0855aea6012b23fe5db3f3d67c68b0421e0b249d6d2ddca58ff2",
+      "size_bytes": 3897388,
+      "committed": false
+    },
+    {
+      "name": "mit2_support_devices.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit2/support_devices.json",
+      "sha256": "04c23e67ea3a7659c9bd9eb6632c6b12c07b5c804cde2bf1ebf95226d0c638fa",
+      "size_bytes": 3833618,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases_input": 3199,
+    "n_cases_kept": 3046,
+    "n_cases_dropped_no_indication": 153,
+    "n_trials_kept": 39598,
+    "n_patients_kept": 291,
+    "n_boot": 2000,
+    "seed": 0,
+    "generated_flip_full": 0.044751995151025355,
+    "generated_flip_mit2": 0.14559251296319717,
+    "generated_flip_mit2_ci95_low": 0.13766082529811333,
+    "generated_flip_mit2_ci95_high": 0.15324745353789254,
+    "generated_flip_no_report": 0.19902520329309561,
+    "generated_delta_mit2_minus_full": 0.10084051781217182,
+    "generated_delta_mit2_minus_full_ci95_low": 0.09375478700867272,
+    "generated_delta_mit2_minus_full_ci95_high": 0.10750820634473147,
+    "generated_gap_recovered_fraction": 0.6536489324789807,
+    "generated_gap_recovered_fraction_ci95_low": 0.6218169384547766,
+    "generated_gap_recovered_fraction_ci95_high": 0.6858215062958133,
+    "generated_concordant_bal_acc_full": 0.7963964822848116,
+    "generated_concordant_bal_acc_mit2": 0.7110147170424801,
+    "generated_concordant_bal_acc_mit2_ci95_low": 0.7027809494992258,
+    "generated_concordant_bal_acc_mit2_ci95_high": 0.719385440588129,
+    "generated_concordant_bal_acc_no_report": 0.696816688917562,
+    "generated_changed_discordant_acc_full": 0.25719335063787485,
+    "generated_changed_discordant_acc_mit2": 0.3848833351763795,
+    "generated_changed_discordant_acc_no_report": 0.4176285414480588
+  },
+  "limitations": [
+    "153 of 3,199 test studies have neither an INDICATION nor a HISTORY section in the raw MIMIC-CXR report and are dropped fail-closed; all comparisons against full-report and no-report baselines are computed paired on the identical 3046 retained studies (39598 trials).",
+    "Concordant and discordant accuracy use official CheXpert report-derived labels; clinical visual ground truth is evaluated separately on the blinded reader subset.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123218Z-mimic-cxr-rv5-asked-label-arms13-b379b469-seed0 (arms mit2 and mit2_fallback)."
+  ]
+}

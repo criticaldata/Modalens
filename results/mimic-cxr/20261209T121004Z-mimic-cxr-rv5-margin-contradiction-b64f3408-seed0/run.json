@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T121004Z-mimic-cxr-rv5-margin-contradiction-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (i): answer margin when report and image labels agree or disagree",
+  "started_at": "2026-12-09T12:10:04.803454+00:00",
+  "finished_at": "2026-12-09T12:10:08.906649+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "confidence",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "af5a307b2f66a64c3ffba267763f1ed67c66e16057a6b951041497177d88ff64"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261209T121004Z-mimic-cxr-rv5-margin-contradiction-b64f3408-seed0/metrics/summary.json",
+      "sha256": "75eb46cdb316b1fe2c4f880cee0f8cf7b5cbb85b2eb536319e360f7b81a405aa",
+      "size_bytes": 37716,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261209T121004Z-mimic-cxr-rv5-margin-contradiction-b64f3408-seed0/inputs.sha256",
+      "sha256": "a4fe8be6e99c17e80c97aa20aaf225626318f22b40b8fd85f7eec69f5e9c3ba9",
+      "size_bytes": 12559,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_label_changed_asked": 8416,
+    "n_label_changed_flag": 18962,
+    "full_mean_abs_margin_agree": 9.230865,
+    "full_mean_abs_margin_disagree": 8.507085,
+    "full_share_high_agree": 0.915046,
+    "full_share_high_disagree": 0.936431,
+    "no_report_mean_abs_margin_agree": 6.150784,
+    "no_report_mean_abs_margin_disagree": 6.027862,
+    "no_report_share_high_agree": 0.826656,
+    "no_report_share_high_disagree": 0.866683,
+    "lora_full_mean_abs_margin_agree": 0.9621,
+    "lora_full_mean_abs_margin_disagree": 0.966739,
+    "lora_full_share_high_agree": 0.024781,
+    "lora_full_share_high_disagree": 0.007842,
+    "lora_no_report_mean_abs_margin_agree": 1.044503,
+    "lora_no_report_mean_abs_margin_disagree": 1.146479,
+    "lora_no_report_share_high_agree": 0.030569,
+    "lora_no_report_share_high_disagree": 0.013189,
+    "flag_full_mean_abs_margin_agree": 9.019229,
+    "flag_full_mean_abs_margin_disagree": 9.162145,
+    "flag_full_share_high_agree": 0.913105,
+    "flag_full_share_high_disagree": 0.926854,
+    "flag_no_report_mean_abs_margin_agree": 6.171049,
+    "flag_no_report_mean_abs_margin_disagree": 6.072048,
+    "flag_no_report_share_high_agree": 0.833856,
+    "flag_no_report_share_high_disagree": 0.83583,
+    "flag_lora_full_mean_abs_margin_agree": 1.010019,
+    "flag_lora_full_mean_abs_margin_disagree": 0.906983,
+    "flag_lora_full_share_high_agree": 0.030718,
+    "flag_lora_full_share_high_disagree": 0.010178,
+    "flag_lora_no_report_mean_abs_margin_agree": 1.08508,
+    "flag_lora_no_report_mean_abs_margin_disagree": 1.041348,
+    "flag_lora_no_report_share_high_agree": 0.035669,
+    "flag_lora_no_report_share_high_disagree": 0.01677
+  },
+  "limitations": [
+    "Margins of the LoRA arms come from a different stored quantity (log-probability margin) than the base arms (token-family mass) and are compared within arm only.",
+    "Two labels for the swapped image are scored. The asked-finding label is primary. The pairs-record flag is the one the Wave 5 to Wave 7 drivers read and is kept only to reconcile with numbers already in the manuscript.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "issue": 165,
+  "task": "MIMIC-CXR test-split commitment headline, logit lens vs GL-03 tuned lens, identical cases",
+  "n_cases": 3199,
+  "tuned_lens_checkpoint": "steps_16000/checkpoints/best (best_step=15000, best_val_kl=141.73422651417974)",
+  "tuned_lens_checkpoint_sha256": "343772efdf4e0fb19397ff1c043278551d181e29cbf45ae66c337b4b1acd12c4",
+  "logit_lens_store_sha256": "96f0f14c7ef93ff41e8ebf9d5ebe6662277c5575ff9ff56e99e73e558d492bd4",
+  "tuned_lens_store_sha256": "0c45d1d5b6df662cf4ade34d8ae8d73b9de528b8aaf80cb1c0a320b9a16b13b9",
+  "comparison": {
+    "final_answer_flip_rate":         {"logit_lens": 0.013754298218193186, "tuned_lens": 0.008440137542982182},
+    "image_ignoring_rate":            {"logit_lens": 0.9862457017818068,   "tuned_lens": 0.9915598624570178},
+    "n_never_diverged":               {"logit_lens": 2544,                 "tuned_lens": 2094},
+    "never_diverged_rate":            {"logit_lens": 0.7952485151609878,   "tuned_lens": 0.6545795561112848},
+    "median_commitment_layer_all":    {"logit_lens": 59.0,                 "tuned_lens": 61.0},
+    "median_commitment_layer_ignoring": {"logit_lens": 59.0,               "tuned_lens": 61.0},
+    "median_commitment_layer_grounded": {"logit_lens": 62.0,               "tuned_lens": 62.0},
+    "earlier_commitment_test": {
+      "logit_lens": {"u": 5809.0, "p_less": 1.1666684285316364e-10, "n_ignoring": 612,  "n_grounded": 43},
+      "tuned_lens":  {"u": 1053.0, "p_less": 0.0,                    "n_ignoring": 1078, "n_grounded": 27}
+    }
+  },
+  "note": "tuned lens checkpoint is the escalation training's final stage (16000 steps, #243); val KL improved 159.15 to 141.73 over the 8000-step checkpoint, so this supersedes an earlier intermediate comparison run at the same commit."
+}

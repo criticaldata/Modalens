@@ -1,0 +1,245 @@
+{
+  "n": 427,
+  "as_logits": true,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "headline_definition": {
+    "metric": "tv",
+    "threshold": 0.05
+  },
+  "headline_cell": {
+    "metric": "tv",
+    "threshold": 0.05,
+    "n_ignoring": 334,
+    "n_grounded": 0,
+    "median_ignoring": 45.0,
+    "median_grounded": null,
+    "p_less_ev01": null
+  },
+  "commitment_median_at_headline_partitioned": 45.0,
+  "never_diverged_rate_at_headline": 0.0468,
+  "grid": [
+    {
+      "metric": "tv",
+      "threshold": 0.01,
+      "n_ignoring": 306,
+      "n_grounded": 0,
+      "median_ignoring": 52.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.025,
+      "n_ignoring": 336,
+      "n_grounded": 0,
+      "median_ignoring": 45.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.05,
+      "n_ignoring": 334,
+      "n_grounded": 0,
+      "median_ignoring": 45.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.1,
+      "n_ignoring": 232,
+      "n_grounded": 0,
+      "median_ignoring": 44.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.2,
+      "n_ignoring": 88,
+      "n_grounded": 2,
+      "median_ignoring": 45.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.022
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.3,
+      "n_ignoring": 37,
+      "n_grounded": 5,
+      "median_ignoring": 54.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.0286
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.01,
+      "n_ignoring": 313,
+      "n_grounded": 0,
+      "median_ignoring": 45.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.025,
+      "n_ignoring": 245,
+      "n_grounded": 0,
+      "median_ignoring": 45.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.05,
+      "n_ignoring": 161,
+      "n_grounded": 1,
+      "median_ignoring": 45.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.0527
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.1,
+      "n_ignoring": 89,
+      "n_grounded": 2,
+      "median_ignoring": 45.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.0249
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.2,
+      "n_ignoring": 46,
+      "n_grounded": 5,
+      "median_ignoring": 53.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.0021
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.3,
+      "n_ignoring": 26,
+      "n_grounded": 10,
+      "median_ignoring": 56.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.0294
+    },
+    {
+      "metric": "js",
+      "threshold": 0.01,
+      "n_ignoring": 234,
+      "n_grounded": 0,
+      "median_ignoring": 45.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "js",
+      "threshold": 0.025,
+      "n_ignoring": 116,
+      "n_grounded": 3,
+      "median_ignoring": 45.0,
+      "median_grounded": 58.0,
+      "p_less_ev01": 0.1328
+    },
+    {
+      "metric": "js",
+      "threshold": 0.05,
+      "n_ignoring": 70,
+      "n_grounded": 2,
+      "median_ignoring": 45.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.0337
+    },
+    {
+      "metric": "js",
+      "threshold": 0.1,
+      "n_ignoring": 28,
+      "n_grounded": 10,
+      "median_ignoring": 55.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.0176
+    },
+    {
+      "metric": "js",
+      "threshold": 0.2,
+      "n_ignoring": 16,
+      "n_grounded": 16,
+      "median_ignoring": 59.5,
+      "median_grounded": 58.0,
+      "p_less_ev01": 0.9378
+    },
+    {
+      "metric": "js",
+      "threshold": 0.3,
+      "n_ignoring": 13,
+      "n_grounded": 9,
+      "median_ignoring": 59.0,
+      "median_grounded": 56.0,
+      "p_less_ev01": 0.9857
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.01,
+      "n_ignoring": 274,
+      "n_grounded": 0,
+      "median_ignoring": 42.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.025,
+      "n_ignoring": 177,
+      "n_grounded": 0,
+      "median_ignoring": 42.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.05,
+      "n_ignoring": 108,
+      "n_grounded": 1,
+      "median_ignoring": 42.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.0659
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.1,
+      "n_ignoring": 63,
+      "n_grounded": 2,
+      "median_ignoring": 45.0,
+      "median_grounded": 57.5,
+      "p_less_ev01": 0.0978
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.2,
+      "n_ignoring": 33,
+      "n_grounded": 10,
+      "median_ignoring": 58.0,
+      "median_grounded": 60.0,
+      "p_less_ev01": 0.182
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.3,
+      "n_ignoring": 26,
+      "n_grounded": 15,
+      "median_ignoring": 59.0,
+      "median_grounded": 58.0,
+      "p_less_ev01": 0.9208
+    }
+  ],
+  "n_cells": 24,
+  "n_cells_computable": 15,
+  "n_cells_ev01_significant": 7,
+  "max_n_grounded_in_any_cell": 16,
+  "p_min": 0.0021,
+  "p_max": 0.9857,
+  "verdict": "EV-01 is definition-dependent: significant in 7 of 15 computable cells (24 total; p range 0.0021-0.9857), ignoring-median band 42.0-59.5. A claim quoted at TV/0.05 alone is not supported by the grid, and the swing is itself the finding."
+}

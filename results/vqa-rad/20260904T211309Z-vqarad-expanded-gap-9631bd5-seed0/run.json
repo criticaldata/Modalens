@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T211309Z-vqarad-expanded-gap-9631bd5-seed0",
+  "status": "completed",
+  "task": "VQA-RAD expanded control-matrix gaps (#270/#273), corrected mirror accounting",
+  "started_at": "2026-09-04T21:13:09Z",
+  "finished_at": "2026-09-04T21:13:12Z",
+  "git_commit": "9631bd5ebcf177a1076f746f2a976ad20aa55d82",
+  "supersedes": "20260904T204406Z-vqarad-expanded-gap-0e10af0-seed0",
+  "superseded_by": "20260904T212652Z-vqarad-expanded-gap-591859e-seed0",
+  "command": [
+    "/data/PROJECTS/modalens/.venv/bin/python",
+    "/tmp/run_vqarad_expanded_gap_corrected_v3.py",
+    "--pairs",
+    "/data/PROJECTS/modalens/outputs/vqarad_relaxed/pairs.json",
+    "--store",
+    "/data/PROJECTS/modalens/stores/vqarad_relaxed_logit_full.npz",
+    "--raw",
+    "/data/DATASETS/VQA-RAD/VQA_RAD Dataset Public.json",
+    "--base-pairs",
+    "/tmp/vqarad_base_pairs.json",
+    "--out",
+    "/tmp/vqarad-expanded-gap-corrected-v5/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "VQA-RAD canonical OSF release https://doi.org/10.17605/OSF.IO/89KPS",
+    "manifest_sha256": "c4029820be9ac9104ef1ee1fda6affafa51c591a624a8d4d819542ce48799f3b",
+    "pairs_sha256": "391d796bc2ec43d03e31240759617b7dfb4f5cf005612246ea2d7673de245887",
+    "n_cases": 64,
+    "seed": 0,
+    "split_policy": "relaxed 64-case pool; image-sharing connected components are the uncertainty and frozen-split unit",
+    "pairing_tiers": {"same_patient": 64}
+  },
+  "environment": {
+    "hardware": "CPU-only cache analysis on mit-critical-data-1 via Brev (no GPU)",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "6d9aea4b49ff00faa497da46f803a3dd367cef8ccc5c303e3c93e0abca1b12ec"
+  },
+  "artifacts": [
+    {"name": "README.md", "path": "README.md", "sha256": "bcdfe49db63d516ec81230109cf9c7d561dcd9588dfcfa38dd57143c271c0c6f", "size_bytes": 1683, "committed": true},
+    {"name": "environment.txt", "path": "environment.txt", "sha256": "6d9aea4b49ff00faa497da46f803a3dd367cef8ccc5c303e3c93e0abca1b12ec", "size_bytes": 639, "committed": true},
+    {"name": "manifest.csv", "path": "manifest.csv", "sha256": "c4029820be9ac9104ef1ee1fda6affafa51c591a624a8d4d819542ce48799f3b", "size_bytes": 9384, "committed": true},
+    {"name": "pairs.json", "path": "pairs.json", "sha256": "391d796bc2ec43d03e31240759617b7dfb4f5cf005612246ea2d7673de245887", "size_bytes": 25779, "committed": true},
+    {"name": "per_case.json", "path": "per_case.json", "sha256": "013c6f2346580be6c8ea2ddd5ab49a273df1b0fdcbc32a4df7041a3140bae9c9", "size_bytes": 30153, "committed": true},
+    {"name": "summary.json", "path": "summary.json", "sha256": "e9b3d4bc22b5f6939e096658dcc52a0d6130d3cd647add504ee5b348a3f11eaa", "size_bytes": 18810, "committed": true},
+    {"name": "vqarad_relaxed_logit_full.npz", "path": "/data/PROJECTS/modalens/stores/vqarad_relaxed_logit_full.npz", "sha256": "4653081f3ca853e030bf9a367d8948f3b30580e655b85ea7e22604c867600d71", "size_bytes": 33427662, "committed": false}
+  ],
+  "metrics": {
+    "n_cases": 64,
+    "n_swap_groups": 32,
+    "n_effective_swap_groups": 32,
+    "n_image_sharing_components": 22,
+    "n_exact_concordant_discordant_readout_mirrors": 64,
+    "clinical_concordant_accuracy": 0.7031,
+    "clinical_discordant_accuracy": 0.2969,
+    "clinical_discordant_image_truth_accuracy": 0.7031,
+    "clinical_paired_accuracy_drop": 0.4062,
+    "frozen_dev_n": 32,
+    "frozen_replication_n": 32,
+    "frozen_dev_commitment_median": 62.0,
+    "frozen_replication_commitment_median": 62.0,
+    "frozen_informative_checks": 2,
+    "frozen_replicated_informative_checks": 2,
+    "expanded_base_overlap": 49,
+    "expanded_new_cases": 15,
+    "expanded_base_cases_absent": 3
+  },
+  "limitations": [
+    "The relaxed pool permits image reuse across question groups; all intervals and the split use image-sharing components to preserve the dependence structure.",
+    "The 64 rows are 32 mirrored yes/no swap groups; the effective independent paired unit is the swap group, while 22 image-sharing components determine uncertainty.",
+    "The expanded pool contains 49 of the base 52 cases, adds 15 cases, and omits 3 base cases; it is not an untouched holdout.",
+    "Three swap groups have different raw VQA-RAD question types across their two mirrored cases; those category slices are scored directly rather than treated as balanced identities.",
+    "At the pooled level, retained-label discordant accuracy, donor-image accuracy, and paired accuracy drop are algebraic identities of concordant accuracy under the mirrored balanced design and are not assigned separate bootstrap intervals.",
+    "The #270 row is a model-answer retained-label accuracy contrast, not a clinical consequence or human-outcome measure.",
+    "The #273 row is an adapted within-pool stability check, not an untouched-cohort replication.",
+    "The external readout cache is not committed; its hash and remote path are recorded above."
+  ]
+}

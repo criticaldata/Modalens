@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T115720Z-mimic-perfinding-kappa-b473c712-seed0",
+  "status": "completed",
+  "task": "Cohen's kappa for the image-ignoring rate on all 14 MIMIC-CXR findings under condition-specific marginals, n=3199 each; the paper's chance-corrected table prints five findings and claims all fourteen, and no committed record held the other nine",
+  "started_at": "2026-09-05T07:57:20-04:00",
+  "finished_at": "2026-09-05T07:57:20-04:00",
+  "git_commit": "b473c712693382893fe091f6031f79e97622e721",
+  "command": [
+    "python",
+    "scripts/mimic_perfinding_kappa.py",
+    "--stores-dir",
+    "$WORK/stores",
+    "--pairs",
+    "$WORK/pairs/mimic_test.json",
+    "--out",
+    "results/mimic-cxr/20260905T115720Z-mimic-cxr-perfinding-kappa-b473c712-seed0/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "uncalibrated logit lens, final-layer argmax over yes/no, scored from the cached per-layer answer distributions of the 14 per-finding test stores",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-perfinding-v1: Report {FINDINGS+IMPRESSION} then Question: Does this chest X-ray show {finding}?",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG cached per-finding stores, read in place under DUA",
+    "manifest_sha256": "c8faf48d38e2c62b7ac631d4022ce4c1103b7a5bd240eabc4ef6d6861fdb1885",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "official MIMIC-CXR test split; every one of the 14 per-finding stores covers the same 3199 cases, all present in the pairs file",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "MIT ORCD login node, CPU only",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "d1abaac08411c3d15b486bf883f110ce2298aace199655e867d8cdcb6c6490ec"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/20260905T115720Z-mimic-cxr-perfinding-kappa-b473c712-seed0/summary.json",
+      "sha256": "1aa4cc82797fd7a5bad4dc3eea76471711de980b92f0ee05c9fb90c9c4e1e6e5",
+      "size_bytes": 9141,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_findings": 14,
+    "n_per_finding": 3199,
+    "pooled_observed_agreement": 0.953,
+    "kappa_min": 0.37,
+    "kappa_max": 0.9274,
+    "kappa_median": 0.8798,
+    "max_yes_rate_gap_between_conditions": 0.0191,
+    "max_gap_between_chance_forms": 0.0002
+  },
+  "limitations": [
+    "CPU-only re-analysis of committed stores launched outside SLURM, so there is no sacct record; started_at is the wall-clock start of the analysis and finished_at the same timestamp.",
+    "Kappa corrects an agreement statistic for response imbalance. It is not a grounding measure: the labels the two branches are scored against are report-derived, so this is report-label consistency under image substitution.",
+    "The condition-specific and pooled chance forms agree to 0.0002 on every finding because the two branches' yes-rates differ by at most 0.019; support devices is the one finding where the correction moves the rate materially (0.946 raw to 0.370 corrected)."
+  ]
+}

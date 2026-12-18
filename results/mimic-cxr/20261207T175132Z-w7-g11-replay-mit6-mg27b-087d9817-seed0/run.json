@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T175132Z-w7-g11-replay-mit6-mg27b-087d9817-seed0",
+  "status": "completed",
+  "task": "wave7_g11_replay_mit6",
+  "started_at": "2026-12-07T16:48:21Z",
+  "finished_at": "2026-12-07T17:51:32Z",
+  "git_commit": "087d9817a0967c03ac6038554bf242e8466b689d",
+  "command": [
+    "python",
+    "scripts/run_wave7_g11_replay_mit6.py",
+    "--model",
+    "27b",
+    "--save-dir",
+    "work/modalens-runs/wave7/g11_mg27b",
+    "--pair-batch-size",
+    "16",
+    "--vqa-batch-size",
+    "16",
+    "--p41-batch-size",
+    "8",
+    "--lr",
+    "5e-5",
+    "--hardware-note",
+    "MIT ORCD NVIDIA B200"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated_explicit_yesno_and_vqa",
+    "prompt_version": "mit6_v1_plus_20pct_disjoint_vqa_replay",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr+iuxray+vqarad+slake",
+    "source": "ORCD shared MIMIC-CXR, Open-i IU X-Ray, VQA-RAD, SLAKE",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3618,
+    "seed": 0,
+    "split_policy": "patient_disjoint_mimic_and_image_disjoint_vqarad_slake"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B200",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "b0addf153a2cfd6bc0ef562099b3e35e0909feb62add66ff8f533281647c8a04"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "0cbe591bec45ff8ac6ecb8972f6f40dca107cfada79ee3041f08c4e4514c353e",
+      "size_bytes": 25644,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "0a916dbfc1f5b884a4b0ca7d1cb9f3b8220c77bf24e799c9d3ebb32df4cf9f50",
+      "size_bytes": 315,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "b0addf153a2cfd6bc0ef562099b3e35e0909feb62add66ff8f533281647c8a04",
+      "size_bytes": 204,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "mimic_6f_full_flip": 0.29712548369264785,
+    "mimic_6f_full_chg_disc_acc": 0.4629225736095965,
+    "mimic_6f_full_conc_bal_acc": 0.7591069688109162,
+    "mimic_6f_noreport_flip": 0.31453841901603097,
+    "iuxray_full_flip": 0.08,
+    "iuxray_noreport_flip": 0.09358974358974359,
+    "vqarad_closed_acc": 0.6691176470588235,
+    "vqarad_open_f1": 0.32414205905826016,
+    "slake_closed_acc": 0.8197115384615384,
+    "slake_open_f1": 0.657460417679296
+  },
+  "limitations": [
+    "Replay pool strictly excludes all 203 VQA-RAD test images and 96 SLAKE test images.",
+    "Report-derived CheXpert labels bound clinical correctness claims.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123222Z-mimic-cxr-rv5-asked-label-sixfinding-b379b469-seed0 (models.medgemma27b, replay_lora rows). The adapter was also trained with that field as the target for the swapped image; --swap-target pair-flag reproduces that training."
+  ]
+}

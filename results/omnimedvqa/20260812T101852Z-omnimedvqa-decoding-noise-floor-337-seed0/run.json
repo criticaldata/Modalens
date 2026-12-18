@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T101852Z-omnimedvqa-decoding-noise-floor-337-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA decoding-noise floor, 40-case modality-stratified pilot (#337; mirrors EXP-M48 #103 / VQA-RAD #350)",
+  "started_at": "2026-08-26T19:31:35Z",
+  "finished_at": "2026-08-26T19:36:49Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_decoding_noise_floor.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_decoding_noise_floor.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 40,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "474bb020b393b09f42edf9fd532ee67ea69d682bb855f1d0490bf9c743b7e7c3"
+  },
+  "artifacts": [],
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "seed": 0,
+    "k_samples": 10,
+    "temperatures[0]": 0.0,
+    "temperatures[1]": 0.3,
+    "temperatures[2]": 0.7,
+    "temperatures[3]": 1.0,
+    "max_new_tokens": 24,
+    "n_pilot": 40,
+    "n_lane": 427,
+    "pilot_selection": "seeded modality-stratified sample (EXP-M48 pilot convention)",
+    "pilot_modalities.CT(Computed Tomography)": 5,
+    "pilot_modalities.Fundus Photography": 31,
+    "pilot_modalities.MR (Mag-netic Resonance Imaging)": 3,
+    "pilot_modalities.X-Ray": 1,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "pilot_swap_flip_rate": 0.05,
+    "floor_by_temperature": "[{\"temperature\": 0.0, \"n_scored\": 40, \"answer_change_rate\": [0.0, 0.0, 0.0], \"mean_pairwise_disagreement\": [0.0, 0.0, 0.0], \"unmapped_sample_rate\": 0.0, \"swap_flip_net_of_floor\": [0.05, 0.0, 0.125]}, {\"temperature\": 0.3, \"n_scored\": 40, \"answer_change_rate\": [0.025, 0.0, 0.075], \"mean_pairwise_disagreement\": [0.005, 0.0, 0.015], \"unmapped_sample_rate\": 0.0, \"swap_flip_net_of_floor\": [0.025, -0.05,",
+    "greedy_floor_is_zero": true,
+    "finding": "Greedy floor [0.0, 0.0, 0.0] (zero by construction, asserted per-case); sampled floors rise with temperature and the pilot swap flip rate (0.0500) is restated net of each floor in swap_flip_net_of_floor. Read every cell against the n=40 pilot CI width; the full-lane restatement waits on scaling this past the pilot."
+  },
+  "limitations": [
+    "40-case pilot: every rate is CI-width-first (the T=1.0 change rate is 0.20 [0.075, 0.325]). The full-lane restatement waits on scaling past the pilot.",
+    "Chance framing caveat (#432): pilot cases carry 2-4 options; per-case chance is 1/k, pooled ~0.478 on the lane, not 0.25.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T101852Z-omnimedvqa-decoding-noise-floor-337-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

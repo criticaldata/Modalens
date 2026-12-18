@@ -1,0 +1,75 @@
+{
+  "n": 52,
+  "as_logits": true,
+  "tier_definition": "hard = swapped-in image shares image_organ with the original; easy = differs",
+  "pooled_flip_rate": {
+    "rate": 0.6154,
+    "ci95": [
+      0.4808,
+      0.75
+    ],
+    "n": 52
+  },
+  "tiers": {
+    "hard_same_organ": {
+      "n": 38,
+      "flip_rate": {
+        "rate": 0.5263,
+        "ci95": [
+          0.3684,
+          0.6842
+        ],
+        "n": 38
+      },
+      "image_ignoring_rate": {
+        "rate": 0.4737,
+        "ci95": [
+          0.3158,
+          0.6316
+        ],
+        "n": 38
+      },
+      "median_commitment_layer_diverged_only": 62.0,
+      "never_diverged_rate": 0.0526,
+      "organ_pairs": [
+        "ABD->ABD",
+        "CHEST->CHEST",
+        "HEAD->HEAD"
+      ]
+    },
+    "easy_different_organ": {
+      "n": 14,
+      "flip_rate": {
+        "rate": 0.8571,
+        "ci95": [
+          0.6429,
+          1.0
+        ],
+        "n": 14
+      },
+      "image_ignoring_rate": {
+        "rate": 0.1429,
+        "ci95": [
+          0.0,
+          0.3571
+        ],
+        "n": 14
+      },
+      "median_commitment_layer_diverged_only": 62.0,
+      "never_diverged_rate": 0.0,
+      "organ_pairs": [
+        "ABD->CHEST",
+        "ABD->HEAD",
+        "CHEST->ABD",
+        "CHEST->HEAD",
+        "HEAD->ABD",
+        "HEAD->CHEST"
+      ]
+    }
+  },
+  "hard_minus_easy_flip": {
+    "hard_minus_easy": -0.3308,
+    "note": "unpaired difference of two bootstrap point estimates; the tiers are disjoint case sets, so read it against both CIs rather than as a paired contrast"
+  },
+  "verdict": "Hard tier (same body part) n=38, easy tier n=14. The hard tier is the one the causal claim has to survive: matched anatomy means a flip cannot be explained by the model merely noticing a different body part. Read both CIs before concluding anything -- at n=52 (#268 ceiling) each tier is small and the difference is not powered to be significant."
+}

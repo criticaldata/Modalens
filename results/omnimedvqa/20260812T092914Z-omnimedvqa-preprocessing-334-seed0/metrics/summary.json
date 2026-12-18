@@ -1,0 +1,540 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "chance": 0.25,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "sizes_px": [
+    896,
+    448,
+    224,
+    112,
+    56
+  ],
+  "reference_px": 896,
+  "pooled_ladder": [
+    {
+      "px": 896,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5761,
+        "lo": 0.5293,
+        "hi": 0.623
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "image_ignoring_rate": {
+        "point": 0.9321,
+        "lo": 0.9063,
+        "hi": 0.9555
+      }
+    },
+    {
+      "px": 448,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5878,
+        "lo": 0.541,
+        "hi": 0.6347
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0585,
+        "lo": 0.0375,
+        "hi": 0.082
+      },
+      "image_ignoring_rate": {
+        "point": 0.9063,
+        "lo": 0.8782,
+        "hi": 0.9321
+      }
+    },
+    {
+      "px": 224,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5691,
+        "lo": 0.5222,
+        "hi": 0.6159
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0585,
+        "lo": 0.0375,
+        "hi": 0.082
+      },
+      "image_ignoring_rate": {
+        "point": 0.897,
+        "lo": 0.8665,
+        "hi": 0.9251
+      }
+    },
+    {
+      "px": 112,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5597,
+        "lo": 0.5129,
+        "hi": 0.6066
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0539,
+        "lo": 0.0328,
+        "hi": 0.075
+      },
+      "image_ignoring_rate": {
+        "point": 0.9485,
+        "lo": 0.9274,
+        "hi": 0.9672
+      }
+    },
+    {
+      "px": 56,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5644,
+        "lo": 0.5176,
+        "hi": 0.6112
+      },
+      "answer_change_vs_reference": {
+        "point": 0.0773,
+        "lo": 0.0539,
+        "hi": 0.103
+      },
+      "image_ignoring_rate": {
+        "point": 0.9157,
+        "lo": 0.8876,
+        "hi": 0.9415
+      }
+    }
+  ],
+  "pooled_accuracy_drop_native_to_coarsest": {
+    "point": 0.0117,
+    "lo": -0.0141,
+    "hi": 0.0375
+  },
+  "per_modality": {
+    "CT(Computed Tomography)": {
+      "n": 54,
+      "ladder": [
+        {
+          "px": 896,
+          "n": 54,
+          "accuracy": {
+            "point": 0.8704,
+            "lo": 0.7778,
+            "hi": 0.9444
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.963,
+            "lo": 0.9074,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 448,
+          "n": 54,
+          "accuracy": {
+            "point": 0.8704,
+            "lo": 0.7778,
+            "hi": 0.9444
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.963,
+            "lo": 0.9074,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 224,
+          "n": 54,
+          "accuracy": {
+            "point": 0.8704,
+            "lo": 0.7778,
+            "hi": 0.9444
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.963,
+            "lo": 0.9074,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 112,
+          "n": 54,
+          "accuracy": {
+            "point": 0.8519,
+            "lo": 0.7593,
+            "hi": 0.9444
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0185,
+            "lo": 0.0,
+            "hi": 0.0556
+          },
+          "image_ignoring_rate": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 56,
+          "n": 54,
+          "accuracy": {
+            "point": 0.8519,
+            "lo": 0.7593,
+            "hi": 0.9444
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0185,
+            "lo": 0.0,
+            "hi": 0.0556
+          },
+          "image_ignoring_rate": {
+            "point": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        }
+      ],
+      "accuracy_drop_native_to_coarsest": {
+        "point": 0.0185,
+        "lo": 0.0,
+        "hi": 0.0556
+      }
+    },
+    "Fundus Photography": {
+      "n": 336,
+      "ladder": [
+        {
+          "px": 896,
+          "n": 336,
+          "accuracy": {
+            "point": 0.5208,
+            "lo": 0.4673,
+            "hi": 0.5744
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.9315,
+            "lo": 0.9018,
+            "hi": 0.9583
+          }
+        },
+        {
+          "px": 448,
+          "n": 336,
+          "accuracy": {
+            "point": 0.5357,
+            "lo": 0.4821,
+            "hi": 0.5893
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0744,
+            "lo": 0.0476,
+            "hi": 0.1042
+          },
+          "image_ignoring_rate": {
+            "point": 0.8988,
+            "lo": 0.8661,
+            "hi": 0.9286
+          }
+        },
+        {
+          "px": 224,
+          "n": 336,
+          "accuracy": {
+            "point": 0.5089,
+            "lo": 0.4554,
+            "hi": 0.5625
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0714,
+            "lo": 0.0446,
+            "hi": 0.1012
+          },
+          "image_ignoring_rate": {
+            "point": 0.8869,
+            "lo": 0.8542,
+            "hi": 0.9196
+          }
+        },
+        {
+          "px": 112,
+          "n": 336,
+          "accuracy": {
+            "point": 0.5,
+            "lo": 0.4464,
+            "hi": 0.5536
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0625,
+            "lo": 0.0387,
+            "hi": 0.0893
+          },
+          "image_ignoring_rate": {
+            "point": 0.9464,
+            "lo": 0.9196,
+            "hi": 0.9702
+          }
+        },
+        {
+          "px": 56,
+          "n": 336,
+          "accuracy": {
+            "point": 0.506,
+            "lo": 0.4524,
+            "hi": 0.5595
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0863,
+            "lo": 0.0565,
+            "hi": 0.119
+          },
+          "image_ignoring_rate": {
+            "point": 0.9018,
+            "lo": 0.869,
+            "hi": 0.9315
+          }
+        }
+      ],
+      "accuracy_drop_native_to_coarsest": {
+        "point": 0.0149,
+        "lo": -0.0179,
+        "hi": 0.0476
+      }
+    },
+    "MR (Mag-netic Resonance Imaging)": {
+      "n": 27,
+      "ladder": [
+        {
+          "px": 896,
+          "n": 27,
+          "accuracy": {
+            "point": 0.7407,
+            "lo": 0.5556,
+            "hi": 0.8889
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.9259,
+            "lo": 0.8148,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 448,
+          "n": 27,
+          "accuracy": {
+            "point": 0.7407,
+            "lo": 0.5556,
+            "hi": 0.8889
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.9259,
+            "lo": 0.8148,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 224,
+          "n": 27,
+          "accuracy": {
+            "point": 0.7407,
+            "lo": 0.5556,
+            "hi": 0.8889
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.9259,
+            "lo": 0.8148,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 112,
+          "n": 27,
+          "accuracy": {
+            "point": 0.7407,
+            "lo": 0.5556,
+            "hi": 0.8889
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.9259,
+            "lo": 0.8148,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 56,
+          "n": 27,
+          "accuracy": {
+            "point": 0.7407,
+            "lo": 0.5556,
+            "hi": 0.8889
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.9259,
+            "lo": 0.8148,
+            "hi": 1.0
+          }
+        }
+      ],
+      "accuracy_drop_native_to_coarsest": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      }
+    },
+    "X-Ray": {
+      "n": 10,
+      "ladder": [
+        {
+          "px": 896,
+          "n": 10,
+          "accuracy": {
+            "point": 0.4,
+            "lo": 0.1,
+            "hi": 0.7
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.8,
+            "lo": 0.5,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 448,
+          "n": 10,
+          "accuracy": {
+            "point": 0.4,
+            "lo": 0.1,
+            "hi": 0.7
+          },
+          "answer_change_vs_reference": {
+            "point": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "image_ignoring_rate": {
+            "point": 0.8,
+            "lo": 0.5,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 224,
+          "n": 10,
+          "accuracy": {
+            "point": 0.5,
+            "lo": 0.2,
+            "hi": 0.8
+          },
+          "answer_change_vs_reference": {
+            "point": 0.1,
+            "lo": 0.0,
+            "hi": 0.3
+          },
+          "image_ignoring_rate": {
+            "point": 0.8,
+            "lo": 0.5,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 112,
+          "n": 10,
+          "accuracy": {
+            "point": 0.5,
+            "lo": 0.2,
+            "hi": 0.8
+          },
+          "answer_change_vs_reference": {
+            "point": 0.1,
+            "lo": 0.0,
+            "hi": 0.3
+          },
+          "image_ignoring_rate": {
+            "point": 0.8,
+            "lo": 0.5,
+            "hi": 1.0
+          }
+        },
+        {
+          "px": 56,
+          "n": 10,
+          "accuracy": {
+            "point": 0.5,
+            "lo": 0.2,
+            "hi": 0.8
+          },
+          "answer_change_vs_reference": {
+            "point": 0.3,
+            "lo": 0.0,
+            "hi": 0.6
+          },
+          "image_ignoring_rate": {
+            "point": 0.9,
+            "lo": 0.7,
+            "hi": 1.0
+          }
+        }
+      ],
+      "accuracy_drop_native_to_coarsest": {
+        "point": -0.1,
+        "lo": -0.4,
+        "hi": 0.2
+      }
+    }
+  },
+  "verdict": "inconclusive: drop 0.012 [-0.014, 0.037] -- the band spans zero but the point is more than one case, so neither reading is supported at this n"
+}

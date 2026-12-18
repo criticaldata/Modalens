@@ -1,0 +1,34 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "severity_metric": "peak concordant/discordant trajectory divergence over layers 0..n-2 (mid-network visual conflict, excludes the final layer)",
+  "tertiles": [
+    {
+      "tertile": "low",
+      "n": 16,
+      "mean_severity": 0.3781,
+      "flip_rate": 0.125,
+      "median_commitment_layer_diverged_only": 62.0,
+      "never_diverged_rate": 0.125
+    },
+    {
+      "tertile": "mid",
+      "n": 18,
+      "mean_severity": 0.9266,
+      "flip_rate": 0.6667,
+      "median_commitment_layer_diverged_only": 62.0,
+      "never_diverged_rate": 0.0
+    },
+    {
+      "tertile": "high",
+      "n": 18,
+      "mean_severity": 0.9971,
+      "flip_rate": 1.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "never_diverged_rate": 0.0
+    }
+  ],
+  "monotone_flip_increase": true,
+  "verdict": "dose-response: flip rate rises with visual conflict"
+}

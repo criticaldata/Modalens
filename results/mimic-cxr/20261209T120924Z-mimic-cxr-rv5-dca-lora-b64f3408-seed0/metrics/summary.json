@@ -1,0 +1,4315 @@
+{
+  "experiment": "RV5 (e): net benefit with the counterfactual LoRA on the 13-question cohort, six-finding LoRA interval, prevalence by cost grid",
+  "n_boot": 2000,
+  "seed": 0,
+  "primary_label": "asked_finding_label",
+  "labels": {
+    "asked_finding_label": "primary here: the swapped image is labelled yes when the asked finding is in that image's own CheXpert positive set (manifest label column), the same rule that labels the original image; this is the label of results/mimic-cxr/20260905T235737Z-mimic-cxr-asked-finding-rescoring-38b117a6-seed0",
+    "pairs_record_flag": "the discordant_answer field stored with the per-trial outputs. In the per-finding pairs files it is not recomputed for the asked finding: it is the same value for all 13 questions of a pair. The Wave 5 to Wave 7 drivers (decision curve, 13-question LoRA, subgroups) read this field, so manuscript numbers such as report-absent changed accuracy 41.6% are on this flag. Reported for reconciliation only."
+  },
+  "label_comparison": {
+    "n_trials": 41587,
+    "n_trials_where_the_two_swapped_image_labels_differ": 15872,
+    "n_label_changed_asked_finding_label": 8416,
+    "n_label_changed_pairs_record_flag": 18962,
+    "n_changed_under_flag_but_unchanged_under_asked_label": 13209,
+    "n_changed_under_asked_label_but_unchanged_under_flag": 2663,
+    "swapped_positive_share_asked_finding_label": 0.1536537860389064,
+    "swapped_positive_share_pairs_record_flag": 0.39637386683338544,
+    "original_positive_share": 0.15423088946064875,
+    "n_pairs_whose_flag_is_identical_across_all_13_questions": 3199,
+    "n_pairs": 3199
+  },
+  "asked_finding_label": {
+    "net_benefit": "Vickers-Elkin net benefit as defined in scripts/run_wave6_cpu_dca.py: the original-image stratum and the label-changed swapped-image stratum are mixed at the stated prevalence of change",
+    "grid_sign_rule": "+ or - when the 95% paired interval excludes zero, 0 otherwise; point_sign is the sign of the point estimate",
+    "grid_prevalences": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "grid_miss_to_false_alarm_ratios": [
+      2,
+      5,
+      10
+    ],
+    "threshold_from_ratio": "p_t = 1 / (1 + ratio), so ratio 5 is the 1/6 threshold",
+    "primary_13q": {
+      "n_trials": 41587,
+      "n_patients": 293,
+      "n_changed": 8416,
+      "at_prevalence_0.15_threshold_1_6": {
+        "full": {
+          "net_benefit": {
+            "point": 0.10358084630246492,
+            "low": 0.09606833560511453,
+            "high": 0.11065617168959645
+          },
+          "delta_vs_report_present": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7964896146856133,
+            "low": 0.7889471285018054,
+            "high": 0.8040199790745574,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.34755228136882127,
+            "low": 0.3354390931608072,
+            "high": 0.35954321482137985,
+            "n": 8416,
+            "num": 2925
+          }
+        },
+        "no_report": {
+          "net_benefit": {
+            "point": 0.09409507172580894,
+            "low": 0.0864972698781438,
+            "high": 0.10095507036216075
+          },
+          "delta_vs_report_present": {
+            "point": -0.009485774576655975,
+            "low": -0.012166639819928405,
+            "high": -0.007056919668693155
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6980460765133729,
+            "low": 0.6899804742354694,
+            "high": 0.7063930326509655,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.5474096958174905,
+            "low": 0.5367541752890244,
+            "high": 0.5581920221962016,
+            "n": 8416,
+            "num": 4607
+          }
+        },
+        "mit2_fallback": {
+          "net_benefit": {
+            "point": 0.09624272437798409,
+            "low": 0.08814446062840263,
+            "high": 0.10353762476579122
+          },
+          "delta_vs_report_present": {
+            "point": -0.007338121924480828,
+            "low": -0.009440914753857908,
+            "high": -0.005254658117262402
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7160180547642938,
+            "low": 0.7079460433066979,
+            "high": 0.7241889799822753,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.5156844106463878,
+            "low": 0.5053473114718624,
+            "high": 0.5258294172949369,
+            "n": 8416,
+            "num": 4340
+          }
+        },
+        "mit3b": {
+          "net_benefit": {
+            "point": 0.09426962031061181,
+            "low": 0.08663960643236657,
+            "high": 0.10161859612152681
+          },
+          "delta_vs_report_present": {
+            "point": -0.009311225991853106,
+            "low": -0.011741345586604257,
+            "high": -0.006975185205105647
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7222992886929571,
+            "low": 0.7137522669738134,
+            "high": 0.7303588015734829,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.4820579847908745,
+            "low": 0.470211303102747,
+            "high": 0.49355088098503114,
+            "n": 8416,
+            "num": 4057
+          }
+        },
+        "lora_full": {
+          "net_benefit": {
+            "point": 0.10268222498260783,
+            "low": 0.09488070013552552,
+            "high": 0.10990264495090075
+          },
+          "delta_vs_report_present": {
+            "point": -0.0008986213198570875,
+            "low": -0.00402139925661625,
+            "high": 0.0023269051875076294
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7442802962675177,
+            "low": 0.7340791327776968,
+            "high": 0.7543644508669631,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.5224572243346007,
+            "low": 0.5056498062040745,
+            "high": 0.5388555367418733,
+            "n": 8416,
+            "num": 4397
+          }
+        },
+        "lora_no_report": {
+          "net_benefit": {
+            "point": 0.08149057936036058,
+            "low": 0.07478525388851451,
+            "high": 0.08806844925662738
+          },
+          "delta_vs_report_present": {
+            "point": -0.022090266942104336,
+            "low": -0.02546446787218829,
+            "high": -0.0184435343500449
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6418020062108083,
+            "low": 0.6284551154118938,
+            "high": 0.655085465413181,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.5691539923954373,
+            "low": 0.5545792373673414,
+            "high": 0.5849863141801636,
+            "n": 8416,
+            "num": 4790
+          }
+        }
+      },
+      "sensitivity_grid_delta_vs_report_present": {
+        "full": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          }
+        },
+        "no_report": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.047407405864004354,
+              "low": -0.05130244766895286,
+              "high": -0.043356246100824065
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.024418567559729334,
+              "low": -0.02660601021927544,
+              "high": -0.022251529000052558
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.016755621458304337,
+              "low": -0.018836629311722253,
+              "high": -0.014803601433612104
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.03710446955377164,
+              "low": -0.0410016570581301,
+              "high": -0.03316100800455792
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.016952171068192676,
+              "low": -0.019308573706185373,
+              "high": -0.014729829703665058
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.01023473823966635,
+              "low": -0.01253977402690298,
+              "high": -0.00813991856510526
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.026801533243538844,
+              "low": -0.030651240309729703,
+              "high": -0.022925513498273174
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.009485774576655975,
+              "low": -0.012166639819928405,
+              "high": -0.007056919668693155
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.0037138550210283616,
+              "low": -0.006305860097540976,
+              "high": -0.0013588970984001242
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.01649859693330602,
+              "low": -0.020593533027145453,
+              "high": -0.012472242054661497
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.0020193780851192333,
+              "low": -0.004966338934095374,
+              "high": 0.0007928547047232092
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0028070281976096956,
+              "low": -0.0001523691555406811,
+              "high": 0.005528318674640507
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0041072756871594895,
+              "low": -0.0005289394635945056,
+              "high": 0.008705998074778397
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.012913414897954098,
+              "low": 0.009262542728141069,
+              "high": 0.016472150040195588
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.015848794634885643,
+              "low": 0.012100252223674415,
+              "high": 0.019415095111270844
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "mit2_fallback": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.03478205578590979,
+              "low": -0.03833291530400957,
+              "high": -0.03142521668776623
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.01967257778050338,
+              "low": -0.021633241404208796,
+              "high": -0.017748095549651705
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.014636085112034597,
+              "low": -0.0164485824764989,
+              "high": -0.012849692327321614
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.026425630796577393,
+              "low": -0.02988220245925035,
+              "high": -0.023280302541009858
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.013505349852492132,
+              "low": -0.015497650176029658,
+              "high": -0.011573073171376456
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.009198589537797036,
+              "low": -0.01110590648268474,
+              "high": -0.0073701582218105455
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.018069205807244887,
+              "low": -0.021334770991081952,
+              "high": -0.01505830317272527
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.007338121924480828,
+              "low": -0.009440914753857908,
+              "high": -0.005254658117262402
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.0037610939635594753,
+              "low": -0.00587878339792858,
+              "high": -0.0018025981657396515
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.009712780817912409,
+              "low": -0.012990092433106273,
+              "high": -0.006638293636698805
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.0011708939964695103,
+              "low": -0.0035042210708309154,
+              "high": 0.0010725583608440993
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0016764016106781132,
+              "low": -0.0007152727896680762,
+              "high": 0.00389724027765994
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.007000069160752492,
+              "low": 0.003478517838491331,
+              "high": 0.010538861998495599
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.011163561859553042,
+              "low": 0.00827564211014878,
+              "high": 0.014080869120096113
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.012551392759153235,
+              "low": 0.009600797355255826,
+              "high": 0.015504046883767063
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "mit3b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.03635112321450629,
+              "low": -0.0399063362274822,
+              "high": -0.03298621919273754
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.019118361950635154,
+              "low": -0.021264760127884027,
+              "high": -0.01710839451414392
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.013374108196011453,
+              "low": -0.015304761761270751,
+              "high": -0.01160837602713718
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.02934735187061696,
+              "low": -0.03287202577222234,
+              "high": -0.026060779764276044
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.014214793971244144,
+              "low": -0.016392301350264215,
+              "high": -0.012083283080582525
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.009170608004786529,
+              "low": -0.011262782878330787,
+              "high": -0.007219071250784663
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.02234358052672758,
+              "low": -0.025878905327427294,
+              "high": -0.018999755030235536
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.009311225991853106,
+              "low": -0.011741345586604257,
+              "high": -0.006975185205105647
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.004967107813561605,
+              "low": -0.00732691761339052,
+              "high": -0.0027223004434611445
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.015339809182838199,
+              "low": -0.019015288676381133,
+              "high": -0.011903599476770197
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.004407658012462012,
+              "low": -0.007078227415058659,
+              "high": -0.001830994363168378
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.0007636076223366262,
+              "low": -0.00333169002143766,
+              "high": 0.0017745315607643503
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.0013322664950594365,
+              "low": -0.005322046399069661,
+              "high": 0.002479019442616615
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.00539947794632005,
+              "low": 0.002082047316902389,
+              "high": 0.008600223318107041
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.007643392760113249,
+              "low": 0.004299363103570916,
+              "high": 0.010814772823680204
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "lora_full": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.024112260127104435,
+              "low": -0.0324530564006044,
+              "high": -0.01549109113077659
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.01161717976634441,
+              "low": -0.014663315974024487,
+              "high": -0.008506942857661043
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.00745215297942442,
+              "low": -0.00993521179794704,
+              "high": -0.005092679377342887
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.016423717118613707,
+              "low": -0.02441407672144747,
+              "high": -0.008081376127867997
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.006257900543100783,
+              "low": -0.009227486619077054,
+              "high": -0.0031805877878029847
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.0028692950179298043,
+              "low": -0.00560218861397881,
+              "high": -0.0002989620660420577
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.008735174110122867,
+              "low": -0.016410231796453456,
+              "high": -0.0007540506063523718
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.0008986213198570875,
+              "low": -0.00402139925661625,
+              "high": 0.0023269051875076294
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.0017135629435648392,
+              "low": -0.0013511012726529323,
+              "high": 0.004586389494757042
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.0010466311016321117,
+              "low": -0.008583588628275676,
+              "high": 0.006754751946000721
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.004460657903386567,
+              "low": 0.0010182136099968965,
+              "high": 0.007933820078753671
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.006296420905059441,
+              "low": 0.002795414721338388,
+              "high": 0.009561390186648425
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.014330454915349539,
+              "low": 0.0070614378875286975,
+              "high": 0.021755007148206586
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.015179216349873945,
+              "low": 0.01093962199209489,
+              "high": 0.01940265842593269
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.015462136828048756,
+              "low": 0.010909641380606731,
+              "high": 0.01977654480700058
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "lora_no_report": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.10491484918784486,
+              "low": -0.11506306298082844,
+              "high": -0.09360084148165781
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.041835733372779085,
+              "low": -0.0453347183167029,
+              "high": -0.03821642265836333
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.020809361434423843,
+              "low": -0.02288128724465296,
+              "high": -0.01871744619584746
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.09022501421958332,
+              "low": -0.10000995614207844,
+              "high": -0.07935081339170592
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.03196300015744173,
+              "low": -0.03540629859676099,
+              "high": -0.028333622254279142
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.012542328803394537,
+              "low": -0.014722783181701091,
+              "high": -0.010225088528663252
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.0755351792513217,
+              "low": -0.08504640049673841,
+              "high": -0.06505876407308245
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.022090266942104336,
+              "low": -0.02546446787218829,
+              "high": -0.0184435343500449
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.004275296172365217,
+              "low": -0.006779972797470481,
+              "high": -0.0016469372568157139
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.06084534428306007,
+              "low": -0.06995950667560813,
+              "high": -0.05067538748351198
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.012217533726766927,
+              "low": -0.015776586683531626,
+              "high": -0.008461959657166097
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.003991736458664102,
+              "low": 0.001139610087902821,
+              "high": 0.0069899889908840215
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.03146567434653688,
+              "low": -0.04034543853032162,
+              "high": -0.02201198411705201
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.007527932703907822,
+              "low": 0.003445229842108441,
+              "high": 0.011799580891163041
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.02052580172072274,
+              "low": 0.01669202631123156,
+              "high": 0.024312812667858077
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        }
+      }
+    },
+    "heldout_6q": {
+      "n_trials": 3618,
+      "n_patients": 62,
+      "n_changed": 1278,
+      "at_prevalence_0.15_threshold_1_6": {
+        "full": {
+          "net_benefit": {
+            "point": 0.2155469522497061,
+            "low": 0.18499404704538433,
+            "high": 0.24502777358141628
+          },
+          "delta_vs_report_present": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7613811728395061,
+            "low": 0.7427232300520655,
+            "high": 0.7797760540862348,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.36071987480438183,
+            "low": 0.33414307837716706,
+            "high": 0.3883240066246587,
+            "n": 1278,
+            "num": 461
+          }
+        },
+        "no_report": {
+          "net_benefit": {
+            "point": 0.18926626647669326,
+            "low": 0.15659987418828292,
+            "high": 0.22030260696652315
+          },
+          "delta_vs_report_present": {
+            "point": -0.026280685773012846,
+            "low": -0.03323350593199613,
+            "high": -0.01868806851297798
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6222384665367121,
+            "low": 0.6030152570438667,
+            "high": 0.6414610395752192,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5516431924882629,
+            "low": 0.5230845840791488,
+            "high": 0.5788301198540906,
+            "n": 1278,
+            "num": 705
+          }
+        },
+        "mit2_fallback": {
+          "net_benefit": {
+            "point": 0.19074747545527454,
+            "low": 0.15934584877054533,
+            "high": 0.22140963687612147
+          },
+          "delta_vs_report_present": {
+            "point": -0.024799476794431563,
+            "low": -0.03192202360030474,
+            "high": -0.017639428005744574
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6352440708252112,
+            "low": 0.6163372857267871,
+            "high": 0.6531768677088943,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5383411580594679,
+            "low": 0.5102024132085797,
+            "high": 0.5655765830922532,
+            "n": 1278,
+            "num": 688
+          }
+        },
+        "mit3b": {
+          "net_benefit": {
+            "point": 0.1938051137115674,
+            "low": 0.16184299532218197,
+            "high": 0.22356440674846997
+          },
+          "delta_vs_report_present": {
+            "point": -0.021741838538138714,
+            "low": -0.028659794149871878,
+            "high": -0.014993721472764902
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6573160331384016,
+            "low": 0.6340772859323291,
+            "high": 0.6814156890249569,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.49921752738654146,
+            "low": 0.46702411876057753,
+            "high": 0.5351310399988863,
+            "n": 1278,
+            "num": 638
+          }
+        },
+        "mit6_4b": {
+          "net_benefit": {
+            "point": 0.1991002343524942,
+            "low": 0.16749542591065106,
+            "high": 0.2272995811005219
+          },
+          "delta_vs_report_present": {
+            "point": -0.016446717897211915,
+            "low": -0.027204239314272342,
+            "high": -0.006632838167408956
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7558378005198181,
+            "low": 0.7333166113834445,
+            "high": 0.7762388629641621,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5391236306729265,
+            "low": 0.4907316142895515,
+            "high": 0.586699316115558,
+            "n": 1278,
+            "num": 689
+          }
+        },
+        "mit6_27b": {
+          "net_benefit": {
+            "point": 0.21424318158814692,
+            "low": 0.1829960664695004,
+            "high": 0.24388064310529475
+          },
+          "delta_vs_report_present": {
+            "point": -0.0013037706615591782,
+            "low": -0.010207650083078567,
+            "high": 0.007220726842312006
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7271259746588694,
+            "low": 0.6987343155356001,
+            "high": 0.7536325329917309,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5555555555555556,
+            "low": 0.5126213189071631,
+            "high": 0.5990127606004665,
+            "n": 1278,
+            "num": 710
+          }
+        },
+        "lora13q_subset": {
+          "net_benefit": {
+            "point": 0.21313884412055528,
+            "low": 0.18189043629339915,
+            "high": 0.24207070275820672
+          },
+          "delta_vs_report_present": {
+            "point": -0.002408108129150821,
+            "low": -0.011538693394073355,
+            "high": 0.00630389294113341
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7243035250162444,
+            "low": 0.6963069633586292,
+            "high": 0.7510297403820166,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5579029733959311,
+            "low": 0.5148680189347881,
+            "high": 0.6023952478898237,
+            "n": 1278,
+            "num": 713
+          }
+        }
+      },
+      "sensitivity_grid_delta_vs_report_present": {
+        "full": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          }
+        },
+        "no_report": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.08132284586457383,
+              "low": -0.0920369979346697,
+              "high": -0.07095355062302883
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.04336498259874333,
+              "low": -0.050368741159150375,
+              "high": -0.036171112805113315
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.030712361510133207,
+              "low": -0.037484072121799605,
+              "high": -0.023893470710422613
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.06936210963959541,
+              "low": -0.07918679802452265,
+              "high": -0.05968913033335275
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.034822834185878115,
+              "low": -0.041903115427508436,
+              "high": -0.027647483945661532
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.023309742367972314,
+              "low": -0.030147420134743814,
+              "high": -0.01625168183207252
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.05740137341461701,
+              "low": -0.06682926640876131,
+              "high": -0.04806916781077207
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.026280685773012846,
+              "low": -0.03323350593199613,
+              "high": -0.01868806851297798
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.01590712322581142,
+              "low": -0.023067866464074264,
+              "high": -0.008487226989617992
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.04544063718963867,
+              "low": -0.054410653842396066,
+              "high": -0.03605110226860932
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.017738537360147605,
+              "low": -0.02506058605044279,
+              "high": -0.009992295701065817
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.00850450408365061,
+              "low": -0.016189549311365743,
+              "high": -0.0005228021199682469
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.02151916473968188,
+              "low": -0.030738657687455415,
+              "high": -0.012042617478106001
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": -0.0006542405344170943,
+              "low": -0.009209050910975384,
+              "high": 0.008090135487201696
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.006300734200671121,
+              "low": -0.002605190338959821,
+              "high": 0.015683179223683372
+            },
+            "sign": "0",
+            "point_sign": "+"
+          }
+        },
+        "mit2_fallback": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.0727921425735174,
+              "low": -0.08288308673480155,
+              "high": -0.06268712226268305
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.040660079882278766,
+              "low": -0.047811225816009766,
+              "high": -0.03376667233835459
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.029949392318532553,
+              "low": -0.037100228011761174,
+              "high": -0.022883577402055943
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.061836358115525625,
+              "low": -0.07119613074591562,
+              "high": -0.05261173981221364
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.032729778338355164,
+              "low": -0.03977954604344296,
+              "high": -0.025926567972782488
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.023027585079298307,
+              "low": -0.03039717126772835,
+              "high": -0.01576222218795307
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.05088057365753387,
+              "low": -0.059729270612428956,
+              "high": -0.04229042675743522
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.024799476794431563,
+              "low": -0.03192202360030474,
+              "high": -0.017639428005744574
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.01610577784006409,
+              "low": -0.023692197663810855,
+              "high": -0.008469896738286697
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.03992478919954218,
+              "low": -0.048358185321013,
+              "high": -0.031736717854420886
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.01686917525050799,
+              "low": -0.02418119525183865,
+              "high": -0.009335483951987685
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.009183970600829927,
+              "low": -0.016994571812037416,
+              "high": -0.0010868864868658005
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.018013220283558645,
+              "low": -0.026385610931683567,
+              "high": -0.009733420698742225
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": -0.001008572162660759,
+              "low": -0.009389032922670319,
+              "high": 0.007569301674057192
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.0046596438776385085,
+              "low": -0.004480319652755747,
+              "high": 0.013872096504897196
+            },
+            "sign": "0",
+            "point_sign": "+"
+          }
+        },
+        "mit3b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.060479682962340076,
+              "low": -0.06994118855639897,
+              "high": -0.05031082580592271
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.03396554006181918,
+              "low": -0.04094824433765082,
+              "high": -0.02730770159379085
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.02512749242831222,
+              "low": -0.032419010737735864,
+              "high": -0.01866694147779124
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.05186041622871551,
+              "low": -0.06068235920128258,
+              "high": -0.041995694989621954
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.027853689299978945,
+              "low": -0.03468752108703702,
+              "high": -0.021245036103747457
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.019851446990400035,
+              "low": -0.027047705501246914,
+              "high": -0.013379020691368954
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.04324114949509103,
+              "low": -0.051719029110870535,
+              "high": -0.033675242995844956
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.021741838538138714,
+              "low": -0.028659794149871878,
+              "high": -0.014993721472764902
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.014575401552487904,
+              "low": -0.02186334226681021,
+              "high": -0.007942351348935
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.03462188276146652,
+              "low": -0.04286885306361047,
+              "high": -0.02516862915695348
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.015629987776298454,
+              "low": -0.022921596827468176,
+              "high": -0.008463577258087343
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.009299356114575746,
+              "low": -0.01717916105501218,
+              "high": -0.002326012006965217
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.01738334929421742,
+              "low": -0.025950347279455898,
+              "high": -0.0075540743333874505
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": -0.003406286252617907,
+              "low": -0.011677530303051107,
+              "high": 0.004767243254426264
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.0012527347612485973,
+              "low": -0.007666124134661025,
+              "high": 0.00942244075701046
+            },
+            "sign": "0",
+            "point_sign": "+"
+          }
+        },
+        "mit6_4b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": 0.009677745856009404,
+              "low": -0.003263678189233358,
+              "high": 0.023051219597367646
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.019486293104119506,
+              "low": -0.029202514368433623,
+              "high": -0.01065203767679631
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.029207639424162463,
+              "low": -0.039770710226613964,
+              "high": -0.020222488438567388
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": 0.012998388339990202,
+              "low": 0.0005650829193268682,
+              "high": 0.025843846158258885
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.017966505500665697,
+              "low": -0.028202555528275507,
+              "high": -0.008742729484985383
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.028288136780884265,
+              "low": -0.0391441263858372,
+              "high": -0.018823509150105975
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.016319030823970904,
+              "low": 0.0038873166806324506,
+              "high": 0.029356873256170448
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.016446717897211915,
+              "low": -0.027204239314272342,
+              "high": -0.006632838167408956
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.02736863413760615,
+              "low": -0.03893931043224495,
+              "high": -0.01720606115982465
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.019639673307951605,
+              "low": 0.006749496522576881,
+              "high": 0.03305066347070899
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.014926930293758134,
+              "low": -0.02646248594934941,
+              "high": -0.004343597502038807
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.026449131494328038,
+              "low": -0.03911223208848005,
+              "high": -0.015264233658666247
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.02628095827591309,
+              "low": 0.01211702501464982,
+              "high": 0.04095541975095841
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": -0.011887355086850543,
+              "low": -0.025454414071022214,
+              "high": 0.0006842587699844374
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": -0.024610126207771782,
+              "low": -0.039649663214184214,
+              "high": -0.01158088073201018
+            },
+            "sign": "-",
+            "point_sign": "-"
+          }
+        },
+        "mit6_27b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.012595278692608958,
+              "low": -0.027362609433897334,
+              "high": 0.0014089401367774286
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.012448594274324765,
+              "low": -0.02056345088636465,
+              "high": -0.004772935714938845
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.01239969946823008,
+              "low": -0.020938712673291032,
+              "high": -0.0052351087020565705
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.005013664073996171,
+              "low": -0.019298477052899183,
+              "high": 0.008291890582984617
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.006876182467941971,
+              "low": -0.015296675324042754,
+              "high": 0.0010231271262723168
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.007497021932590525,
+              "low": -0.01615748199927919,
+              "high": 0.00012839145349854213
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.002567950544616532,
+              "low": -0.010932465296890874,
+              "high": 0.01534968015784172
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.0013037706615591782,
+              "low": -0.010207650083078567,
+              "high": 0.007220726842312006
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.002594344396951054,
+              "low": -0.011920673874104266,
+              "high": 0.005624436091934727
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.01014956516322929,
+              "low": -0.0031652820443262807,
+              "high": 0.023069887802605528
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.004268641144823643,
+              "low": -0.004916097173544508,
+              "high": 0.01311925481817221
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0023083331386884454,
+              "low": -0.00777112974159977,
+              "high": 0.011230339037438086
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.025312794400454725,
+              "low": 0.01153213975914413,
+              "high": 0.0390141459954544
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.015413464757589257,
+              "low": 0.00440293067348318,
+              "high": 0.026209028146556273
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.012113688209967388,
+              "low": -5.5844422604072575e-05,
+              "high": 0.02321588145860532
+            },
+            "sign": "0",
+            "point_sign": "+"
+          }
+        },
+        "lora13q_subset": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.014092487484331062,
+              "low": -0.029062262672361037,
+              "high": 6.705785021690514e-05
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.013811731639143843,
+              "low": -0.022208558357151763,
+              "high": -0.0058854889619937775
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.013718146357414779,
+              "low": -0.021950452279544494,
+              "high": -0.006397531873394192
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.006349706864737292,
+              "low": -0.02068818589548267,
+              "high": 0.00725324205043173
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.008109919884147332,
+              "low": -0.016572843407985233,
+              "high": 0.0002212661642495109
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.008696657557283966,
+              "low": -0.017588034584565145,
+              "high": -0.0008876041383774724
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.001393073754856422,
+              "low": -0.01231699486558869,
+              "high": 0.014513221521645229
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.002408108129150821,
+              "low": -0.011538693394073355,
+              "high": 0.00630389294113341
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.00367516875715318,
+              "low": -0.013198527471756812,
+              "high": 0.004714585983624034
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.009135854374450136,
+              "low": -0.004608553165784468,
+              "high": 0.02246442395387606
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.0032937036258457175,
+              "low": -0.006367737230197011,
+              "high": 0.012552386199802708
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0013463200429776334,
+              "low": -0.008790141336421356,
+              "high": 0.010442433815644827
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.02462141561363765,
+              "low": 0.010197705680765204,
+              "high": 0.03891139876946621
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.014697327135838878,
+              "low": 0.0034668737520913307,
+              "high": 0.02588739904144207
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.01138929764323926,
+              "low": -0.000689304008437809,
+              "high": 0.02264553527357202
+            },
+            "sign": "0",
+            "point_sign": "+"
+          }
+        }
+      }
+    },
+    "arm_notes": {
+      "lora_full": "counterfactual LoRA (MedGemma-27B) with the report, 13-question run",
+      "mit6_27b": "the same adapter in the earlier six-finding 603-pair evaluation the manuscript quotes",
+      "lora13q_subset": "the 13-question LoRA run restricted to the same 3,618 six-finding trials"
+    }
+  },
+  "pairs_record_flag": {
+    "net_benefit": "Vickers-Elkin net benefit as defined in scripts/run_wave6_cpu_dca.py: the original-image stratum and the label-changed swapped-image stratum are mixed at the stated prevalence of change",
+    "grid_sign_rule": "+ or - when the 95% paired interval excludes zero, 0 otherwise; point_sign is the sign of the point estimate",
+    "grid_prevalences": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "grid_miss_to_false_alarm_ratios": [
+      2,
+      5,
+      10
+    ],
+    "threshold_from_ratio": "p_t = 1 / (1 + ratio), so ratio 5 is the 1/6 threshold",
+    "primary_13q": {
+      "n_trials": 41587,
+      "n_patients": 293,
+      "n_changed": 18962,
+      "at_prevalence_0.15_threshold_1_6": {
+        "full": {
+          "net_benefit": {
+            "point": 0.10251754060862778,
+            "low": 0.09488459099273369,
+            "high": 0.10974666048829343
+          },
+          "delta_vs_report_present": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7964896146856133,
+            "low": 0.7889471285018054,
+            "high": 0.8040199790745574,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.2571458706887459,
+            "low": 0.2433296012574302,
+            "high": 0.27022469698376056,
+            "n": 18962,
+            "num": 4876
+          }
+        },
+        "no_report": {
+          "net_benefit": {
+            "point": 0.09387539921589019,
+            "low": 0.08629412332783057,
+            "high": 0.10113246801285675
+          },
+          "delta_vs_report_present": {
+            "point": -0.008642141392737585,
+            "low": -0.01106815892885331,
+            "high": -0.006270900729817268
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6980460765133729,
+            "low": 0.6899804742354694,
+            "high": 0.7063930326509655,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.41556797806138596,
+            "low": 0.39903068814239107,
+            "high": 0.4318764280347152,
+            "n": 18962,
+            "num": 7880
+          }
+        },
+        "mit2_fallback": {
+          "net_benefit": {
+            "point": 0.09419150767601904,
+            "low": 0.08609713120129864,
+            "high": 0.10145274334552497
+          },
+          "delta_vs_report_present": {
+            "point": -0.008326032932608737,
+            "low": -0.01043606901508604,
+            "high": -0.006282798307534142
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7160180547642938,
+            "low": 0.7079460433066979,
+            "high": 0.7241889799822753,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.37865204092395316,
+            "low": 0.36475180182992256,
+            "high": 0.39229517343634274,
+            "n": 18962,
+            "num": 7180
+          }
+        },
+        "mit3b": {
+          "net_benefit": {
+            "point": 0.09443778847102713,
+            "low": 0.0867021549094352,
+            "high": 0.10176244442320605
+          },
+          "delta_vs_report_present": {
+            "point": -0.008079752137600649,
+            "low": -0.010228398425864206,
+            "high": -0.006029381354830418
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7222992886929571,
+            "low": 0.7137522669738134,
+            "high": 0.7303588015734829,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.3653095665014239,
+            "low": 0.3507124704686565,
+            "high": 0.3791589400824795,
+            "n": 18962,
+            "num": 6927
+          }
+        },
+        "lora_full": {
+          "net_benefit": {
+            "point": 0.10987006286068535,
+            "low": 0.10112203181357098,
+            "high": 0.11806250342506791
+          },
+          "delta_vs_report_present": {
+            "point": 0.0073525222520575695,
+            "low": 0.0034823789702934605,
+            "high": 0.01117172086089663
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7442802962675177,
+            "low": 0.7340791327776968,
+            "high": 0.7543644508669631,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.4398270224659846,
+            "low": 0.41121644562969145,
+            "high": 0.46792706233836934,
+            "n": 18962,
+            "num": 8340
+          }
+        },
+        "lora_no_report": {
+          "net_benefit": {
+            "point": 0.09826210595367128,
+            "low": 0.08984573441014704,
+            "high": 0.1062260273116176
+          },
+          "delta_vs_report_present": {
+            "point": -0.004255434654956494,
+            "low": -0.0076199957437955036,
+            "high": -0.0009405532366458321
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6418020062108083,
+            "low": 0.6284551154118938,
+            "high": 0.655085465413181,
+            "n": 41587
+          },
+          "changed_accuracy": {
+            "point": 0.5553739057061492,
+            "low": 0.5229922522898722,
+            "high": 0.5862241191053379,
+            "n": 18962,
+            "num": 10531
+          }
+        }
+      },
+      "sensitivity_grid_delta_vs_report_present": {
+        "full": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          }
+        },
+        "no_report": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.04800856095836359,
+              "low": -0.05159439797737173,
+              "high": -0.04428942480739346
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.024137356498423204,
+              "low": -0.026230833519611814,
+              "high": -0.02208974448878603
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.01618028834510976,
+              "low": -0.018276874093299186,
+              "high": -0.014142229131298185
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.038306779742490055,
+              "low": -0.04149645605306987,
+              "high": -0.035124611688380554
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.016389748945580415,
+              "low": -0.01861329898830826,
+              "high": -0.014256017327268125
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.009084072013277211,
+              "low": -0.01142836890846597,
+              "high": -0.006881458839869705
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.028604998526616493,
+              "low": -0.03166750156771206,
+              "high": -0.025624523558171127
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.008642141392737585,
+              "low": -0.01106815892885331,
+              "high": -0.006270900729817268
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.0019878556814446058,
+              "low": -0.004649470412634106,
+              "high": 0.0005550682964076489
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.01890321731074296,
+              "low": -0.021997480491377657,
+              "high": -0.01596783330415295
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.0008945338398947816,
+              "low": -0.0037395691154220303,
+              "high": 0.0018553034599392982
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.005108360650387916,
+              "low": 0.001977056523108129,
+              "high": 0.00811152679504765
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0005003451210041365,
+              "low": -0.003003941942322979,
+              "high": 0.0038333756607770194
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.014600681265790796,
+              "low": 0.010798058213036563,
+              "high": 0.01827034118769867
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.019300793314053016,
+              "low": 0.015133958905971077,
+              "high": 0.023341576786776865
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "mit2_fallback": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.035862107311314034,
+              "low": -0.03932551789084592,
+              "high": -0.032615458594957875
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.02000188144987937,
+              "low": -0.021965242550513145,
+              "high": -0.018107822819990654
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.014715139496067828,
+              "low": -0.016574178617403554,
+              "high": -0.012929817136495183
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.02858573384738583,
+              "low": -0.03172083843329486,
+              "high": -0.025699695561094974
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.014163957191244081,
+              "low": -0.016079732794815487,
+              "high": -0.012251248163823803
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.009356698305863498,
+              "low": -0.01136350624746997,
+              "high": -0.007432917016799412
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.021309360383457543,
+              "low": -0.024162952697388804,
+              "high": -0.018533246296833946
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.008326032932608737,
+              "low": -0.01043606901508604,
+              "high": -0.006282798307534142
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.003998257115659126,
+              "low": -0.0062487931562421615,
+              "high": -0.0018329351891759273
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.014032986919529311,
+              "low": -0.01680029926992884,
+              "high": -0.011215111435833414
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.0024881086739734215,
+              "low": -0.004801737113300588,
+              "high": -0.0001578584345766246
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0013601840745451899,
+              "low": -0.0012407675770402236,
+              "high": 0.0037966660840443953
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0005197600083271248,
+              "low": -0.002499376072193066,
+              "high": 0.0034665146508323056
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.00918773984329714,
+              "low": 0.006031098039461665,
+              "high": 0.012290749941700293
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.012077066454953822,
+              "low": 0.008623011327112842,
+              "high": 0.015428753130444402
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "mit3b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.03658847880421284,
+              "low": -0.040018366035201244,
+              "high": -0.03332158869584301
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.018707870665884377,
+              "low": -0.020758242272648827,
+              "high": -0.01679341381522635
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.012747667953108235,
+              "low": -0.014640998526173609,
+              "high": -0.01100229811342984
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.029822063050030045,
+              "low": -0.033013238943899195,
+              "high": -0.026793573414964404
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.013393811401742547,
+              "low": -0.015443993606130316,
+              "high": -0.011481677505806906
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.007917727518980053,
+              "low": -0.009875358400677266,
+              "high": -0.006125847304758637
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.023055647295847165,
+              "low": -0.02615146020108097,
+              "high": -0.020135284052206475
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.008079752137600649,
+              "low": -0.010228398425864206,
+              "high": -0.006029381354830418
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.0030877870848518008,
+              "low": -0.00529263367101364,
+              "high": -0.0010441890215568106
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.016289231541664312,
+              "low": -0.019330913335858218,
+              "high": -0.01341448741155832
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.0027656928734587916,
+              "low": -0.005165351387551409,
+              "high": -0.00047007471175100336
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0017421533492763819,
+              "low": -0.0006618621930674889,
+              "high": 0.004170771284066803
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.0027564000332986893,
+              "low": -0.005916709931758685,
+              "high": 0.00033156003596702596
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.007862425654824853,
+              "low": 0.004852417964149247,
+              "high": 0.01097265950819974
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.011402034217532692,
+              "low": 0.008296208089128114,
+              "high": 0.014590720227315964
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "lora_full": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.022247467967740714,
+              "low": -0.030115251888368305,
+              "high": -0.014383466982029898
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.008866798575706186,
+              "low": -0.011818203913891585,
+              "high": -0.0058654038667136305
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.004406575445028024,
+              "low": -0.00716609050002669,
+              "high": -0.0018199070506757288
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.012694132799886182,
+              "low": -0.019845598738817107,
+              "high": -0.005831102321413856
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.0007571381618243084,
+              "low": -0.0039209040317849785,
+              "high": 0.002374574585289722
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": 0.0032218600508629874,
+              "low": -0.0003337262618928995,
+              "high": 0.006565547149213929
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.00314079763203165,
+              "low": -0.009909489366218018,
+              "high": 0.003173940023543919
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.0073525222520575695,
+              "low": 0.0034823789702934605,
+              "high": 0.01117172086089663
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.010850295546754013,
+              "low": 0.006266264328910208,
+              "high": 0.015159696801115391
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.00641253753582291,
+              "low": -0.00013754617756259812,
+              "high": 0.012453155528493548
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.015462182665939489,
+              "low": 0.010617193054023248,
+              "high": 0.020199239297098725
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.018478731042644997,
+              "low": 0.012838273021048114,
+              "high": 0.02380798067262201
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.025519207871531974,
+              "low": 0.01836002293349015,
+              "high": 0.03235294679243175
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.03168150349370323,
+              "low": 0.0245065095324969,
+              "high": 0.03874630150085833
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.033735602034426965,
+              "low": 0.02571575720255291,
+              "high": 0.04132900138823807
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "lora_no_report": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.09976251555319512,
+              "low": -0.10920109005473061,
+              "high": -0.08944517805799175
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.03589078927706313,
+              "low": -0.03886519804655733,
+              "high": -0.03285677459256097
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.01460021385168582,
+              "low": -0.016820939072448946,
+              "high": -0.012289760968461839
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.07992034695028383,
+              "low": -0.08842801204790376,
+              "high": -0.07097861326619125
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.02007311196600982,
+              "low": -0.022925437296206563,
+              "high": -0.01726836286598303
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.00012403363791849142,
+              "low": -0.0031432290216564297,
+              "high": 0.002851227806365196
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.06007817834737253,
+              "low": -0.06760374841431536,
+              "high": -0.05227754460409228
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.004255434654956494,
+              "low": -0.0076199957437955036,
+              "high": -0.0009405532366458321
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.014352146575848851,
+              "low": 0.010116677385842663,
+              "high": 0.018375421777717806
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.04023600974446115,
+              "low": -0.04708955620461776,
+              "high": -0.0333689337406838
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.011562242656096872,
+              "low": 0.0073218174916742425,
+              "high": 0.015780270189844205
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.028828326789616193,
+              "low": 0.02332317529120735,
+              "high": 0.03404062683242871
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.0005516725386385535,
+              "low": -0.006985988267191584,
+              "high": 0.005517638260455785
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.04319759727820345,
+              "low": 0.03650683682863806,
+              "high": 0.0497495578981426
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.057780687217150795,
+              "low": 0.04966655617221919,
+              "high": 0.06544751151478201
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        }
+      }
+    },
+    "heldout_6q": {
+      "n_trials": 3618,
+      "n_patients": 62,
+      "n_changed": 1834,
+      "at_prevalence_0.15_threshold_1_6": {
+        "full": {
+          "net_benefit": {
+            "point": 0.20973152533708533,
+            "low": 0.18090275453534826,
+            "high": 0.23695771772117302
+          },
+          "delta_vs_report_present": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7613811728395061,
+            "low": 0.7427232300520655,
+            "high": 0.7797760540862348,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.29498364231188656,
+            "low": 0.27012055263337564,
+            "high": 0.3175230260191198,
+            "n": 1834,
+            "num": 541
+          }
+        },
+        "no_report": {
+          "net_benefit": {
+            "point": 0.19080130367187453,
+            "low": 0.1615096739588743,
+            "high": 0.2186414035894271
+          },
+          "delta_vs_report_present": {
+            "point": -0.0189302216652108,
+            "low": -0.02638121417808954,
+            "high": -0.011452675732611741
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6222384665367121,
+            "low": 0.6030152570438667,
+            "high": 0.6414610395752192,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5152671755725191,
+            "low": 0.47522819605920946,
+            "high": 0.5561893380083651,
+            "n": 1834,
+            "num": 945
+          }
+        },
+        "mit2_fallback": {
+          "net_benefit": {
+            "point": 0.19173940668642736,
+            "low": 0.1627561205774884,
+            "high": 0.21918089160237414
+          },
+          "delta_vs_report_present": {
+            "point": -0.017992118650657973,
+            "low": -0.02478110398254309,
+            "high": -0.011446837180883901
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6352440708252112,
+            "low": 0.6163372857267871,
+            "high": 0.6531768677088943,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.4983642311886587,
+            "low": 0.4618400651680659,
+            "high": 0.5349085383765745,
+            "n": 1834,
+            "num": 914
+          }
+        },
+        "mit3b": {
+          "net_benefit": {
+            "point": 0.19166356211189295,
+            "low": 0.16184373876596428,
+            "high": 0.21954418989189833
+          },
+          "delta_vs_report_present": {
+            "point": -0.018067963225192385,
+            "low": -0.026160956602975752,
+            "high": -0.010638442396978367
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6573160331384016,
+            "low": 0.6340772859323291,
+            "high": 0.6814156890249569,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.44220283533260635,
+            "low": 0.4044890044538921,
+            "high": 0.4786677891247449,
+            "n": 1834,
+            "num": 811
+          }
+        },
+        "mit6_4b": {
+          "net_benefit": {
+            "point": 0.20288508083597523,
+            "low": 0.17217395818866083,
+            "high": 0.2296211745142721
+          },
+          "delta_vs_report_present": {
+            "point": -0.006846444501110105,
+            "low": -0.01969220794360182,
+            "high": 0.005687834001181615
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7558378005198181,
+            "low": 0.7333166113834445,
+            "high": 0.7762388629641621,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.48964013086150493,
+            "low": 0.4260522301829045,
+            "high": 0.5505339999338281,
+            "n": 1834,
+            "num": 898
+          }
+        },
+        "mit6_27b": {
+          "net_benefit": {
+            "point": 0.215515087834787,
+            "low": 0.18579427448920982,
+            "high": 0.24274464410073462
+          },
+          "delta_vs_report_present": {
+            "point": 0.0057835624977016775,
+            "low": -0.005004005017904756,
+            "high": 0.015682779111434935
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7271259746588694,
+            "low": 0.6987343155356001,
+            "high": 0.7536325329917309,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5054525627044711,
+            "low": 0.44893267793368175,
+            "high": 0.5662422983427569,
+            "n": 1834,
+            "num": 927
+          }
+        },
+        "lora13q_subset": {
+          "net_benefit": {
+            "point": 0.2139356350442143,
+            "low": 0.1841207644652916,
+            "high": 0.24117111749525563
+          },
+          "delta_vs_report_present": {
+            "point": 0.004204109707128978,
+            "low": -0.006877894251593568,
+            "high": 0.014816557089015605
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7243035250162444,
+            "low": 0.6963069633586292,
+            "high": 0.7510297403820166,
+            "n": 3618
+          },
+          "changed_accuracy": {
+            "point": 0.5038167938931297,
+            "low": 0.44649306798732596,
+            "high": 0.564241062476688,
+            "n": 1834,
+            "num": 924
+          }
+        }
+      },
+      "sensitivity_grid_delta_vs_report_present": {
+        "full": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "sign": "0",
+            "point_sign": "0"
+          }
+        },
+        "no_report": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.07924099513338428,
+              "low": -0.0891422238063278,
+              "high": -0.06961887706454034
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.04091482789614265,
+              "low": -0.04780947220440406,
+              "high": -0.03411127884789183
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.0281394388170621,
+              "low": -0.034809570560392,
+              "high": -0.021544183419023796
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.06519840817721634,
+              "low": -0.07362465474654711,
+              "high": -0.05628124116154054
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.029922524780676696,
+              "low": -0.036634064388831634,
+              "high": -0.023072245969354914
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.018163896981830158,
+              "low": -0.02542397751347955,
+              "high": -0.010861849027907369
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.051155821221048475,
+              "low": -0.05914277138585878,
+              "high": -0.04312975958112971
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.0189302216652108,
+              "low": -0.02638121417808954,
+              "high": -0.011452675732611741
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.00818835514659827,
+              "low": -0.01626243542757493,
+              "high": -2.2283998468143773e-05
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.03711323426488064,
+              "low": -0.045090031286297995,
+              "high": -0.02920450992650118
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.00793791854974496,
+              "low": -0.01635446845706777,
+              "high": 0.0007036553063521605
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.0017871866886336185,
+              "low": -0.007402569241413336,
+              "high": 0.011205989404002177
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.009028060352544831,
+              "low": -0.018442383623992975,
+              "high": 0.0008036180250532584
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.014046687681186915,
+              "low": 0.0033162631444771593,
+              "high": 0.02546246842918938
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.021738270359097478,
+              "low": 0.009915910821473962,
+              "high": 0.03432982757368941
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "mit2_fallback": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.07089095597982456,
+              "low": -0.08026677339967803,
+              "high": -0.06160220430812097
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.03839096050102081,
+              "low": -0.04529441224221482,
+              "high": -0.031950580199299146
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.02755762867475295,
+              "low": -0.03469968761295079,
+              "high": -0.020751170757784546
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.058033984928140075,
+              "low": -0.06634129761639201,
+              "high": -0.050148963604935176
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.02819153957583942,
+              "low": -0.0349199343082671,
+              "high": -0.02188050009656688
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.01824405779173921,
+              "low": -0.025450092482216698,
+              "high": -0.01124784381215191
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.045177013876455535,
+              "low": -0.052694805344234937,
+              "high": -0.0383084001127747
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.017992118650657973,
+              "low": -0.02478110398254309,
+              "high": -0.011446837180883901
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.008930486908725443,
+              "low": -0.01639737291302863,
+              "high": -0.0014511145198217233
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.03232004282477105,
+              "low": -0.039723207800057864,
+              "high": -0.025498014642235448
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.007792697725476583,
+              "low": -0.015252562020366577,
+              "high": -0.0005742132727376806
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.00038308397428826746,
+              "low": -0.008123226262666323,
+              "high": 0.008848924120163476
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.006606100721402053,
+              "low": -0.014666546267670269,
+              "high": 0.0013317907051954138
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.01260614412488631,
+              "low": 0.0027544998149692523,
+              "high": 0.02246279134235268
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.019010225740315745,
+              "low": 0.008426487491651449,
+              "high": 0.02980634467118716
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "mit3b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.059550763388919875,
+              "low": -0.06901794940605237,
+              "high": -0.050119806261275664
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.0327409149575037,
+              "low": -0.039839581567051516,
+              "high": -0.02623934805326618
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.023804298813698305,
+              "low": -0.031325120211460986,
+              "high": -0.017102247265019285
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.050002577081875166,
+              "low": -0.058705823075462946,
+              "high": -0.04119597488600462
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.025404439091347986,
+              "low": -0.03263178325340721,
+              "high": -0.01852458068666757
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.01720505976117226,
+              "low": -0.025158950943007973,
+              "high": -0.010170858068983504
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": -0.04045439077483057,
+              "low": -0.04866141454904531,
+              "high": -0.031967969067147224
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.018067963225192385,
+              "low": -0.026160956602975752,
+              "high": -0.010638442396978367
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.010605820708646296,
+              "low": -0.019392169571346103,
+              "high": -0.002576211944294925
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": -0.030906204467785914,
+              "low": -0.039342344018410004,
+              "high": -0.02236501879157351
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.010731487359036673,
+              "low": -0.019482920062504457,
+              "high": -0.00231122390657971
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.0040065816561202505,
+              "low": -0.013556705526189268,
+              "high": 0.0051244598483249455
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": -0.011809831853696495,
+              "low": -0.02128275742205528,
+              "high": -0.0019420555657385192
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.003941464373274806,
+              "low": -0.006412765841126301,
+              "high": 0.01476422186228484
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.009191896448931869,
+              "low": -0.0021043218678616733,
+              "high": 0.0208484355340597
+            },
+            "sign": "0",
+            "point_sign": "+"
+          }
+        },
+        "mit6_4b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": 0.011982541551300796,
+              "low": -0.0008008810336425423,
+              "high": 0.025048494555397545
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.016286201972085523,
+              "low": -0.026282020039641765,
+              "high": -0.007221592797547078
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.025709116479880972,
+              "low": -0.036767388692179034,
+              "high": -0.01627088111079025
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": 0.017607979730572904,
+              "low": 0.004692819204423174,
+              "high": 0.030481417228535316
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.011566323236597786,
+              "low": -0.02270502291346395,
+              "high": -0.0013620851374520774
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.021291090892321368,
+              "low": -0.033607642425717364,
+              "high": -0.010429403712091759
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.023233417909844928,
+              "low": 0.009769065446597428,
+              "high": 0.037068992554063485
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": -0.006846444501110105,
+              "low": -0.01969220794360182,
+              "high": 0.005687834001181615
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": -0.016873065304761792,
+              "low": -0.03108878058040869,
+              "high": -0.0033029047256312788
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.028858856089116952,
+              "low": 0.014341346201529735,
+              "high": 0.04436632783829921
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": -0.0021265657656224235,
+              "low": -0.016956328222670975,
+              "high": 0.012927582176330842
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": -0.012455039717202215,
+              "low": -0.02906082964023899,
+              "high": 0.0036502617926641823
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.04010973244766111,
+              "low": 0.02142044309704574,
+              "high": 0.059614794792826546
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.00731319170535305,
+              "low": -0.012586995775507126,
+              "high": 0.027850634334399993
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": -0.0036189885420829793,
+              "low": -0.025052624251811383,
+              "high": 0.017714025625467898
+            },
+            "sign": "0",
+            "point_sign": "-"
+          }
+        },
+        "mit6_27b": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.010825627707819752,
+              "low": -0.02514908381014942,
+              "high": 0.0020937729889254106
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.010086149887904405,
+              "low": -0.018275740237019774,
+              "high": -0.0025436955443537148
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.009839657281265984,
+              "low": -0.018445717392034156,
+              "high": -0.002532908310424817
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.00147436210441787,
+              "low": -0.015121547817806523,
+              "high": 0.011157618626652181
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.0021512936951013084,
+              "low": -0.011275514079512215,
+              "high": 0.006225906027331451
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.002376937558662473,
+              "low": -0.012075396457061332,
+              "high": 0.006260550302437827
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.0078769034989839,
+              "low": -0.005932762848312908,
+              "high": 0.020611677117039234
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.0057835624977016775,
+              "low": -0.005004005017904756,
+              "high": 0.015682779111434935
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.005085782163940955,
+              "low": -0.006223658649340448,
+              "high": 0.015406878003515107
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.01722816910238581,
+              "low": 0.0023690192252029223,
+              "high": 0.030989667672924874
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.013718418690504802,
+              "low": 0.0010685565703599277,
+              "high": 0.02575852050924311
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.012548501886544494,
+              "low": -0.000532959681687574,
+              "high": 0.024866275389296984
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.035930700309189545,
+              "low": 0.018503698142111495,
+              "high": 0.05330639322745707
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.029588131076111024,
+              "low": 0.012908203812817263,
+              "high": 0.046091996838812085
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.027473941331751517,
+              "low": 0.010280665169592414,
+              "high": 0.044665576953911636
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        },
+        "lora13q_subset": {
+          "p0.05_ratio2": {
+            "delta": {
+              "point": -0.012496503608215997,
+              "low": -0.026978484198743963,
+              "high": 0.0010772800354234883
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.05_ratio5": {
+            "delta": {
+              "point": -0.011607659027050576,
+              "low": -0.020302182437746237,
+              "high": -0.004022673464525472
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.05_ratio10": {
+            "delta": {
+              "point": -0.011311377499995445,
+              "low": -0.020198569280159843,
+              "high": -0.003696544937614862
+            },
+            "sign": "-",
+            "point_sign": "-"
+          },
+          "p0.10_ratio2": {
+            "delta": {
+              "point": -0.0031577391125071907,
+              "low": -0.017050620613307223,
+              "high": 0.009942789120728709
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio5": {
+            "delta": {
+              "point": -0.0037017746599607715,
+              "low": -0.01338286418167222,
+              "high": 0.005070159514488485
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.10_ratio10": {
+            "delta": {
+              "point": -0.003883119842445326,
+              "low": -0.014102940992094982,
+              "high": 0.005189581685770678
+            },
+            "sign": "0",
+            "point_sign": "-"
+          },
+          "p0.15_ratio2": {
+            "delta": {
+              "point": 0.0061810253832015605,
+              "low": -0.008121973718552321,
+              "high": 0.01943930125982167
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio5": {
+            "delta": {
+              "point": 0.004204109707128978,
+              "low": -0.006877894251593568,
+              "high": 0.014816557089015605
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.15_ratio10": {
+            "delta": {
+              "point": 0.003545137815104793,
+              "low": -0.008353922361688196,
+              "high": 0.014322680449805544
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio2": {
+            "delta": {
+              "point": 0.01551978987891034,
+              "low": 0.00015603211675205078,
+              "high": 0.03020042376197968
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.20_ratio5": {
+            "delta": {
+              "point": 0.012109994074218755,
+              "low": -0.0010497752172237689,
+              "high": 0.0247585157350694
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.20_ratio10": {
+            "delta": {
+              "point": 0.010973395472654912,
+              "low": -0.002793577786948637,
+              "high": 0.02373727335795277
+            },
+            "sign": "0",
+            "point_sign": "+"
+          },
+          "p0.30_ratio2": {
+            "delta": {
+              "point": 0.0341973188703279,
+              "low": 0.015848670567888974,
+              "high": 0.05212271402785545
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio5": {
+            "delta": {
+              "point": 0.027921762808398365,
+              "low": 0.010578872234916928,
+              "high": 0.04523599270616895
+            },
+            "sign": "+",
+            "point_sign": "+"
+          },
+          "p0.30_ratio10": {
+            "delta": {
+              "point": 0.02582991078775515,
+              "low": 0.008156898741049117,
+              "high": 0.04367749677140316
+            },
+            "sign": "+",
+            "point_sign": "+"
+          }
+        }
+      }
+    },
+    "arm_notes": {
+      "lora_full": "counterfactual LoRA (MedGemma-27B) with the report, 13-question run",
+      "mit6_27b": "the same adapter in the earlier six-finding 603-pair evaluation the manuscript quotes",
+      "lora13q_subset": "the 13-question LoRA run restricted to the same 3,618 six-finding trials"
+    }
+  }
+}

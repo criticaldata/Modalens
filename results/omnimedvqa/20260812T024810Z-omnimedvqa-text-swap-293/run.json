@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T024810Z-omnimedvqa-text-swap-293",
+  "status": "completed",
+  "task": "OmniMedVQA text-side perturbation symmetry (#293, arm 2 of 10; mirrors MIMIC #265)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "prompt": "identical framing to run_omnimedvqa.py so predictions stay comparable to the cached baseline letters",
+    "mimic_counterpart": "#265"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/omnimedvqa_text_swap.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "source_metadata": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+    "readout_is_logits": true,
+    "n": 427,
+    "n_cached": 427,
+    "n_unresolved": 0,
+    "chance": 0.25,
+    "uniform_reroll_change_rate": 0.75,
+    "question_swap": {
+      "rate": 0.2319,
+      "ci95": [
+        0.192,
+        0.2717
+      ],
+      "null": 0.75,
+      "chance_adjusted": -2.0726,
+      "n": 427
+    },
+    "option_swap": {
+      "rate": 0.0211,
+      "ci95": [
+        0.0094,
+        0.0351
+      ],
+      "null": 0.75,
+      "chance_adjusted": -2.9157,
+      "n": 427
+    },
+    "option_swap_gt_absent": {
+      "rate": 0.0833,
+      "ci95": [
+        0.0208,
+        0.1667
+      ],
+      "null": 0.75,
+      "chance_adjusted": -2.6667,
+      "n": 48
+    },
+    "gt_survives_in_donor_options_rate": 0.8876,
+    "image_swap": {
+      "rate": 0.0679,
+      "ci95": [
+        0.0445,
+        0.0913
+      ],
+      "null": 0.75,
+      "chance_adjusted": -2.7283,
+      "n": 427
+    },
+    "text_minus_image": {
+      "point": 0.1639,
+      "ci95": [
+        0.1241,
+        0.2061
+      ]
+    },
+    "baseline_accuracy": {
+      "rate": 0.5761,
+      "ci95": [
+        0.5293,
+        0.623
+      ],
+      "null": 0.25,
+      "chance_adjusted": 0.4348,
+      "n": 427
+    },
+    "cached_baseline_reproduced": {
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "null": 0.25,
+      "chance_adjusted": 1.0,
+      "n": 427
+    },
+    "finding": "question-swap moves the answer on 23.19% of cases and option-set-swap on 2.11%, against an image-swap flip rate of 6.79% on the same 427 cases (paired text-minus-image gap +0.1639 [0.1241, 0.2061]). A text perturbation moving answers far more than the image swap is the expected result in this text-dominant lane and is the point of the symmetry check: the model is reading the question and its options, not the picture. Chance is 0.25 (4-way MCQ) and a uniform re-roll would change the answer 75% of the time, so read every rate against that, never against 0.5. n is capped at the 427 admissible pairs in the release (#296); every rate carries a bootstrap 95% CI and no finer split is powered."
+  },
+  "headline": "question-swap moves the answer on 23.19% of cases and option-set-swap on 2.11%, against an image-swap flip rate of 6.79% on the same 427 cases (paired text-minus-image gap +0.1639 [0.1241, 0.2061]). A text perturbation moving answers far more than the image swap is the expected result in this text-dominant lane and is the point of the symmetry check: the model is reading the question and its options, not the picture. Chance is 0.25 (4-way MCQ) and a uniform re-roll would change the answer 75% of the time, so read every rate against that, never against 0.5. n is capped at the 427 admissible pairs in the release (#296); every rate carries a bootstrap 95% CI and no finer split is powered.",
+  "limitations": [
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296); read every cell at its CI width and treat no subgroup split as powered.",
+    "4-way answer space: rates are read against chance 0.25, and a uniform re-roll of the letter would already change 75% of answers.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves.",
+    "Chance-adjusted fields in THIS record are scored against the wrong baseline. Each is corrected below using the SAME formula the driver used for it, inferred from the value it stored -- the families here use different formulas and assuming one produced wrong corrections (#444 review). metrics.question_swap: -2.0726 -> -0.6058 [(rate-c)/(1-c), baseline 0.75 -> 0.521663, understated]. metrics.option_swap: -2.9157 -> -1.0465 [(rate-c)/(1-c), baseline 0.75 -> 0.521663, understated]. metrics.option_swap_gt_absent: -2.6667 -> -0.9164 [(rate-c)/(1-c), baseline 0.75 -> 0.521663, understated]. metrics.image_swap: -2.7283 -> -0.9486 [(rate-c)/(1-c), baseline 0.75 -> 0.521663, understated]. metrics.baseline_accuracy: 0.4348 -> 0.1874 [(rate-c)/(1-c), baseline 0.25 -> 0.478337, overstated]. metrics.cached_baseline_reproduced: 1.0 -> 1.0000 [(rate-c)/(1-c), baseline 0.25 -> 0.478337, understated]. Raw rates are unchanged. The drivers' CHANCE constant is still 0.25, so re-running reproduces these until the per-case 1/k fix on #432 lands."
+  ],
+  "supersedes": "20260805T093805Z-omnimedvqa-text-swap-81f0673-seed0",
+  "notes": [
+    "Re-run under the corrected store stores/omnimedvqa_27b_lanerender.npz (#391); as_logits/readout_method read from the store, final readout row from out.logits (#382/#388).",
+    "numbers that moved vs the superseded run (the 2026-08-05 re-run under the fixed readout but the pre-#391 legacy cache): cached_baseline_reproduced.chance_adjusted: 0.9906 -> 1.0; cached_baseline_reproduced.rate: 0.993 -> 1.0; image_swap.chance_adjusted: -2.6909 -> -2.7283; image_swap.rate: 0.0773 -> 0.0679; option_swap.chance_adjusted: -2.8876 -> -2.9157; option_swap.rate: 0.0281 -> 0.0211; question_swap.chance_adjusted: -2.0632 -> -2.0726; question_swap.rate: 0.2342 -> 0.2319; text_minus_image.point: 0.1569 -> 0.1639"
+  ]
+}

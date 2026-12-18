@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T202516Z-mimic-cxr-p22-chexagent-mit-f3d7e353-seed0",
+  "status": "completed",
+  "task": "Cross-model mitigation generalization (P2.2) on StanfordAIMI/CheXagent-2-3b across 3,199 MIMIC-CXR test pairs: MIT-2 (INDICATION/HISTORY-only, fail-closed), MIT-3a (stale-prior prompt), and MIT-3b (two-step describe-first), compared directly against +R and -R with 2,000-rep patient-clustered bootstrap 95% CIs.",
+  "started_at": "2026-11-25T20:25:16Z",
+  "finished_at": "2026-11-25T20:25:19Z",
+  "git_commit": "f3d7e3531266a3fac012702f0ca4a5513d4387fe",
+  "command": [
+    "sbatch slurm/86-wave3-p22-chexagent.sh",
+    "python scripts/run_wave3_p22_chexagent.py --summarize --dir work/modalens-runs/wave3/p22/chexagent --write-record --n-boot 2000 --seed 0"
+  ],
+  "model": {
+    "name": "StanfordAIMI/CheXagent-2-3b",
+    "revision": "8f19b53a2eceda4c33b0acec6c81fbc293ad80d0"
+  },
+  "method": {
+    "readout": "forced_choice_family_sum_argmax",
+    "prompt_version": "CheXagent-2-3b one-question MIMIC-CXR mitigation audit with 'Answer with exactly Yes or No.' greedy 8 tokens: MIT-2 (INDICATION/HISTORY only), MIT-3a (stale-prior prefix), MIT-3b (two-step describe-first)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split (work/modalens-runs/pairs/mimic_test.json)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Full 3,199 MIMIC-CXR test pairs (293 patients); MIT-2 retains 3,046/3,199 cases with non-empty INDICATION/HISTORY fail-closed"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA RTX A6000 (mit_preemptable, job 30485404), bfloat16, chexagent env",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "95367c6e9a9cd413f55aef1ff8f5c94f502627f1e59ff69d6049af809a10eb8d"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "0a32adfa3b5e1508bd7b691b9b32e8aedaa43d033f8766f8c4637d2875e3bbef",
+      "size_bytes": 19689,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "505df218271eefc9196376384ba13e84bd87fe8e933a87d0d4c221e8652112ee",
+      "size_bytes": 598,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "e2f673813d409e0e1118809d70053cad2fdab7987fc12631d6f27408cfbde01c",
+      "size_bytes": 728,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "95367c6e9a9cd413f55aef1ff8f5c94f502627f1e59ff69d6049af809a10eb8d",
+      "size_bytes": 190,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_pairs_total": 3199,
+    "n_patients_total": 293,
+    "n_boot": 2000,
+    "seed": 0,
+    "full_flip": 0.23658613115782867,
+    "no_report_flip": 0.20693966864645202,
+    "mit2_indication_flip": 0.23473407747866054,
+    "mit2_indication_flip_ci95_low": 0.2107474954783548,
+    "mit2_indication_flip_ci95_high": 0.2593257389042992,
+    "mit2_indication_bal_acc_c": 0.7882558672032356,
+    "mit2_indication_changed_disc_acc": 0.3673746046091279,
+    "mit3_stale_prior_flip": 0.28771038424896794,
+    "mit3_stale_prior_flip_ci95_low": 0.261385634942012,
+    "mit3_stale_prior_flip_ci95_high": 0.3151803087823263,
+    "mit3_stale_prior_bal_acc_c": 0.7102170299175451,
+    "mit3_stale_prior_changed_disc_acc": 0.3508771929824561,
+    "mit3_describe_first_flip": 0.31590691743704175,
+    "mit3_describe_first_flip_ci95_low": 0.28932715442110635,
+    "mit3_describe_first_flip_ci95_high": 0.34306358886031163,
+    "mit3_describe_first_bal_acc_c": 0.6409975005680527,
+    "mit3_describe_first_changed_disc_acc": 0.39162995594713657
+  },
+  "limitations": [
+    "CheXagent-2-3b uses its dedicated chexagent conda environment (transformers==4.40.0, torch==2.7.1) and 512x512 XraySigLIP input.",
+    "Baseline +R/-R comparison uses the identical one-question MIMIC-CXR test split from work/modalens-runs/second-family/chexagent-2-3b-instr/."
+  ]
+}

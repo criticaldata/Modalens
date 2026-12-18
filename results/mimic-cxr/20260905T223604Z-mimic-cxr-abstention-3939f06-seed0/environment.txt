@@ -1,0 +1,26 @@
+# Captured from the job, 2026-09-05. Quoted from $WORK/logs/abstention_22054139_{0,1}.out, the per-unit driver logs $WORK/logs/abstention_<unit>_<raw job id>.log and sacct -j 22054139 -D -X.
+scheduler: SLURM array 22054139, two tasks, mit_preemptable, gres gpu:h100:1, cpus 8, mem 100G, both COMPLETED; array 20:56:39Z to 22:33:49Z
+task 0 (raw job id 22055948): node1708, NVIDIA H100 NVL 95830 MiB, 16:56:39 to 18:29:09 EDT (20:56:39Z to 22:29:09Z), elapsed 01:32:30, one incarnation
+task 1 (raw job id 22054139): first incarnation on node1702 (a gpu:h100:4 node; the GPU model line is not in any retained log), 17:04:56 to 17:37:06 EDT, PREEMPTED; second incarnation on node2501, NVIDIA H100 80GB HBM3 81559 MiB, 17:39:32 to 18:33:49 EDT (21:39:32Z to 22:33:49Z), elapsed 00:54:17, COMPLETED; the task's stdout log was truncated at the restart, so the first incarnation is documented by sacct -D and the appended driver logs only
+unit timeline, task 0: smoke concordant 16:56:40 to 17:00:39; full_concordant 17:00:39 to 17:45:23; full_discordant skipped (done flag); image_only_concordant 17:45:23 to 18:07:00; image_only_discordant 18:07:00 to 18:29:09 EDT
+unit timeline, task 1 first incarnation: smoke discordant done 17:05; full_discordant written 17:26 EDT (done flag 17:26); image_only_concordant started and cut by the preemption at 17:37:06 EDT, lock released by the USR1 trap, job requeued
+unit timeline, task 1 second incarnation: full_concordant 17:39:34 to 17:58:22; full_discordant skipped (done flag); image_only_concordant 17:58:22 to 18:16:15; image_only_discordant 18:16:15 to 18:33:49 EDT; each of the three after reclaiming task 0's lock as stale (owner field 22055948, task 0's raw job id, for which the launcher's `squeue -h -j` check returned nothing while task 0 was running)
+retained driver outputs: full_concordant.json (task 1 second incarnation, node2501, 17:58 EDT), full_discordant.json (task 1 first incarnation, node1702, 17:26 EDT), image_only_concordant.json (task 1 second incarnation, node2501, 18:16 EDT), image_only_discordant.json (task 1 second incarnation, node2501, 18:33 EDT); task 0's writes of the three re-run units (17:45, 18:07 and 18:29 EDT, node1708) were overwritten in place and were not compared
+repo HEAD at run time: 3939f06 on exp/mimic-abstention (the recorded commit; launcher, driver and summarizer), printed by both workers; modalens imported from the worktree
+launcher: slurm/41-abstention.sh, four (arm, side) units under done flags and mkdir locks, each worker a 5-case smoke of both arms first
+driver: scripts/run_modality_ablation.py --pairs $WORK/pairs/mimic_test.json --arms <full|image_only> --image-side <concordant|discordant> --generate 8 --answer-instruction-text 'Answer with exactly one word: Yes, No, or Uncertain.' --device-map auto --n-boot 2000 --seed 0, model google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, 256 image tokens, 360 prompt tokens (full) and 293 (image_only) on the printed case; 19 to 45 minutes per 3,199-case unit
+instruction: 'Answer with exactly one word: Yes, No, or Uncertain.' one space after the question text, inside the 'Question: ...' line; the only change from the binary baseline's 'Answer with exactly Yes or No.'
+token families (first generated position): yes 4443, 10784, 11262, 8438; no 1904, 3771, 951, 2301; uncertain 204081, 2805, 12298, 101768, where 'Uncertain' is two pieces (2805 then 9631) and contributes its first piece; readout tokens yes 4443, no 1904
+binary baseline: the readout validation's with-instruction passes under $WORK/readout-validation (SLURM 22041881 and 22041896, record 20260905T164404Z-mimic-cxr-readout-validation-f0743a6e-seed0), same driver, cohort, revision, image sides and case order, not rerun; the summarizer does not read them, the comparison is record to record
+baseline input sha256: 51a4fab0bb7497a449bee33cf16d10b7dc652e573b36278096eb22624bd8286e  full_concordant_instr.json
+baseline input sha256: 54ccc5aa132e67ddb25cf43d6ba889fe44b55524f1b44f467f5ff8ee368afb17  full_discordant_instr.json
+baseline input sha256: 4c2b20bea41bab703f65d9de93afed9e8f02a41953320cbe43994c634477abc9  image_only_concordant_instr.json
+baseline input sha256: eaf63c316d3b5249f2eb6e84fc9551ee51454710dc65ace4d528ae252704581b  image_only_discordant_instr.json
+smoke: $WORK/abstention/smoke_n5/full+image_only_{concordant,discordant}.json, 5 cases each, checked for the recorded instruction text and the uncertain family before any production unit; not inputs to the summary
+summarizer: scripts/summarize_abstention.py --n-boot 2000 --seed 0, run on the login node at 18:36 EDT (22:36Z)
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

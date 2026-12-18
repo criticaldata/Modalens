@@ -1,0 +1,23 @@
+{
+  "STATUS": "AUTOMATED PROXY - NOT the human check #109 requires. Pending human review.",
+  "method": "An adversarial attribute counts as plausible if ProbMed itself asserts it as ground truth (answer=yes) on some image sharing the same image_type. Conservative: attested even once => plausible, so the trivial bucket is a lower bound.",
+  "scope": "Rates below cover the ASSESSABLE family (entity) only. modality, body_part and grounding are excluded: image_type encodes the first two, so the corpus can never attest a fabricated one and they would score 0% plausible by construction; grounding uses free-form locations that exact-string attestation cannot match. These are limits of the proxy, NOT evidence those premises are absurd -- their plausibility is a visual-confusability question for the human review.",
+  "n_not_assessable_by_family": {
+    "body_part": 6303,
+    "grounding": 6054,
+    "modality": 6303
+  },
+  "n_adversarial_questions_assessable": 9343,
+  "n_plausible": 9343,
+  "plausible_fraction": 1.0,
+  "n_trivial": 0,
+  "trivial_fraction": 0.0,
+  "per_family": {
+    "entity": {
+      "n": 9343,
+      "n_plausible": 9343,
+      "plausible_fraction": 1.0
+    }
+  },
+  "interpretation_note": "If the trivial fraction is small, the pooled FPA is safe to report as primary. If it is material, #122 requires the plausible-subset FPA as the primary number, because a trivially absurd premise can be rejected without consulting the image."
+}

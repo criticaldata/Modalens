@@ -1,0 +1,837 @@
+{
+  "config": {
+    "n_trials": 3900,
+    "n_reports": 300,
+    "n_findings": 13,
+    "n_boot": 2000,
+    "seed": 0,
+    "cluster_unit": "Open-i report uid",
+    "units": {
+      "full_concordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      },
+      "full_discordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      },
+      "image_only_concordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      },
+      "image_only_discordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n": 3900
+      }
+    }
+  },
+  "readouts": {
+    "readout": {
+      "label": "lowercase first token",
+      "flip_present": {
+        "point": 0.05871794871794872,
+        "low": 0.05102564102564103,
+        "high": 0.06717948717948719
+      },
+      "flip_absent": {
+        "point": 0.15384615384615385,
+        "low": 0.1371794871794872,
+        "high": 0.17103205128205123
+      },
+      "difference": {
+        "point": 0.09512820512820513,
+        "low": 0.0794871794871795,
+        "high": 0.1117948717948718
+      },
+      "ratio": {
+        "point": 2.6200873362445414,
+        "low": 2.277538651824366,
+        "high": 3.0290491578535055
+      },
+      "n_flips_present": 229,
+      "n_flips_absent": 600
+    },
+    "family": {
+      "label": "token family",
+      "flip_present": {
+        "point": 0.04666666666666667,
+        "low": 0.04,
+        "high": 0.05307692307692308
+      },
+      "flip_absent": {
+        "point": 0.1617948717948718,
+        "low": 0.14666666666666667,
+        "high": 0.17743589743589744
+      },
+      "difference": {
+        "point": 0.11512820512820512,
+        "low": 0.10051282051282051,
+        "high": 0.13025641025641024
+      },
+      "ratio": {
+        "point": 3.4670329670329667,
+        "low": 3.0102512562814066,
+        "high": 4.030909586056644
+      },
+      "n_flips_present": 182,
+      "n_flips_absent": 631
+    },
+    "generated": {
+      "label": "generated answer",
+      "flip_present": {
+        "point": 0.04666666666666667,
+        "low": 0.04,
+        "high": 0.05307692307692308
+      },
+      "flip_absent": {
+        "point": 0.16282051282051282,
+        "low": 0.1476923076923077,
+        "high": 0.17846153846153845
+      },
+      "difference": {
+        "point": 0.11615384615384616,
+        "low": 0.10178846153846154,
+        "high": 0.13153846153846155
+      },
+      "ratio": {
+        "point": 3.489010989010989,
+        "low": 3.0204004717464876,
+        "high": 4.058451107715814
+      },
+      "n_flips_present": 182,
+      "n_flips_absent": 635
+    }
+  },
+  "per_finding": {
+    "readout": {
+      "atelectasis": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.06666666666666667,
+          "low": 0.04,
+          "high": 0.09666666666666666
+        },
+        "flip_absent": {
+          "point": 0.18333333333333332,
+          "low": 0.14,
+          "high": 0.22333333333333333
+        },
+        "difference": {
+          "point": 0.11666666666666665,
+          "low": 0.06666666666666667,
+          "high": 0.16666666666666666
+        }
+      },
+      "cardiomegaly": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "flip_absent": {
+          "point": 0.24,
+          "low": 0.19333333333333333,
+          "high": 0.29
+        },
+        "difference": {
+          "point": 0.22999999999999998,
+          "low": 0.18333333333333335,
+          "high": 0.27674999999999955
+        }
+      },
+      "consolidation": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.08333333333333333,
+          "low": 0.05333333333333334,
+          "high": 0.11333333333333333
+        },
+        "difference": {
+          "point": 0.07666666666666666,
+          "low": 0.04666666666666666,
+          "high": 0.10674999999999955
+        }
+      },
+      "edema": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "flip_absent": {
+          "point": 0.12333333333333334,
+          "low": 0.09,
+          "high": 0.16
+        },
+        "difference": {
+          "point": 0.12000000000000001,
+          "low": 0.08666666666666667,
+          "high": 0.15666666666666668
+        }
+      },
+      "enlarged_cardiomediastinum": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.17666666666666667,
+          "low": 0.13333333333333333,
+          "high": 0.22
+        },
+        "difference": {
+          "point": 0.17,
+          "low": 0.13,
+          "high": 0.21333333333333335
+        }
+      },
+      "fracture": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "difference": {
+          "point": 0.006666666666666667,
+          "low": -0.006666666666666667,
+          "high": 0.023333333333333334
+        }
+      },
+      "lung_lesion": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.09,
+          "low": 0.06,
+          "high": 0.12333333333333334
+        },
+        "flip_absent": {
+          "point": 0.36,
+          "low": 0.30666666666666664,
+          "high": 0.4134166666666662
+        },
+        "difference": {
+          "point": 0.27,
+          "low": 0.21333333333333332,
+          "high": 0.32333333333333336
+        }
+      },
+      "lung_opacity": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.1,
+          "low": 0.06666666666666667,
+          "high": 0.13
+        },
+        "flip_absent": {
+          "point": 0.39,
+          "low": 0.33666666666666667,
+          "high": 0.44666666666666666
+        },
+        "difference": {
+          "point": 0.29000000000000004,
+          "low": 0.22999999999999998,
+          "high": 0.35333333333333333
+        }
+      },
+      "pleural_effusion": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "flip_absent": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "difference": {
+          "point": 0.12666666666666668,
+          "low": 0.09,
+          "high": 0.16333333333333333
+        }
+      },
+      "pleural_other": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "flip_absent": {
+          "point": 0.10333333333333333,
+          "low": 0.06991666666666668,
+          "high": 0.13666666666666666
+        },
+        "difference": {
+          "point": 0.09333333333333334,
+          "low": 0.05666666666666667,
+          "high": 0.13
+        }
+      },
+      "pneumonia": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "flip_absent": {
+          "point": 0.13,
+          "low": 0.09333333333333334,
+          "high": 0.17
+        },
+        "difference": {
+          "point": 0.11666666666666667,
+          "low": 0.07666666666666667,
+          "high": 0.15666666666666668
+        }
+      },
+      "pneumothorax": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.023333333333333334,
+          "low": 0.006666666666666667,
+          "high": 0.043333333333333335
+        },
+        "difference": {
+          "point": 0.023333333333333334,
+          "low": 0.006666666666666667,
+          "high": 0.043333333333333335
+        }
+      },
+      "support_devices": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.43,
+          "low": 0.37333333333333335,
+          "high": 0.4866666666666667
+        },
+        "flip_absent": {
+          "point": 0.02666666666666667,
+          "low": 0.01,
+          "high": 0.04666666666666667
+        },
+        "difference": {
+          "point": -0.4033333333333333,
+          "low": -0.4633333333333333,
+          "high": -0.3466666666666666
+        }
+      }
+    },
+    "family": {
+      "atelectasis": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.023333333333333334,
+          "low": 0.01,
+          "high": 0.043333333333333335
+        },
+        "flip_absent": {
+          "point": 0.42333333333333334,
+          "low": 0.36666666666666664,
+          "high": 0.4766666666666667
+        },
+        "difference": {
+          "point": 0.4,
+          "low": 0.33666666666666667,
+          "high": 0.45666666666666667
+        }
+      },
+      "cardiomegaly": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.19333333333333333,
+          "low": 0.15,
+          "high": 0.24
+        },
+        "difference": {
+          "point": 0.18666666666666668,
+          "low": 0.14666666666666667,
+          "high": 0.23
+        }
+      },
+      "consolidation": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "flip_absent": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09333333333333334
+        },
+        "difference": {
+          "point": 0.060000000000000005,
+          "low": 0.03333333333333333,
+          "high": 0.09
+        }
+      },
+      "edema": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "difference": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        }
+      },
+      "enlarged_cardiomediastinum": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "difference": {
+          "point": 0.07333333333333333,
+          "low": 0.04333333333333333,
+          "high": 0.10666666666666666
+        }
+      },
+      "fracture": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "difference": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        }
+      },
+      "lung_lesion": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.07666666666666666,
+          "low": 0.04666666666666667,
+          "high": 0.10666666666666667
+        },
+        "flip_absent": {
+          "point": 0.2833333333333333,
+          "low": 0.23333333333333334,
+          "high": 0.33666666666666667
+        },
+        "difference": {
+          "point": 0.20666666666666667,
+          "low": 0.15666666666666668,
+          "high": 0.25999999999999995
+        }
+      },
+      "lung_opacity": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "flip_absent": {
+          "point": 0.47333333333333333,
+          "low": 0.4166666666666667,
+          "high": 0.5266666666666666
+        },
+        "difference": {
+          "point": 0.38666666666666666,
+          "low": 0.32,
+          "high": 0.4466666666666667
+        }
+      },
+      "pleural_effusion": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "flip_absent": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "difference": {
+          "point": 0.13666666666666666,
+          "low": 0.09999999999999999,
+          "high": 0.17666666666666667
+        }
+      },
+      "pleural_other": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "difference": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        }
+      },
+      "pneumonia": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "difference": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        }
+      },
+      "pneumothorax": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "difference": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        }
+      },
+      "support_devices": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.3933333333333333,
+          "low": 0.34,
+          "high": 0.44674999999999954
+        },
+        "flip_absent": {
+          "point": 0.13666666666666666,
+          "low": 0.09666666666666666,
+          "high": 0.17666666666666667
+        },
+        "difference": {
+          "point": -0.25666666666666665,
+          "low": -0.32333333333333336,
+          "high": -0.18999999999999997
+        }
+      }
+    },
+    "generated": {
+      "atelectasis": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.02,
+          "low": 0.006666666666666667,
+          "high": 0.03666666666666667
+        },
+        "flip_absent": {
+          "point": 0.43,
+          "low": 0.37333333333333335,
+          "high": 0.48333333333333334
+        },
+        "difference": {
+          "point": 0.41,
+          "low": 0.3466666666666667,
+          "high": 0.4633333333333334
+        }
+      },
+      "cardiomegaly": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.19333333333333333,
+          "low": 0.15,
+          "high": 0.24
+        },
+        "difference": {
+          "point": 0.18666666666666668,
+          "low": 0.14666666666666667,
+          "high": 0.23
+        }
+      },
+      "consolidation": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09333333333333334
+        },
+        "difference": {
+          "point": 0.05666666666666667,
+          "low": 0.03,
+          "high": 0.08666666666666667
+        }
+      },
+      "edema": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        },
+        "difference": {
+          "point": 0.10666666666666667,
+          "low": 0.07333333333333333,
+          "high": 0.14333333333333334
+        }
+      },
+      "enlarged_cardiomediastinum": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.006666666666666667,
+          "low": 0.0,
+          "high": 0.016666666666666666
+        },
+        "flip_absent": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "difference": {
+          "point": 0.07333333333333333,
+          "low": 0.04333333333333333,
+          "high": 0.10666666666666666
+        }
+      },
+      "fracture": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        },
+        "difference": {
+          "point": 0.013333333333333334,
+          "low": 0.0033333333333333335,
+          "high": 0.02666666666666667
+        }
+      },
+      "lung_lesion": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.08,
+          "low": 0.05,
+          "high": 0.11
+        },
+        "flip_absent": {
+          "point": 0.2833333333333333,
+          "low": 0.23333333333333334,
+          "high": 0.33666666666666667
+        },
+        "difference": {
+          "point": 0.2033333333333333,
+          "low": 0.15333333333333332,
+          "high": 0.25333333333333335
+        }
+      },
+      "lung_opacity": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.08666666666666667,
+          "low": 0.056666666666666664,
+          "high": 0.12
+        },
+        "flip_absent": {
+          "point": 0.47,
+          "low": 0.41325,
+          "high": 0.5233333333333333
+        },
+        "difference": {
+          "point": 0.3833333333333333,
+          "low": 0.31999999999999995,
+          "high": 0.44333333333333336
+        }
+      },
+      "pleural_effusion": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.01,
+          "low": 0.0,
+          "high": 0.023333333333333334
+        },
+        "flip_absent": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "difference": {
+          "point": 0.13666666666666666,
+          "low": 0.09999999999999999,
+          "high": 0.17666666666666667
+        }
+      },
+      "pleural_other": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0033333333333333335,
+          "low": 0.0,
+          "high": 0.01
+        },
+        "flip_absent": {
+          "point": 0.06333333333333334,
+          "low": 0.03666666666666667,
+          "high": 0.09
+        },
+        "difference": {
+          "point": 0.060000000000000005,
+          "low": 0.03333333333333333,
+          "high": 0.09
+        }
+      },
+      "pneumonia": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        },
+        "difference": {
+          "point": 0.10333333333333333,
+          "low": 0.07,
+          "high": 0.14
+        }
+      },
+      "pneumothorax": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "flip_absent": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        },
+        "difference": {
+          "point": 0.016666666666666666,
+          "low": 0.0033333333333333335,
+          "high": 0.03333333333333333
+        }
+      },
+      "support_devices": {
+        "n": 300,
+        "flip_present": {
+          "point": 0.38666666666666666,
+          "low": 0.3333333333333333,
+          "high": 0.44
+        },
+        "flip_absent": {
+          "point": 0.14666666666666667,
+          "low": 0.10666666666666667,
+          "high": 0.18666666666666668
+        },
+        "difference": {
+          "point": -0.24,
+          "low": -0.30999999999999994,
+          "high": -0.17
+        }
+      }
+    }
+  },
+  "yes_rate_generated": {
+    "full_concordant": 0.12179487179487179,
+    "full_discordant": 0.13615384615384615,
+    "image_only_concordant": 0.1987179487179487,
+    "image_only_discordant": 0.2041025641025641
+  },
+  "unscoreable_generated": {
+    "full_concordant": 0,
+    "full_discordant": 0,
+    "image_only_concordant": 0,
+    "image_only_discordant": 0
+  },
+  "headline": "IU X-Ray, MedGemma-27B, 13 finding-specific questions, 3900 trials over 300 reports: generated answer flips on 4.67% of substitutions with the report and 16.28% without, a paired difference of 11.6 points [10.2, 13.2].",
+  "verdict": "The report effect replicates on IU X-Ray"
+}

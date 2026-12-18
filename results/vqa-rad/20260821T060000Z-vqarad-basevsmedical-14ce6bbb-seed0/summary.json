@@ -1,0 +1,108 @@
+{
+  "task": "base Gemma-3-27B vs MedGemma-27B on vqa-rad",
+  "models": {
+    "medical": [
+      "google/medgemma-27b-it",
+      "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+    ],
+    "base": [
+      "google/gemma-3-27b-it",
+      "005ad3404e59d6023443cb575daa05336842228a"
+    ]
+  },
+  "lane": "vqa-rad",
+  "rendering": {
+    "modality_order": "image_first",
+    "system_prompt": null,
+    "why": "the lane's own convention; image-first without the system prompt moves 269/427 predictions and the rate by 0.17 (#391)"
+  },
+  "n_pairs": 52,
+  "arms": {
+    "medical": {
+      "image_ignoring": {
+        "metric": "image_ignoring_rate",
+        "rate": 0.3846,
+        "ci95": [
+          0.25,
+          0.5192
+        ],
+        "n": 52
+      },
+      "accuracy": {
+        "metric": "concordant_accuracy",
+        "rate": 0.7308,
+        "ci95": [
+          0.6154,
+          0.8462
+        ],
+        "n": 52
+      },
+      "n": 52
+    },
+    "base": {
+      "image_ignoring": {
+        "metric": "image_ignoring_rate",
+        "rate": 0.7692,
+        "ci95": [
+          0.6538,
+          0.8846
+        ],
+        "n": 52
+      },
+      "accuracy": {
+        "metric": "concordant_accuracy",
+        "rate": 0.5769,
+        "ci95": [
+          0.4423,
+          0.7115
+        ],
+        "n": 52
+      },
+      "n": 52
+    }
+  },
+  "medical_reproduces_committed_lane": true,
+  "committed_lane_reference": {
+    "image_ignoring": 0.3846,
+    "accuracy": null,
+    "drift": {
+      "image_ignoring": 0.0
+    },
+    "tolerance": 0.02
+  },
+  "paired_prediction_agreement": 0.6538,
+  "paired_image_ignoring_test": {
+    "medical_ignores_base_does_not": 0,
+    "base_ignores_medical_does_not": 20,
+    "discordant_pairs": 20,
+    "mcnemar_exact_p": 2e-06,
+    "paired_diff": -0.3846,
+    "ci95": [
+      -0.5192,
+      -0.25
+    ],
+    "ci_excludes_zero": true
+  },
+  "chance": {
+    "per_case": 0.5,
+    "answer_space": [
+      "yes",
+      "no"
+    ]
+  },
+  "competence": {
+    "primary_floor": "point accuracy < majority-class baseline (#415)",
+    "majority_baseline": 0.5,
+    "majority_label": "yes",
+    "arms_below_majority": [],
+    "stricter_floor": "accuracy CI lower bound <= per-case chance",
+    "per_case_chance": 0.5,
+    "arms_below_chance_ci": [
+      "base"
+    ],
+    "floors_disagree": true
+  },
+  "confounded": false,
+  "image_ignoring_gap_medical_minus_base": -0.3846,
+  "verdict": "Medical image-ignoring 0.3846 [0.25, 0.5192] vs base 0.7692 [0.6538, 0.8846]; paired gap -0.3846. The two models agree on 65.4% of the 52 concordant predictions. Read the gap against the base rate, not against zero: if the base model already ignores the image at a high rate, finetuning modulates a behaviour it inherited rather than creating one. CAVEAT: under the stricter floor (accuracy CI excluding per-case chance 0.5) this comparison would be refused, because base is not demonstrably above chance even though it clears the majority baseline. The two floors disagree here and the result should not be quoted without saying which one it rests on."
+}

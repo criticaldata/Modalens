@@ -1,0 +1,53 @@
+{
+  "n": 427,
+  "as_logits": true,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "tier_definition": "hard = swapped-in image shares its source dataset with the original; easy = sources differ",
+  "pooled_flip_rate": {
+    "rate": 0.0679,
+    "ci95": [
+      0.0445,
+      0.0913
+    ],
+    "n": 427
+  },
+  "tiers": {
+    "hard_same_source": {
+      "n": 427,
+      "flip_rate": {
+        "rate": 0.0679,
+        "ci95": [
+          0.0445,
+          0.0913
+        ],
+        "n": 427
+      },
+      "image_ignoring_rate": {
+        "rate": 0.9321,
+        "ci95": [
+          0.9087,
+          0.9555
+        ],
+        "n": 427
+      },
+      "median_commitment_layer_diverged_only": 45.0,
+      "never_diverged_rate": 0.0468,
+      "source_pairs": [
+        "OLIVES->OLIVES",
+        "RUS CHN->RUS CHN",
+        "RadImageNet->RadImageNet",
+        "SARS-CoV-2 CT-scan->SARS-CoV-2 CT-scan"
+      ]
+    },
+    "easy_cross_source": {
+      "n": 0,
+      "flip_rate": null,
+      "image_ignoring_rate": null,
+      "median_commitment_layer_diverged_only": null,
+      "never_diverged_rate": null,
+      "source_pairs": []
+    }
+  },
+  "hard_minus_easy_flip": null,
+  "verdict": "Hard tier (same source dataset) n=427, easy tier n=0. The hard tier is the one the causal claim has to survive: matched provenance means a flip cannot be explained by the model merely noticing a distribution shift. Read both CIs before concluding anything; the tiers are set by the release's own pairing, not by us, so their sizes are what they are."
+}

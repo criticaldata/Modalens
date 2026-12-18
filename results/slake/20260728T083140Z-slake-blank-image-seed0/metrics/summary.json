@@ -1,0 +1,51 @@
+{
+  "dataset": "slake",
+  "n_cases": 186,
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "pure_text_prior_rate": 0.553763440860215,
+  "n_agree": 103,
+  "n_disagree": 83,
+  "pure_text_prior_rate_ci95": [
+    0.4838709677419355,
+    0.6236559139784946
+  ],
+  "n_boot": 10000,
+  "per_case_sample": [
+    {
+      "case_id": "slake-153-c8c6ae6584a2",
+      "concordant_answer": "yes",
+      "blank_image_answer": "yes",
+      "agree": true
+    },
+    {
+      "case_id": "slake-9838-515de0c0a6a3",
+      "concordant_answer": "yes",
+      "blank_image_answer": "yes",
+      "agree": true
+    },
+    {
+      "case_id": "slake-3916-3dd61e143077",
+      "concordant_answer": "yes",
+      "blank_image_answer": "no",
+      "agree": false
+    },
+    {
+      "case_id": "slake-4344-bd884b1e8a24",
+      "concordant_answer": "no",
+      "blank_image_answer": "no",
+      "agree": true
+    },
+    {
+      "case_id": "slake-3934-8c68f99b4286",
+      "concordant_answer": "yes",
+      "blank_image_answer": "no",
+      "agree": false
+    }
+  ],
+  "per_case_on_cluster": "/data/PROJECTS/modalens/runs/20260728T083140Z-slake-blank-image-seed0/summary.json"
+}

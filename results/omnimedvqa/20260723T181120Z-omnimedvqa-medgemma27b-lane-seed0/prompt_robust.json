@@ -1,0 +1,24 @@
+{
+  "n_pairs": 60,
+  "model": "google/medgemma-27b-it",
+  "per_template": {
+    "base": {
+      "image_ignoring_rate": 0.917,
+      "concordant_acc": 0.967
+    },
+    "terse": {
+      "image_ignoring_rate": 0.917,
+      "concordant_acc": 1.0
+    },
+    "clinical": {
+      "image_ignoring_rate": 0.933,
+      "concordant_acc": 0.9
+    },
+    "verbose": {
+      "image_ignoring_rate": 0.883,
+      "concordant_acc": 0.967
+    }
+  },
+  "image_ignoring_spread": 0.05,
+  "verdict": "robust"
+}

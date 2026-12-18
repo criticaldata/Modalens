@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "run_id": "20260723T014408Z-mimic-cxr-section-ablation-both-sections-3a438c3-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR report-section ablation (both_sections) -- EXP-M24 #81",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 200,
+    "sections": [
+      "FINDINGS",
+      "IMPRESSION"
+    ],
+    "manifest_sha256": "f4a7e589bb6b8b70ad86b17132ec62afea852e0f9260ebc35329b4bba5999d00",
+    "pairs_sha256": "cc6fb4a7de47dee3b577d5cb633a3e70dd53cc703b075cb66c6bb3b1df581242",
+    "note": "200-case capped pool (limit=200), DA-09 swap policy, seed=0. Manifest/pairs contain real report text and are NOT committed (governance: no MIMIC report content in the repo); only their hashes are recorded here."
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 NVL 96GB, ORCD SLURM (mit_normal_gpu/mit_preemptable)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "08e0146447a274e05133d1fac02111514bce9a1ab72155adf3831e8b093dabec"
+  },
+  "metrics": {
+    "prediction_flip_rate": 0.03,
+    "mean_commitment_layer": 37.51973684210526
+  },
+  "artifacts": [
+    {
+      "name": "readouts",
+      "path": "/orcd/pool/006/felipeos/MODALENS/.expm24_readouts_both_sections.npz",
+      "sha256": "a4e5137ec4ab9d51256329eb90d40bf112be1220afa35f2705845ed08f2e9012",
+      "size_bytes": 104457627,
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "sha256": "4794753daaa515c8518ffdc4a861dcc9b541cd985b69d8a60ff57752a38ca5f8",
+      "size_bytes": 713,
+      "committed": true
+    }
+  ],
+  "limitations": [
+    "Logit-lens baseline (GL-03 tuned lens not yet promoted for this dataset); readout is a projection through MedGemma's final norm/unembedding, not a trained per-layer translator.",
+    "200-case capped pool per variant, not the full split.",
+    "FINDINGS-only and IMPRESSION-only manifests do not share the exact same case set as each other (extract_report_text fail-closes when its section is absent) -- see per_variant vs per_variant_on_intersection in metrics/summary.json for the apples-to-apples comparison.",
+    "Commitment statistics here are contaminated by the #241 sentinels and are NOT corrected by the fix that lands alongside this record. They were produced by the pre-#241 summarizer, whose mean_commitment_layer/median_commitment_layer kept never-diverged cases at layer 0, and whose n_no_commitment field is not the never-diverged count the corrected convention reports. The correction cannot be derived from what is committed: no per-case commitment layers are in this bundle, and the never-diverged count is not recorded separately, so the bias cannot even be bounded from the aggregates. Re-summarizing needs the three .expm24_readouts_*.npz stores, which live only on ORCD (/orcd/pool/006/felipeos/MODALENS/). Until that re-run lands, read the flip rates -- which are unaffected -- and treat every commitment number here as superseded in principle. Tracked on #241."
+  ]
+}

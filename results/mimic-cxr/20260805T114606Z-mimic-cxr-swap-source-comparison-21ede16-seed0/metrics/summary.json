@@ -1,0 +1,32 @@
+{
+  "task": "EXP-M26 #83 same-patient vs clinically-different swap comparison -- small-N supplementary robustness note, not the primary result",
+  "primary_result_reference": "issue #83 (closed), scripts/summarize_swap_source_comparison.py on exp/mimic-control-matrix-264-273: same_patient n=44520 flip=4.70%, different_label n=266 flip=5.26% -- effect holds equally on both tiers, cite that as primary",
+  "n_cases": 185,
+  "readout_method": "logit_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": ["yes", "no"],
+  "label_source": "official PhysioNet CheXpert/split/metadata CSVs (#170/#171)",
+  "commitment_stat": "median, via modalens.trajectory.partition_commitment (never-diverged cases excluded, #241)",
+  "primary_tier": "same_patient",
+  "secondary_tier": "different_label",
+  "per_tier": {
+    "different_label": {
+      "n": 17,
+      "n_flips": 2,
+      "flip_rate": 0.11764705882352941,
+      "flip_rate_ci95": [0.0328797737637927, 0.3433635059488586],
+      "median_commitment_layer": 62.0,
+      "never_diverged_rate": 0.17647058823529413
+    },
+    "same_patient": {
+      "n": 168,
+      "n_flips": 1,
+      "flip_rate": 0.005952380952380952,
+      "flip_rate_ci95": [0.0010515153096501174, 0.03294178794081473],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.6785714285714286
+    }
+  },
+  "commitment_median_spread": 3.0
+}

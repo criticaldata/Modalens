@@ -1,0 +1,21 @@
+[
+  {
+    "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_4b_resid_bf16.npz",
+    "exists": true,
+    "has_residuals": true,
+    "shape": [
+      3199,
+      34,
+      2560
+    ],
+    "dtype": "uint16",
+    "residual_storage": "bfloat16-as-uint16",
+    "n_cases": 3199,
+    "n_layers": 34,
+    "non_finite_layers": [],
+    "per_layer_detail": [],
+    "first_bad_layer": null,
+    "clean": true,
+    "verdict": "CLEAN: all 34 layers finite across 3199 cases."
+  }
+]

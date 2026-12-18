@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "run_id": "20261204T224526Z-mimic-cxr-w6-g4-dca-hybrid-0e82d7cf-seed0",
+  "status": "completed",
+  "task": "Wave 6 G4: Clinical prevalence-weighted Net Accuracy, Vickers-Elkin DCA, and visual-margin hybrid gate Pareto frontier",
+  "started_at": "2026-12-04T22:45:26.569844+00:00",
+  "finished_at": "2026-12-04T22:45:58.901264+00:00",
+  "git_commit": "0e82d7cf46408f40b591e9fe0187da37f3a995d6",
+  "command": [
+    "python3",
+    "scripts/run_wave6_cpu_dca.py",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated_and_visual_margin_gate",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "wave6-g4-dca-hybrid-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "ORCD CPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5c41ca0fe6ef25eef816be86bd5440fa665e9617e8e6ffece231fc6dae9bc43b"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261204T224526Z-mimic-cxr-w6-g4-dca-hybrid-0e82d7cf-seed0/metrics/summary.json",
+      "sha256": "cb844d68147a789af34169f3a79b8cb936f78cf5e15dbd8c9dd3da0886db0951",
+      "size_bytes": 694425,
+      "committed": true
+    },
+    {
+      "name": "metrics/tables.tex",
+      "path": "results/mimic-cxr/20261204T224526Z-mimic-cxr-w6-g4-dca-hybrid-0e82d7cf-seed0/metrics/tables.tex",
+      "sha256": "212d343b7873d72a24e58678b2d274d8634eaec2df065681e8c3e52c2ec11761",
+      "size_bytes": 727,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261204T224526Z-mimic-cxr-w6-g4-dca-hybrid-0e82d7cf-seed0/inputs.sha256",
+      "sha256": "f1d3c3b3ca74c66c2e1bc7996bbc19de8c7166e1142f85a6ba6488f37025f5a1",
+      "size_bytes": 10613,
+      "committed": true
+    },
+    {
+      "name": "figures/wave6_dca_pareto.png",
+      "path": "results/mimic-cxr/20261204T224526Z-mimic-cxr-w6-g4-dca-hybrid-0e82d7cf-seed0/figures/wave6_dca_pareto.png",
+      "sha256": "0277db5108f595a4a463c79baf6b2db10a6229dc7b6340c22aba9ec4f87a7b57",
+      "size_bytes": 270269,
+      "committed": true
+    },
+    {
+      "name": "figures/wave6_dca_pareto.pdf",
+      "path": "results/mimic-cxr/20261204T224526Z-mimic-cxr-w6-g4-dca-hybrid-0e82d7cf-seed0/figures/wave6_dca_pareto.pdf",
+      "sha256": "8bbc3ec766512020a14e93a1ef1e2d5d0acc9bffe03053794477a0c5f96de0ab",
+      "size_bytes": 31748,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "p13_full_dca_nb_p15_5to1": 0.102518,
+    "p13_mit3b_dca_nb_p15_5to1": 0.094438,
+    "p13_hybrid_dca_nb_p15_5to1": 0.104368,
+    "h6_full_dca_nb_p15_5to1": 0.209732,
+    "h6_mit6_27b_dca_nb_p15_5to1": 0.215515,
+    "h6_hybrid_dca_nb_p15_5to1": 0.21983,
+    "h6_hybrid_conc_bal_acc": 0.724649,
+    "h6_hybrid_chg_disc_acc": 0.436205
+  },
+  "limitations": [
+    "Prevalence-weighted mixtures reweight empirical concordant and label-changed discordant strata rather than sampling a prospective longitudinal deployment cohort.",
+    "MIT-2 falls back to +R on the 1,989/41,587 trials whose MIMIC-CXR report lacks a parseable Indication/History section so all arms cover identical trials.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123223Z-mimic-cxr-rv5-asked-label-utility-b379b469-seed0 (net benefit, gate and break-even blocks)."
+  ]
+}

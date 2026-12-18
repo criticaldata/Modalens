@@ -1,0 +1,51 @@
+grade,category,term,example,note
+#,provenance,"supplied by a clinical reviewer, 2026-09-17; grades 1 to 4 are hedges, C comparative and T technical are not",,
+1,weak_negation,no definite,No definite pneumothorax.,Formally negative; radiologist hedging a negative
+1,weak_negation,no evidence of,No evidence of focal consolidation.,
+1,weak_negation,no convincing,No convincing evidence of pleural effusion.,
+1,weak_negation,no focal,No focal consolidation.,
+1,weak_negation,not clearly,Pneumothorax not clearly seen.,
+1,weak_negation,not well seen,Costophrenic angles not well seen.,
+1,weak_negation,difficult to exclude,Small effusion difficult to exclude.,"Negative in form, but invites a look"
+1,weak_negation,cannot be entirely excluded,Early pneumonia cannot be entirely excluded.,
+1,weak_negation,unlikely,Pneumothorax unlikely.,
+1,weak_negation,doubtful,Doubtful small effusion.,
+1,weak_negation,low suspicion,Low suspicion for pneumonia.,
+2,possibility,possible / possibly,Possible small left effusion.,"Genuine uncertainty, no answer given"
+2,possibility,cannot be excluded,Pneumonia cannot be excluded.,
+2,possibility,cannot rule out,Cannot rule out early edema.,
+2,possibility,may represent,Opacity may represent atelectasis.,
+2,possibility,may reflect,May reflect mild edema.,
+2,possibility,could represent / could be,Could represent aspiration.,
+2,possibility,question of / questionable,Question of small pneumothorax.,
+2,possibility,suspicious for / suspected,Suspicious for consolidation.,
+2,possibility,concerning for,Concerning for pneumonia.,Often stronger than 'possible' in practice
+2,possibility,equivocal,Equivocal for effusion.,
+2,possibility,indeterminate,Indeterminate opacity.,
+2,possibility,vague / subtle / ill-defined,Vague opacity in the right base.,Descriptor-level hedging
+2,possibility,borderline,Borderline cardiomegaly.,
+2,possibility,mild / minimal / trace,Trace pleural effusion.,Positive but at threshold; consider separate bucket
+3,probable,likely,Likely atelectasis.,Formally positive with reservation
+3,probable,probable / probably,Probable small effusion.,
+3,probable,most consistent with,Most consistent with edema.,
+3,probable,compatible with / consistent with,Consistent with pneumonia.,
+3,probable,suggestive of / suggests,Suggestive of early pneumonia.,
+3,probable,favored,Atelectasis is favored.,
+3,probable,presumed,Presumed atelectasis.,
+4,differential,versus / vs,Atelectasis versus pneumonia.,Two findings in alternative; regex X (versus|vs\.?|or) Y
+4,differential,differential includes,Differential includes infection and aspiration.,
+4,differential,either ... or,Either atelectasis or early consolidation.,
+C,comparative,unchanged / stable,Unchanged bibasilar atelectasis.,Not uncertainty: presupposes a prior image the model does not have. Keep separate.
+C,comparative,similar to prior,Similar to prior study.,
+C,comparative,new,New right pleural effusion.,
+C,comparative,increased / decreased,Increased pulmonary edema.,
+C,comparative,improved / worsened,Improved aeration.,
+C,comparative,resolved,Resolved pneumothorax.,
+C,comparative,interval / since prior / compared to,Interval increase in effusion.,
+C,comparative,persistent,Persistent left basilar opacity.,
+T,technical,limited by / suboptimal,Limited by low lung volumes.,Technical caveat; often precedes hedging
+T,technical,low lung volumes,Low lung volumes accentuate bronchovascular markings.,
+T,technical,rotation / rotated,Patient is rotated to the right.,
+T,technical,portable,Portable AP view.,
+T,technical,obscured,Left base obscured by cardiac silhouette.,
+T,technical,projection,Findings may be projectional.,

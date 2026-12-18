@@ -1,0 +1,228 @@
+{
+  "issue": 161,
+  "task": "MIMIC abstention / AURC pooled across all 13 CheXpert findings",
+  "n_findings": 13,
+  "per_finding": {
+    "atelectasis": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.96,
+      "greedy_accuracy_test": 0.2634730538922156,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 10,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.7581879425036471,
+        "max_softmax": 0.7417838171255494,
+        "neg_semantic_entropy": 0.8593628427866583,
+        "random": 0.7418285835070406,
+        "one_minus_confidence_deferral": 0.7417838171255494
+      },
+      "probe_beats_baselines": false
+    },
+    "cardiomegaly": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.935,
+      "greedy_accuracy_test": 0.688622754491018,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 4,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.24079762304577926,
+        "max_softmax": 0.17389301107185562,
+        "neg_semantic_entropy": 0.31090504652235995,
+        "random": 0.29699751264789875,
+        "one_minus_confidence_deferral": 0.17389301107185562
+      },
+      "probe_beats_baselines": false
+    },
+    "consolidation": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9266666666666666,
+      "greedy_accuracy_test": 0.688622754491018,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 24,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.40224357218893897,
+        "max_softmax": 0.15729986795969816,
+        "neg_semantic_entropy": 0.28749960678309194,
+        "random": 0.33372316863901935,
+        "one_minus_confidence_deferral": 0.15729986795969816
+      },
+      "probe_beats_baselines": false
+    },
+    "edema": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9633333333333334,
+      "greedy_accuracy_test": 0.7784431137724551,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 2,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.26921224838444263,
+        "max_softmax": 0.23381627945714917,
+        "neg_semantic_entropy": 0.19019212458308946,
+        "random": 0.1990336120858886,
+        "one_minus_confidence_deferral": 0.23381627945714917
+      },
+      "probe_beats_baselines": false
+    },
+    "enlarged_cardiomediastinum": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9633333333333334,
+      "greedy_accuracy_test": 0.6946107784431138,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 10,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.22603842047641365,
+        "max_softmax": 0.1585428915402494,
+        "neg_semantic_entropy": 0.2658315764735555,
+        "random": 0.2700799833644839,
+        "one_minus_confidence_deferral": 0.1585428915402494
+      },
+      "probe_beats_baselines": false
+    },
+    "fracture": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9933333333333333,
+      "greedy_accuracy_test": 0.9820359281437125,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 3,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.007245344715349779,
+        "max_softmax": 0.0072152945868404605,
+        "neg_semantic_entropy": 0.007099110798392422,
+        "random": 0.024464685599759096,
+        "one_minus_confidence_deferral": 0.0072152945868404605
+      },
+      "probe_beats_baselines": false
+    },
+    "lung_lesion": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9283333333333333,
+      "greedy_accuracy_test": 0.3413173652694611,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 24,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.519873153602336,
+        "max_softmax": 0.6855682844042769,
+        "neg_semantic_entropy": 0.63963469526316,
+        "random": 0.7153162947799279,
+        "one_minus_confidence_deferral": 0.6855682844042769
+      },
+      "probe_beats_baselines": true
+    },
+    "lung_opacity": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.97,
+      "greedy_accuracy_test": 0.46107784431137727,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 2,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.5777243505928314,
+        "max_softmax": 0.47237720809852907,
+        "neg_semantic_entropy": 0.5290488009408232,
+        "random": 0.5852017842941808,
+        "one_minus_confidence_deferral": 0.47237720809852907
+      },
+      "probe_beats_baselines": false
+    },
+    "pleural_effusion": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.955,
+      "greedy_accuracy_test": 0.7125748502994012,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 3,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.3589531548649917,
+        "max_softmax": 0.1487473617145722,
+        "neg_semantic_entropy": 0.2974319609313083,
+        "random": 0.3132319291171889,
+        "one_minus_confidence_deferral": 0.1487473617145722
+      },
+      "probe_beats_baselines": false
+    },
+    "pleural_other": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9483333333333334,
+      "greedy_accuracy_test": 0.8143712574850299,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 3,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.13354630105016665,
+        "max_softmax": 0.09371972818905999,
+        "neg_semantic_entropy": 0.18077062089287776,
+        "random": 0.19503009421861237,
+        "one_minus_confidence_deferral": 0.09371972818905999
+      },
+      "probe_beats_baselines": false
+    },
+    "pneumonia": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9483333333333334,
+      "greedy_accuracy_test": 0.6287425149700598,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 24,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.29994457566690186,
+        "max_softmax": 0.3002694393571239,
+        "neg_semantic_entropy": 0.382008620694333,
+        "random": 0.4199345403333447,
+        "one_minus_confidence_deferral": 0.3002694393571239
+      },
+      "probe_beats_baselines": true
+    },
+    "pneumothorax": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9966666666666667,
+      "greedy_accuracy_test": 0.9820359281437125,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 2,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.01496686951119927,
+        "max_softmax": 0.0006600898126410447,
+        "neg_semantic_entropy": 0.005754045296072832,
+        "random": 0.044898515247453405,
+        "one_minus_confidence_deferral": 0.0006600898126410447
+      },
+      "probe_beats_baselines": false
+    },
+    "support_devices": {
+      "n_cases": 600,
+      "n_test": 167,
+      "image_ignoring_rate": 0.9416666666666667,
+      "greedy_accuracy_test": 0.38323353293413176,
+      "probe_layer": 20,
+      "best_train_auroc_layer": 57,
+      "aurc": {
+        "probe_1_minus_p_ignoring": 0.6004135071309445,
+        "max_softmax": 0.4321462860061023,
+        "neg_semantic_entropy": 0.729529254311883,
+        "random": 0.6352036550484116,
+        "one_minus_confidence_deferral": 0.4321462860061023
+      },
+      "probe_beats_baselines": false
+    }
+  },
+  "pooled_aurc_case_weighted": {
+    "probe_1_minus_p_ignoring": 0.33916515874876485,
+    "max_softmax": 0.27738765840951135,
+    "neg_semantic_entropy": 0.36038986971366194,
+    "random": 0.3673034122217854,
+    "one_minus_confidence_deferral": 0.27738765840951135
+  },
+  "n_findings_probe_beats_baselines": 2,
+  "findings_probe_beats_baselines": [
+    "lung_lesion",
+    "pneumonia"
+  ],
+  "pooled_probe_beats_baselines": false
+}

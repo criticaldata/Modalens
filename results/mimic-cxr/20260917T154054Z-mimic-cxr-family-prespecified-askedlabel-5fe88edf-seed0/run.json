@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "20260917T154054Z-mimic-cxr-family-prespecified-askedlabel-5fe88edf-seed0",
+  "status": "completed",
+  "task": "Cross-model prespecified six-finding set (Qwen3.5-9B, Qwen3.5-27B, LLaVA-NeXT on Mistral-7B; 19,194 trials per model, 293 patients) rescored on the asked finding's own CheXpert label for the substitute study instead of the pairs record's coarse discordant_answer flag: label-changed count, image-only balanced accuracy on the substitute image, and the share of label-changed pairs whose answer follows the substitute's label, with and without the report. Flip rates and the original-image balanced accuracy are unchanged by construction and are recomputed as a check.",
+  "started_at": "2026-09-17T15:40:54Z",
+  "finished_at": "2026-09-17T15:41:17Z",
+  "git_commit": "5fe88edfb248d75e8a4dfec801a75e57b3f23a66",
+  "command": [
+    "python scripts/analyze_family_prespecified_asked.py --n-boot 2000 --seed 0 --out-dir results/mimic-cxr/20260917T154054Z-mimic-cxr-family-prespecified-askedlabel-5fe88edf-seed0 --write-record"
+  ],
+  "model": {
+    "name": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "method": {
+    "readout": "generated_answer",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG 2.1.0 under the Credentialed Health Data License 1.5.0",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "the 3,199-pair MIMIC-CXR test cohort, 293 patients, each case asked all six prespecified finding questions Substitute label: the asked finding's own CheXpert value, joined from the per-finding manifests.",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "MIT ORCD login node, CPU only, no SLURM allocation",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "11342afac36e0d77e0243c3fb500082c8793295437f844a44498e1d11a9dcfc7"
+  },
+  "artifacts": [
+    {
+      "name": "family_prespecified_asked.json",
+      "path": "metrics/family_prespecified_asked.json",
+      "sha256": "cbcb87b3f560e9e5d0415d9c562b9ef1645dd73a85d4d9c5cc61378279ae2067",
+      "size_bytes": 5425,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "c87230877f94ae28c8951f0854aec2f5035afb2c291fe0bac48e6501b246c3ad",
+      "size_bytes": 17094,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "11342afac36e0d77e0243c3fb500082c8793295437f844a44498e1d11a9dcfc7",
+      "size_bytes": 724,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_trials": 19194,
+    "n_patients": 293,
+    "n_label_changed_asked": 6610,
+    "n_boot": 2000,
+    "seed": 0,
+    "qwen35_9b_flip_present": 0.060383453162446594,
+    "qwen35_9b_flip_present_ci95_low": 0.05527091986433046,
+    "qwen35_9b_flip_present_ci95_high": 0.0658430552075926,
+    "qwen35_9b_flip_absent": 0.19094508700635615,
+    "qwen35_9b_flip_absent_ci95_low": 0.17099608640629183,
+    "qwen35_9b_flip_absent_ci95_high": 0.2137142854720291,
+    "qwen35_9b_report_effect": 0.13056163384390956,
+    "qwen35_9b_report_effect_ci95_low": 0.11218951198174808,
+    "qwen35_9b_report_effect_ci95_high": 0.15117232184430798,
+    "qwen35_9b_image_only_original_balanced": 0.6351242368469897,
+    "qwen35_9b_image_only_original_balanced_ci95_low": 0.6197882287066682,
+    "qwen35_9b_image_only_original_balanced_ci95_high": 0.6513845455520488,
+    "qwen35_9b_image_only_substitute_balanced": 0.6351491900786874,
+    "qwen35_9b_image_only_substitute_balanced_ci95_low": 0.6195522294892547,
+    "qwen35_9b_image_only_substitute_balanced_ci95_high": 0.6510044293902308,
+    "qwen35_9b_changed_pairs_follow_substitute_label_no_report": 0.5623298033282905,
+    "qwen35_9b_changed_pairs_follow_substitute_label_no_report_ci95_low": 0.5460729065245441,
+    "qwen35_9b_changed_pairs_follow_substitute_label_no_report_ci95_high": 0.5799165935147272,
+    "qwen35_9b_changed_pairs_follow_substitute_label_with_report": 0.3381240544629349,
+    "qwen35_9b_changed_pairs_follow_substitute_label_with_report_ci95_low": 0.3240582332361468,
+    "qwen35_9b_changed_pairs_follow_substitute_label_with_report_ci95_high": 0.3509996183556925,
+    "qwen35_27b_flip_present": 0.06387412733145775,
+    "qwen35_27b_flip_present_ci95_low": 0.05855379344299207,
+    "qwen35_27b_flip_present_ci95_high": 0.06938916322788878,
+    "qwen35_27b_flip_absent": 0.23898093154110658,
+    "qwen35_27b_flip_absent_ci95_low": 0.22021474251649079,
+    "qwen35_27b_flip_absent_ci95_high": 0.2585462877431201,
+    "qwen35_27b_report_effect": 0.17510680420964883,
+    "qwen35_27b_report_effect_ci95_low": 0.15809411063339954,
+    "qwen35_27b_report_effect_ci95_high": 0.19259429911838302,
+    "qwen35_27b_image_only_original_balanced": 0.6639334135272723,
+    "qwen35_27b_image_only_original_balanced_ci95_low": 0.649690526180807,
+    "qwen35_27b_image_only_original_balanced_ci95_high": 0.6779114906757124,
+    "qwen35_27b_image_only_substitute_balanced": 0.6636452991655678,
+    "qwen35_27b_image_only_substitute_balanced_ci95_low": 0.6488391550015752,
+    "qwen35_27b_image_only_substitute_balanced_ci95_high": 0.6785232458580276,
+    "qwen35_27b_changed_pairs_follow_substitute_label_no_report": 0.5770045385779122,
+    "qwen35_27b_changed_pairs_follow_substitute_label_no_report_ci95_low": 0.5618749709856583,
+    "qwen35_27b_changed_pairs_follow_substitute_label_no_report_ci95_high": 0.5938647653387952,
+    "qwen35_27b_changed_pairs_follow_substitute_label_with_report": 0.3399394856278366,
+    "qwen35_27b_changed_pairs_follow_substitute_label_with_report_ci95_low": 0.3258820915518699,
+    "qwen35_27b_changed_pairs_follow_substitute_label_with_report_ci95_high": 0.353355088561429,
+    "llava16_mistral7b_flip_present": 0.04329477961863082,
+    "llava16_mistral7b_flip_present_ci95_low": 0.03856812387676356,
+    "llava16_mistral7b_flip_present_ci95_high": 0.04750599581686125,
+    "llava16_mistral7b_flip_absent": 0.2523705324580598,
+    "llava16_mistral7b_flip_absent_ci95_low": 0.24067204719328894,
+    "llava16_mistral7b_flip_absent_ci95_high": 0.26262790492271093,
+    "llava16_mistral7b_report_effect": 0.20907575283942897,
+    "llava16_mistral7b_report_effect_ci95_low": 0.19851822347249704,
+    "llava16_mistral7b_report_effect_ci95_high": 0.21922742793462924,
+    "llava16_mistral7b_image_only_original_balanced": 0.5381384521436293,
+    "llava16_mistral7b_image_only_original_balanced_ci95_low": 0.5239066336336259,
+    "llava16_mistral7b_image_only_original_balanced_ci95_high": 0.5529325740797297,
+    "llava16_mistral7b_image_only_substitute_balanced": 0.5376886135270336,
+    "llava16_mistral7b_image_only_substitute_balanced_ci95_low": 0.5244015107835278,
+    "llava16_mistral7b_image_only_substitute_balanced_ci95_high": 0.551168656444111,
+    "llava16_mistral7b_changed_pairs_follow_substitute_label_no_report": 0.5016641452344932,
+    "llava16_mistral7b_changed_pairs_follow_substitute_label_no_report_ci95_low": 0.489232253394079,
+    "llava16_mistral7b_changed_pairs_follow_substitute_label_no_report_ci95_high": 0.5144945617541009,
+    "llava16_mistral7b_changed_pairs_follow_substitute_label_with_report": 0.23993948562783662,
+    "llava16_mistral7b_changed_pairs_follow_substitute_label_with_report_ci95_low": 0.22812698146573124,
+    "llava16_mistral7b_changed_pairs_follow_substitute_label_with_report_ci95_high": 0.2519436218875804
+  },
+  "limitations": [
+    "CPU rescoring of the three committed prespecified-set records' per-case outputs; no model was run. The only change is the substitute study's label: the asked finding's CheXpert value instead of the pairs record's coarse discordant_answer flag, which over-counts label changes (9,531 against 6,610 on these six findings).",
+    "The schema carries one model block; it is copied from the Qwen3.5-9B record. All three models are keyed by slug in metrics.",
+    "All intervals share the same 2,000 patient-resampled draws (seed 0)."
+  ]
+}

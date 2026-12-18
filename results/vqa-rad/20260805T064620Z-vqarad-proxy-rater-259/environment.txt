@@ -1,0 +1,6 @@
+# VQA-RAD rater-free proxy validation of the image-ignoring label (#259 / #280 review)
+# (mit-critical-data-1, brev H100s, sharded; offline HF cache)
+Python 3.12.3
+numpy==2.5.1
+torch==2.13.0
+transformers==5.14.1

@@ -1,0 +1,3 @@
+# VQA-RAD swap-tier comparison (#340; adapts MIMIC EXP-M26 #83) (mit-critical-data-1; CPU-only, cache-based)
+Python 3.12.3
+numpy==2.5.1

@@ -1,0 +1,41 @@
+{
+  "n_cases": 52,
+  "readout_method": "tuned_lens",
+  "prediction_flip_rate": 0.34615384615384615,
+  "n_flips": 18,
+  "n_no_flip": 34,
+  "concordant_accuracy": 0.6730769230769231,
+  "discordant_accuracy": 0.6730769230769231,
+  "commitment": {
+    "n_with_layer_grounded_flip": 0,
+    "median_commitment_grounded_flip": null,
+    "n_with_layer_no_flip": 30,
+    "median_commitment_no_flip": 59.0,
+    "n_none_total": 22,
+    "note": "Default TV tail-convergence yields almost no commitment layer on flip cases; exploratory only."
+  },
+  "probe": {
+    "best_layer": 0,
+    "best_accuracy": 1.0,
+    "note": "In-sample probe on N=52 residuals; NaN std warnings on some layers; not a held-out scientific probe curve.",
+    "accuracy_curve_first_last": [1.0, 1.0]
+  },
+  "aurc": 0.2534691691903355,
+  "yield_funnel": {
+    "raw_qa": 2248,
+    "closed": 1297,
+    "closed_yesno_with_image": 1192,
+    "questions_with_both_yes_no": 32,
+    "kept_image_decisive_pairs": 26,
+    "kept_cases": 52,
+    "unique_normalized_question_templates": 26,
+    "note": "52 cases is the full adapter yield under unique-image pairing (manifest_main)."
+  },
+  "slake_overlap": {
+    "vqa_rad_images": 52,
+    "slake_pilot_images": 186,
+    "disjoint": true,
+    "method": "VQA-RAD stems (synpic*) vs SLAKE parent dirs (xmlab*); basename source.jpg is not identifying for SLAKE",
+    "set_intersection_empty": true
+  }
+}

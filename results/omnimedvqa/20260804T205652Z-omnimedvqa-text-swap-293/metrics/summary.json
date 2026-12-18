@@ -1,0 +1,79 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "source_cache": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+  "n": 427,
+  "n_cached": 427,
+  "n_unresolved": 0,
+  "chance": 0.25,
+  "uniform_reroll_change_rate": 0.75,
+  "question_swap": {
+    "rate": 0.2319,
+    "ci95": [
+      0.192,
+      0.2717
+    ],
+    "null": 0.75,
+    "chance_adjusted": -2.0726,
+    "n": 427
+  },
+  "option_swap": {
+    "rate": 0.0445,
+    "ci95": [
+      0.0258,
+      0.0656
+    ],
+    "null": 0.75,
+    "chance_adjusted": -2.822,
+    "n": 427
+  },
+  "option_swap_gt_absent": {
+    "rate": 0.2917,
+    "ci95": [
+      0.1667,
+      0.4167
+    ],
+    "null": 0.75,
+    "chance_adjusted": -1.8333,
+    "n": 48
+  },
+  "gt_survives_in_donor_options_rate": 0.8876,
+  "image_swap": {
+    "rate": 0.0773,
+    "ci95": [
+      0.0515,
+      0.103
+    ],
+    "null": 0.75,
+    "chance_adjusted": -2.6909,
+    "n": 427
+  },
+  "text_minus_image": {
+    "point": 0.1546,
+    "ci95": [
+      0.1124,
+      0.1991
+    ]
+  },
+  "baseline_accuracy": {
+    "rate": 0.5785,
+    "ci95": [
+      0.5316,
+      0.6253
+    ],
+    "null": 0.25,
+    "chance_adjusted": 0.4379,
+    "n": 427
+  },
+  "cached_baseline_reproduced": {
+    "rate": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "null": 0.25,
+    "chance_adjusted": 1.0,
+    "n": 427
+  },
+  "finding": "question-swap moves the answer on 23.19% of cases and option-set-swap on 4.45%, against an image-swap flip rate of 7.73% on the same 427 cases (paired text-minus-image gap +0.1546 [0.1124, 0.1991]). A text perturbation moving answers far more than the image swap is the expected result in this text-dominant lane and is the point of the symmetry check: the model is reading the question and its options, not the picture. Chance is 0.25 (4-way MCQ) and a uniform re-roll would change the answer 75% of the time, so read every rate against that, never against 0.5. n is capped at the 427 admissible pairs in the release (#296); every rate carries a bootstrap 95% CI and no finer split is powered."
+}

@@ -1,0 +1,5 @@
+# VQA-RAD attention knockout (#267) (mit-critical-data-1, brev H100 GPU5; offline HF cache, eager attn)
+Python 3.12.3
+numpy==2.5.1
+torch==2.13.0
+transformers==5.14.1

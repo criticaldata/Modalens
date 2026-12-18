@@ -1,0 +1,1 @@
+per_case.csv is withheld from the public repository because it contains MIMIC-CXR patient and study identifiers (PhysioNet Credentialed Health Data License 1.5.0). The aggregate results in this folder are unaffected; credentialed users can regenerate the file with the script recorded in run.json.

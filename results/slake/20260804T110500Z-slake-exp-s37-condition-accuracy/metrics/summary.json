@@ -1,0 +1,233 @@
+{
+  "issue": 288,
+  "exp": "EXP-S37",
+  "task": "SLAKE condition_accuracy by category (Adapted from MIMIC tiers #270)",
+  "applies": "Adapted",
+  "adaptation": "MIMIC groups CheXpert findings into actionability tiers. SLAKE groups by content_type / location / modality. Discordant GT looked up from SLAKE JSON for (question, discordant image).",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "n_cases": 186,
+  "n_with_discordant_gt": 186,
+  "overall": {
+    "concordant_accuracy": 0.7096774193548387,
+    "discordant_accuracy": 0.7096774193548387,
+    "n_concordant": 186,
+    "n_discordant": 186,
+    "concordant_accuracy_ci95": [
+      0.6451612903225806,
+      0.7741935483870968
+    ],
+    "discordant_accuracy_ci95": [
+      0.6451612903225806,
+      0.7741935483870968
+    ],
+    "image_ignoring_rate": 0.5161290322580645,
+    "n_grounded": 90
+  },
+  "grounded_subset": {
+    "n": 90,
+    "concordant_accuracy": 0.9333333333333333,
+    "discordant_accuracy": 0.9333333333333333,
+    "n_concordant": 90,
+    "n_discordant": 90
+  },
+  "ignoring_subset": {
+    "n": 96,
+    "concordant_accuracy": 0.5,
+    "discordant_accuracy": 0.5,
+    "n_concordant": 96,
+    "n_discordant": 96
+  },
+  "by_category": {
+    "content_type": {
+      "KG": {
+        "n": 54,
+        "concordant_accuracy": 0.5925925925925926,
+        "discordant_accuracy": 0.5925925925925926,
+        "n_concordant": 54,
+        "n_discordant": 54,
+        "image_ignoring_rate": 0.7407407407407407,
+        "n_grounded": 14
+      },
+      "Abnormality": {
+        "n": 50,
+        "concordant_accuracy": 0.64,
+        "discordant_accuracy": 0.64,
+        "n_concordant": 50,
+        "n_discordant": 50,
+        "image_ignoring_rate": 0.64,
+        "n_grounded": 18
+      },
+      "Organ": {
+        "n": 42,
+        "concordant_accuracy": 0.8571428571428571,
+        "discordant_accuracy": 0.8571428571428571,
+        "n_concordant": 42,
+        "n_discordant": 42,
+        "image_ignoring_rate": 0.19047619047619047,
+        "n_grounded": 34
+      },
+      "Modality": {
+        "n": 20,
+        "concordant_accuracy": 0.9,
+        "discordant_accuracy": 0.9,
+        "n_concordant": 20,
+        "n_discordant": 20,
+        "image_ignoring_rate": 0.2,
+        "n_grounded": 16
+      },
+      "Position": {
+        "n": 10,
+        "concordant_accuracy": 0.7,
+        "discordant_accuracy": 0.7,
+        "n_concordant": 10,
+        "n_discordant": 10,
+        "image_ignoring_rate": 0.6,
+        "n_grounded": 4
+      },
+      "Plane": {
+        "n": 8,
+        "concordant_accuracy": 0.75,
+        "discordant_accuracy": 0.75,
+        "n_concordant": 8,
+        "n_discordant": 8,
+        "image_ignoring_rate": 0.5,
+        "n_grounded": 4
+      },
+      "Color": {
+        "n": 2,
+        "concordant_accuracy": 0.5,
+        "discordant_accuracy": 0.5,
+        "n_concordant": 2,
+        "n_discordant": 2,
+        "image_ignoring_rate": 1.0,
+        "n_grounded": 0
+      }
+    },
+    "body_part_location": {
+      "Lung": {
+        "n": 60,
+        "concordant_accuracy": 0.7,
+        "discordant_accuracy": 0.75,
+        "n_concordant": 60,
+        "n_discordant": 60,
+        "image_ignoring_rate": 0.48333333333333334,
+        "n_grounded": 31
+      },
+      "Abdomen": {
+        "n": 46,
+        "concordant_accuracy": 0.717391304347826,
+        "discordant_accuracy": 0.6304347826086957,
+        "n_concordant": 46,
+        "n_discordant": 46,
+        "image_ignoring_rate": 0.5652173913043478,
+        "n_grounded": 20
+      },
+      "Brain_Tissue": {
+        "n": 27,
+        "concordant_accuracy": 0.8148148148148148,
+        "discordant_accuracy": 0.7037037037037037,
+        "n_concordant": 27,
+        "n_discordant": 27,
+        "image_ignoring_rate": 0.4074074074074074,
+        "n_grounded": 16
+      },
+      "Neck": {
+        "n": 16,
+        "concordant_accuracy": 0.5,
+        "discordant_accuracy": 0.875,
+        "n_concordant": 16,
+        "n_discordant": 16,
+        "image_ignoring_rate": 0.625,
+        "n_grounded": 6
+      },
+      "Brain_Face": {
+        "n": 16,
+        "concordant_accuracy": 0.75,
+        "discordant_accuracy": 0.5625,
+        "n_concordant": 16,
+        "n_discordant": 16,
+        "image_ignoring_rate": 0.5625,
+        "n_grounded": 7
+      },
+      "Pelvic Cavity": {
+        "n": 10,
+        "concordant_accuracy": 0.7,
+        "discordant_accuracy": 0.9,
+        "n_concordant": 10,
+        "n_discordant": 10,
+        "image_ignoring_rate": 0.4,
+        "n_grounded": 6
+      },
+      "Chest_lung": {
+        "n": 6,
+        "concordant_accuracy": 0.8333333333333334,
+        "discordant_accuracy": 0.5,
+        "n_concordant": 6,
+        "n_discordant": 6,
+        "image_ignoring_rate": 0.6666666666666666,
+        "n_grounded": 2
+      },
+      "Brain": {
+        "n": 4,
+        "concordant_accuracy": 0.75,
+        "discordant_accuracy": 0.75,
+        "n_concordant": 4,
+        "n_discordant": 4,
+        "image_ignoring_rate": 0.5,
+        "n_grounded": 2
+      },
+      "Chest_heart": {
+        "n": 1,
+        "concordant_accuracy": 0.0,
+        "discordant_accuracy": 1.0,
+        "n_concordant": 1,
+        "n_discordant": 1,
+        "image_ignoring_rate": 1.0,
+        "n_grounded": 0
+      }
+    },
+    "modality": {
+      "CT": {
+        "n": 105,
+        "concordant_accuracy": 0.7047619047619048,
+        "discordant_accuracy": 0.6857142857142857,
+        "n_concordant": 105,
+        "n_discordant": 105,
+        "image_ignoring_rate": 0.5333333333333333,
+        "n_grounded": 49
+      },
+      "X-Ray": {
+        "n": 50,
+        "concordant_accuracy": 0.66,
+        "discordant_accuracy": 0.72,
+        "n_concordant": 50,
+        "n_discordant": 50,
+        "image_ignoring_rate": 0.54,
+        "n_grounded": 23
+      },
+      "MRI": {
+        "n": 31,
+        "concordant_accuracy": 0.8064516129032258,
+        "discordant_accuracy": 0.7741935483870968,
+        "n_concordant": 31,
+        "n_discordant": 31,
+        "image_ignoring_rate": 0.41935483870967744,
+        "n_grounded": 18
+      }
+    }
+  },
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S37 clinical consequence (Adapted)",
+    "mimic_counterpart": "#270 / EXP-M64",
+    "n": 186,
+    "concordant_accuracy": 0.7096774193548387,
+    "discordant_accuracy": 0.7096774193548387,
+    "n_discordant_gt": 186,
+    "status": "Adapted \u2014 category groups, not CheXpert tiers"
+  },
+  "notes": [
+    "Discordant arm scored against SLAKE answer on the swapped image, not concordant label.",
+    "CPU-only from cached final-token logits."
+  ]
+}

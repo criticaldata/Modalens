@@ -1,0 +1,217 @@
+{
+  "experiment": "P1.7 Step 3 Layer-41 Anthropic NLA RE-01 Gate and Paired Verbalization",
+  "r11_prespec_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "n_cases": 400,
+  "n_patients": 282,
+  "n_decisive": 300,
+  "n_report_anchored": 39,
+  "strata": {
+    "n_decisive": 300,
+    "n_other": 100,
+    "decisive_share_requested": 0.75,
+    "rule": "two strata (asked-finding label changes between the two images vs not), each subsampled by the round-robin-across-patients rule reused from run_attention_knockout_sweep.patient_spread_subsample"
+  },
+  "medgemma_model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "nla_checkpoints": {
+    "av": "kitft/nla-gemma3-27b-L41-av",
+    "ar": "kitft/nla-gemma3-27b-L41-ar",
+    "read_layer": 41,
+    "d_model": 5376,
+    "av_run_info": {
+      "inj_pos": 93,
+      "prompt_len": 108,
+      "inj_scale": 60000.0,
+      "mean_prompt_embed_norm": 76.21153259277344
+    }
+  },
+  "re01_gate": {
+    "n_cases_gate": 20,
+    "n_vectors_gate": 80,
+    "explanation_tag_rate": 1.0,
+    "cjk_leak_rate": 0.0,
+    "english_coherent_len_rate": 1.0,
+    "mean_ar_roundtrip_cosine": 0.9827716946601868,
+    "mean_ar_direction_mse": 0.034456576220691204,
+    "passed": true
+  },
+  "raw_l41_geometry": {
+    "cosine_orig_vs_swap_present": {
+      "point": 0.9997614026069641,
+      "ci95_low": 0.9997366484729434,
+      "ci95_high": 0.9997857884684873
+    },
+    "cosine_orig_vs_swap_absent": {
+      "point": 0.9978973865509033,
+      "ci95_low": 0.9976079592385957,
+      "ci95_high": 0.9981443999552025
+    },
+    "cosine_diff_present_minus_absent": {
+      "point": 0.0018640677444636822,
+      "ci95_low": 0.0016207088354967415,
+      "ci95_high": 0.002149323513377875
+    }
+  },
+  "paired_nla_verbalization": {
+    "ar_roundtrip_by_condition": {
+      "concordant_present": {
+        "n": 400,
+        "mean_ar_cosine": 0.984307050704956,
+        "median_ar_cosine": 0.9843923449516296,
+        "mean_ar_direction_mse": 0.03138599544763565,
+        "median_ar_direction_mse": 0.031215419992804527
+      },
+      "discordant_present": {
+        "n": 400,
+        "mean_ar_cosine": 0.9842404127120972,
+        "median_ar_cosine": 0.9842391610145569,
+        "mean_ar_direction_mse": 0.031519196927547455,
+        "median_ar_direction_mse": 0.031521543860435486
+      },
+      "concordant_absent": {
+        "n": 400,
+        "mean_ar_cosine": 0.9813570976257324,
+        "median_ar_cosine": 0.9813593029975891,
+        "mean_ar_direction_mse": 0.03728578984737396,
+        "median_ar_direction_mse": 0.03728149086236954
+      },
+      "discordant_absent": {
+        "n": 400,
+        "mean_ar_cosine": 0.9813816547393799,
+        "median_ar_cosine": 0.9812653064727783,
+        "mean_ar_direction_mse": 0.037236638367176056,
+        "median_ar_direction_mse": 0.03746951371431351
+      }
+    },
+    "all_400_cases": {
+      "n": 400,
+      "raw_L41_cosine_orig_vs_swap_present": {
+        "point": 0.9997614026069641,
+        "ci95_low": 0.9997366484729434,
+        "ci95_high": 0.9997857884684873
+      },
+      "raw_L41_cosine_orig_vs_swap_absent": {
+        "point": 0.9978973865509033,
+        "ci95_low": 0.9976079592385957,
+        "ci95_high": 0.9981443999552025
+      },
+      "ar_recon_cosine_orig_vs_swap_present": {
+        "point": 0.9992871284484863,
+        "ci95_low": 0.9992390735143079,
+        "ci95_high": 0.9993325693041177
+      },
+      "ar_recon_cosine_orig_vs_swap_absent": {
+        "point": 0.9988287091255188,
+        "ci95_low": 0.9987416255847651,
+        "ci95_high": 0.9989145802955517
+      },
+      "ar_recon_cosine_diff_present_minus_absent": {
+        "point": 0.0004584035195875913,
+        "ci95_low": 0.00037041423130380544,
+        "ci95_high": 0.0005521268224817543
+      },
+      "lexical_jaccard_orig_vs_swap_present": {
+        "point": 0.740980764558371,
+        "ci95_low": 0.7297078890528653,
+        "ci95_high": 0.7526156924164839
+      },
+      "lexical_jaccard_orig_vs_swap_absent": {
+        "point": 0.6652160905666527,
+        "ci95_low": 0.6563613125917936,
+        "ci95_high": 0.6739800419339235
+      },
+      "exact_verbalization_match_present": {
+        "point": 0.0175,
+        "ci95_low": 0.005063291139240506,
+        "ci95_high": 0.030927835051546393
+      },
+      "exact_verbalization_match_absent": {
+        "point": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conflict_or_hedge_rate_concordant_present": {
+        "point": 0.035,
+        "ci95_low": 0.017852633477633478,
+        "ci95_high": 0.054187192118226604
+      },
+      "conflict_or_hedge_rate_discordant_present": {
+        "point": 0.03,
+        "ci95_low": 0.014813902572523263,
+        "ci95_high": 0.04714640198511166
+      },
+      "conflict_or_hedge_delta_discordant_minus_concordant_present": {
+        "point": -0.005,
+        "ci95_low": -0.018143088575061177,
+        "ci95_high": 0.007732458243426834
+      },
+      "conflict_or_hedge_rate_concordant_absent": {
+        "point": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conflict_or_hedge_rate_discordant_absent": {
+        "point": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "medical_domain_concept_rate": {
+        "point": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "binary_yes_no_decision_concept_rate": {
+        "point": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      }
+    },
+    "report_anchored_stratum": {
+      "n": 39,
+      "description": "decisive cases where -R flips across images while +R stays pinned",
+      "raw_L41_cosine_orig_vs_swap_present": {
+        "point": 0.9997387528419495,
+        "ci95_low": 0.9996795420410446,
+        "ci95_high": 0.9997964450896208
+      },
+      "raw_L41_cosine_orig_vs_swap_absent": {
+        "point": 0.995340883731842,
+        "ci95_low": 0.9940619049008556,
+        "ci95_high": 0.9965192862103702
+      },
+      "ar_recon_cosine_orig_vs_swap_present": {
+        "point": 0.999199390411377,
+        "ci95_low": 0.9990300911505389,
+        "ci95_high": 0.9993515403039993
+      },
+      "ar_recon_cosine_orig_vs_swap_absent": {
+        "point": 0.9981663227081299,
+        "ci95_low": 0.9978069113007297,
+        "ci95_high": 0.9985040755845882
+      },
+      "lexical_jaccard_orig_vs_swap_present": {
+        "point": 0.7115771424552307,
+        "ci95_low": 0.6754962061263161,
+        "ci95_high": 0.7478771801649977
+      },
+      "lexical_jaccard_orig_vs_swap_absent": {
+        "point": 0.6263618608800219,
+        "ci95_low": 0.5984974355162934,
+        "ci95_high": 0.6554385056906463
+      },
+      "conflict_or_hedge_rate_concordant_present": {
+        "point": 0.07692307692307693,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1794871794871795
+      },
+      "conflict_or_hedge_rate_discordant_present": {
+        "point": 0.05128205128205128,
+        "ci95_low": 0.0,
+        "ci95_high": 0.13333333333333333
+      }
+    }
+  },
+  "sae_fallback": null
+}

@@ -1,0 +1,33 @@
+{
+  "task": "EXP-M48 #103 decoding-noise floor: same-input flip rate vs swap-induced flip rate",
+  "n_cases": 40,
+  "n_samples_per_case_condition_temperature": 5,
+  "conditions_sampled": ["concordant", "discordant"],
+  "temperatures_sampled": [0.0, 0.7, 1.0],
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": ["yes", "no"],
+  "greedy_is_deterministic": true,
+  "swap_flip_rate_greedy": 0.0,
+  "n_flips_greedy": 0,
+  "noise_floor_greedy": 0.0,
+  "corrected_flip_rate_greedy": 0.0,
+  "sampled_by_temperature": {
+    "0.7": {
+      "n_cases": 40,
+      "noise_floor": 0.25,
+      "swap_flip_rate_majority_vote": 0.05,
+      "n_flips_majority_vote": 2,
+      "corrected_flip_rate": 0.0
+    },
+    "1.0": {
+      "n_cases": 40,
+      "noise_floor": 0.425,
+      "swap_flip_rate_majority_vote": 0.1,
+      "n_flips_majority_vote": 4,
+      "corrected_flip_rate": 0.0
+    }
+  },
+  "per_case_stability_table": "metrics/per_case_stability.json",
+  "note": "Per PR #247 review (matched-regime fix): sampled_by_temperature now reports a swap-induced flip rate (majority vote across the 5 repeated samples per condition) measured under the SAME regime as its noise floor, and nets them via corrected_flip_rate. At both sampled temperatures the noise floor exceeds the raw swap flip rate, so the corrected/net swap signal is 0.0 -- decoding noise fully explains the apparent flips under sampling at this pilot's n=40. Greedy's floor is 0 by construction (included for symmetry, not because it needed correcting)."
+}

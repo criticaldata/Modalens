@@ -1,0 +1,132 @@
+{
+  "issue": "#268",
+  "experiment": "EXP-M62 stage 1, mined from already-cached train stores (0 GPU hours)",
+  "n_stores": 14,
+  "n_train_pairs_screened": 168000,
+  "n_grounded_observations": 9809,
+  "n_grounded_cases": 6029,
+  "n_grounded_patients": 2426,
+  "n_control_cases": 1409,
+  "n_control_patients": 825,
+  "test_patient_overlap": 0,
+  "match_ratio": 1.0,
+  "seed": 0,
+  "per_finding": [
+    {
+      "finding": "atelectasis",
+      "n_cases": 12000,
+      "n_grounded": 1003,
+      "grounded_rate": 0.08358333333333333,
+      "n_grounded_patients": 808
+    },
+    {
+      "finding": "cardiomegaly",
+      "n_cases": 12000,
+      "n_grounded": 806,
+      "grounded_rate": 0.06716666666666667,
+      "n_grounded_patients": 499
+    },
+    {
+      "finding": "consolidation",
+      "n_cases": 12000,
+      "n_grounded": 625,
+      "grounded_rate": 0.052083333333333336,
+      "n_grounded_patients": 321
+    },
+    {
+      "finding": "edema",
+      "n_cases": 12000,
+      "n_grounded": 502,
+      "grounded_rate": 0.041833333333333333,
+      "n_grounded_patients": 302
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "n_cases": 12000,
+      "n_grounded": 612,
+      "grounded_rate": 0.051,
+      "n_grounded_patients": 404
+    },
+    {
+      "finding": "fracture",
+      "n_cases": 12000,
+      "n_grounded": 270,
+      "grounded_rate": 0.0225,
+      "n_grounded_patients": 182
+    },
+    {
+      "finding": "lung_lesion",
+      "n_cases": 12000,
+      "n_grounded": 1140,
+      "grounded_rate": 0.095,
+      "n_grounded_patients": 711
+    },
+    {
+      "finding": "lung_opacity",
+      "n_cases": 12000,
+      "n_grounded": 1016,
+      "grounded_rate": 0.08466666666666667,
+      "n_grounded_patients": 796
+    },
+    {
+      "finding": "no_finding",
+      "n_cases": 12000,
+      "n_grounded": 500,
+      "grounded_rate": 0.041666666666666664,
+      "n_grounded_patients": 373
+    },
+    {
+      "finding": "pleural_effusion",
+      "n_cases": 12000,
+      "n_grounded": 814,
+      "grounded_rate": 0.06783333333333333,
+      "n_grounded_patients": 506
+    },
+    {
+      "finding": "pleural_other",
+      "n_cases": 12000,
+      "n_grounded": 568,
+      "grounded_rate": 0.04733333333333333,
+      "n_grounded_patients": 400
+    },
+    {
+      "finding": "pneumonia",
+      "n_cases": 12000,
+      "n_grounded": 507,
+      "grounded_rate": 0.04225,
+      "n_grounded_patients": 279
+    },
+    {
+      "finding": "pneumothorax",
+      "n_cases": 12000,
+      "n_grounded": 106,
+      "grounded_rate": 0.008833333333333334,
+      "n_grounded_patients": 73
+    },
+    {
+      "finding": "support_devices",
+      "n_cases": 12000,
+      "n_grounded": 1340,
+      "grounded_rate": 0.11166666666666666,
+      "n_grounded_patients": 955
+    }
+  ],
+  "grounded_cases_per_finding": {
+    "atelectasis": 1003,
+    "cardiomegaly": 806,
+    "consolidation": 625,
+    "edema": 502,
+    "enlarged_cardiomediastinum": 612,
+    "fracture": 270,
+    "lung_lesion": 1140,
+    "lung_opacity": 1016,
+    "no_finding": 500,
+    "pleural_effusion": 814,
+    "pleural_other": 568,
+    "pneumonia": 507,
+    "pneumothorax": 106,
+    "support_devices": 1340
+  },
+  "stage2_residual_estimate_gb": 9.4427734375,
+  "cohort_pairs_file": "/orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_grounded_cohort_480.json"
+}

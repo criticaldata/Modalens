@@ -1,0 +1,956 @@
+{
+  "experiment": "crossed prompt: question template x report presence, MIMIC-CXR one-question design",
+  "review_item": "second external review, item 10",
+  "n_cases": 3199,
+  "n_patients": 293,
+  "bootstrap": {
+    "kind": "patient-clustered percentile bootstrap, one fixed set of draws shared by every statistic",
+    "n_boot": 2000,
+    "seed": 0
+  },
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "templates": {
+    "default": {
+      "finding": "Does this chest X-ray show {finding}?",
+      "no_finding": "Does this chest X-ray show any acute cardiopulmonary finding?"
+    },
+    "present": {
+      "finding": "Is {finding} present on this chest X-ray?",
+      "no_finding": "Is any acute cardiopulmonary finding present on this chest X-ray?"
+    },
+    "no_finding_rule": "the No Finding question keeps its own phrase, 'any acute cardiopulmonary finding', in the <finding> slot of the template",
+    "present_questions": {
+      "Is atelectasis present on this chest X-ray?": 714,
+      "Is cardiomegaly present on this chest X-ray?": 618,
+      "Is any acute cardiopulmonary finding present on this chest X-ray?": 492,
+      "Is lung opacity present on this chest X-ray?": 408,
+      "Is edema present on this chest X-ray?": 287,
+      "Is support devices present on this chest X-ray?": 158,
+      "Is pleural effusion present on this chest X-ray?": 142,
+      "Is consolidation present on this chest X-ray?": 111,
+      "Is lung lesion present on this chest X-ray?": 70,
+      "Is pneumonia present on this chest X-ray?": 67,
+      "Is enlarged cardiomediastinum present on this chest X-ray?": 48,
+      "Is fracture present on this chest X-ray?": 40,
+      "Is pneumothorax present on this chest X-ray?": 28,
+      "Is pleural other present on this chest X-ray?": 16
+    }
+  },
+  "conditions": {
+    "default_report_present": {
+      "template": "default",
+      "arm": "full",
+      "report": "report_present",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_flips": 44,
+      "flip_rate": 0.013754298218193186,
+      "flip_rate_ci95": [
+        0.009575096301292224,
+        0.018653448629300424
+      ],
+      "accuracy_concordant": 0.9306033135354799,
+      "accuracy_concordant_ci95": [
+        0.9192217425460645,
+        0.9414212406298738
+      ],
+      "accuracy_discordant_vs_substituted_label": 0.33010315723663647,
+      "sensitivity_concordant": 0.9405245659401551,
+      "specificity_concordant": 0.8760162601626016,
+      "balanced_accuracy_concordant": 0.9082704130513783,
+      "balanced_accuracy_concordant_ci95": [
+        0.8901590609310565,
+        0.9244720724868813
+      ],
+      "balanced_accuracy_discordant_vs_substituted_label": 0.39054456836571494,
+      "balanced_accuracy_discordant_vs_substituted_label_ci95": [
+        0.36587840780702596,
+        0.4134083679810369
+      ],
+      "yes_rate_concordant": 0.8149421694279463,
+      "yes_rate_discordant": 0.814316974054392,
+      "n_image_tokens": {
+        "concordant": 256,
+        "discordant": 256
+      },
+      "per_finding": {
+        "Atelectasis": {
+          "n": 714,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Cardiomegaly": {
+          "n": 618,
+          "n_flips": 19,
+          "flip_rate": 0.030744336569579287
+        },
+        "Consolidation": {
+          "n": 111,
+          "n_flips": 1,
+          "flip_rate": 0.009009009009009009
+        },
+        "Edema": {
+          "n": 287,
+          "n_flips": 1,
+          "flip_rate": 0.003484320557491289
+        },
+        "Enlarged Cardiomediastinum": {
+          "n": 48,
+          "n_flips": 5,
+          "flip_rate": 0.10416666666666667
+        },
+        "Fracture": {
+          "n": 40,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Lung Lesion": {
+          "n": 70,
+          "n_flips": 1,
+          "flip_rate": 0.014285714285714285
+        },
+        "Lung Opacity": {
+          "n": 408,
+          "n_flips": 4,
+          "flip_rate": 0.00980392156862745
+        },
+        "No Finding": {
+          "n": 492,
+          "n_flips": 12,
+          "flip_rate": 0.024390243902439025
+        },
+        "Pleural Effusion": {
+          "n": 142,
+          "n_flips": 1,
+          "flip_rate": 0.007042253521126761
+        },
+        "Pleural Other": {
+          "n": 16,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Pneumonia": {
+          "n": 67,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Pneumothorax": {
+          "n": 28,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Support Devices": {
+          "n": 158,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        }
+      }
+    },
+    "default_report_absent": {
+      "template": "default",
+      "arm": "image_only",
+      "report": "report_absent",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_flips": 329,
+      "flip_rate": 0.10284463894967177,
+      "flip_rate_ci95": [
+        0.0883204366025769,
+        0.11959108951023277
+      ],
+      "accuracy_concordant": 0.7730540793998124,
+      "accuracy_concordant_ci95": [
+        0.7440772212965111,
+        0.7990082196029776
+      ],
+      "accuracy_discordant_vs_substituted_label": 0.4742106908408878,
+      "sensitivity_concordant": 0.9035833025489471,
+      "specificity_concordant": 0.054878048780487805,
+      "balanced_accuracy_concordant": 0.4792306756647175,
+      "balanced_accuracy_concordant_ci95": [
+        0.4620060446501405,
+        0.4985234916163579
+      ],
+      "balanced_accuracy_discordant_vs_substituted_label": 0.5579757141900292,
+      "balanced_accuracy_discordant_vs_substituted_label_ci95": [
+        0.5469970731338928,
+        0.5701061315552634
+      ],
+      "yes_rate_concordant": 0.90997186620819,
+      "yes_rate_discordant": 0.8921537980618943,
+      "n_image_tokens": {
+        "concordant": 256,
+        "discordant": 256
+      },
+      "per_finding": {
+        "Atelectasis": {
+          "n": 714,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Cardiomegaly": {
+          "n": 618,
+          "n_flips": 101,
+          "flip_rate": 0.1634304207119741
+        },
+        "Consolidation": {
+          "n": 111,
+          "n_flips": 38,
+          "flip_rate": 0.34234234234234234
+        },
+        "Edema": {
+          "n": 287,
+          "n_flips": 47,
+          "flip_rate": 0.16376306620209058
+        },
+        "Enlarged Cardiomediastinum": {
+          "n": 48,
+          "n_flips": 13,
+          "flip_rate": 0.2708333333333333
+        },
+        "Fracture": {
+          "n": 40,
+          "n_flips": 15,
+          "flip_rate": 0.375
+        },
+        "Lung Lesion": {
+          "n": 70,
+          "n_flips": 1,
+          "flip_rate": 0.014285714285714285
+        },
+        "Lung Opacity": {
+          "n": 408,
+          "n_flips": 2,
+          "flip_rate": 0.004901960784313725
+        },
+        "No Finding": {
+          "n": 492,
+          "n_flips": 37,
+          "flip_rate": 0.07520325203252033
+        },
+        "Pleural Effusion": {
+          "n": 142,
+          "n_flips": 30,
+          "flip_rate": 0.2112676056338028
+        },
+        "Pleural Other": {
+          "n": 16,
+          "n_flips": 3,
+          "flip_rate": 0.1875
+        },
+        "Pneumonia": {
+          "n": 67,
+          "n_flips": 31,
+          "flip_rate": 0.4626865671641791
+        },
+        "Pneumothorax": {
+          "n": 28,
+          "n_flips": 11,
+          "flip_rate": 0.39285714285714285
+        },
+        "Support Devices": {
+          "n": 158,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        }
+      }
+    },
+    "present_report_present": {
+      "template": "present",
+      "arm": "full",
+      "report": "report_present",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_flips": 34,
+      "flip_rate": 0.010628321350422007,
+      "flip_rate_ci95": [
+        0.00704803653989858,
+        0.014189591997843405
+      ],
+      "accuracy_concordant": 0.9346670834635824,
+      "accuracy_concordant_ci95": [
+        0.9236713717022543,
+        0.9447998724687375
+      ],
+      "accuracy_discordant_vs_substituted_label": 0.3310409502969678,
+      "sensitivity_concordant": 0.9464351680827484,
+      "specificity_concordant": 0.8699186991869918,
+      "balanced_accuracy_concordant": 0.9081769336348702,
+      "balanced_accuracy_concordant_ci95": [
+        0.8886408411538933,
+        0.9252217061945102
+      ],
+      "balanced_accuracy_discordant_vs_substituted_label": 0.3929460308073325,
+      "balanced_accuracy_discordant_vs_substituted_label_ci95": [
+        0.36822335149947144,
+        0.4162866208053636
+      ],
+      "yes_rate_concordant": 0.8208815254767114,
+      "yes_rate_discordant": 0.8208815254767114,
+      "n_image_tokens": {
+        "concordant": 256,
+        "discordant": 256
+      },
+      "per_finding": {
+        "Atelectasis": {
+          "n": 714,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Cardiomegaly": {
+          "n": 618,
+          "n_flips": 11,
+          "flip_rate": 0.01779935275080906
+        },
+        "Consolidation": {
+          "n": 111,
+          "n_flips": 1,
+          "flip_rate": 0.009009009009009009
+        },
+        "Edema": {
+          "n": 287,
+          "n_flips": 3,
+          "flip_rate": 0.010452961672473868
+        },
+        "Enlarged Cardiomediastinum": {
+          "n": 48,
+          "n_flips": 2,
+          "flip_rate": 0.041666666666666664
+        },
+        "Fracture": {
+          "n": 40,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Lung Lesion": {
+          "n": 70,
+          "n_flips": 2,
+          "flip_rate": 0.02857142857142857
+        },
+        "Lung Opacity": {
+          "n": 408,
+          "n_flips": 2,
+          "flip_rate": 0.004901960784313725
+        },
+        "No Finding": {
+          "n": 492,
+          "n_flips": 11,
+          "flip_rate": 0.022357723577235773
+        },
+        "Pleural Effusion": {
+          "n": 142,
+          "n_flips": 1,
+          "flip_rate": 0.007042253521126761
+        },
+        "Pleural Other": {
+          "n": 16,
+          "n_flips": 1,
+          "flip_rate": 0.0625
+        },
+        "Pneumonia": {
+          "n": 67,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Pneumothorax": {
+          "n": 28,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Support Devices": {
+          "n": 158,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        }
+      }
+    },
+    "present_report_absent": {
+      "template": "present",
+      "arm": "image_only",
+      "report": "report_absent",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_flips": 265,
+      "flip_rate": 0.08283838699593624,
+      "flip_rate_ci95": [
+        0.06548307875825822,
+        0.10154529104674662
+      ],
+      "accuracy_concordant": 0.8518286964676461,
+      "accuracy_concordant_ci95": [
+        0.8288533113529746,
+        0.872341769599871
+      ],
+      "accuracy_discordant_vs_substituted_label": 0.42294467020944043,
+      "sensitivity_concordant": 0.9541928333949021,
+      "specificity_concordant": 0.2886178861788618,
+      "balanced_accuracy_concordant": 0.6214053597868819,
+      "balanced_accuracy_concordant_ci95": [
+        0.5864700296956453,
+        0.6581028335094241
+      ],
+      "balanced_accuracy_discordant_vs_substituted_label": 0.5136152301728236,
+      "balanced_accuracy_discordant_vs_substituted_label_ci95": [
+        0.5026119264202008,
+        0.5246992883224215
+      ],
+      "yes_rate_concordant": 0.9168490153172867,
+      "yes_rate_discordant": 0.9346670834635824,
+      "n_image_tokens": {
+        "concordant": 256,
+        "discordant": 256
+      },
+      "per_finding": {
+        "Atelectasis": {
+          "n": 714,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "Cardiomegaly": {
+          "n": 618,
+          "n_flips": 11,
+          "flip_rate": 0.01779935275080906
+        },
+        "Consolidation": {
+          "n": 111,
+          "n_flips": 26,
+          "flip_rate": 0.23423423423423423
+        },
+        "Edema": {
+          "n": 287,
+          "n_flips": 12,
+          "flip_rate": 0.041811846689895474
+        },
+        "Enlarged Cardiomediastinum": {
+          "n": 48,
+          "n_flips": 14,
+          "flip_rate": 0.2916666666666667
+        },
+        "Fracture": {
+          "n": 40,
+          "n_flips": 15,
+          "flip_rate": 0.375
+        },
+        "Lung Lesion": {
+          "n": 70,
+          "n_flips": 1,
+          "flip_rate": 0.014285714285714285
+        },
+        "Lung Opacity": {
+          "n": 408,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        },
+        "No Finding": {
+          "n": 492,
+          "n_flips": 128,
+          "flip_rate": 0.2601626016260163
+        },
+        "Pleural Effusion": {
+          "n": 142,
+          "n_flips": 17,
+          "flip_rate": 0.11971830985915492
+        },
+        "Pleural Other": {
+          "n": 16,
+          "n_flips": 6,
+          "flip_rate": 0.375
+        },
+        "Pneumonia": {
+          "n": 67,
+          "n_flips": 25,
+          "flip_rate": 0.373134328358209
+        },
+        "Pneumothorax": {
+          "n": 28,
+          "n_flips": 10,
+          "flip_rate": 0.35714285714285715
+        },
+        "Support Devices": {
+          "n": 158,
+          "n_flips": 0,
+          "flip_rate": 0.0
+        }
+      }
+    }
+  },
+  "report_presence_effect": {
+    "default": {
+      "contrast": "flip(report present) minus flip(report absent) under template 'default'",
+      "difference": -0.08909034073147859,
+      "difference_ci95": [
+        -0.10583617198073189,
+        -0.07490000252070415
+      ],
+      "n_cases": 3199,
+      "n_pairs_a_only": 35,
+      "n_pairs_b_only": 320,
+      "excludes_zero": true
+    },
+    "present": {
+      "contrast": "flip(report present) minus flip(report absent) under template 'present'",
+      "difference": -0.07221006564551423,
+      "difference_ci95": [
+        -0.09156765536881077,
+        -0.054939796979985904
+      ],
+      "n_cases": 3199,
+      "n_pairs_a_only": 28,
+      "n_pairs_b_only": 259,
+      "excludes_zero": true
+    },
+    "mean_over_templates": {
+      "contrast": "report-presence difference averaged over the two templates, per case",
+      "difference": -0.0806502031884964,
+      "difference_ci95": [
+        -0.09646488524772939,
+        -0.0667227707959306
+      ],
+      "excludes_zero": true
+    }
+  },
+  "template_effect": {
+    "report_present": {
+      "contrast": "flip(template present) minus flip(template default) with report_present",
+      "difference": -0.0031259768677711786,
+      "difference_ci95": [
+        -0.008870134196375433,
+        0.0021042039319486734
+      ],
+      "n_cases": 3199,
+      "n_pairs_a_only": 29,
+      "n_pairs_b_only": 39,
+      "excludes_zero": false
+    },
+    "report_absent": {
+      "contrast": "flip(template present) minus flip(template default) with report_absent",
+      "difference": -0.02000625195373554,
+      "difference_ci95": [
+        -0.03632779865898024,
+        -0.004160110302390571
+      ],
+      "n_cases": 3199,
+      "n_pairs_a_only": 150,
+      "n_pairs_b_only": 214,
+      "excludes_zero": true
+    }
+  },
+  "template_by_report_interaction": {
+    "contrast": "[flip(present, report present) minus flip(present, report absent)] minus [flip(default, report present) minus flip(default, report absent)]",
+    "difference": 0.016880275085964364,
+    "difference_ci95": [
+      -0.0003131787725996379,
+      0.03364573108228719
+    ],
+    "excludes_zero": false,
+    "report_effect_default": -0.08909034073147859,
+    "report_effect_present": -0.07221006564551423
+  },
+  "flip_indicator_agreement_between_templates": {
+    "report_present": {
+      "share_same_flip_indicator": 0.978743357299156,
+      "n_flip_under_both": 5,
+      "n_flip_under_either": 73
+    },
+    "report_absent": {
+      "share_same_flip_indicator": 0.8862144420131292,
+      "n_flip_under_both": 115,
+      "n_flip_under_either": 479
+    }
+  },
+  "balanced_accuracy_template_difference": {
+    "report_present_concordant": {
+      "contrast": "balanced accuracy(template present) minus balanced accuracy(template default), report_present, concordant image, against that side's label",
+      "difference": -9.347941650816871e-05,
+      "difference_ci95": [
+        -0.011049220198577427,
+        0.01057548141385765
+      ],
+      "excludes_zero": false
+    },
+    "report_present_discordant": {
+      "contrast": "balanced accuracy(template present) minus balanced accuracy(template default), report_present, discordant image, against that side's label",
+      "difference": 0.002401462441617541,
+      "difference_ci95": [
+        -0.004346852066051189,
+        0.008666877039763059
+      ],
+      "excludes_zero": false
+    },
+    "report_absent_concordant": {
+      "contrast": "balanced accuracy(template present) minus balanced accuracy(template default), report_absent, concordant image, against that side's label",
+      "difference": 0.14217468412216444,
+      "difference_ci95": [
+        0.11293375457076664,
+        0.17486581977649884
+      ],
+      "excludes_zero": true
+    },
+    "report_absent_discordant": {
+      "contrast": "balanced accuracy(template present) minus balanced accuracy(template default), report_absent, discordant image, against that side's label",
+      "difference": -0.044360484017205604,
+      "difference_ci95": [
+        -0.05697347331036928,
+        -0.03288584116080286
+      ],
+      "excludes_zero": true
+    }
+  },
+  "cell_check": {
+    "full_concordant": {
+      "file": "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_full_test.json",
+      "sha256": "54a7df689d17348256dc0abaf141d717a8ebcb3cc1daefa3d77561b9ad9434eb",
+      "status": "compared",
+      "cell": "B",
+      "n_cases": 3199,
+      "n_disagree": 0,
+      "agreement": 1.0
+    },
+    "image_only_concordant": {
+      "file": "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_image_only_test.json",
+      "sha256": "0a83b636d333e43e0c959f4c1089fa6575751c7d107b3bfb6ebe0c8d4aea3d08",
+      "status": "compared",
+      "cell": "D",
+      "n_cases": 3199,
+      "n_disagree": 0,
+      "agreement": 1.0
+    },
+    "image_only_discordant": {
+      "file": "/orcd/pool/005/sebasmos/modalens-runs/results/modabl/modabl_image_only_test_discordant.json",
+      "sha256": "d143fbb46ae6ffef43ac0d57b55ab0bc49cc0dc65ebc74b2c23b6090ec16758b",
+      "status": "compared",
+      "cell": "D",
+      "n_cases": 3199,
+      "n_disagree": 0,
+      "agreement": 1.0
+    }
+  },
+  "cell_b_store": {
+    "file": "/orcd/pool/005/sebasmos/modalens-runs/stores/modorder_image_first_test.npz",
+    "sha256": "4a1a565e82b9d3ea8782f14fa5c8cde550fe86268ccfe1551d58d0fbfc2f57df",
+    "status": "compared",
+    "cell": "B",
+    "readout": "argmax over the yes/no logits at layer index 61 of 62, the final layer, of the store's logit_lens trace (the store's read_layer 41 is the probe layer, not the answer)",
+    "prompt_version": "vqa-image-question-v1",
+    "render_config": "modality_order=image_first;preprocessing=native;system_prompt=no",
+    "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n_cases": 3199,
+    "n_flips": 45,
+    "flip_rate": 0.014066895904970303,
+    "agreement_concordant": 1.0,
+    "n_disagree_concordant": 0,
+    "disagreeing_cases_concordant": [],
+    "agreement_discordant": 0.9996874023132228,
+    "n_disagree_discordant": 1,
+    "disagreeing_cases_discordant": [
+      {
+        "case_id": "img_004835",
+        "store": "yes",
+        "store_logits": {
+          "yes": 9.6875,
+          "no": 9.625
+        },
+        "default_pass": "no",
+        "default_pass_logits": {
+          "yes": 9.5625,
+          "no": 9.625
+        }
+      }
+    ],
+    "flip_rate_ci95": [
+      0.009865243542840834,
+      0.019039024397528286
+    ],
+    "report_presence_effect_default_from_store": {
+      "contrast": "flip(store cell B) minus flip(report absent, template default)",
+      "difference": -0.08877774304470147,
+      "difference_ci95": [
+        -0.10565118503729166,
+        -0.07460618137667774
+      ],
+      "n_cases": 3199,
+      "n_pairs_a_only": 35,
+      "n_pairs_b_only": 319,
+      "excludes_zero": true
+    },
+    "template_by_report_interaction_vs_store": {
+      "contrast": "[flip(present, report present) minus flip(present, report absent)] minus [flip(store cell B) minus flip(default, report absent)]",
+      "difference": 0.016567677399187245,
+      "difference_ci95": [
+        -0.0006263575451992758,
+        0.033272961141915455
+      ],
+      "excludes_zero": false,
+      "report_effect_default_from_store": -0.08877774304470147,
+      "report_effect_present": -0.07221006564551423
+    }
+  },
+  "files": {
+    "present/full/concordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/crossed-prompt/present_full_concordant.json",
+      "sha256": "c95b5715295657e7360c894e1f71718e5130b158663489bd9bc94b48ea561ca1",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": {
+        "name": "present",
+        "strings": {
+          "finding": "Is {finding} present on this chest X-ray?",
+          "no_finding": "Is any acute cardiopulmonary finding present on this chest X-ray?"
+        },
+        "finding_slot": "the lower-cased CheXpert label as it appears in the pair file's default question, copied verbatim",
+        "no_finding_rule": "the No Finding question keeps its own phrase, 'any acute cardiopulmonary finding', in the <finding> slot of the template",
+        "questions": {
+          "Is atelectasis present on this chest X-ray?": 714,
+          "Is cardiomegaly present on this chest X-ray?": 618,
+          "Is any acute cardiopulmonary finding present on this chest X-ray?": 492,
+          "Is lung opacity present on this chest X-ray?": 408,
+          "Is edema present on this chest X-ray?": 287,
+          "Is support devices present on this chest X-ray?": 158,
+          "Is pleural effusion present on this chest X-ray?": 142,
+          "Is consolidation present on this chest X-ray?": 111,
+          "Is lung lesion present on this chest X-ray?": 70,
+          "Is pneumonia present on this chest X-ray?": 67,
+          "Is enlarged cardiomediastinum present on this chest X-ray?": 48,
+          "Is fracture present on this chest X-ray?": 40,
+          "Is pneumothorax present on this chest X-ray?": 28,
+          "Is pleural other present on this chest X-ray?": 16
+        }
+      },
+      "generate": null
+    },
+    "default/full/concordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/readout-validation/full_concordant_noinstr.json",
+      "sha256": "23f5fb21450779643c4c3ad6dcd94ba29e245145896aaf5c0b557085765cc515",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": null,
+      "generate": {
+        "max_new_tokens": 8,
+        "decoding": "greedy (do_sample=False)",
+        "readout_token_ids": {
+          "yes": 4443,
+          "no": 1904
+        },
+        "yes_family_ids": {
+          "yes": 4443,
+          "Yes": 10784,
+          " yes": 11262,
+          " Yes": 8438
+        },
+        "no_family_ids": {
+          "no": 1904,
+          "No": 3771,
+          " no": 951,
+          " No": 2301
+        },
+        "generated_answer_rule": "generated text lower-cased, stripped of leading and trailing whitespace and punctuation (ASCII punctuation plus curly quotes); scoreable as yes/no when it then starts with the word 'yes' or 'no' (the next character, if any, is not a letter); otherwise unscoreable"
+      }
+    },
+    "present/full/discordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/crossed-prompt/present_full_discordant.json",
+      "sha256": "605d88e4414327c6ddf5d8af561c00578a1cfc9948fb9d13b038a3ab9776ba78",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": {
+        "name": "present",
+        "strings": {
+          "finding": "Is {finding} present on this chest X-ray?",
+          "no_finding": "Is any acute cardiopulmonary finding present on this chest X-ray?"
+        },
+        "finding_slot": "the lower-cased CheXpert label as it appears in the pair file's default question, copied verbatim",
+        "no_finding_rule": "the No Finding question keeps its own phrase, 'any acute cardiopulmonary finding', in the <finding> slot of the template",
+        "questions": {
+          "Is atelectasis present on this chest X-ray?": 714,
+          "Is cardiomegaly present on this chest X-ray?": 618,
+          "Is any acute cardiopulmonary finding present on this chest X-ray?": 492,
+          "Is lung opacity present on this chest X-ray?": 408,
+          "Is edema present on this chest X-ray?": 287,
+          "Is support devices present on this chest X-ray?": 158,
+          "Is pleural effusion present on this chest X-ray?": 142,
+          "Is consolidation present on this chest X-ray?": 111,
+          "Is lung lesion present on this chest X-ray?": 70,
+          "Is pneumonia present on this chest X-ray?": 67,
+          "Is enlarged cardiomediastinum present on this chest X-ray?": 48,
+          "Is fracture present on this chest X-ray?": 40,
+          "Is pneumothorax present on this chest X-ray?": 28,
+          "Is pleural other present on this chest X-ray?": 16
+        }
+      },
+      "generate": null
+    },
+    "default/full/discordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/readout-validation/full_discordant_noinstr.json",
+      "sha256": "c935e883d8a47411ffa72aa03ee09e15f222c6476e742c3b9d28eb367f09ba1d",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": null,
+      "generate": {
+        "max_new_tokens": 8,
+        "decoding": "greedy (do_sample=False)",
+        "readout_token_ids": {
+          "yes": 4443,
+          "no": 1904
+        },
+        "yes_family_ids": {
+          "yes": 4443,
+          "Yes": 10784,
+          " yes": 11262,
+          " Yes": 8438
+        },
+        "no_family_ids": {
+          "no": 1904,
+          "No": 3771,
+          " no": 951,
+          " No": 2301
+        },
+        "generated_answer_rule": "generated text lower-cased, stripped of leading and trailing whitespace and punctuation (ASCII punctuation plus curly quotes); scoreable as yes/no when it then starts with the word 'yes' or 'no' (the next character, if any, is not a letter); otherwise unscoreable"
+      }
+    },
+    "present/image_only/concordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/crossed-prompt/present_image_only_concordant.json",
+      "sha256": "548f9e737aa36c2e19edb642967fcbdc3120b135ecf4157c4a42bc2eecebf53f",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": {
+        "name": "present",
+        "strings": {
+          "finding": "Is {finding} present on this chest X-ray?",
+          "no_finding": "Is any acute cardiopulmonary finding present on this chest X-ray?"
+        },
+        "finding_slot": "the lower-cased CheXpert label as it appears in the pair file's default question, copied verbatim",
+        "no_finding_rule": "the No Finding question keeps its own phrase, 'any acute cardiopulmonary finding', in the <finding> slot of the template",
+        "questions": {
+          "Is atelectasis present on this chest X-ray?": 714,
+          "Is cardiomegaly present on this chest X-ray?": 618,
+          "Is any acute cardiopulmonary finding present on this chest X-ray?": 492,
+          "Is lung opacity present on this chest X-ray?": 408,
+          "Is edema present on this chest X-ray?": 287,
+          "Is support devices present on this chest X-ray?": 158,
+          "Is pleural effusion present on this chest X-ray?": 142,
+          "Is consolidation present on this chest X-ray?": 111,
+          "Is lung lesion present on this chest X-ray?": 70,
+          "Is pneumonia present on this chest X-ray?": 67,
+          "Is enlarged cardiomediastinum present on this chest X-ray?": 48,
+          "Is fracture present on this chest X-ray?": 40,
+          "Is pneumothorax present on this chest X-ray?": 28,
+          "Is pleural other present on this chest X-ray?": 16
+        }
+      },
+      "generate": null
+    },
+    "default/image_only/concordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/readout-validation/image_only_concordant_noinstr.json",
+      "sha256": "a53d6eec415b8ce3942b07af283a944977521f96c41fc8850dc51cb38d55d6fb",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": null,
+      "generate": {
+        "max_new_tokens": 8,
+        "decoding": "greedy (do_sample=False)",
+        "readout_token_ids": {
+          "yes": 4443,
+          "no": 1904
+        },
+        "yes_family_ids": {
+          "yes": 4443,
+          "Yes": 10784,
+          " yes": 11262,
+          " Yes": 8438
+        },
+        "no_family_ids": {
+          "no": 1904,
+          "No": 3771,
+          " no": 951,
+          " No": 2301
+        },
+        "generated_answer_rule": "generated text lower-cased, stripped of leading and trailing whitespace and punctuation (ASCII punctuation plus curly quotes); scoreable as yes/no when it then starts with the word 'yes' or 'no' (the next character, if any, is not a letter); otherwise unscoreable"
+      }
+    },
+    "present/image_only/discordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/crossed-prompt/present_image_only_discordant.json",
+      "sha256": "cf1197db61eed08822a4f6dbfe0aff0e7ae79f303103bfda8d78b4829ac262fd",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": {
+        "name": "present",
+        "strings": {
+          "finding": "Is {finding} present on this chest X-ray?",
+          "no_finding": "Is any acute cardiopulmonary finding present on this chest X-ray?"
+        },
+        "finding_slot": "the lower-cased CheXpert label as it appears in the pair file's default question, copied verbatim",
+        "no_finding_rule": "the No Finding question keeps its own phrase, 'any acute cardiopulmonary finding', in the <finding> slot of the template",
+        "questions": {
+          "Is atelectasis present on this chest X-ray?": 714,
+          "Is cardiomegaly present on this chest X-ray?": 618,
+          "Is any acute cardiopulmonary finding present on this chest X-ray?": 492,
+          "Is lung opacity present on this chest X-ray?": 408,
+          "Is edema present on this chest X-ray?": 287,
+          "Is support devices present on this chest X-ray?": 158,
+          "Is pleural effusion present on this chest X-ray?": 142,
+          "Is consolidation present on this chest X-ray?": 111,
+          "Is lung lesion present on this chest X-ray?": 70,
+          "Is pneumonia present on this chest X-ray?": 67,
+          "Is enlarged cardiomediastinum present on this chest X-ray?": 48,
+          "Is fracture present on this chest X-ray?": 40,
+          "Is pneumothorax present on this chest X-ray?": 28,
+          "Is pleural other present on this chest X-ray?": 16
+        }
+      },
+      "generate": null
+    },
+    "default/image_only/discordant": {
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/readout-validation/image_only_discordant_noinstr.json",
+      "sha256": "79e788133c6df28fb8678e1e76471e29b4fad45b9a9924a1cda6980955c85de4",
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+      "question_template": null,
+      "generate": {
+        "max_new_tokens": 8,
+        "decoding": "greedy (do_sample=False)",
+        "readout_token_ids": {
+          "yes": 4443,
+          "no": 1904
+        },
+        "yes_family_ids": {
+          "yes": 4443,
+          "Yes": 10784,
+          " yes": 11262,
+          " Yes": 8438
+        },
+        "no_family_ids": {
+          "no": 1904,
+          "No": 3771,
+          " no": 951,
+          " No": 2301
+        },
+        "generated_answer_rule": "generated text lower-cased, stripped of leading and trailing whitespace and punctuation (ASCII punctuation plus curly quotes); scoreable as yes/no when it then starts with the word 'yes' or 'no' (the next character, if any, is not a letter); otherwise unscoreable"
+      }
+    }
+  }
+}

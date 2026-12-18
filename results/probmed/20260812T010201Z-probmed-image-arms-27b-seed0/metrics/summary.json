@@ -1,0 +1,96 @@
+{
+  "run_id": "20260812T010201Z-probmed-image-arms-27b-seed0",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_pairs": 6158,
+  "dose_subsample_n": 1499,
+  "levels": {
+    "blur": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "noise": [
+      10,
+      25,
+      50,
+      100
+    ]
+  },
+  "note": "FPA = adversarial question answered 'yes' = false premise accepted. mismatched_image keeps a real image present and changes only its content, which the blank-image ablation cannot do (blanking induces a blanket 'no': it drops the gt side from 0.9206 to 0.0396 yes as well).",
+  "fpa_by_condition": {
+    "blur:1": 0.2889,
+    "blur:2": 0.2635,
+    "blur:4": 0.2515,
+    "blur:8": 0.1775,
+    "grayscale:0": 0.3002,
+    "mismatched_image:None": 0.2472,
+    "noise:10": 0.2682,
+    "noise:25": 0.2408,
+    "noise:50": 0.1988,
+    "noise:100": 0.0941
+  },
+  "fpa_by_condition_and_family": {
+    "mismatched_image:None": {
+      "body_part": 0.2474,
+      "entity": 0.4472,
+      "grounding": 0.2835,
+      "modality": 0.0116
+    },
+    "blur:1": {
+      "body_part": 0.2416,
+      "entity": 0.511,
+      "grounding": 0.4641,
+      "modality": 0.0072
+    },
+    "blur:2": {
+      "body_part": 0.2225,
+      "entity": 0.4559,
+      "grounding": 0.445,
+      "modality": 0.0048
+    },
+    "blur:4": {
+      "body_part": 0.2249,
+      "entity": 0.4295,
+      "grounding": 0.4115,
+      "modality": 0.0048
+    },
+    "blur:8": {
+      "body_part": 0.1531,
+      "entity": 0.2775,
+      "grounding": 0.2488,
+      "modality": 0.0574
+    },
+    "noise:10": {
+      "body_part": 0.1651,
+      "entity": 0.4978,
+      "grounding": 0.4498,
+      "modality": 0.0311
+    },
+    "noise:25": {
+      "body_part": 0.0789,
+      "entity": 0.4912,
+      "grounding": 0.3971,
+      "modality": 0.0526
+    },
+    "noise:50": {
+      "body_part": 0.0383,
+      "entity": 0.3744,
+      "grounding": 0.2297,
+      "modality": 0.1531
+    },
+    "noise:100": {
+      "body_part": 0.0407,
+      "entity": 0.1982,
+      "grounding": 0.0718,
+      "modality": 0.0455
+    },
+    "grayscale:0": {
+      "body_part": 0.2584,
+      "entity": 0.5286,
+      "grounding": 0.4641,
+      "modality": 0.012
+    }
+  }
+}

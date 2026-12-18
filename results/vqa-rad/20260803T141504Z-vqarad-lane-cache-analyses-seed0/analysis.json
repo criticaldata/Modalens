@@ -1,0 +1,205 @@
+{
+  "source_cache": "/data/DATASETS/VQA-RAD/vqarad_logit_full.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout": "logit_lens",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "note": "52-case logit-lens pilot; VQA-RAD cross-case swap (grounded regime). Scale-up is #254.",
+  "pooled": {
+    "n": 52,
+    "as_logits": true,
+    "flip_rate": 0.6154,
+    "image_ignoring_rate": 0.3846,
+    "n_grounded": 32,
+    "never_diverged_rate": 0.0385,
+    "median_commitment_layer_diverged_only": 62.0,
+    "probe": {
+      "oof_min": 0.35,
+      "oof_median": 0.516,
+      "oof_max": 0.691,
+      "null_median": 0.444,
+      "by_layer": [
+        0.4,
+        0.378,
+        0.416,
+        0.409,
+        0.475,
+        0.425,
+        0.384,
+        0.35,
+        0.441,
+        0.491,
+        0.675,
+        0.55,
+        0.65,
+        0.659,
+        0.675,
+        0.691,
+        0.675,
+        0.65,
+        0.494,
+        0.584,
+        0.544,
+        0.559,
+        0.512,
+        0.578,
+        0.475,
+        0.588,
+        0.547,
+        0.562,
+        0.516,
+        0.516,
+        0.5,
+        0.516,
+        0.494,
+        0.484,
+        0.556,
+        0.516,
+        0.55,
+        0.556,
+        0.541,
+        0.516,
+        0.547,
+        0.556,
+        0.588,
+        0.506,
+        0.556,
+        0.506,
+        0.556,
+        0.522,
+        0.522,
+        0.547,
+        0.456,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.634
+      ]
+    }
+  },
+  "per_body_part_260": {
+    "ABD": {
+      "n": 14,
+      "flip_rate": 0.7143,
+      "image_ignoring_rate": 0.2857,
+      "never_diverged_rate": 0.1429,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": null,
+      "underpowered": true
+    },
+    "CHEST": {
+      "n": 25,
+      "flip_rate": 0.64,
+      "image_ignoring_rate": 0.36,
+      "never_diverged_rate": 0.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": 0.378,
+      "underpowered": false
+    },
+    "HEAD": {
+      "n": 13,
+      "flip_rate": 0.4615,
+      "image_ignoring_rate": 0.5385,
+      "never_diverged_rate": 0.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": 0.679,
+      "underpowered": true
+    }
+  },
+  "per_question_type_260": {
+    "ABN": {
+      "n": 6,
+      "flip_rate": 0.6667,
+      "image_ignoring_rate": 0.3333,
+      "never_diverged_rate": 0.3333,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": null,
+      "underpowered": true
+    },
+    "MODALITY": {
+      "n": 6,
+      "flip_rate": 1.0,
+      "image_ignoring_rate": 0.0,
+      "never_diverged_rate": 0.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": null,
+      "underpowered": true
+    },
+    "PLANE": {
+      "n": 2,
+      "flip_rate": 1.0,
+      "image_ignoring_rate": 0.0,
+      "never_diverged_rate": 0.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": null,
+      "underpowered": true
+    },
+    "PRES": {
+      "n": 27,
+      "flip_rate": 0.4074,
+      "image_ignoring_rate": 0.5926,
+      "never_diverged_rate": 0.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": 0.403,
+      "underpowered": false
+    },
+    "SIZE": {
+      "n": 11,
+      "flip_rate": 0.8182,
+      "image_ignoring_rate": 0.1818,
+      "never_diverged_rate": 0.0,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe_oof_median": null,
+      "underpowered": true
+    }
+  },
+  "probe_learning_curve_258": {
+    "0.25": {
+      "n_groups": 6,
+      "n_cases": 12,
+      "oof_median": 0.65
+    },
+    "0.50": {
+      "n_groups": 13,
+      "n_cases": 26,
+      "oof_median": 0.569
+    },
+    "0.75": {
+      "n_groups": 20,
+      "n_cases": 40,
+      "oof_median": 0.646
+    },
+    "1.00": {
+      "n_groups": 26,
+      "n_cases": 52,
+      "oof_median": 0.516
+    }
+  },
+  "stability_257": {
+    "commitment_layer": {
+      "median": 62.0,
+      "iqr": [
+        62.0,
+        62.0
+      ]
+    },
+    "probe_oof_median": {
+      "median": 0.52,
+      "iqr": [
+        0.5,
+        0.55
+      ]
+    },
+    "probe_frac_above_chance": 0.633
+  }
+}

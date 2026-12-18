@@ -1,0 +1,104 @@
+{
+  "n": 52,
+  "n_grounded": 32,
+  "probe_layer": 20,
+  "layer_selection": "pinned a priori (MIMIC #161's layer 20); never argmaxed on this data",
+  "swap_groups": 26,
+  "per_image_organ": {
+    "ABD": {
+      "n_test": 8,
+      "n_train": 44,
+      "n_test_grounded": 4,
+      "n_test_ignoring": 4,
+      "balanced_acc": 0.625,
+      "shuffled_null_balanced_acc": 0.375,
+      "underpowered": false
+    },
+    "CHEST": {
+      "n_test": 22,
+      "n_train": 30,
+      "n_test_grounded": 14,
+      "n_test_ignoring": 8,
+      "balanced_acc": 0.509,
+      "shuffled_null_balanced_acc": 0.554,
+      "underpowered": false
+    },
+    "CROSS-ANATOMY": {
+      "n_test": 14,
+      "n_train": 38,
+      "n_test_grounded": 12,
+      "n_test_ignoring": 2,
+      "balanced_acc": 0.667,
+      "shuffled_null_balanced_acc": 0.458,
+      "underpowered": true
+    },
+    "HEAD": {
+      "n_test": 8,
+      "n_train": 44,
+      "n_test_grounded": 2,
+      "n_test_ignoring": 6,
+      "balanced_acc": 0.833,
+      "shuffled_null_balanced_acc": 0.5,
+      "underpowered": true
+    }
+  },
+  "per_question_type": {
+    "ABN": {
+      "n_test": 6,
+      "n_train": 46,
+      "n_test_grounded": 4,
+      "n_test_ignoring": 2,
+      "balanced_acc": 0.5,
+      "shuffled_null_balanced_acc": 0.75,
+      "underpowered": true
+    },
+    "CROSS-ANATOMY": {
+      "n_test": 2,
+      "n_train": 50,
+      "n_test_grounded": 2,
+      "n_test_ignoring": 0,
+      "balanced_acc": null,
+      "shuffled_null_balanced_acc": null,
+      "underpowered": true
+    },
+    "MODALITY": {
+      "n_test": 6,
+      "n_train": 46,
+      "n_test_grounded": 6,
+      "n_test_ignoring": 0,
+      "balanced_acc": null,
+      "shuffled_null_balanced_acc": null,
+      "underpowered": true
+    },
+    "PLANE": {
+      "n_test": 2,
+      "n_train": 50,
+      "n_test_grounded": 2,
+      "n_test_ignoring": 0,
+      "balanced_acc": null,
+      "shuffled_null_balanced_acc": null,
+      "underpowered": true
+    },
+    "PRES": {
+      "n_test": 26,
+      "n_train": 26,
+      "n_test_grounded": 10,
+      "n_test_ignoring": 16,
+      "balanced_acc": 0.331,
+      "shuffled_null_balanced_acc": 0.625,
+      "underpowered": false
+    },
+    "SIZE": {
+      "n_test": 10,
+      "n_train": 42,
+      "n_test_grounded": 8,
+      "n_test_ignoring": 2,
+      "balanced_acc": 0.5,
+      "shuffled_null_balanced_acc": 0.375,
+      "underpowered": true
+    }
+  },
+  "n_powered_folds": 3,
+  "n_powered_folds_beating_own_null": 1,
+  "verdict": "The direction does not transfer. Of 3 adequately powered held-out folds, 1 beat their own matched shuffled-label null: ABD n=8 acc 0.625 vs null 0.375; CHEST n=22 acc 0.509 vs null 0.554; PRES n=26 acc 0.331 vs null 0.625. The folds that look encouraging (CROSS-ANATOMY, HEAD, ABN, SIZE) are exactly the ones flagged underpowered -- each carries only a handful of one class, which is where a balanced accuracy is least trustworthy. Every cell is scored against a null refit on the same fold, so the comparison holds fold size constant rather than reading raw accuracy against 0.5. This continues #263 (the pooled probe already sits at chance under leakage-free grouped CV) rather than adding a separate finding, and at n=52 with 32 grounded (#268 ceiling) it could not have detected a modest real effect."
+}

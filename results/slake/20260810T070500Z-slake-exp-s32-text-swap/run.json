@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "20260810T070500Z-slake-exp-s32-text-swap-aba3413e-seed0",
+  "status": "completed",
+  "task": "EXP-S32 SLAKE text-side perturbation / question-swap (#283), first pass, parent #274; superseded by the 2026-09-04 rerun",
+  "started_at": "2026-08-10T07:05:00Z",
+  "finished_at": null,
+  "git_commit": "aba3413ea8d9a61cc7cbf74bc36a18cdd90f043d",
+  "superseded_by": "20260904T114000Z-slake-exp-s32-text-swap-rerun-59e0494-seed0",
+  "command": [
+    "python",
+    "scripts/run_slake_exp_s32_text_swap.py",
+    "--out",
+    "results/slake/20260810T070500Z-slake-exp-s32-text-swap/metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "out.logits",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE full English image-decisive adapter pool, 186 cases, read from the committed store 20260724T094047Z-slake-full-logit-seed0; manifest_full.csv and pairs_full.json were not captured with this record, the hashes name the copies committed with the superseding record 20260904T114000Z-slake-exp-s32-text-swap-rerun-59e0494-seed0",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "full 186-case pool; text-side arm holds the image and swaps the question with a roll-by-1 donor over store order, skipping donors in the same question swap-group; image-swap arm read from the committed store's concordant versus discordant final answers on the same cases"
+  },
+  "environment": {
+    "hardware": "Brev host mit-critical-data-1 (brev exec), physical GPU 6; GPU model not captured at run time",
+    "gpu_ids": [
+      6
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "3ea309bc68dba0e2f549f7f91727541ed01a14fa5fed8621d9b9eeb8896ff137"
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha256": "533d92adfb178d1968ac768e9bce3cb1c6cd03e2054e3adf750aefee20dc980c",
+      "size_bytes": 2278,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "3ea309bc68dba0e2f549f7f91727541ed01a14fa5fed8621d9b9eeb8896ff137",
+      "size_bytes": 456,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "a4450f46b29140f6d215706fee0e72a3dbc5cccb44f6ded8d710e80cb8d09089",
+      "size_bytes": 4061,
+      "committed": true
+    },
+    {
+      "name": "per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "b928366db1e3c153a7552a6ebdb575342ba1b5369f6471efc8fd3b12026e9037",
+      "size_bytes": 87848,
+      "committed": true
+    },
+    {
+      "name": "source_readout_cache",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "size_bytes": 97129880,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 186,
+    "answer_change_rate": 0.41935483870967744,
+    "answer_change_rate_ci95_low": 0.34946236559139787,
+    "answer_change_rate_ci95_high": 0.489247311827957,
+    "image_swap_flip_rate": 0.4838709677419355,
+    "image_swap_flip_rate_ci95_low": 0.41397849462365593,
+    "image_swap_flip_rate_ci95_high": 0.5591397849462365,
+    "text_minus_image": -0.06451612903225806,
+    "text_minus_image_ci95_low": -0.16129032258064524,
+    "text_minus_image_ci95_high": 0.032258064516129004,
+    "baseline_accuracy": 0.7096774193548387,
+    "baseline_accuracy_ci95_low": 0.6451612903225806,
+    "baseline_accuracy_ci95_high": 0.7741935483870968,
+    "baseline_agrees_with_cache": 1.0,
+    "baseline_yes_fraction": 0.553763440860215,
+    "question_swap_yes_fraction": 0.44623655913978494,
+    "image_swap_discordant_yes_fraction": 0.553763440860215,
+    "independent_reroll_change_rate": 0.4942189848537403,
+    "answer_change_fraction_of_independent_reroll": 0.8485202947713184,
+    "image_swap_fraction_of_independent_reroll": 0.9790618785822904,
+    "applies": "Adapted",
+    "reading": "both_arms_approach_independent_reroll_reference",
+    "arm": "S32 text-side perturbation (question-swap)",
+    "mimic_counterpart": "#265 / EXP-M59"
+  },
+  "limitations": [
+    "Superseded by 20260904T114000Z-slake-exp-s32-text-swap-rerun-59e0494-seed0, the same driver re-run on 2026-09-04 with the manifest and pairs committed. metrics/per_case.json is byte-identical between the two records (sha256 b928366db1e3c153a7552a6ebdb575342ba1b5369f6471efc8fd3b12026e9037, 87848 bytes) and only summary.json differs. This record is kept as the first pass and is not current.",
+    "This record predates the run-record schema gate and was rewritten to schemas/run.schema.json on 2026-09-05 without a rerun: every number is copied from this record's own metrics/summary.json and metrics/per_case.json as committed at 59e0494; no number changed.",
+    "Timestamps were not captured at run time. started_at is the timestamp the author encoded in the run_id; finished_at is unknown and is bounded above by the commit that first recorded the run, aba3413 at 2026-08-10T07:48:53Z.",
+    "git_commit aba3413 postdates the run by under an hour: it is the commit that first committed both the driver and this record, so no earlier commit holds the driver. The two later driver commits on this branch (d253aa3, 59e0494) only add derived fields to summary.json (yes-fractions and the independent-reroll reference) and do not touch the forward pass, prompt or donor rule.",
+    "command was not captured at run time and is reconstructed: --out is the driver's one required argument; store, pairs, model and revision are the driver defaults and match this record; how physical GPU 6 was selected (CUDA_VISIBLE_DEVICES or --device) is not known.",
+    "manifest_sha256 and pairs_sha256 name the manifest_full.csv and pairs_full.json committed with the superseding record; neither file was captured with this record. The same 186 cases with the same donor per case appear in both records' per_case.json, which is byte-identical.",
+    "environment.txt was not captured at run time; it was written on 2026-09-05 and restates the host, GPU, model, revision and cache path recorded in the original run.json. No Python or package versions are known for this run.",
+    "The source readout cache is external; its sha256 is the one recorded by its own run record 20260724T094047Z-slake-full-logit-seed0 and by the superseding rerun, not measured for this record.",
+    "metrics/summary.json was amended without a rerun on 2026-08-15 (d253aa3) and 2026-09-03 (59e0494): derived fields were added (yes-fractions, the independent-reroll reference and fractions of it) and the earlier ceiling wording was removed; the per-case predictions and every rate were unchanged.",
+    "Adapted counterpart: SLAKE has no report field, so the text-side arm holds the image and swaps the question; it is not a literal report-swap replication.",
+    "Image-swap flip rates come from the July 24 store, cached before the #388 double-norm fix. The fresh baseline matches the cached concordant answers on all 186 cases; the discordant finals were not re-read under out.logits.",
+    "The paired 95% interval includes zero; the result does not establish equivalence between question and image swaps and still allows a 10 to 15 pp image-over-text gap at n=186."
+  ]
+}

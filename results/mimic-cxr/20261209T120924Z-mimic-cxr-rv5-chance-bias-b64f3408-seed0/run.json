@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T120924Z-mimic-cxr-rv5-chance-bias-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (b): yes-rate, sensitivity, specificity and balanced changed accuracy per arm, with chance levels",
+  "started_at": "2026-12-09T12:09:24.471040+00:00",
+  "finished_at": "2026-12-09T12:09:43.596121+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "chance",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "9c2496426d9e24e994ebc4f945fb9d949abb7700aa45477041c8e255dfea7b17"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261209T120924Z-mimic-cxr-rv5-chance-bias-b64f3408-seed0/metrics/summary.json",
+      "sha256": "c5bfd792f1dc71956a4ecb4a8c8e164e07b5616b8db56aeb3d70d988576e00a1",
+      "size_bytes": 127409,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261209T120924Z-mimic-cxr-rv5-chance-bias-b64f3408-seed0/inputs.sha256",
+      "sha256": "a4fe8be6e99c17e80c97aa20aaf225626318f22b40b8fd85f7eec69f5e9c3ba9",
+      "size_bytes": 12559,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_label_changed_asked": 8416,
+    "n_label_changed_flag": 18962,
+    "no_report_changed_acc": 0.54741,
+    "no_report_balanced_changed_acc": 0.548041,
+    "no_report_yes_rate_swapped_changed": 0.721364,
+    "full_changed_acc": 0.347552,
+    "full_balanced_changed_acc": 0.3482,
+    "full_yes_rate_swapped_changed": 0.727543,
+    "mit3b_changed_acc": 0.482058,
+    "mit3b_balanced_changed_acc": 0.482659,
+    "mit3b_yes_rate_swapped_changed": 0.710908,
+    "lora_full_changed_acc": 0.522457,
+    "lora_full_balanced_changed_acc": 0.523001,
+    "lora_full_yes_rate_swapped_changed": 0.690708,
+    "always_yes_changed_acc": 0.498574,
+    "flag_no_report_changed_acc": 0.415568,
+    "flag_no_report_balanced_changed_acc": 0.371285,
+    "flag_no_report_yes_rate_swapped_changed": 0.51503,
+    "flag_full_changed_acc": 0.257146,
+    "flag_full_balanced_changed_acc": 0.202436,
+    "flag_full_yes_rate_swapped_changed": 0.444995,
+    "flag_mit3b_changed_acc": 0.36531,
+    "flag_mit3b_balanced_changed_acc": 0.320984,
+    "flag_mit3b_yes_rate_swapped_changed": 0.488398,
+    "flag_lora_full_changed_acc": 0.439827,
+    "flag_lora_full_balanced_changed_acc": 0.39103,
+    "flag_lora_full_yes_rate_swapped_changed": 0.534015,
+    "flag_always_yes_changed_acc": 0.765531
+  },
+  "limitations": [
+    "Labels are report-derived CheXpert labels; accuracy against them is not accuracy against clinician ground truth.",
+    "Two labels for the swapped image are scored. The asked-finding label is primary. The pairs-record flag is the one the Wave 5 to Wave 7 drivers read and is kept only to reconcile with numbers already in the manuscript.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

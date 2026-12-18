@@ -1,0 +1,102 @@
+{
+  "issue": 284,
+  "exp": "EXP-S33",
+  "task": "SLAKE modality-ablation control (mirrors #266 / EXP-M60)",
+  "applies": "Yes",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 186,
+  "chance": 0.5,
+  "neutral_prompt": "Answer yes or no.",
+  "readout": "out.logits",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "source_pairs": "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+  "unsteered_agrees_with_cache": 1.0,
+  "conditions": {
+    "concordant": {
+      "accuracy": 0.7096774193548387,
+      "accuracy_ci95": [
+        0.6451612903225806,
+        0.7741935483870968
+      ],
+      "accuracy_above_chance": 0.4193548387096775,
+      "n": 186,
+      "yes_fraction": 0.553763440860215,
+      "answer_distribution": {
+        "yes": 0.5538,
+        "no": 0.4462
+      }
+    },
+    "question_only": {
+      "accuracy": 0.5,
+      "accuracy_ci95": [
+        0.43010752688172044,
+        0.5698924731182796
+      ],
+      "accuracy_above_chance": 0.0,
+      "n": 186,
+      "yes_fraction": 0.16129032258064516,
+      "answer_distribution": {
+        "yes": 0.1613,
+        "no": 0.8387
+      }
+    },
+    "image_only": {
+      "accuracy": 0.5,
+      "accuracy_ci95": [
+        0.43010752688172044,
+        0.5698924731182796
+      ],
+      "accuracy_above_chance": 0.0,
+      "n": 186,
+      "yes_fraction": 1.0,
+      "answer_distribution": {
+        "yes": 1.0,
+        "no": 0.0
+      }
+    },
+    "both_dropped": {
+      "accuracy": 0.5,
+      "accuracy_ci95": [
+        0.43010752688172044,
+        0.5698924731182796
+      ],
+      "accuracy_above_chance": 0.0,
+      "n": 186,
+      "yes_fraction": 1.0,
+      "answer_distribution": {
+        "yes": 1.0,
+        "no": 0.0
+      }
+    }
+  },
+  "image_adds_accuracy": 0.20967741935483875,
+  "image_adds_accuracy_ci95": [
+    0.11827956989247312,
+    0.3010752688172043
+  ],
+  "blank_leaves_answer_unchanged": 0.553763440860215,
+  "gt_yes_fraction": 0.5,
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S33 modality ablation",
+    "mimic_counterpart": "#266 / EXP-M60",
+    "n": 186,
+    "concordant_accuracy": 0.7096774193548387,
+    "question_only_accuracy": 0.5,
+    "image_only_accuracy": 0.5,
+    "both_dropped_accuracy": 0.5,
+    "image_adds_accuracy": 0.20967741935483875,
+    "image_adds_accuracy_ci95": [
+      0.11827956989247312,
+      0.3010752688172043
+    ],
+    "status": "Yes"
+  },
+  "notes": [
+    "SLAKE has no report: question_only = blank image + real question.",
+    "image_only / both_dropped use a content-free yes/no demand prompt.",
+    "Readout uses out.logits (Gemma3; avoids #388 double-norm).",
+    "All four conditions are fresh forwards (do not reuse pre-#388 blank cache)."
+  ]
+}

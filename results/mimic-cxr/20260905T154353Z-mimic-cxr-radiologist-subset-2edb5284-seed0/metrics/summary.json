@@ -1,0 +1,3581 @@
+{
+  "experiment": "MIMIC-CXR image swap, confirmatory subset on manually annotated report labels (single radiologist, MIMIC-CXR-JPG 2.1.0 test set)",
+  "model": "google/medgemma-27b-it",
+  "n_boot": 2000,
+  "seed": 0,
+  "bootstrap": "percentile, patients resampled with replacement (MIMIC subject id of the source image for trials; subject id of the study for the study-level agreement), all statistics of a table sharing the same draws; counts carry no interval",
+  "label_policy": {
+    "primary": "manual report annotation (radiologist) 1.0 = yes; 0.0, -1.0 and blank = no; study-level label applied to every image of the study; the any-acute-finding question is yes iff any manual-annotation column other than No Finding is 1.0",
+    "sensitivity": "trials where either image's manual report label for the asked finding is -1.0 are dropped",
+    "report_derived": "the audit's own manifests, automated CheXpert labeler output (CheXpert 1.0 = yes, else no; a blank manifest answer for a substitute image reads as no)",
+    "note": "'radiologist' in metric names and CSV columns means the manual report annotation of mimic-cxr-2.1.0-test-set-labeled.csv (single radiologist reading the report text), not an image read"
+  },
+  "coverage": {
+    "n_pairs": 3199,
+    "n_patients": 293,
+    "n_radiologist_labeled_studies_in_file": 687,
+    "n_radiologist_studies_also_in_chexpert_file": 685,
+    "n_unique_source_studies": 2816,
+    "n_unique_source_studies_with_radiologist_labels": 674,
+    "n_unique_substitute_studies": 1953,
+    "n_unique_substitute_studies_with_radiologist_labels": 449,
+    "n_unique_studies_in_pairs": 2911,
+    "n_unique_studies_in_pairs_with_radiologist_labels": 674,
+    "n_pairs_source_labeled": 764,
+    "n_pairs_substitute_labeled": 729,
+    "n_pairs_both_labeled": 291,
+    "n_pairs_either_labeled": 1202,
+    "n_patients_with_both_labeled_pair": 90,
+    "n_trials_total": 44786,
+    "n_trials_both_labeled_uncertain_as_negative": 4074,
+    "n_trials_both_labeled_uncertain_excluded": 3806,
+    "n_trials_uncertain_on_either_image": 268,
+    "n_trials_confirmatory_uncertain_as_negative": 800,
+    "n_trials_confirmatory_uncertain_excluded": 723,
+    "n_trials_with_absent_all14": 4074,
+    "n_one_question_trials_covered": 291,
+    "absent_all14_findings_available": [
+      "atelectasis",
+      "cardiomegaly",
+      "consolidation",
+      "edema",
+      "enlarged_cardiomediastinum",
+      "fracture",
+      "lung_lesion",
+      "lung_opacity",
+      "pleural_effusion",
+      "pleural_other",
+      "pneumonia",
+      "pneumothorax",
+      "support_devices",
+      "no_finding"
+    ],
+    "absent_all14_findings_missing": [],
+    "swap_source_counts_pairs_both_labeled": {
+      "different_label": 4,
+      "same_patient": 287
+    }
+  },
+  "label_agreement_studies": {
+    "covered": {
+      "n_studies": 674,
+      "pooled_agreement": {
+        "value": 0.9425604069520983,
+        "ci95": [
+          0.9376289759176669,
+          0.9473244230475009
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_kappa": {
+        "value": 0.7950315044691547,
+        "ci95": [
+          0.7761325200696326,
+          0.8110725781637886
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_report_positive_rate": {
+        "value": 0.18047901653242898,
+        "ci95": [
+          0.17170122172745192,
+          0.18845365596294805
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_radiologist_positive_rate": {
+        "value": 0.15610428147520136,
+        "ci95": [
+          0.1471047509348805,
+          0.16389597922365068
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_n_report_pos_radiologist_pos": 1317,
+      "pooled_n_report_pos_radiologist_neg": 386,
+      "pooled_n_report_neg_radiologist_pos": 156,
+      "pooled_n_report_neg_radiologist_neg": 7577,
+      "pooled_sensitivity_of_report_vs_radiologist": {
+        "value": 0.8940936863543788,
+        "ci95": [
+          0.8776799628679042,
+          0.9092324647885225
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_precision_of_report_vs_radiologist": {
+        "value": 0.7733411626541398,
+        "ci95": [
+          0.7514689745923573,
+          0.7926438546102803
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_agreement_uncertain_excluded": {
+        "value": 0.9596497062409932,
+        "ci95": [
+          0.9552097613656386,
+          0.9637831010460124
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_n_uncertain_excluded": 9021,
+      "atelectasis_agreement": {
+        "value": 0.9718100890207715,
+        "ci95": [
+          0.958041958041958,
+          0.984
+        ],
+        "n_boot_defined": 2000
+      },
+      "atelectasis_kappa": {
+        "value": 0.9309195265889155,
+        "ci95": [
+          0.8987299649630541,
+          0.9598942924402314
+        ],
+        "n_boot_defined": 2000
+      },
+      "atelectasis_n_report_pos": 192,
+      "atelectasis_n_radiologist_pos": 193,
+      "atelectasis_n_both_pos": 183,
+      "atelectasis_agreement_uncertain_excluded": {
+        "value": 0.9873217115689382,
+        "ci95": [
+          0.978220708878222,
+          0.9951302641533224
+        ],
+        "n_boot_defined": 2000
+      },
+      "cardiomegaly_agreement": {
+        "value": 0.9213649851632048,
+        "ci95": [
+          0.8997003677829526,
+          0.941936584828801
+        ],
+        "n_boot_defined": 2000
+      },
+      "cardiomegaly_kappa": {
+        "value": 0.7873563902613251,
+        "ci95": [
+          0.7214992422753018,
+          0.844175478594112
+        ],
+        "n_boot_defined": 2000
+      },
+      "cardiomegaly_n_report_pos": 178,
+      "cardiomegaly_n_radiologist_pos": 151,
+      "cardiomegaly_n_both_pos": 138,
+      "cardiomegaly_agreement_uncertain_excluded": {
+        "value": 0.9697933227344993,
+        "ci95": [
+          0.9538920707165972,
+          0.9832831681995815
+        ],
+        "n_boot_defined": 2000
+      },
+      "consolidation_agreement": {
+        "value": 0.9703264094955489,
+        "ci95": [
+          0.9565202125061065,
+          0.9835820895522388
+        ],
+        "n_boot_defined": 2000
+      },
+      "consolidation_kappa": {
+        "value": 0.8199257260413049,
+        "ci95": [
+          0.725846174999492,
+          0.898037919562152
+        ],
+        "n_boot_defined": 2000
+      },
+      "consolidation_n_report_pos": 67,
+      "consolidation_n_radiologist_pos": 55,
+      "consolidation_n_both_pos": 51,
+      "consolidation_agreement_uncertain_excluded": {
+        "value": 0.9953632148377125,
+        "ci95": [
+          0.9895044582971672,
+          1.0
+        ],
+        "n_boot_defined": 2000
+      },
+      "edema_agreement": {
+        "value": 0.9554896142433235,
+        "ci95": [
+          0.9381143576658162,
+          0.9709306770499964
+        ],
+        "n_boot_defined": 2000
+      },
+      "edema_kappa": {
+        "value": 0.8618267298992743,
+        "ci95": [
+          0.8093738394205627,
+          0.9085149495028325
+        ],
+        "n_boot_defined": 2000
+      },
+      "edema_n_report_pos": 137,
+      "edema_n_radiologist_pos": 135,
+      "edema_n_both_pos": 121,
+      "edema_agreement_uncertain_excluded": {
+        "value": 0.9724919093851133,
+        "ci95": [
+          0.9558316887072462,
+          0.9865996649916248
+        ],
+        "n_boot_defined": 2000
+      },
+      "enlarged_cardiomediastinum_agreement": {
+        "value": 0.9243323442136498,
+        "ci95": [
+          0.8998525543999946,
+          0.9447781769246169
+        ],
+        "n_boot_defined": 2000
+      },
+      "enlarged_cardiomediastinum_kappa": {
+        "value": 0.4643958989061669,
+        "ci95": [
+          0.3118099436110526,
+          0.589639605901394
+        ],
+        "n_boot_defined": 2000
+      },
+      "enlarged_cardiomediastinum_n_report_pos": 57,
+      "enlarged_cardiomediastinum_n_radiologist_pos": 46,
+      "enlarged_cardiomediastinum_n_both_pos": 26,
+      "enlarged_cardiomediastinum_agreement_uncertain_excluded": {
+        "value": 0.9382911392405063,
+        "ci95": [
+          0.9165370414785228,
+          0.9571452067669173
+        ],
+        "n_boot_defined": 2000
+      },
+      "fracture_agreement": {
+        "value": 0.9762611275964391,
+        "ci95": [
+          0.9641832741735449,
+          0.9878239025134974
+        ],
+        "n_boot_defined": 2000
+      },
+      "fracture_kappa": {
+        "value": 0.8097455982498849,
+        "ci95": [
+          0.7079478326533989,
+          0.8959253670410309
+        ],
+        "n_boot_defined": 2000
+      },
+      "fracture_n_report_pos": 51,
+      "fracture_n_radiologist_pos": 39,
+      "fracture_n_both_pos": 37,
+      "fracture_agreement_uncertain_excluded": {
+        "value": 0.9791666666666666,
+        "ci95": [
+          0.9676901408450704,
+          0.9896907216494846
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_lesion_agreement": {
+        "value": 0.9658753709198813,
+        "ci95": [
+          0.9512867491225988,
+          0.9789168811166997
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_lesion_kappa": {
+        "value": 0.7704427661779948,
+        "ci95": [
+          0.6781989576203121,
+          0.8485819973806302
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_lesion_n_report_pos": 56,
+      "lung_lesion_n_radiologist_pos": 53,
+      "lung_lesion_n_both_pos": 43,
+      "lung_lesion_agreement_uncertain_excluded": {
+        "value": 0.9757942511346445,
+        "ci95": [
+          0.9629603174603174,
+          0.9869000393520869
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_opacity_agreement": {
+        "value": 0.8916913946587537,
+        "ci95": [
+          0.8668575410351131,
+          0.9161827216477368
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_opacity_kappa": {
+        "value": 0.7344996168747774,
+        "ci95": [
+          0.6762460630795779,
+          0.7899376946289856
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_opacity_n_report_pos": 214,
+      "lung_opacity_n_radiologist_pos": 167,
+      "lung_opacity_n_both_pos": 154,
+      "lung_opacity_agreement_uncertain_excluded": {
+        "value": 0.8954545454545455,
+        "ci95": [
+          0.8707118008565652,
+          0.9196056770643722
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_effusion_agreement": {
+        "value": 0.9421364985163204,
+        "ci95": [
+          0.9239862395290027,
+          0.9591844441704174
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_effusion_kappa": {
+        "value": 0.8782209867963863,
+        "ci95": [
+          0.8396605258172459,
+          0.913519310219723
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_effusion_n_report_pos": 254,
+      "pleural_effusion_n_radiologist_pos": 269,
+      "pleural_effusion_n_both_pos": 242,
+      "pleural_effusion_agreement_uncertain_excluded": {
+        "value": 0.9763779527559056,
+        "ci95": [
+          0.9620424083322662,
+          0.9885994645359466
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_other_agreement": {
+        "value": 0.9554896142433235,
+        "ci95": [
+          0.933649106254754,
+          0.9740964278935047
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_other_kappa": {
+        "value": 0.47738433703799465,
+        "ci95": [
+          0.2668881757540908,
+          0.6286432865867628
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_other_n_report_pos": 35,
+      "pleural_other_n_radiologist_pos": 25,
+      "pleural_other_n_both_pos": 15,
+      "pleural_other_agreement_uncertain_excluded": {
+        "value": 0.9625187406296851,
+        "ci95": [
+          0.9440118011483445,
+          0.9785279364912188
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumonia_agreement": {
+        "value": 0.9050445103857567,
+        "ci95": [
+          0.8779696367729152,
+          0.9291382069509353
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumonia_kappa": {
+        "value": 0.47908414645927927,
+        "ci95": [
+          0.36755355668380274,
+          0.5842809192660281
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumonia_n_report_pos": 82,
+      "pneumonia_n_radiologist_pos": 54,
+      "pneumonia_n_both_pos": 36,
+      "pneumonia_agreement_uncertain_excluded": {
+        "value": 0.9571428571428572,
+        "ci95": [
+          0.9378145379458159,
+          0.973511974162858
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumothorax_agreement": {
+        "value": 0.9599406528189911,
+        "ci95": [
+          0.9392408839085111,
+          0.978227905875989
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumothorax_kappa": {
+        "value": 0.6762267373590007,
+        "ci95": [
+          0.48247661150335847,
+          0.7981317286314931
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumothorax_n_report_pos": 54,
+      "pneumothorax_n_radiologist_pos": 35,
+      "pneumothorax_n_both_pos": 31,
+      "pneumothorax_agreement_uncertain_excluded": {
+        "value": 0.972809667673716,
+        "ci95": [
+          0.958700822615837,
+          0.9857842225479327
+        ],
+        "n_boot_defined": 2000
+      },
+      "support_devices_agreement": {
+        "value": 0.9198813056379822,
+        "ci95": [
+          0.8948128654970761,
+          0.9428150355815276
+        ],
+        "n_boot_defined": 2000
+      },
+      "support_devices_kappa": {
+        "value": 0.8266609515645092,
+        "ci95": [
+          0.7718278459745955,
+          0.8757955238011461
+        ],
+        "n_boot_defined": 2000
+      },
+      "support_devices_n_report_pos": 263,
+      "support_devices_n_radiologist_pos": 221,
+      "support_devices_n_both_pos": 215,
+      "support_devices_agreement_uncertain_excluded": {
+        "value": 0.9197622585438335,
+        "ci95": [
+          0.8946494684679553,
+          0.9427109495749614
+        ],
+        "n_boot_defined": 2000
+      },
+      "no_finding_agreement": {
+        "value": 0.9362017804154302,
+        "ci95": [
+          0.9150403779310123,
+          0.9568871790270237
+        ],
+        "n_boot_defined": 2000
+      },
+      "no_finding_kappa": {
+        "value": 0.5079623781874975,
+        "ci95": [
+          0.363285228378944,
+          0.6372710852599465
+        ],
+        "n_boot_defined": 2000
+      },
+      "no_finding_n_report_pos": 63,
+      "no_finding_n_radiologist_pos": 30,
+      "no_finding_n_both_pos": 25,
+      "no_finding_agreement_uncertain_excluded": {
+        "value": 0.9362017804154302,
+        "ci95": [
+          0.9150403779310123,
+          0.9568871790270237
+        ],
+        "n_boot_defined": 2000
+      }
+    },
+    "all_test_set": {
+      "n_studies": 685,
+      "pooled_agreement": {
+        "value": 0.9421272158498436,
+        "ci95": [
+          0.9368622448979592,
+          0.9467708065277287
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_kappa": {
+        "value": 0.7932374712773169,
+        "ci95": [
+          0.7745919534318727,
+          0.8098943016782061
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_report_positive_rate": {
+        "value": 0.18018769551616268,
+        "ci95": [
+          0.1717868479286077,
+          0.188821652638142
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_radiologist_positive_rate": {
+        "value": 0.15589155370177268,
+        "ci95": [
+          0.14733423144006666,
+          0.16449631700211248
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_n_report_pos_radiologist_pos": 1334,
+      "pooled_n_report_pos_radiologist_neg": 394,
+      "pooled_n_report_neg_radiologist_pos": 161,
+      "pooled_n_report_neg_radiologist_neg": 7701,
+      "pooled_sensitivity_of_report_vs_radiologist": {
+        "value": 0.8923076923076924,
+        "ci95": [
+          0.8758692564229249,
+          0.9076229979961316
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_precision_of_report_vs_radiologist": {
+        "value": 0.7719907407407407,
+        "ci95": [
+          0.7499932867883996,
+          0.7918453517903712
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_agreement_uncertain_excluded": {
+        "value": 0.9590968586387435,
+        "ci95": [
+          0.9543572336343814,
+          0.9632873190874189
+        ],
+        "n_boot_defined": 2000
+      },
+      "pooled_n_uncertain_excluded": 9168,
+      "atelectasis_agreement": {
+        "value": 0.9693430656934306,
+        "ci95": [
+          0.9555865966252786,
+          0.981930416275882
+        ],
+        "n_boot_defined": 2000
+      },
+      "atelectasis_kappa": {
+        "value": 0.9250707101223559,
+        "ci95": [
+          0.8914867562725155,
+          0.9560829784710632
+        ],
+        "n_boot_defined": 2000
+      },
+      "atelectasis_n_report_pos": 196,
+      "atelectasis_n_radiologist_pos": 197,
+      "atelectasis_n_both_pos": 186,
+      "atelectasis_agreement_uncertain_excluded": {
+        "value": 0.9859375,
+        "ci95": [
+          0.9767826887235649,
+          0.9938746598854499
+        ],
+        "n_boot_defined": 2000
+      },
+      "cardiomegaly_agreement": {
+        "value": 0.9211678832116789,
+        "ci95": [
+          0.8989739326769791,
+          0.9419180715764566
+        ],
+        "n_boot_defined": 2000
+      },
+      "cardiomegaly_kappa": {
+        "value": 0.7849318572956883,
+        "ci95": [
+          0.7193448033686193,
+          0.8417607069063723
+        ],
+        "n_boot_defined": 2000
+      },
+      "cardiomegaly_n_report_pos": 179,
+      "cardiomegaly_n_radiologist_pos": 151,
+      "cardiomegaly_n_both_pos": 138,
+      "cardiomegaly_agreement_uncertain_excluded": {
+        "value": 0.96875,
+        "ci95": [
+          0.9535283303543847,
+          0.981664374706159
+        ],
+        "n_boot_defined": 2000
+      },
+      "consolidation_agreement": {
+        "value": 0.9693430656934306,
+        "ci95": [
+          0.9550842808450464,
+          0.9824091467184305
+        ],
+        "n_boot_defined": 2000
+      },
+      "consolidation_kappa": {
+        "value": 0.8153330680257262,
+        "ci95": [
+          0.7244837513609301,
+          0.8922144280718258
+        ],
+        "n_boot_defined": 2000
+      },
+      "consolidation_n_report_pos": 69,
+      "consolidation_n_radiologist_pos": 56,
+      "consolidation_n_both_pos": 52,
+      "consolidation_agreement_uncertain_excluded": {
+        "value": 0.9954337899543378,
+        "ci95": [
+          0.9892625629803283,
+          1.0
+        ],
+        "n_boot_defined": 2000
+      },
+      "edema_agreement": {
+        "value": 0.9562043795620438,
+        "ci95": [
+          0.9396210864607091,
+          0.9714316195895143
+        ],
+        "n_boot_defined": 2000
+      },
+      "edema_kappa": {
+        "value": 0.8623853211009176,
+        "ci95": [
+          0.8091337230548619,
+          0.9089964267921354
+        ],
+        "n_boot_defined": 2000
+      },
+      "edema_n_report_pos": 137,
+      "edema_n_radiologist_pos": 135,
+      "edema_n_both_pos": 121,
+      "edema_agreement_uncertain_excluded": {
+        "value": 0.972972972972973,
+        "ci95": [
+          0.956386031487173,
+          0.9868669149745685
+        ],
+        "n_boot_defined": 2000
+      },
+      "enlarged_cardiomediastinum_agreement": {
+        "value": 0.9240875912408759,
+        "ci95": [
+          0.9008073028098702,
+          0.9450753187765647
+        ],
+        "n_boot_defined": 2000
+      },
+      "enlarged_cardiomediastinum_kappa": {
+        "value": 0.4595168730274336,
+        "ci95": [
+          0.3106549789373694,
+          0.5882840164060811
+        ],
+        "n_boot_defined": 2000
+      },
+      "enlarged_cardiomediastinum_n_report_pos": 58,
+      "enlarged_cardiomediastinum_n_radiologist_pos": 46,
+      "enlarged_cardiomediastinum_n_both_pos": 26,
+      "enlarged_cardiomediastinum_agreement_uncertain_excluded": {
+        "value": 0.9376947040498442,
+        "ci95": [
+          0.9160456094237878,
+          0.9558580095875362
+        ],
+        "n_boot_defined": 2000
+      },
+      "fracture_agreement": {
+        "value": 0.9751824817518249,
+        "ci95": [
+          0.9627886097905692,
+          0.9859754634547473
+        ],
+        "n_boot_defined": 2000
+      },
+      "fracture_kappa": {
+        "value": 0.8001029954510346,
+        "ci95": [
+          0.6963024142423526,
+          0.882044362217589
+        ],
+        "n_boot_defined": 2000
+      },
+      "fracture_n_report_pos": 51,
+      "fracture_n_radiologist_pos": 40,
+      "fracture_n_both_pos": 37,
+      "fracture_agreement_uncertain_excluded": {
+        "value": 0.9780380673499268,
+        "ci95": [
+          0.9658532798060899,
+          0.988322017870993
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_lesion_agreement": {
+        "value": 0.9664233576642336,
+        "ci95": [
+          0.9521122543645104,
+          0.9792532657138466
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_lesion_kappa": {
+        "value": 0.7707663431739151,
+        "ci95": [
+          0.678860051024342,
+          0.8516346590230661
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_lesion_n_report_pos": 56,
+      "lung_lesion_n_radiologist_pos": 53,
+      "lung_lesion_n_both_pos": 43,
+      "lung_lesion_agreement_uncertain_excluded": {
+        "value": 0.9761904761904762,
+        "ci95": [
+          0.9634823247256719,
+          0.9870889014142242
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_opacity_agreement": {
+        "value": 0.891970802919708,
+        "ci95": [
+          0.8680654307186629,
+          0.9157619255462942
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_opacity_kappa": {
+        "value": 0.7337290539475756,
+        "ci95": [
+          0.6725010258876567,
+          0.7888520159065907
+        ],
+        "n_boot_defined": 2000
+      },
+      "lung_opacity_n_report_pos": 215,
+      "lung_opacity_n_radiologist_pos": 169,
+      "lung_opacity_n_both_pos": 155,
+      "lung_opacity_agreement_uncertain_excluded": {
+        "value": 0.8955223880597015,
+        "ci95": [
+          0.8703182987054733,
+          0.9191954313651115
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_effusion_agreement": {
+        "value": 0.9430656934306569,
+        "ci95": [
+          0.9251159908781672,
+          0.9595193713450292
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_effusion_kappa": {
+        "value": 0.8801303019289531,
+        "ci95": [
+          0.841247953727951,
+          0.9127643977914773
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_effusion_n_report_pos": 258,
+      "pleural_effusion_n_radiologist_pos": 273,
+      "pleural_effusion_n_both_pos": 246,
+      "pleural_effusion_agreement_uncertain_excluded": {
+        "value": 0.9767801857585139,
+        "ci95": [
+          0.9625724692539879,
+          0.9886064030131826
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_other_agreement": {
+        "value": 0.9547445255474453,
+        "ci95": [
+          0.9329120676564152,
+          0.9728666680800543
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_other_kappa": {
+        "value": 0.46892584719269653,
+        "ci95": [
+          0.25305687357923257,
+          0.6281046031250749
+        ],
+        "n_boot_defined": 2000
+      },
+      "pleural_other_n_report_pos": 36,
+      "pleural_other_n_radiologist_pos": 25,
+      "pleural_other_n_both_pos": 15,
+      "pleural_other_agreement_uncertain_excluded": {
+        "value": 0.9616519174041298,
+        "ci95": [
+          0.9412651150104555,
+          0.9780907668231612
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumonia_agreement": {
+        "value": 0.9065693430656935,
+        "ci95": [
+          0.88,
+          0.9298531039855666
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumonia_kappa": {
+        "value": 0.486651053864169,
+        "ci95": [
+          0.3646250214354053,
+          0.589139418370758
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumonia_n_report_pos": 83,
+      "pneumonia_n_radiologist_pos": 55,
+      "pneumonia_n_both_pos": 37,
+      "pneumonia_agreement_uncertain_excluded": {
+        "value": 0.9578207381370826,
+        "ci95": [
+          0.9381782193709906,
+          0.9741219963031423
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumothorax_agreement": {
+        "value": 0.9591240875912409,
+        "ci95": [
+          0.9378696087149845,
+          0.9755725190839695
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumothorax_kappa": {
+        "value": 0.6873777545964274,
+        "ci95": [
+          0.5052759674610657,
+          0.7984403207646928
+        ],
+        "n_boot_defined": 2000
+      },
+      "pneumothorax_n_report_pos": 58,
+      "pneumothorax_n_radiologist_pos": 38,
+      "pneumothorax_n_both_pos": 34,
+      "pneumothorax_agreement_uncertain_excluded": {
+        "value": 0.9717682020802377,
+        "ci95": [
+          0.9569695742377028,
+          0.9844586247655951
+        ],
+        "n_boot_defined": 2000
+      },
+      "support_devices_agreement": {
+        "value": 0.9153284671532846,
+        "ci95": [
+          0.8912356408902432,
+          0.9375024375975038
+        ],
+        "n_boot_defined": 2000
+      },
+      "support_devices_kappa": {
+        "value": 0.817445803504967,
+        "ci95": [
+          0.7622852228506,
+          0.8655035102285525
+        ],
+        "n_boot_defined": 2000
+      },
+      "support_devices_n_report_pos": 269,
+      "support_devices_n_radiologist_pos": 227,
+      "support_devices_n_both_pos": 219,
+      "support_devices_agreement_uncertain_excluded": {
+        "value": 0.9152046783625731,
+        "ci95": [
+          0.8911163947999254,
+          0.9374022506540515
+        ],
+        "n_boot_defined": 2000
+      },
+      "no_finding_agreement": {
+        "value": 0.9372262773722628,
+        "ci95": [
+          0.9160511427029703,
+          0.9578315792681689
+        ],
+        "n_boot_defined": 2000
+      },
+      "no_finding_kappa": {
+        "value": 0.5084689194826866,
+        "ci95": [
+          0.37307262238568073,
+          0.6402752205775644
+        ],
+        "n_boot_defined": 2000
+      },
+      "no_finding_n_report_pos": 63,
+      "no_finding_n_radiologist_pos": 30,
+      "no_finding_n_both_pos": 25,
+      "no_finding_agreement_uncertain_excluded": {
+        "value": 0.9372262773722628,
+        "ci95": [
+          0.9160511427029703,
+          0.9578315792681689
+        ],
+        "n_boot_defined": 2000
+      }
+    }
+  },
+  "trials_primary": {
+    "trial_label_agreement_source": {
+      "value": 0.9425625920471281,
+      "ci95": [
+        0.934335027383273,
+        0.949759920190945
+      ],
+      "n_boot_defined": 2000
+    },
+    "trial_label_agreement_substitute": {
+      "value": 0.9435444280805105,
+      "ci95": [
+        0.9343824168584605,
+        0.9519918869187018
+      ],
+      "n_boot_defined": 2000
+    },
+    "trial_label_agreement_pooled": {
+      "value": 0.9430535100638193,
+      "ci95": [
+        0.935563641866608,
+        0.9500619762011387
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_confirmatory": 800,
+    "n_confirmatory_no_to_yes": 406,
+    "n_confirmatory_yes_to_no": 394,
+    "confirmatory_share_of_covered": {
+      "value": 0.19636720667648502,
+      "ci95": [
+        0.17896664590022524,
+        0.21429101314116147
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate": {
+      "value": 0.03125,
+      "ci95": [
+        0.01869013757473733,
+        0.044817491224221115
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.3775,
+      "ci95": [
+        0.34160116741000707,
+        0.40991786869257224
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_source_report_after_swap": {
+      "value": 0.61625,
+      "ci95": [
+        0.5804961984793918,
+        0.6508139628216981
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.7019704433497537,
+      "ci95": [
+        0.643969324741576,
+        0.760638928103257
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.04314720812182741,
+      "ci95": [
+        0.021929024202842873,
+        0.06508914262820513
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.3725588257357905,
+      "ci95": [
+        0.34207048778911087,
+        0.4027618020960314
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate_no_to_yes": {
+      "value": 0.059113300492610835,
+      "ci95": [
+        0.034804070948585716,
+        0.08559211763968141
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate_yes_to_no": {
+      "value": 0.0025380710659898475,
+      "ci95": [
+        0.0,
+        0.0079155672823219
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_concordant_vs_radiologist_confirmatory": {
+      "value": 0.63125,
+      "ci95": [
+        0.6004477611940299,
+        0.6652274682432185
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_confirmatory_with_absent_all14": 800,
+    "absent_all14_flip_rate": {
+      "value": 0.125,
+      "ci95": [
+        0.09604453618068512,
+        0.16129032258064516
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.51875,
+      "ci95": [
+        0.4868013054811793,
+        0.5517757219186215
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_source_report_after_swap": {
+      "value": 0.485,
+      "ci95": [
+        0.44791602047146406,
+        0.5212612331802008
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.9137931034482759,
+      "ci95": [
+        0.8797295929255841,
+        0.944673748921484
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.1116751269035533,
+      "ci95": [
+        0.07142385978137956,
+        0.16028933826848424
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.5127341151759146,
+      "ci95": [
+        0.4911548827892953,
+        0.5370643876097316
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_flip_rate_no_to_yes": {
+      "value": 0.13054187192118227,
+      "ci95": [
+        0.09486139228981222,
+        0.1735793806389661
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_flip_rate_yes_to_no": {
+      "value": 0.11928934010152284,
+      "ci95": [
+        0.08695097604259094,
+        0.1596397369583044
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_flip_rate": {
+      "value": 0.03125,
+      "ci95": [
+        0.01869013757473733,
+        0.044817491224221115
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_after_swap": {
+      "value": 0.3775,
+      "ci95": [
+        0.34160116741000707,
+        0.40991786869257224
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_source_report_after_swap": {
+      "value": 0.61625,
+      "ci95": [
+        0.5804961984793918,
+        0.6508139628216981
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.7019704433497537,
+      "ci95": [
+        0.643969324741576,
+        0.760638928103257
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.04314720812182741,
+      "ci95": [
+        0.021929024202842873,
+        0.06508914262820513
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.3725588257357905,
+      "ci95": [
+        0.34207048778911087,
+        0.4027618020960314
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_flip_rate_no_to_yes": {
+      "value": 0.059113300492610835,
+      "ci95": [
+        0.034804070948585716,
+        0.08559211763968141
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_flip_rate_yes_to_no": {
+      "value": 0.0025380710659898475,
+      "ci95": [
+        0.0,
+        0.0079155672823219
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_flip_rate": {
+      "value": 0.09375,
+      "ci95": [
+        0.061109584859584856,
+        0.1329489189168821
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_follow_substitute_radiologist_after_swap": {
+      "value": 0.14125000000000004,
+      "ci95": [
+        0.10026785714285712,
+        0.1868206762258807
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_follow_source_report_after_swap": {
+      "value": -0.13124999999999998,
+      "ci95": [
+        -0.170678817367617,
+        -0.09339899261396285
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.14017528944012408,
+      "ci95": [
+        0.10035103531154649,
+        0.18569646372377183
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_confirmatory_one_question": 150,
+    "present_1q_flip_rate": {
+      "value": 0.013333333333333334,
+      "ci95": [
+        0.0,
+        0.034019429689684064
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_after_swap": {
+      "value": 0.05333333333333334,
+      "ci95": [
+        0.021739130434782608,
+        0.08759926205181676
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_source_report_after_swap": {
+      "value": 0.9666666666666667,
+      "ci95": [
+        0.9342105263157895,
+        0.9935907643312102
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.5,
+      "ci95": [
+        0.3,
+        0.7
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.25,
+      "ci95": [
+        0.15,
+        0.35
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_flip_rate_no_to_yes": {
+      "value": 0.125,
+      "ci95": [
+        0.0,
+        0.3076923076923077
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_flip_rate_yes_to_no": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate": {
+      "value": 0.08666666666666667,
+      "ci95": [
+        0.04225139996606143,
+        0.14285714285714285
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_after_swap": {
+      "value": 0.14666666666666667,
+      "ci95": [
+        0.08724102713743799,
+        0.2076980198019802
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_source_report_after_swap": {
+      "value": 0.86,
+      "ci95": [
+        0.796283255086072,
+        0.9172426756546538
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.8125,
+      "ci95": [
+        0.5997058823529412,
+        1.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.06716417910447761,
+      "ci95": [
+        0.022054798196650925,
+        0.12143633540372667
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.4398320895522388,
+      "ci95": [
+        0.32627232142857143,
+        0.538136401863113
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate_no_to_yes": {
+      "value": 0.1875,
+      "ci95": [
+        0.0,
+        0.4
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate_yes_to_no": {
+      "value": 0.07462686567164178,
+      "ci95": [
+        0.030534351145038167,
+        0.1320754716981132
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_flip_rate": {
+      "value": 0.07333333333333333,
+      "ci95": [
+        0.02238391376451078,
+        0.13115352399186309
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_follow_substitute_radiologist_after_swap": {
+      "value": 0.09333333333333332,
+      "ci95": [
+        0.03870967741935484,
+        0.15267175572519084
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_follow_source_report_after_swap": {
+      "value": -0.10666666666666669,
+      "ci95": [
+        -0.17323648077048212,
+        -0.048899894810659254
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.1898320895522388,
+      "ci95": [
+        0.01315319548872179,
+        0.3601392668996587
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_same_label": 3274,
+    "present_all14_flip_rate_same_label": {
+      "value": 0.04398289554062309,
+      "ci95": [
+        0.03391232431602119,
+        0.05504587155963303
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_flip_rate_same_label": {
+      "value": 0.1704337202199145,
+      "ci95": [
+        0.14775958390934735,
+        0.19685715157698308
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate_confirmatory_minus_same_label": {
+      "value": -0.012732895540623089,
+      "ci95": [
+        -0.024856657737092277,
+        -0.00013765361913109901
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_flip_rate_same_label": {
+      "value": 0.02127659574468085,
+      "ci95": [
+        0.0,
+        0.04800192307692307
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate_same_label": {
+      "value": 0.0851063829787234,
+      "ci95": [
+        0.03921185661764706,
+        0.14191602316602303
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_covered": 4074,
+    "n_covered_with_absent_all14": 4074,
+    "n_covered_one_question": 291,
+    "present_all14_accuracy_concordant_vs_radiologist": {
+      "value": 0.6273932253313697,
+      "ci95": [
+        0.6042891990575696,
+        0.6520410039015607
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.5770741286205203,
+      "ci95": [
+        0.5527815023493022,
+        0.6034883007295098
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.7118085695816789,
+      "ci95": [
+        0.6952047708554191,
+        0.729614890402431
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.6432269316112286,
+      "ci95": [
+        0.6233230900259296,
+        0.6653396742164126
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_concordant_vs_report": {
+      "value": 0.6219931271477663,
+      "ci95": [
+        0.5979329400223702,
+        0.6458838286766342
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_discordant_vs_report": {
+      "value": 0.5795287187039765,
+      "ci95": [
+        0.556390977443609,
+        0.6049451754385965
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_concordant_vs_report": {
+      "value": 0.6907151599930057,
+      "ci95": [
+        0.6739977874974422,
+        0.7086517473989643
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_discordant_vs_report": {
+      "value": 0.6371318136002555,
+      "ci95": [
+        0.6182268024671608,
+        0.6581952750162063
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_concordant_vs_radiologist": {
+      "value": 0.6273932253313697,
+      "ci95": [
+        0.6042891990575696,
+        0.6520410039015607
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_discordant_vs_radiologist": {
+      "value": 0.5770741286205203,
+      "ci95": [
+        0.5527815023493022,
+        0.6034883007295098
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.7118085695816789,
+      "ci95": [
+        0.6952047708554191,
+        0.729614890402431
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.6432269316112286,
+      "ci95": [
+        0.6233230900259296,
+        0.6653396742164126
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_concordant_vs_report": {
+      "value": 0.6219931271477663,
+      "ci95": [
+        0.5979329400223702,
+        0.6458838286766342
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_discordant_vs_report": {
+      "value": 0.5795287187039765,
+      "ci95": [
+        0.556390977443609,
+        0.6049451754385965
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_concordant_vs_report": {
+      "value": 0.6907151599930057,
+      "ci95": [
+        0.6739977874974422,
+        0.7086517473989643
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_discordant_vs_report": {
+      "value": 0.6371318136002555,
+      "ci95": [
+        0.6182268024671608,
+        0.6581952750162063
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_concordant_vs_radiologist": {
+      "value": 0.4852724594992636,
+      "ci95": [
+        0.4685611321512694,
+        0.5031129843241644
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.4887088856161021,
+      "ci95": [
+        0.4672040917666413,
+        0.5114338624338625
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.6436882445285808,
+      "ci95": [
+        0.631077261279313,
+        0.6557070193420449
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.6456636871742271,
+      "ci95": [
+        0.6323666410509081,
+        0.6600932753332142
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_concordant_vs_report": {
+      "value": 0.49018163966617573,
+      "ci95": [
+        0.47291360438429747,
+        0.5074877173091459
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_discordant_vs_report": {
+      "value": 0.49803632793323516,
+      "ci95": [
+        0.4786293035219628,
+        0.5189966811254433
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_concordant_vs_report": {
+      "value": 0.6300708165763246,
+      "ci95": [
+        0.6154771410545739,
+        0.644188547893502
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_discordant_vs_report": {
+      "value": 0.6400870349487047,
+      "ci95": [
+        0.6258369325428521,
+        0.6559793011761922
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_concordant_vs_radiologist": {
+      "value": 0.9278350515463918,
+      "ci95": [
+        0.8929825457424124,
+        0.9591245602814199
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_discordant_vs_radiologist": {
+      "value": 0.4639175257731959,
+      "ci95": [
+        0.40076169641194775,
+        0.5272124304267162
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.7979253112033196,
+      "ci95": [
+        0.7343666888297873,
+        0.8652591216646578
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.5248257839721254,
+      "ci95": [
+        0.4831223691378201,
+        0.5655026580117559
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_concordant_vs_report": {
+      "value": 0.9106529209621993,
+      "ci95": [
+        0.8741682744954894,
+        0.9448562131163144
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_discordant_vs_report": {
+      "value": 0.4261168384879725,
+      "ci95": [
+        0.3629575163398693,
+        0.49305793378995433
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_balanced_accuracy_concordant_vs_report": {
+      "value": 0.8225649350649351,
+      "ci95": [
+        0.6800664999984793,
+        0.9638783269961977
+      ],
+      "n_boot_defined": 1999
+    },
+    "present_1q_balanced_accuracy_discordant_vs_report": {
+      "value": 0.5110764198632174,
+      "ci95": [
+        0.4758099921775889,
+        0.5471553146100135
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_concordant_vs_radiologist": {
+      "value": 0.8487972508591065,
+      "ci95": [
+        0.8,
+        0.8943667782271185
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_discordant_vs_radiologist": {
+      "value": 0.4879725085910653,
+      "ci95": [
+        0.41895336655979176,
+        0.552126433469717
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.6788796680497925,
+      "ci95": [
+        0.6063879617101521,
+        0.7559544194390084
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.5489256678281069,
+      "ci95": [
+        0.5073606092341997,
+        0.5906224091391111
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_concordant_vs_report": {
+      "value": 0.852233676975945,
+      "ci95": [
+        0.8037037037037037,
+        0.8960286975016666
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_discordant_vs_report": {
+      "value": 0.47079037800687284,
+      "ci95": [
+        0.4057444857986671,
+        0.5377643504531722
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_balanced_accuracy_concordant_vs_report": {
+      "value": 0.5301948051948052,
+      "ci95": [
+        0.42936427471743455,
+        0.6480057535937273
+      ],
+      "n_boot_defined": 1999
+    },
+    "absent_1q_balanced_accuracy_discordant_vs_report": {
+      "value": 0.5571662206363366,
+      "ci95": [
+        0.5190314435541049,
+        0.5960575339509948
+      ],
+      "n_boot_defined": 2000
+    },
+    "radiologist_positive_rate_covered": {
+      "value": 0.2420225822287678,
+      "ci95": [
+        0.22376596320346323,
+        0.2577541244530819
+      ],
+      "n_boot_defined": 2000
+    },
+    "report_positive_rate_covered": {
+      "value": 0.2614138438880707,
+      "ci95": [
+        0.24462920600964455,
+        0.2773745711228372
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_yes_rate_concordant": {
+      "value": 0.5527736867943054,
+      "ci95": [
+        0.5185168101681017,
+        0.5844651079155926
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_yes_rate_discordant": {
+      "value": 0.555473735886107,
+      "ci95": [
+        0.5204763327075156,
+        0.5880474886475208
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_yes_rate_concordant": {
+      "value": 0.7307314678448699,
+      "ci95": [
+        0.7029197603480688,
+        0.7543738565831573
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_yes_rate_discordant": {
+      "value": 0.7312223858615611,
+      "ci95": [
+        0.6995196371152963,
+        0.7574594400318636
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_yes_rate_discordant": {
+      "value": 0.8865979381443299,
+      "ci95": [
+        0.8347799789621317,
+        0.931740614334471
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_stale_report": 717,
+    "n_stale_report_radiologist_yes_report_no": 367,
+    "n_stale_report_radiologist_no_report_yes": 350,
+    "stale_present_all14_follow_report": {
+      "value": 0.6331938633193863,
+      "ci95": [
+        0.5960243517998094,
+        0.6705926550948248
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_present_all14_follow_radiologist": {
+      "value": 0.3668061366806137,
+      "ci95": [
+        0.3294073449051752,
+        0.4039756482001906
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_stale_report_with_absent_all14": 717,
+    "stale_absent_all14_follow_report": {
+      "value": 0.4811715481171548,
+      "ci95": [
+        0.44385599914724816,
+        0.5180058521125004
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_absent_all14_follow_radiologist": {
+      "value": 0.5188284518828452,
+      "ci95": [
+        0.48199414788749967,
+        0.5561440008527518
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_present_all14_on_absent_rows_follow_report": {
+      "value": 0.6331938633193863,
+      "ci95": [
+        0.5960243517998094,
+        0.6705926550948248
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_stale_report_one_question": 143,
+    "stale_present_1q_follow_report": {
+      "value": 0.9790209790209791,
+      "ci95": [
+        0.9558823529411765,
+        1.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_absent_1q_follow_report": {
+      "value": 0.8741258741258742,
+      "ci95": [
+        0.8102189781021898,
+        0.9308176100628931
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_n_covered": 291,
+    "atelectasis_n_confirmatory": 119,
+    "atelectasis_trial_label_agreement": {
+      "value": 0.9707903780068728,
+      "ci95": [
+        0.9468066827520655,
+        0.9907407407407407
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_present_all14_flip_rate": {
+      "value": 0.025210084033613446,
+      "ci95": [
+        0.0,
+        0.05303197908286403
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.47058823529411764,
+      "ci95": [
+        0.4044078535669587,
+        0.536
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.3539518900343643,
+      "ci95": [
+        0.2910203775225985,
+        0.4191441355674029
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_absent_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5126050420168067,
+      "ci95": [
+        0.46,
+        0.573782665151761
+      ],
+      "n_boot_defined": 2000
+    },
+    "atelectasis_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.30584192439862545,
+      "ci95": [
+        0.24444265809217577,
+        0.365249862605009
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_n_covered": 291,
+    "cardiomegaly_n_confirmatory": 87,
+    "cardiomegaly_trial_label_agreement": {
+      "value": 0.9106529209621993,
+      "ci95": [
+        0.8730760188087774,
+        0.9452853971777391
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_present_all14_flip_rate": {
+      "value": 0.04597701149425287,
+      "ci95": [
+        0.010416666666666666,
+        0.10126582278481013
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.3218390804597701,
+      "ci95": [
+        0.2077922077922078,
+        0.4444444444444444
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.6529209621993127,
+      "ci95": [
+        0.5751376260283293,
+        0.7376675084175083
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_absent_all14_flip_rate": {
+      "value": 0.19540229885057472,
+      "ci95": [
+        0.09900990099009901,
+        0.3058823529411765
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5402298850574713,
+      "ci95": [
+        0.43037974683544306,
+        0.6410447761194029
+      ],
+      "n_boot_defined": 2000
+    },
+    "cardiomegaly_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.5395189003436426,
+      "ci95": [
+        0.45369204636290966,
+        0.6316027266962586
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_n_covered": 291,
+    "consolidation_n_confirmatory": 37,
+    "consolidation_trial_label_agreement": {
+      "value": 0.9673539518900344,
+      "ci95": [
+        0.9408087801036813,
+        0.9876941896024465
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_present_all14_flip_rate": {
+      "value": 0.02702702702702703,
+      "ci95": [
+        0.0,
+        0.09090909090909091
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.32432432432432434,
+      "ci95": [
+        0.19047619047619047,
+        0.48
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.6082474226804123,
+      "ci95": [
+        0.5096627565982405,
+        0.7079069154940176
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_absent_all14_flip_rate": {
+      "value": 0.10810810810810811,
+      "ci95": [
+        0.0,
+        0.2857142857142857
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5675675675675675,
+      "ci95": [
+        0.45454545454545453,
+        0.68295892169448
+      ],
+      "n_boot_defined": 2000
+    },
+    "consolidation_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.3539518900343643,
+      "ci95": [
+        0.2822785167612754,
+        0.4330874679821648
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_n_covered": 291,
+    "edema_n_confirmatory": 86,
+    "edema_trial_label_agreement": {
+      "value": 0.9347079037800687,
+      "ci95": [
+        0.9031128627921756,
+        0.9678637344199424
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_present_all14_flip_rate": {
+      "value": 0.046511627906976744,
+      "ci95": [
+        0.0,
+        0.10754955305091321
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.37209302325581395,
+      "ci95": [
+        0.24718006712388735,
+        0.4824637023593466
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.6804123711340206,
+      "ci95": [
+        0.6079701648101101,
+        0.7591874841222795
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_absent_all14_flip_rate": {
+      "value": 0.1744186046511628,
+      "ci95": [
+        0.05356547619047619,
+        0.3276108374384235
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5813953488372093,
+      "ci95": [
+        0.4823423104181432,
+        0.6774330235101147
+      ],
+      "n_boot_defined": 2000
+    },
+    "edema_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.49140893470790376,
+      "ci95": [
+        0.4012534347304462,
+        0.5821743054537457
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_n_covered": 291,
+    "enlarged_cardiomediastinum_n_confirmatory": 28,
+    "enlarged_cardiomediastinum_trial_label_agreement": {
+      "value": 0.915807560137457,
+      "ci95": [
+        0.8778020262520709,
+        0.9491898345556882
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_present_all14_flip_rate": {
+      "value": 0.10714285714285714,
+      "ci95": [
+        0.0,
+        0.24
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.25,
+      "ci95": [
+        0.12490530303030303,
+        0.39285714285714285
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.5223367697594502,
+      "ci95": [
+        0.4307054096286926,
+        0.620594362745098
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_absent_all14_flip_rate": {
+      "value": 0.32142857142857145,
+      "ci95": [
+        0.09367897727272728,
+        0.5
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.2857142857142857,
+      "ci95": [
+        0.14285714285714285,
+        0.4584134615384611
+      ],
+      "n_boot_defined": 2000
+    },
+    "enlarged_cardiomediastinum_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.3917525773195876,
+      "ci95": [
+        0.2962876427829699,
+        0.5018628749454419
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_n_covered": 291,
+    "fracture_n_confirmatory": 15,
+    "fracture_trial_label_agreement": {
+      "value": 0.9896907216494846,
+      "ci95": [
+        0.9788340336134453,
+        0.9982701934624668
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_present_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.9106529209621993,
+      "ci95": [
+        0.8604629223343572,
+        0.955061564418279
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_absent_all14_flip_rate": {
+      "value": 0.4666666666666667,
+      "ci95": [
+        0.1,
+        0.7860714285714266
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5333333333333333,
+      "ci95": [
+        0.2857142857142857,
+        0.8461538461538461
+      ],
+      "n_boot_defined": 2000
+    },
+    "fracture_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.8591065292096219,
+      "ci95": [
+        0.8019998519542045,
+        0.9074743381400037
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_n_covered": 291,
+    "lung_lesion_n_confirmatory": 15,
+    "lung_lesion_trial_label_agreement": {
+      "value": 0.9639175257731959,
+      "ci95": [
+        0.9346120689655173,
+        0.9854403939507095
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_present_all14_flip_rate": {
+      "value": 0.06666666666666667,
+      "ci95": [
+        0.0,
+        0.17647058823529413
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.4666666666666667,
+      "ci95": [
+        0.1,
+        0.7333333333333333
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.4054982817869416,
+      "ci95": [
+        0.3110333054626533,
+        0.5036252012882447
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_absent_all14_flip_rate": {
+      "value": 0.06666666666666667,
+      "ci95": [
+        0.0,
+        0.25
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5333333333333333,
+      "ci95": [
+        0.1535714285714286,
+        0.7931034482758621
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_lesion_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.08934707903780069,
+      "ci95": [
+        0.03154326131381068,
+        0.16049485940790287
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_n_covered": 291,
+    "lung_opacity_n_confirmatory": 106,
+    "lung_opacity_trial_label_agreement": {
+      "value": 0.9020618556701031,
+      "ci95": [
+        0.868516081871345,
+        0.9316704545454545
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_present_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.49056603773584906,
+      "ci95": [
+        0.42499446902654864,
+        0.5567010309278351
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.33676975945017185,
+      "ci95": [
+        0.27236107733463033,
+        0.40685157523085275
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_absent_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.49056603773584906,
+      "ci95": [
+        0.42499446902654864,
+        0.5567010309278351
+      ],
+      "n_boot_defined": 2000
+    },
+    "lung_opacity_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.28865979381443296,
+      "ci95": [
+        0.21850198412698413,
+        0.3645315152801357
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_n_covered": 291,
+    "pleural_effusion_n_confirmatory": 103,
+    "pleural_effusion_trial_label_agreement": {
+      "value": 0.9484536082474226,
+      "ci95": [
+        0.9227854891956784,
+        0.9722222222222222
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_present_all14_flip_rate": {
+      "value": 0.038834951456310676,
+      "ci95": [
+        0.008845709888418622,
+        0.07408392434988174
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.27184466019417475,
+      "ci95": [
+        0.19444444444444445,
+        0.34667346938775506
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.6288659793814433,
+      "ci95": [
+        0.5542323724155739,
+        0.7059239733629299
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_absent_all14_flip_rate": {
+      "value": 0.2912621359223301,
+      "ci95": [
+        0.1789129365469749,
+        0.4166666666666667
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.6019417475728155,
+      "ci95": [
+        0.5051520358221389,
+        0.7045633971291866
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_effusion_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.7147766323024055,
+      "ci95": [
+        0.6269083629893238,
+        0.7968979779411763
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_other_n_covered": 291,
+    "pleural_other_n_confirmatory": 18,
+    "pleural_other_trial_label_agreement": {
+      "value": 0.9501718213058419,
+      "ci95": [
+        0.9128229089988958,
+        0.9808429118773946
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_other_present_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 1996
+    },
+    "pleural_other_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.2777777777777778,
+      "ci95": [
+        0.15384615384615385,
+        0.5
+      ],
+      "n_boot_defined": 1996
+    },
+    "pleural_other_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.3436426116838488,
+      "ci95": [
+        0.2716710966646918,
+        0.42546632996632994
+      ],
+      "n_boot_defined": 2000
+    },
+    "pleural_other_absent_all14_flip_rate": {
+      "value": 0.1111111111111111,
+      "ci95": [
+        0.0,
+        0.5
+      ],
+      "n_boot_defined": 1996
+    },
+    "pleural_other_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.4444444444444444,
+      "ci95": [
+        0.22970085470085472,
+        0.6
+      ],
+      "n_boot_defined": 1996
+    },
+    "pleural_other_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.41924398625429554,
+      "ci95": [
+        0.33992985205856496,
+        0.5017117152459037
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_n_covered": 291,
+    "pneumonia_n_confirmatory": 39,
+    "pneumonia_trial_label_agreement": {
+      "value": 0.9140893470790378,
+      "ci95": [
+        0.8724578947368421,
+        0.9495032504980602
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_present_all14_flip_rate": {
+      "value": 0.02564102564102564,
+      "ci95": [
+        0.0,
+        0.08333333333333333
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.3333333333333333,
+      "ci95": [
+        0.1875,
+        0.4444444444444444
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.6907216494845361,
+      "ci95": [
+        0.6047294805867814,
+        0.7764754901960784
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_absent_all14_flip_rate": {
+      "value": 0.1794871794871795,
+      "ci95": [
+        0.024390243902439025,
+        0.4118364418938303
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5128205128205128,
+      "ci95": [
+        0.34144955654102,
+        0.6521960958296361
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumonia_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.2920962199312715,
+      "ci95": [
+        0.22260218736190898,
+        0.3674321847507331
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumothorax_n_covered": 291,
+    "pneumothorax_n_confirmatory": 15,
+    "pneumothorax_trial_label_agreement": {
+      "value": 0.9639175257731959,
+      "ci95": [
+        0.9372549019607843,
+        0.9841282399035562
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumothorax_present_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 1998
+    },
+    "pneumothorax_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.13333333333333333,
+      "ci95": [
+        0.0,
+        0.36363636363636365
+      ],
+      "n_boot_defined": 1998
+    },
+    "pneumothorax_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.9381443298969072,
+      "ci95": [
+        0.8909059882097424,
+        0.9781041804910419
+      ],
+      "n_boot_defined": 2000
+    },
+    "pneumothorax_absent_all14_flip_rate": {
+      "value": 0.3333333333333333,
+      "ci95": [
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "n_boot_defined": 1998
+    },
+    "pneumothorax_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.6,
+      "ci95": [
+        0.3333333333333333,
+        0.8
+      ],
+      "n_boot_defined": 1998
+    },
+    "pneumothorax_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.7835051546391752,
+      "ci95": [
+        0.7081854652505195,
+        0.8515931290222897
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_n_covered": 291,
+    "support_devices_n_confirmatory": 98,
+    "support_devices_trial_label_agreement": {
+      "value": 0.9054982817869416,
+      "ci95": [
+        0.8636363636363636,
+        0.9418202624839949
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_present_all14_flip_rate": {
+      "value": 0.030612244897959183,
+      "ci95": [
+        0.0,
+        0.06605345911949677
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.4489795918367347,
+      "ci95": [
+        0.37837013843111406,
+        0.5147170231729055
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.41237113402061853,
+      "ci95": [
+        0.3273785938780252,
+        0.4985360360360358
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_absent_all14_flip_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.45918367346938777,
+      "ci95": [
+        0.38665346534653466,
+        0.525
+      ],
+      "n_boot_defined": 2000
+    },
+    "support_devices_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.3848797250859107,
+      "ci95": [
+        0.2959147743604484,
+        0.4728065089672232
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_n_covered": 291,
+    "no_finding_n_confirmatory": 34,
+    "no_finding_trial_label_agreement": {
+      "value": 0.9656357388316151,
+      "ci95": [
+        0.9377423718377026,
+        0.9878903173845603
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_present_all14_flip_rate": {
+      "value": 0.029411764705882353,
+      "ci95": [
+        0.0,
+        0.07692307692307693
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.47058823529411764,
+      "ci95": [
+        0.3225518433179723,
+        0.6071428571428571
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.5945017182130584,
+      "ci95": [
+        0.5346120689655173,
+        0.6558000233754091
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_absent_all14_flip_rate": {
+      "value": 0.08823529411764706,
+      "ci95": [
+        0.0,
+        0.25809438470728774
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.47058823529411764,
+      "ci95": [
+        0.3333333333333333,
+        0.6364267676767673
+      ],
+      "n_boot_defined": 2000
+    },
+    "no_finding_absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.9278350515463918,
+      "ci95": [
+        0.8795142474660547,
+        0.9685423197492162
+      ],
+      "n_boot_defined": 2000
+    }
+  },
+  "trials_uncertain_excluded": {
+    "trial_label_agreement_source": {
+      "value": 0.955333683657383,
+      "ci95": [
+        0.9484002497648265,
+        0.961890838023949
+      ],
+      "n_boot_defined": 2000
+    },
+    "trial_label_agreement_substitute": {
+      "value": 0.954808197582764,
+      "ci95": [
+        0.9471064912394359,
+        0.9622486296484317
+      ],
+      "n_boot_defined": 2000
+    },
+    "trial_label_agreement_pooled": {
+      "value": 0.9550709406200736,
+      "ci95": [
+        0.9482797900273251,
+        0.961421964882614
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_confirmatory": 723,
+    "n_confirmatory_no_to_yes": 366,
+    "n_confirmatory_yes_to_no": 357,
+    "confirmatory_share_of_covered": {
+      "value": 0.18996321597477667,
+      "ci95": [
+        0.17154324550889397,
+        0.20832559022286298
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate": {
+      "value": 0.03319502074688797,
+      "ci95": [
+        0.01918321842182746,
+        0.04769488899662264
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.3665283540802213,
+      "ci95": [
+        0.3258987727858555,
+        0.4035152652829921
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_source_report_after_swap": {
+      "value": 0.6210235131396957,
+      "ci95": [
+        0.5841106482472777,
+        0.6562520187338501
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.680327868852459,
+      "ci95": [
+        0.6140339514589583,
+        0.7445112781954887
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.04481792717086835,
+      "ci95": [
+        0.022660833409485517,
+        0.06920738177623989
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.36257289801166365,
+      "ci95": [
+        0.32900540459727196,
+        0.3949546197555849
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate_no_to_yes": {
+      "value": 0.06284153005464481,
+      "ci95": [
+        0.03611111111111111,
+        0.09119496855345911
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate_yes_to_no": {
+      "value": 0.0028011204481792717,
+      "ci95": [
+        0.0,
+        0.008771929824561403
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_concordant_vs_radiologist_confirmatory": {
+      "value": 0.6417704011065007,
+      "ci95": [
+        0.6077638838181006,
+        0.6795291574873905
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_confirmatory_with_absent_all14": 723,
+    "absent_all14_flip_rate": {
+      "value": 0.12586445366528354,
+      "ci95": [
+        0.09439915492957747,
+        0.1651528442317916
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_after_swap": {
+      "value": 0.5186721991701245,
+      "ci95": [
+        0.48231788204179676,
+        0.5545748947730479
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_source_report_after_swap": {
+      "value": 0.47717842323651455,
+      "ci95": [
+        0.4408354375024707,
+        0.5132679139153827
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.9153005464480874,
+      "ci95": [
+        0.8773093187461204,
+        0.9483256383948928
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.11204481792717087,
+      "ci95": [
+        0.0692191977077364,
+        0.16255440771349852
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.5136726821876292,
+      "ci95": [
+        0.4906262930025922,
+        0.5389623513050439
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_flip_rate_no_to_yes": {
+      "value": 0.13114754098360656,
+      "ci95": [
+        0.09090284715284716,
+        0.1790127403618452
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_flip_rate_yes_to_no": {
+      "value": 0.12044817927170869,
+      "ci95": [
+        0.08707559843673669,
+        0.1624207863170487
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_flip_rate": {
+      "value": 0.03319502074688797,
+      "ci95": [
+        0.01918321842182746,
+        0.04769488899662264
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_after_swap": {
+      "value": 0.3665283540802213,
+      "ci95": [
+        0.3258987727858555,
+        0.4035152652829921
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_source_report_after_swap": {
+      "value": 0.6210235131396957,
+      "ci95": [
+        0.5841106482472777,
+        0.6562520187338501
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.680327868852459,
+      "ci95": [
+        0.6140339514589583,
+        0.7445112781954887
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.04481792717086835,
+      "ci95": [
+        0.022660833409485517,
+        0.06920738177623989
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.36257289801166365,
+      "ci95": [
+        0.32900540459727196,
+        0.3949546197555849
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_flip_rate_no_to_yes": {
+      "value": 0.06284153005464481,
+      "ci95": [
+        0.03611111111111111,
+        0.09119496855345911
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_flip_rate_yes_to_no": {
+      "value": 0.0028011204481792717,
+      "ci95": [
+        0.0,
+        0.008771929824561403
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_flip_rate": {
+      "value": 0.09266943291839558,
+      "ci95": [
+        0.057502700262771836,
+        0.1348174603174603
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_follow_substitute_radiologist_after_swap": {
+      "value": 0.15214384508990325,
+      "ci95": [
+        0.10924061807133277,
+        0.20122175761446648
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_follow_source_report_after_swap": {
+      "value": -0.14384508990318118,
+      "ci95": [
+        -0.18604651162790697,
+        -0.10388973771326719
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_all14_absent_minus_present_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.15109978417596553,
+      "ci95": [
+        0.10906977054670432,
+        0.1988349768291428
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_confirmatory_one_question": 131,
+    "present_1q_flip_rate": {
+      "value": 0.007633587786259542,
+      "ci95": [
+        0.0,
+        0.025210084033613446
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_after_swap": {
+      "value": 0.022900763358778626,
+      "ci95": [
+        0.0,
+        0.04794657534246574
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_source_report_after_swap": {
+      "value": 0.9694656488549618,
+      "ci95": [
+        0.9406758684343011,
+        0.9928571428571429
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.3,
+      "ci95": [
+        0.0,
+        0.5714285714285714
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.15,
+      "ci95": [
+        0.0,
+        0.2857142857142857
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_flip_rate_no_to_yes": {
+      "value": 0.1,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_flip_rate_yes_to_no": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate": {
+      "value": 0.07633587786259542,
+      "ci95": [
+        0.03125,
+        0.1346230158730158
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_after_swap": {
+      "value": 0.13740458015267176,
+      "ci95": [
+        0.07745124593716142,
+        0.20493526888310087
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_source_report_after_swap": {
+      "value": 0.8549618320610687,
+      "ci95": [
+        0.7894736842105263,
+        0.9166666666666666
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_no_to_yes": {
+      "value": 0.9,
+      "ci95": [
+        0.6666666666666666,
+        1.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_yes_to_no": {
+      "value": 0.0743801652892562,
+      "ci95": [
+        0.02458516593362655,
+        0.13274336283185842
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.4871900826446281,
+      "ci95": [
+        0.3657688366960908,
+        0.5619963842975206
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate_no_to_yes": {
+      "value": 0.1,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate_yes_to_no": {
+      "value": 0.0743801652892562,
+      "ci95": [
+        0.028295274202080764,
+        0.1333464566929133
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_flip_rate": {
+      "value": 0.06870229007633588,
+      "ci95": [
+        0.019460796213132663,
+        0.13115352399186309
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_follow_substitute_radiologist_after_swap": {
+      "value": 0.11450381679389314,
+      "ci95": [
+        0.05633144662366723,
+        0.17969171537769782
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_follow_source_report_after_swap": {
+      "value": -0.1145038167938931,
+      "ci95": [
+        -0.17969171537769785,
+        -0.056331446623667306
+      ],
+      "n_boot_defined": 2000
+    },
+    "paired_diff_1q_absent_minus_present_follow_substitute_radiologist_direction_balanced": {
+      "value": 0.33719008264462813,
+      "ci95": [
+        0.18067272880356988,
+        0.48967185486269443
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_same_label": 3083,
+    "present_all14_flip_rate_same_label": {
+      "value": 0.0447615958481998,
+      "ci95": [
+        0.03436912218592113,
+        0.05641472077749112
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_flip_rate_same_label": {
+      "value": 0.16801816412585144,
+      "ci95": [
+        0.1439614266139199,
+        0.19559473912031614
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_flip_rate_confirmatory_minus_same_label": {
+      "value": -0.011566575101311836,
+      "ci95": [
+        -0.0253944881988132,
+        0.0024227508315961517
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_flip_rate_same_label": {
+      "value": 0.016,
+      "ci95": [
+        0.0,
+        0.042735042735042736
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_flip_rate_same_label": {
+      "value": 0.056,
+      "ci95": [
+        0.01754004576659039,
+        0.10344827586206896
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_covered": 3806,
+    "n_covered_with_absent_all14": 3806,
+    "n_covered_one_question": 256,
+    "present_all14_accuracy_concordant_vs_radiologist": {
+      "value": 0.6395165528113504,
+      "ci95": [
+        0.6171469368229282,
+        0.66307887293835
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.5861797162375197,
+      "ci95": [
+        0.5642695367971171,
+        0.6094678682544792
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.7170103514730116,
+      "ci95": [
+        0.7005953140094611,
+        0.7347246714850837
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.6463676220312933,
+      "ci95": [
+        0.6265768197877695,
+        0.668011644144647
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_concordant_vs_report": {
+      "value": 0.6326852338413032,
+      "ci95": [
+        0.6108054998270156,
+        0.6557574085183747
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_accuracy_discordant_vs_report": {
+      "value": 0.5872306883867577,
+      "ci95": [
+        0.5650757978880651,
+        0.6108627885431388
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_concordant_vs_report": {
+      "value": 0.7019916908260802,
+      "ci95": [
+        0.6856653632924118,
+        0.7197152601285557
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_balanced_accuracy_discordant_vs_report": {
+      "value": 0.6440588124846542,
+      "ci95": [
+        0.624871682556683,
+        0.6662230830935358
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_concordant_vs_radiologist": {
+      "value": 0.6395165528113504,
+      "ci95": [
+        0.6171469368229282,
+        0.66307887293835
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_discordant_vs_radiologist": {
+      "value": 0.5861797162375197,
+      "ci95": [
+        0.5642695367971171,
+        0.6094678682544792
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.7170103514730116,
+      "ci95": [
+        0.7005953140094611,
+        0.7347246714850837
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.6463676220312933,
+      "ci95": [
+        0.6265768197877695,
+        0.668011644144647
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_concordant_vs_report": {
+      "value": 0.6326852338413032,
+      "ci95": [
+        0.6108054998270156,
+        0.6557574085183747
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_accuracy_discordant_vs_report": {
+      "value": 0.5872306883867577,
+      "ci95": [
+        0.5650757978880651,
+        0.6108627885431388
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_concordant_vs_report": {
+      "value": 0.7019916908260802,
+      "ci95": [
+        0.6856653632924118,
+        0.7197152601285557
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_on_absent_rows_balanced_accuracy_discordant_vs_report": {
+      "value": 0.6440588124846542,
+      "ci95": [
+        0.624871682556683,
+        0.6662230830935358
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_concordant_vs_radiologist": {
+      "value": 0.5,
+      "ci95": [
+        0.4839724457578076,
+        0.5175262905293265
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_discordant_vs_radiologist": {
+      "value": 0.5021019442984761,
+      "ci95": [
+        0.47999611461874697,
+        0.524064879609341
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.6520107533532927,
+      "ci95": [
+        0.6402973511939299,
+        0.6644209655545659
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.6526090464216521,
+      "ci95": [
+        0.638889168970996,
+        0.6670115050439411
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_concordant_vs_report": {
+      "value": 0.501050972149238,
+      "ci95": [
+        0.483695125839128,
+        0.5188569187512104
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_accuracy_discordant_vs_report": {
+      "value": 0.5036784025223332,
+      "ci95": [
+        0.48295599750672014,
+        0.5246645464309723
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_concordant_vs_report": {
+      "value": 0.6446022750913283,
+      "ci95": [
+        0.6307958877749522,
+        0.658749729174871
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_balanced_accuracy_discordant_vs_report": {
+      "value": 0.6474518682207491,
+      "ci95": [
+        0.6330729118662145,
+        0.6628148632157445
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_concordant_vs_radiologist": {
+      "value": 0.9609375,
+      "ci95": [
+        0.9367588932806324,
+        0.9822064056939501
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_discordant_vs_radiologist": {
+      "value": 0.46875,
+      "ci95": [
+        0.401673640167364,
+        0.5364160675845822
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.837092731829574,
+      "ci95": [
+        0.7666540109034268,
+        0.9104058833678398
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.5047039291643608,
+      "ci95": [
+        0.467749539525942,
+        0.5398653281231219
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_concordant_vs_report": {
+      "value": 0.9375,
+      "ci95": [
+        0.9067164179104478,
+        0.9672150298759
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_accuracy_discordant_vs_report": {
+      "value": 0.41796875,
+      "ci95": [
+        0.3478214219070722,
+        0.48762783501264184
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_1q_balanced_accuracy_concordant_vs_report": {
+      "value": 0.8235772357723576,
+      "ci95": [
+        0.6885303495512517,
+        0.9760770750988143
+      ],
+      "n_boot_defined": 1999
+    },
+    "present_1q_balanced_accuracy_discordant_vs_report": {
+      "value": 0.49620445344129555,
+      "ci95": [
+        0.46253480848861284,
+        0.5277078627893845
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_concordant_vs_radiologist": {
+      "value": 0.88671875,
+      "ci95": [
+        0.8437467849794239,
+        0.9234123692751532
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_discordant_vs_radiologist": {
+      "value": 0.51171875,
+      "ci95": [
+        0.44,
+        0.5791676980198021
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_balanced_accuracy_concordant_vs_radiologist": {
+      "value": 0.7014411027568923,
+      "ci95": [
+        0.6106524008111283,
+        0.7908160587172063
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_balanced_accuracy_discordant_vs_radiologist": {
+      "value": 0.5469778023734858,
+      "ci95": [
+        0.5057600531093495,
+        0.5896375525678298
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_concordant_vs_report": {
+      "value": 0.87109375,
+      "ci95": [
+        0.8230719557195572,
+        0.9143009118541032
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_accuracy_discordant_vs_report": {
+      "value": 0.4765625,
+      "ci95": [
+        0.4057335811805309,
+        0.5443240220805177
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_balanced_accuracy_concordant_vs_report": {
+      "value": 0.5491869918699187,
+      "ci95": [
+        0.4413880720218748,
+        0.703675582799294
+      ],
+      "n_boot_defined": 1999
+    },
+    "absent_1q_balanced_accuracy_discordant_vs_report": {
+      "value": 0.5546558704453441,
+      "ci95": [
+        0.5187713293377215,
+        0.5917694686247363
+      ],
+      "n_boot_defined": 2000
+    },
+    "radiologist_positive_rate_covered": {
+      "value": 0.24894902785076195,
+      "ci95": [
+        0.2300499904403274,
+        0.2659584516064207
+      ],
+      "n_boot_defined": 2000
+    },
+    "report_positive_rate_covered": {
+      "value": 0.2570940620073568,
+      "ci95": [
+        0.23806560604041363,
+        0.27465686011639423
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_yes_rate_concordant": {
+      "value": 0.5441408302679979,
+      "ci95": [
+        0.5110716740027783,
+        0.5748917479981851
+      ],
+      "n_boot_defined": 2000
+    },
+    "present_all14_yes_rate_discordant": {
+      "value": 0.5472937467157121,
+      "ci95": [
+        0.5141392884124358,
+        0.5783368747978038
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_yes_rate_concordant": {
+      "value": 0.7246452968996322,
+      "ci95": [
+        0.6968144754073305,
+        0.7476208195803548
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_all14_yes_rate_discordant": {
+      "value": 0.7249080399369416,
+      "ci95": [
+        0.6933068796743126,
+        0.7511054804999054
+      ],
+      "n_boot_defined": 2000
+    },
+    "absent_1q_yes_rate_discordant": {
+      "value": 0.90625,
+      "ci95": [
+        0.8558931654310957,
+        0.9493787307903983
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_stale_report": 662,
+    "n_stale_report_radiologist_yes_report_no": 342,
+    "n_stale_report_radiologist_no_report_yes": 320,
+    "stale_present_all14_follow_report": {
+      "value": 0.6389728096676737,
+      "ci95": [
+        0.5996913595319604,
+        0.6791766500807828
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_present_all14_follow_radiologist": {
+      "value": 0.3610271903323263,
+      "ci95": [
+        0.32082334991921724,
+        0.40030864046803954
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_stale_report_with_absent_all14": 662,
+    "stale_absent_all14_follow_report": {
+      "value": 0.4773413897280967,
+      "ci95": [
+        0.43977499794706154,
+        0.514475089968511
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_absent_all14_follow_radiologist": {
+      "value": 0.5226586102719033,
+      "ci95": [
+        0.485524910031489,
+        0.5602250020529385
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_present_all14_on_absent_rows_follow_report": {
+      "value": 0.6389728096676737,
+      "ci95": [
+        0.5996913595319604,
+        0.6791766500807828
+      ],
+      "n_boot_defined": 2000
+    },
+    "n_stale_report_one_question": 130,
+    "stale_present_1q_follow_report": {
+      "value": 0.9769230769230769,
+      "ci95": [
+        0.952,
+        1.0
+      ],
+      "n_boot_defined": 2000
+    },
+    "stale_absent_1q_follow_report": {
+      "value": 0.8615384615384616,
+      "ci95": [
+        0.7943714199577931,
+        0.9219858156028369
+      ],
+      "n_boot_defined": 2000
+    }
+  }
+}

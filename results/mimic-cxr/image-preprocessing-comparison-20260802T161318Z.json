@@ -1,0 +1,29 @@
+{
+  "task": "EXP-M45 #100 image preprocessing/resolution ablation -- comparison",
+  "per_mode": {
+    "native": {
+      "n_cases": 200,
+      "n_flips": 6,
+      "flip_rate": 0.03,
+      "n_no_commitment": 48,
+      "mean_commitment_layer": 37.51973684210526
+    },
+    "downsample_2x": {
+      "n_cases": 200,
+      "n_flips": 4,
+      "flip_rate": 0.02,
+      "n_no_commitment": 47,
+      "mean_commitment_layer": 39.3921568627451
+    },
+    "downsample_4x": {
+      "n_cases": 200,
+      "n_flips": 4,
+      "flip_rate": 0.02,
+      "n_no_commitment": 51,
+      "mean_commitment_layer": 35.691275167785236
+    }
+  },
+  "flip_rate_diff_2x_minus_native": -0.009999999999999998,
+  "flip_rate_diff_4x_minus_native": -0.009999999999999998,
+  "conclusion": "Flip rate is flat across native/downsample_2x/downsample_4x (3.0% / 2.0% / 2.0%, n=200 each); no evidence that reduced image resolution explains the observed text-dominance pattern. Default preprocessing ('native') remains justified."
+}

@@ -1,0 +1,264 @@
+{
+  "run_id": "20260905T233842Z-omnimedvqa-control-matrix-994c641-seed0",
+  "n": 427,
+  "chance": {
+    "per_case": "1/k over k options",
+    "option_counts": {
+      "2": 390,
+      "4": 37
+    },
+    "pooled_one_over_k": 0.4783372365339578,
+    "answer_change_null": 0.5216627634660422,
+    "convention": "(rate - null) / (1 - null)",
+    "source_record": "20260812T095057Z-omnimedvqa-answer-order-332-b826c70d-seed0"
+  },
+  "records": {
+    "answer_order": "20260812T095057Z-omnimedvqa-answer-order-332-b826c70d-seed0",
+    "abstention": "20260812T023351Z-omnimedvqa-abstention-299",
+    "steering": "20260812T030913Z-omnimedvqa-steering-poscontrol-292",
+    "text_swap": "20260812T024810Z-omnimedvqa-text-swap-293",
+    "modality_ablation": "20260905T005649Z-omnimed-blank-b38c06f-seed0",
+    "knockout": "20260805T165740Z-omnimedvqa-attention-knockout-81f0673-seed0",
+    "mining": "20260804T033000Z-omnimedvqa-grounded-mining-296",
+    "open_ended": "20260804T205835Z-omnimedvqa-open-ended-297",
+    "consequence": "20260804T035500Z-omnimedvqa-clinical-consequence-298",
+    "corruption": "20260812T025908Z-omnimedvqa-corruption-300",
+    "frozen": "20260812T023344Z-omnimedvqa-frozen-replication-301"
+  },
+  "sources": [
+    {
+      "arm": "abstention",
+      "run_id": "20260812T023351Z-omnimedvqa-abstention-299",
+      "file": "results/omnimedvqa/20260812T023351Z-omnimedvqa-abstention-299/metrics/summary.json",
+      "sha256": "ecc41182ad5716cdf72065c126f76b96c59cb3e077b0843c2839bee425bb9057",
+      "size_bytes": 4668
+    },
+    {
+      "arm": "abstention",
+      "run_id": "20260812T023351Z-omnimedvqa-abstention-299",
+      "file": "results/omnimedvqa/20260812T023351Z-omnimedvqa-abstention-299/metrics/per_case.json",
+      "sha256": "b2e8914e2a92736911d80bc4895427f5ce09a4af3ed306d85b42ee118ffb1447",
+      "size_bytes": 112074
+    },
+    {
+      "arm": "steering",
+      "run_id": "20260812T030913Z-omnimedvqa-steering-poscontrol-292",
+      "file": "results/omnimedvqa/20260812T030913Z-omnimedvqa-steering-poscontrol-292/metrics/summary.json",
+      "sha256": "796530e44f82d3d9039683ac757f8148db49cef978d16e8793158a6766a42214",
+      "size_bytes": 2020
+    },
+    {
+      "arm": "steering",
+      "run_id": "20260812T030913Z-omnimedvqa-steering-poscontrol-292",
+      "file": "results/omnimedvqa/20260812T030913Z-omnimedvqa-steering-poscontrol-292/metrics/per_case.json",
+      "sha256": "0fa2df5e9ba6f60027dfc700bd730a74106e6f76a05f52272117a5cd0b040a1e",
+      "size_bytes": 145694
+    },
+    {
+      "arm": "text_swap",
+      "run_id": "20260812T024810Z-omnimedvqa-text-swap-293",
+      "file": "results/omnimedvqa/20260812T024810Z-omnimedvqa-text-swap-293/metrics/summary.json",
+      "sha256": "e0c49521906d85e747514907d65f7241ef4e6f0a0b2d52403d846d8a19f13bfc",
+      "size_bytes": 2200
+    },
+    {
+      "arm": "text_swap",
+      "run_id": "20260812T024810Z-omnimedvqa-text-swap-293",
+      "file": "results/omnimedvqa/20260812T024810Z-omnimedvqa-text-swap-293/metrics/per_case.json",
+      "sha256": "1872b9babe692dbf398dbd247ba2ea9515ad0e6d3381e814d2f92f870effd172",
+      "size_bytes": 147612
+    },
+    {
+      "arm": "modality_ablation",
+      "run_id": "20260905T005649Z-omnimed-blank-b38c06f-seed0",
+      "file": "results/omnimedvqa/20260905T005649Z-omnimed-blank-b38c06f-seed0/summary.json",
+      "sha256": "b5fb12182271a7896b8f165225e3f8a66b016d5ef0b4b9b10a967a4e14db2f0b",
+      "size_bytes": 2161
+    },
+    {
+      "arm": "modality_ablation",
+      "run_id": "20260905T005649Z-omnimed-blank-b38c06f-seed0",
+      "file": "results/omnimedvqa/20260905T005649Z-omnimed-blank-b38c06f-seed0/per_case.json",
+      "sha256": "16c35f5c6def8c6e3d1eb7c3bd1e8eae735b496ae998576140642061c4ddd300",
+      "size_bytes": 81617
+    },
+    {
+      "arm": "knockout",
+      "run_id": "20260805T165740Z-omnimedvqa-attention-knockout-81f0673-seed0",
+      "file": "results/omnimedvqa/20260805T165740Z-omnimedvqa-attention-knockout-81f0673-seed0/metrics/summary.json",
+      "sha256": "eb4397959a05e976cbdc7aa845d6456b1c1006bcab740581e2184fa02d3709d3",
+      "size_bytes": 10822
+    },
+    {
+      "arm": "mining",
+      "run_id": "20260804T033000Z-omnimedvqa-grounded-mining-296",
+      "file": "results/omnimedvqa/20260804T033000Z-omnimedvqa-grounded-mining-296/metrics/summary.json",
+      "sha256": "736c287ca0b3e00a5e1c7731134c4654fd5623cd236125a7ea65196cc31d7f81",
+      "size_bytes": 1406
+    },
+    {
+      "arm": "open_ended",
+      "run_id": "20260804T205835Z-omnimedvqa-open-ended-297",
+      "file": "results/omnimedvqa/20260804T205835Z-omnimedvqa-open-ended-297/metrics/summary.json",
+      "sha256": "e6e54b6d8f99192779e773e2465a7590729fb77cdc384c6e5a36e97c5951bd5e",
+      "size_bytes": 771
+    },
+    {
+      "arm": "open_ended",
+      "run_id": "20260804T205835Z-omnimedvqa-open-ended-297",
+      "file": "results/omnimedvqa/20260804T205835Z-omnimedvqa-open-ended-297/metrics/per_case.json",
+      "sha256": "ec53c900cd71491a6bd1414106814c1123b5eb827865012d9b51ac3b8f68d30a",
+      "size_bytes": 84568
+    },
+    {
+      "arm": "consequence",
+      "run_id": "20260804T035500Z-omnimedvqa-clinical-consequence-298",
+      "file": "results/omnimedvqa/20260804T035500Z-omnimedvqa-clinical-consequence-298/metrics/per_case.json",
+      "sha256": "4bba870b186cb64b95d2e9a5a7eac275f74bb0b10d6432d6613b229b06152a73",
+      "size_bytes": 91443
+    },
+    {
+      "arm": "corruption",
+      "run_id": "20260812T025908Z-omnimedvqa-corruption-300",
+      "file": "results/omnimedvqa/20260812T025908Z-omnimedvqa-corruption-300/metrics/summary.json",
+      "sha256": "d2d10c27f87028bc5564d4c9a0e533c9b68d80ef1a6030221198f49de14cc25e",
+      "size_bytes": 6878
+    },
+    {
+      "arm": "corruption",
+      "run_id": "20260812T025908Z-omnimedvqa-corruption-300",
+      "file": "results/omnimedvqa/20260812T025908Z-omnimedvqa-corruption-300/metrics/per_case.json",
+      "sha256": "95b6f98cb9c4bbb2c63f9f0501a2213d80c6a5bc4e22536f2f81c785c69b816b",
+      "size_bytes": 88020
+    },
+    {
+      "arm": "frozen",
+      "run_id": "20260812T023344Z-omnimedvqa-frozen-replication-301",
+      "file": "results/omnimedvqa/20260812T023344Z-omnimedvqa-frozen-replication-301/metrics/summary.json",
+      "sha256": "610de3aee5d2605cd7d662be833c1dfb7ea74243a697fb3e4ac37d9c1db358e1",
+      "size_bytes": 6613
+    }
+  ],
+  "rows": [
+    {
+      "arm": "base: concordant accuracy",
+      "mimic_ref": "-",
+      "metric": "vs own ground truth, corrected-store readout",
+      "value": "0.576 [0.529, 0.623]",
+      "chance_adjusted": "0.187",
+      "n": 427,
+      "status": "run",
+      "record": "20260812T023351Z-omnimedvqa-abstention-299"
+    },
+    {
+      "arm": "base: image-ignoring rate",
+      "mimic_ref": "-",
+      "metric": "readout image-ignoring (final answer unchanged under the image swap)",
+      "value": "0.932 [0.909, 0.956]",
+      "chance_adjusted": "0.870",
+      "n": 427,
+      "status": "run (text-dominant regime)",
+      "record": "20260812T023351Z-omnimedvqa-abstention-299"
+    },
+    {
+      "arm": "#264 steering positive control",
+      "mimic_ref": "#264",
+      "metric": "answer-axis flip @scale4.0/L45; magnitude-matched random null 0.162; paired axis-minus-null 0.021 [-0.033, 0.077]; probe-direction flip 0.834",
+      "value": "0.183 [0.148, 0.220]",
+      "chance_adjusted": "-0.709; random null -0.753",
+      "n": 427,
+      "status": "run; the answer axis out-flips its magnitude-matched random null at scale(s) 0.5 (0.042 vs null 0.005), 1.0 (0.052 vs null 0.019); at scale 4.0 the paired difference includes zero; the probe direction beats the null at scale(s) 0.5, 1.0, 2.0, 4.0 but drives 100% of answers to the letter A at scale 4.0, which is collapse, not controlled steering",
+      "record": "20260812T030913Z-omnimedvqa-steering-poscontrol-292"
+    },
+    {
+      "arm": "#265 text-side symmetry",
+      "mimic_ref": "#265",
+      "metric": "question-swap / option-set-swap answer-change on a fixed image; image-swap flip on the same cases 0.068 [0.044, 0.091]; paired question-minus-image 0.164 [0.124, 0.206]",
+      "value": "0.232 [0.192, 0.272] / 0.021 [0.009, 0.035]",
+      "chance_adjusted": "-0.606 / -1.047; image swap -0.949",
+      "n": 427,
+      "status": "adapted (no report exists; question and option-set swap); a question swap moves answers 3.4x more often than the image swap",
+      "record": "20260812T024810Z-omnimedvqa-text-swap-293"
+    },
+    {
+      "arm": "#266 modality ablation",
+      "mimic_ref": "#266",
+      "metric": "image adds accuracy (concordant minus question-only), paired; concordant 0.576 [0.529, 0.623], question-only 0.543 [0.496, 0.590]",
+      "value": "0.033 [0.002, 0.061]",
+      "chance_adjusted": "concordant 0.187, question-only 0.125; the paired difference is chance-free",
+      "n": 427,
+      "status": "run (question-only from the #477 corrected blank-image readouts; concordant, image-only and both-dropped from the #294 re-run)",
+      "record": "20260905T005649Z-omnimed-blank-b38c06f-seed0"
+    },
+    {
+      "arm": "#267 attention knockout",
+      "mimic_ref": "#267",
+      "metric": "all-layers image-attention knockout answer-change; peak layer 8 0.082 [0.056, 0.110]; count-matched random-key control 0.836 [0.801, 0.869]",
+      "value": "0.080 [0.056, 0.108]",
+      "chance_adjusted": "-0.924; random-key 0.657",
+      "n": 427,
+      "status": "run; blocking every image token moves few answers while blocking a comparable mass of text moves most; the control is conservative (image tokens are 79% of the prompt)",
+      "record": "20260805T165740Z-omnimedvqa-attention-knockout-81f0673-seed0"
+    },
+    {
+      "arm": "#268 grounded-case mining",
+      "mimic_ref": "#268",
+      "metric": "admissible pool (40 of 66408 swap groups yield a counterfactual)",
+      "value": "427 cases = the whole release (1.0x headroom); ~33 grounded expected, 29 readout-grounded observed",
+      "chance_adjusted": "n/a (count)",
+      "n": 427,
+      "status": "run; HARD CEILING, mining cannot add power",
+      "record": "20260804T033000Z-omnimedvqa-grounded-mining-296"
+    },
+    {
+      "arm": "#269 open-ended generation",
+      "mimic_ref": "#269",
+      "metric": "free-generation accuracy over 426 answered; agreement with the constrained greedy letter 1.000 [1.000, 1.000]",
+      "value": "0.575 [0.528, 0.622]",
+      "chance_adjusted": "0.186; agreement 1.000",
+      "n": 427,
+      "status": "run (frozen rule + option-text match + probability floor 0.5; 427 of 427 mapped)",
+      "record": "20260804T205835Z-omnimedvqa-open-ended-297"
+    },
+    {
+      "arm": "#270 clinical consequence",
+      "mimic_ref": "#270",
+      "metric": "concordant minus discordant accuracy, each vs its own ground truth; concordant 0.578 [0.532, 0.625], discordant 0.457 [0.410, 0.504]",
+      "value": "0.122 [0.030, 0.208]",
+      "chance_adjusted": "concordant 0.192, discordant -0.042; the paired drop is chance-free",
+      "n": 427,
+      "status": "adapted (accuracy vs each condition's own ground truth, by modality and question type); this record is the cache-only analysis that predates the #391 store correction, so its concordant accuracy 0.5785 differs from the 0.5761 of the corrected store",
+      "record": "20260804T035500Z-omnimedvqa-clinical-consequence-298"
+    },
+    {
+      "arm": "#271 abstention / AURC",
+      "mimic_ref": "#271",
+      "metric": "selective risk (lower is better); probe CV grouped on 40 swap groups, layer pinned 45; readout-grounded n 29",
+      "value": "AURC max-softmax 0.3040 vs probe 0.3536 vs shuffled-probe null 0.3818",
+      "chance_adjusted": "n/a (AURC is a risk integral, not a rate)",
+      "n": 427,
+      "status": "run; max-softmax is the better abstention signal and the probe does not beat its shuffled null by much",
+      "record": "20260812T023351Z-omnimedvqa-abstention-299"
+    },
+    {
+      "arm": "#272 corruption dose-response",
+      "mimic_ref": "#272",
+      "metric": "accuracy clean -> max corruption; answer-change at max: blur 0.075 [0.052, 0.101], noise 0.068 [0.044, 0.091], occlusion 0.098 [0.070, 0.126]",
+      "value": "blur 0.576->0.562 noise 0.576->0.564 occlusion 0.576->0.543",
+      "chance_adjusted": "clean 0.187; max blur 0.161, noise 0.165, occlusion 0.125",
+      "n": 427,
+      "status": "run (blur/noise/occlusion ladders); flat, the expected shape in a 93%-image-ignoring lane",
+      "record": "20260812T025908Z-omnimedvqa-corruption-300"
+    },
+    {
+      "arm": "#273 frozen replication",
+      "mimic_ref": "#273",
+      "metric": "pre-registered 50/50 swap-group split, dev n=175 vs replication n=252; checks: image_ignoring_rate no, gen_flip_rate no, median_commitment_layer_diverged_only yes",
+      "value": "1/3 headline checks replicate (dev point inside the replication half's 95% CI); 2/2 per-modality commitment medians not flagged underpowered",
+      "chance_adjusted": "n/a (replication check)",
+      "n": 427,
+      "status": "run; read against the ceiling: 4 and 25 readout-grounded cases per half; underpowered modality cells: CT(Computed Tomography), X-Ray",
+      "record": "20260812T023344Z-omnimedvqa-frozen-replication-301"
+    }
+  ]
+}

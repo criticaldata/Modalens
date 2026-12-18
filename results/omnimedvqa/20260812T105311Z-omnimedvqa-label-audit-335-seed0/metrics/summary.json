@@ -1,0 +1,18 @@
+{
+  "n": 427,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "concordant_accuracy": 0.5761,
+  "n_suspect": 104,
+  "suspect_rate": 0.2436,
+  "flags": {
+    "gt_in_question": 104
+  },
+  "accuracy_on_clean_subset": 0.6068,
+  "n_clean": 323,
+  "accuracy_band_under_full_relabeling_of_suspects": [
+    0.459,
+    0.7026
+  ],
+  "note_scope": "image_ignoring never reads the answer key, so the lane's ignoring/flip headlines are out of scope; accuracy is the exposed number.",
+  "verdict": "104/427 cases (24.4%) carry at least one mechanical answer-key flag ({'gt_in_question': 104}). Accuracy is 0.5761 pooled and 0.6068 on the 323-case clean subset; full adversarial relabeling of every flagged case bounds it to [0.4590, 0.7026]. The ignoring-rate headline is untouched by construction."
+}

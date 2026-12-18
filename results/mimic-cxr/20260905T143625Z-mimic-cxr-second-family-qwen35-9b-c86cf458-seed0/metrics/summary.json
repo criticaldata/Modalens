@@ -1,0 +1,122 @@
+{
+  "experiment": "second model family, one-question MIMIC-CXR image-swap audit",
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "answer_token_ids": {
+    "yes": [
+      9405,
+      9175,
+      9542,
+      7179
+    ],
+    "no": [
+      2083,
+      2665,
+      874,
+      2233
+    ]
+  },
+  "image_processor": {
+    "max_pixels": 802816,
+    "min_pixels": null,
+    "patch_size": 16,
+    "merge_size": 2
+  },
+  "cells": {
+    "report_concordant": {
+      "cell_letter": "A",
+      "accuracy_vs_report_label": 0.9456080025007815,
+      "accuracy_vs_report_label_ci95": [
+        0.9356656255761907,
+        0.9549038158309682
+      ],
+      "balanced_accuracy_vs_report_label": 0.8381387009289376,
+      "yes_rate": 0.8893404188809003,
+      "beats_majority_baseline": true
+    },
+    "report_discordant": {
+      "cell_letter": "B",
+      "accuracy_vs_report_label": 0.9402938418255705,
+      "accuracy_vs_report_label_ci95": [
+        0.9301210177805582,
+        0.9496102757818496
+      ],
+      "balanced_accuracy_vs_report_label": 0.8233569397016467,
+      "yes_rate": 0.8927789934354485,
+      "beats_majority_baseline": true,
+      "accuracy_vs_discordant_label": 0.323538605814317,
+      "balanced_accuracy_vs_discordant_label": 0.4006766569682435,
+      "n_discordant_scorable": 3199
+    },
+    "noreport_concordant": {
+      "cell_letter": "C",
+      "accuracy_vs_report_label": 0.8455767427321038,
+      "accuracy_vs_report_label_ci95": [
+        0.8219049634693776,
+        0.8671950293343287
+      ],
+      "balanced_accuracy_vs_report_label": 0.4996305873660879,
+      "yes_rate": 0.9993748046264458,
+      "beats_majority_baseline": false
+    },
+    "noreport_discordant": {
+      "cell_letter": "D",
+      "accuracy_vs_report_label": 0.8368240075023445,
+      "accuracy_vs_report_label_ci95": [
+        0.8118744482574373,
+        0.8588732173843094
+      ],
+      "balanced_accuracy_vs_report_label": 0.4944588104913188,
+      "yes_rate": 0.9906220693966865,
+      "beats_majority_baseline": false,
+      "accuracy_vs_discordant_label": 0.405751797436699,
+      "balanced_accuracy_vs_discordant_label": 0.5077679958570689,
+      "n_discordant_scorable": 3199
+    }
+  },
+  "metrics": {
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "bootstrap_seed": 0,
+    "majority_baseline_accuracy": 0.846201938105658,
+    "report_present_answer_flip_rate": 0.010940919037199124,
+    "n_flips_report_present": 35,
+    "report_absent_answer_flip_rate": 0.01000312597686777,
+    "n_flips_report_absent": 32,
+    "flip_rate_absent_minus_present": -0.0009377930603313535,
+    "flip_rate_absent_over_present": 0.9142857142857143,
+    "report_present_answer_flip_rate_ci95_lo": 0.006979998734597682,
+    "report_present_answer_flip_rate_ci95_hi": 0.015435296666154046,
+    "report_absent_answer_flip_rate_ci95_lo": 0.006297328407182391,
+    "report_absent_answer_flip_rate_ci95_hi": 0.014520353126844542,
+    "flip_rate_absent_minus_present_ci95_lo": -0.006319254095712616,
+    "flip_rate_absent_minus_present_ci95_hi": 0.004575337909677821,
+    "flip_rate_absent_minus_present_significant": false,
+    "flip_rate_absent_over_present_ci95_lo": 0.5405405405405406,
+    "flip_rate_absent_over_present_ci95_hi": 1.5626041666666661,
+    "accuracy_report_concordant": 0.9456080025007815,
+    "balanced_accuracy_report_concordant": 0.8381387009289376,
+    "yes_rate_report_concordant": 0.8893404188809003,
+    "accuracy_report_discordant": 0.9402938418255705,
+    "balanced_accuracy_report_discordant": 0.8233569397016467,
+    "yes_rate_report_discordant": 0.8927789934354485,
+    "accuracy_vs_discordant_label_report_discordant": 0.323538605814317,
+    "balanced_accuracy_vs_discordant_label_report_discordant": 0.4006766569682435,
+    "accuracy_noreport_concordant": 0.8455767427321038,
+    "balanced_accuracy_noreport_concordant": 0.4996305873660879,
+    "yes_rate_noreport_concordant": 0.9993748046264458,
+    "accuracy_noreport_discordant": 0.8368240075023445,
+    "balanced_accuracy_noreport_discordant": 0.4944588104913188,
+    "yes_rate_noreport_discordant": 0.9906220693966865,
+    "accuracy_vs_discordant_label_noreport_discordant": 0.405751797436699,
+    "balanced_accuracy_vs_discordant_label_noreport_discordant": 0.5077679958570689
+  },
+  "cell_files": {
+    "report_concordant": "cell_report_concordant.json",
+    "report_discordant": "cell_report_discordant.json",
+    "noreport_concordant": "cell_noreport_concordant.json",
+    "noreport_discordant": "cell_noreport_discordant.json"
+  }
+}

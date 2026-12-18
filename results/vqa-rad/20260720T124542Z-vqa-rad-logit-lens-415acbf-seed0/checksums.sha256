@@ -1,0 +1,5 @@
+d7ed26f630b1159688811d4b1fdea030837c29ccfeb2b5b006caa6f7acf07ed2  /data/DATASETS/VQA-RAD/manifest_main.csv
+518566d7f534a0b06eb4010ed22b8541909f736a067d29a34d4dd5830316c262  /data/DATASETS/VQA-RAD/pairs_main.json
+b64f28dd1a70f3b81699131a24a0d7349ee830884eae0755757a7e2b910b71c7  /data/DATASETS/VQA-RAD/vqarad_logit_full.npz
+e074b65b58c6b02794831d833e3467721cb892bd34ca251dc6fce6efeea6bfc9  metrics/summary.json
+e770a0f5ec23b9ac29955ea2d76d3926255ed2268b366047451c709a2d8f7702  environment.txt

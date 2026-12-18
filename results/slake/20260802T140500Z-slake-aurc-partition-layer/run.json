@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T140500Z-slake-aurc-partition-layer",
+  "status": "completed",
+  "task": "SLAKE abstention / AURC with held-out layer select (#174)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forward_lm_head_yes_no",
+    "probe_layer": 35,
+    "probe_layer_selection": "heldout_train_auroc vs partitioned commitment pin (clamped)",
+    "aurc_tie_handling": "average_risk_within_tied_confidence_blocks",
+    "k_samples": 8,
+    "temperature": 0.7
+  },
+  "dataset": {
+    "name": "slake",
+    "n_cases": 186,
+    "n_test": 56
+  },
+  "environment": {
+    "compute": "gpu",
+    "cuda_visible_devices": "1",
+    "cluster_run": "/data/PROJECTS/modalens/runs/20260802T140500Z-slake-aurc-partition-layer/"
+  },
+  "metrics": {
+    "verdict": "probe_beats_confidence_baselines_but_not_random",
+    "probe_aurc": 0.17855243572356105,
+    "random_aurc": 0.16937944945409367,
+    "max_softmax_aurc": 0.22808140035488686
+  },
+  "artifacts": [
+    {
+      "name": "source_readouts",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "committed": true
+    },
+    {
+      "name": "per_case_test",
+      "path": "metrics/per_case_test.json",
+      "committed": true
+    }
+  ],
+  "supersedes": "20260728T144500Z-slake-aurc-seed0"
+}

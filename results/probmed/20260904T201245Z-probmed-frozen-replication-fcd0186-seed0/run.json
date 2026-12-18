@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T201245Z-probmed-frozen-replication-fcd0186-seed0",
+  "status": "completed",
+  "task": "ProbMed #311 frozen replication on a fresh raw-id-disjoint cohort",
+  "started_at": "2026-09-04T20:12:45Z",
+  "finished_at": "2026-09-04T20:14:54Z",
+  "git_commit": "fcd01863746dff0a7469c9cd1490b9a328855fbf",
+  "command": [
+    "python",
+    "scripts/summarize_probmed_frozen_replication.py",
+    "--manifest",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/manifest.csv",
+    "--cohort-summary",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/cohort_summary.json",
+    "--slice",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-0of2.csv",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-0of2",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-0of2.npz",
+    "--slice",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-1of2.csv",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-1of2",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-1of2.npz",
+    "--results-dir",
+    "results/probmed/20260904T201245Z-probmed-frozen-replication-fcd0186-seed0",
+    "--run-id",
+    "20260904T201245Z-probmed-frozen-replication-fcd0186-seed0",
+    "--git-commit",
+    "fcd01863746dff0a7469c9cd1490b9a328855fbf",
+    "--raw-json",
+    "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/probmed-full-release/test/test.json",
+    "--seed",
+    "0",
+    "--n-boot",
+    "10000",
+    "--gpu-ids",
+    "3,4",
+    "--started-at",
+    "2026-09-04T20:12:45Z"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens_final_layer_argmax",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "manifest_sha256": "ebf2c191f17a8e0c3c0e60e754f9489de842fea9988af77fc7e607710889a277",
+    "pairs_sha256": "d2bb4e339f1f80a1455ed0c6530687d0e972b52360e47c38b2d42f3daa9a4ce8",
+    "n_cases": 20502,
+    "seed": 0,
+    "split_policy": "fresh paired image-field groups whose raw ids are absent from all cached store case ids; lexicographically split into two contiguous GPU slices"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      3,
+      4
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5f2aab2b45116305d1b1c3d998cf921035b773de52426ea22448f71fe9e4cca0"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "f82efeb3b4ca2aec9d7d2c383901e60016438edc518dc5176e8a6d9287c5d317",
+      "size_bytes": 5252,
+      "committed": true
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "37625a35b39f812723e65e72d06f9c7716ddbabe21ebe9c3240a807676513961",
+      "size_bytes": 11774766,
+      "committed": true
+    },
+    {
+      "name": "cohort_summary.json",
+      "path": "cohort_summary.json",
+      "sha256": "5fa8e30b281730e43889b200e17b92c467a181398ddbc6e33da1e5dec42ec6e5",
+      "size_bytes": 4858,
+      "committed": true
+    },
+    {
+      "name": "pairing.json",
+      "path": "pairing.json",
+      "sha256": "b22b0a04ffae54b2e347f41de449f9d08b10089146248b1dab0dd67298201c85",
+      "size_bytes": 2760,
+      "committed": true
+    },
+    {
+      "name": "execution_commands.txt",
+      "path": "execution_commands.txt",
+      "sha256": "6fd32747d11acb095c7ed04eeddab03009f2d99f6b1128f899bab8e6bcbb998f",
+      "size_bytes": 3095,
+      "committed": true
+    },
+    {
+      "name": "slice_store_0",
+      "path": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-0of2.npz",
+      "sha256": "6476225dde9607b980a571f1bec8fe57a738248d7178a37aa45c325a35769ac9",
+      "size_bytes": 2081475651,
+      "committed": false
+    },
+    {
+      "name": "slice_store_1",
+      "path": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-1of2.npz",
+      "sha256": "ebbdc21b1d9819d4cbc72efaab3546b753b53794f2e5f2db056c90ead7842db0",
+      "size_bytes": 2081526874,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_pairs": 20502,
+    "n_image_groups": 4531,
+    "gt_accuracy": 0.7847527070529704,
+    "false_premise_acceptance": 0.3727928982538289,
+    "question_side_flip_rate": 0.5594576138913276,
+    "answer_agreement_rate_NOT_fpa": 0.4405423861086723
+  },
+  "limitations": [
+    "This is the ProbMed-adapted form of the shared frozen replication arm: the native intervention swaps questions on a fixed image, not images.",
+    "The fresh cohort is strictly disjoint at the raw-id level from the union of cached ProbMed stores; image-path disjointness is not asserted. Its source is the broader gated test release rather than the earlier 6158-row cached manifest.",
+    "This fresh cohort is not a resampling of the earlier 6158-pair 27B cohort: ground-truth accuracy is 0.7848 versus 0.9206, false-premise acceptance is 0.3728 versus 0.2848, and question-side flips are 0.5595 versus 0.6887. It is an external-cohort replication of the adapted question-swap arm, not a pooled estimate or a direct reproduction of the earlier sample.",
+    "Readouts use the fixed logit lens and final-layer yes/no argmax; no trained lens or decoding variation is claimed here.",
+    "Intervals are percentile bootstraps over image groups, not independent-question intervals.",
+    "Provenance disclosure: run.json was hand-edited after the fcd0186 aggregate wrote it. The run_id was normalized from 20260904T000300Z to the aggregate start 20260904T201245Z, the recorded command was expanded from an operator-supplied placeholder to the full aggregator argv, the execution_commands.txt artifact and the fresh-versus-cached limitation were added, and the two provenance disclosures below were added in PR #473. Re-running the recorded aggregate line reproduces the metrics and the artifact hashes of metrics/ but not this exact run.json.",
+    "The two GPU slice commands in execution_commands.txt are disclosed reconstructions of the invocations, not a captured shell log: the run-ids they cite were assigned at the fix commit after the GPU runs. The GPU wall-clock of the 41,004 forward passes is not recorded anywhere in this bundle; started_at and finished_at cover only the two-minute CPU aggregation.",
+    "cohort_summary.json and pairing.json were amended after the aggregate (pre-filter cohort count 26853; raw-id rather than image-path disjointness made explicit); each carries a provenance_note saying so and both were re-hashed."
+  ]
+}

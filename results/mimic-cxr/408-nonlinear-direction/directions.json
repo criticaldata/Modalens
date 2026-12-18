@@ -1,0 +1,49 @@
+{
+  "task": "EXP-M54 nonlinear steering direction (#408)",
+  "layer": 20,
+  "scales_relative": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "directions": {
+    "D1": "difference-of-means (current method)",
+    "D2": "linear-probe weight vector",
+    "D3": "mean MLP-probe logit gradient (nonlinear analogue)",
+    "null": "magnitude-matched random unit direction"
+  },
+  "direction_cosines": {
+    "D1_D2": -0.0194,
+    "D1_D3": -0.0162,
+    "D2_D3": 0.57
+  },
+  "primary_endpoint": "selective flip = flip minus degradation, paired D3 vs D1. Raw flip cannot separate steering from disruption (#392).",
+  "train_accuracy": {
+    "linear": 0.9836,
+    "mlp": 1.0
+  },
+  "class_balance": {
+    "n_image_ignoring": 894,
+    "n_grounded": 82,
+    "ignoring_share": 0.916,
+    "note": "difference-of-means is a contrast between two class means, so an extreme imbalance makes the minority mean the noisier of the two and is worth reading alongside the D1 cosines"
+  },
+  "fitted_on": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_train_atelectasis_resid_bf16.npz",
+  "holdout_validation": {
+    "linear": {
+      "auroc": 0.6654,
+      "train_accuracy": 0.997,
+      "holdout_accuracy": 0.8517
+    },
+    "mlp": {
+      "auroc": 0.704,
+      "train_accuracy": 1.0,
+      "holdout_accuracy": 0.8833
+    }
+  },
+  "majority_class_baseline": 0.916,
+  "probes_generalise": true,
+  "generalisation_bar": "held-out AUROC >= 0.60 for BOTH probes. Below that their directions are noise and injecting them is wasted GPU, and the orthogonality to difference-of-means says nothing.",
+  "status": "directions fitted; GPU arms gated on probes_generalise"
+}

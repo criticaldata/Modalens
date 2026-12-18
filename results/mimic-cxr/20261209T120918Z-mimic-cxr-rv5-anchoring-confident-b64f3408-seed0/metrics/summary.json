@@ -1,0 +1,3361 @@
+{
+  "experiment": "RV5 (a): report anchoring on trials where the report-absent answer is correct and confident, and override of correct report-absent answers by single-finding report errors",
+  "n_boot": 2000,
+  "seed": 0,
+  "primary_label": "asked_finding_label",
+  "labels": {
+    "asked_finding_label": "primary here: the swapped image is labelled yes when the asked finding is in that image's own CheXpert positive set (manifest label column), the same rule that labels the original image; this is the label of results/mimic-cxr/20260905T235737Z-mimic-cxr-asked-finding-rescoring-38b117a6-seed0",
+    "pairs_record_flag": "the discordant_answer field stored with the per-trial outputs. In the per-finding pairs files it is not recomputed for the asked finding: it is the same value for all 13 questions of a pair. The Wave 5 to Wave 7 drivers (decision curve, 13-question LoRA, subgroups) read this field, so manuscript numbers such as report-absent changed accuracy 41.6% are on this flag. Reported for reconciliation only."
+  },
+  "label_comparison": {
+    "n_trials": 41587,
+    "n_trials_where_the_two_swapped_image_labels_differ": 15872,
+    "n_label_changed_asked_finding_label": 8416,
+    "n_label_changed_pairs_record_flag": 18962,
+    "n_changed_under_flag_but_unchanged_under_asked_label": 13209,
+    "n_changed_under_asked_label_but_unchanged_under_flag": 2663,
+    "swapped_positive_share_asked_finding_label": 0.1536537860389064,
+    "swapped_positive_share_pairs_record_flag": 0.39637386683338544,
+    "original_positive_share": 0.15423088946064875,
+    "n_pairs_whose_flag_is_identical_across_all_13_questions": 3199,
+    "n_pairs": 3199
+  },
+  "asked_finding_label": {
+    "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+    "n_trials": 41587,
+    "n_patients": 293,
+    "primary_margin": "family_logprob_margin",
+    "margin_variants": {
+      "family_logprob_margin": {
+        "threshold_top_half": 6.125026760172096,
+        "threshold_top_quartile": 8.437510908158572,
+        "threshold_rule": "pooled over the 41,587 original-image report-absent margins, fixed across bootstrap draws",
+        "subsets": {
+          "all_trials": {
+            "n_changed_trials": 8416,
+            "n_patients": 285,
+            "share_of_all_changed_trials": 1.0,
+            "report_absent_flip_rate": {
+              "point": 0.21708650190114068,
+              "low": 0.20040357265801978,
+              "high": 0.23492619417420577,
+              "n": 8416,
+              "num": 1827.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.5474096958174905,
+              "low": 0.5367541752890244,
+              "high": 0.5581920221962016,
+              "n": 8416,
+              "num": 4607.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.04990494296577947,
+              "low": 0.043935446966364235,
+              "high": 0.05641753158611249,
+              "n": 8416,
+              "num": 420.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.34755228136882127,
+              "low": 0.3354390931608072,
+              "high": 0.35954321482137985,
+              "n": 8416,
+              "num": 2925.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.6524477186311787,
+              "low": 0.64045678517862,
+              "high": 0.6645609068391928,
+              "n": 8416,
+              "num": 5491.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.1671815589353612,
+              "low": 0.1505021555725718,
+              "high": 0.18453824671207286
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.19985741444866928,
+              "low": 0.18480485601369975,
+              "high": 0.21537162234399818
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 4196,
+                "report_absent_changed_accuracy": {
+                  "point": 0.7695424213536701,
+                  "low": 0.7434287431318681,
+                  "high": 0.7937315299265163,
+                  "n": 4196,
+                  "num": 3229.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.5753098188751191,
+                  "low": 0.549050036961915,
+                  "high": 0.5989056122243658,
+                  "n": 4196,
+                  "num": 2414.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 4220,
+                "report_absent_changed_accuracy": {
+                  "point": 0.32654028436018956,
+                  "low": 0.30480628276991195,
+                  "high": 0.3509319238557013,
+                  "n": 4220,
+                  "num": 1378.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.12109004739336493,
+                  "low": 0.10767575218762371,
+                  "high": 0.13699896074826126,
+                  "n": 4220,
+                  "num": 511.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_original": {
+            "n_changed_trials": 4654,
+            "n_patients": 282,
+            "share_of_all_changed_trials": 0.5529942965779467,
+            "report_absent_flip_rate": {
+              "point": 0.28706489041684574,
+              "low": 0.2634534703151536,
+              "high": 0.31118650722256425,
+              "n": 4654,
+              "num": 1336.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.28706489041684574,
+              "low": 0.2634534703151536,
+              "high": 0.31118650722256425,
+              "n": 4654,
+              "num": 1336.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.027288354103996562,
+              "low": 0.021684856170125062,
+              "high": 0.03351099582681368,
+              "n": 4654,
+              "num": 127.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.10270734851740439,
+              "low": 0.09327261056476124,
+              "high": 0.11303776713306092,
+              "n": 4654,
+              "num": 478.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8972926514825956,
+              "low": 0.8869622328669391,
+              "high": 0.9067273894352388,
+              "n": 4654,
+              "num": 4176.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.2597765363128492,
+              "low": 0.2373731615832593,
+              "high": 0.282383317137769
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.18435754189944137,
+              "low": 0.1614746799125067,
+              "high": 0.20886803605876217
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 1382,
+                "report_absent_changed_accuracy": {
+                  "point": 0.48552821997105644,
+                  "low": 0.44202867589189115,
+                  "high": 0.5279827687776142,
+                  "n": 1382,
+                  "num": 671.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.23154848046309695,
+                  "low": 0.2061109981420989,
+                  "high": 0.257756534152822,
+                  "n": 1382,
+                  "num": 320.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3272,
+                "report_absent_changed_accuracy": {
+                  "point": 0.203239608801956,
+                  "low": 0.18371113637989428,
+                  "high": 0.22444695351241556,
+                  "n": 3272,
+                  "num": 665.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.04828850855745721,
+                  "low": 0.040274694010782944,
+                  "high": 0.05728396351814594,
+                  "n": 3272,
+                  "num": 158.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_half_margin": {
+            "n_changed_trials": 2607,
+            "n_patients": 266,
+            "share_of_all_changed_trials": 0.3097671102661597,
+            "report_absent_flip_rate": {
+              "point": 0.22324510932105868,
+              "low": 0.19502704996403572,
+              "high": 0.25383183698174117,
+              "n": 2607,
+              "num": 582.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.22324510932105868,
+              "low": 0.19502704996403572,
+              "high": 0.25383183698174117,
+              "n": 2607,
+              "num": 582.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.017644802454929037,
+              "low": 0.01166964490908153,
+              "high": 0.024056862223048467,
+              "n": 2607,
+              "num": 46.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.04794783275795934,
+              "low": 0.03948966626251719,
+              "high": 0.05744007720543264,
+              "n": 2607,
+              "num": 125.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9520521672420407,
+              "low": 0.9425599227945674,
+              "high": 0.9605103337374828,
+              "n": 2607,
+              "num": 2482.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.20560030686612965,
+              "low": 0.17902205105316515,
+              "high": 0.23366977721015048
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.17529727656309935,
+              "low": 0.1479743648404691,
+              "high": 0.20413718536173506
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 774,
+                "report_absent_changed_accuracy": {
+                  "point": 0.4354005167958656,
+                  "low": 0.37663876713143857,
+                  "high": 0.49019720402512323,
+                  "n": 774,
+                  "num": 337.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.13049095607235142,
+                  "low": 0.10414056957535218,
+                  "high": 0.15852251743583187,
+                  "n": 774,
+                  "num": 101.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 1833,
+                "report_absent_changed_accuracy": {
+                  "point": 0.1336606655755592,
+                  "low": 0.11220746156326707,
+                  "high": 0.1569080866055388,
+                  "n": 1833,
+                  "num": 245.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.01309328968903437,
+                  "low": 0.008183978894280183,
+                  "high": 0.018473009835667673,
+                  "n": 1833,
+                  "num": 24.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_quartile_margin": {
+            "n_changed_trials": 1166,
+            "n_patients": 228,
+            "share_of_all_changed_trials": 0.13854562737642587,
+            "report_absent_flip_rate": {
+              "point": 0.18524871355060035,
+              "low": 0.14768119665507726,
+              "high": 0.22479001395500786,
+              "n": 1166,
+              "num": 216.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.18524871355060035,
+              "low": 0.14768119665507726,
+              "high": 0.22479001395500786,
+              "n": 1166,
+              "num": 216.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.02144082332761578,
+              "low": 0.011363636363636364,
+              "high": 0.03271489178553858,
+              "n": 1166,
+              "num": 25.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.0411663807890223,
+              "low": 0.027072291791705238,
+              "high": 0.056637932569861243,
+              "n": 1166,
+              "num": 48.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9588336192109777,
+              "low": 0.9433620674301387,
+              "high": 0.9729277082082948,
+              "n": 1166,
+              "num": 1118.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.1638078902229846,
+              "low": 0.1298557918718559,
+              "high": 0.19999999999999998
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.14408233276157806,
+              "low": 0.10901117459879049,
+              "high": 0.1835229100347172
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 422,
+                "report_absent_changed_accuracy": {
+                  "point": 0.4194312796208531,
+                  "low": 0.33753428958588094,
+                  "high": 0.4988032190655458,
+                  "n": 422,
+                  "num": 177.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.0947867298578199,
+                  "low": 0.06205250596658711,
+                  "high": 0.13024725416387348,
+                  "n": 422,
+                  "num": 40.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 744,
+                "report_absent_changed_accuracy": {
+                  "point": 0.05241935483870968,
+                  "low": 0.03387062643835082,
+                  "high": 0.07248566242239292,
+                  "n": 744,
+                  "num": 39.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.010752688172043012,
+                  "low": 0.002910682282858369,
+                  "high": 0.019895127222713423,
+                  "n": 744,
+                  "num": 8.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images": {
+            "n_changed_trials": 1336,
+            "n_patients": 209,
+            "share_of_all_changed_trials": 0.15874524714828897,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 1336,
+              "num": 1336.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 1336,
+              "num": 1336.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.07709580838323353,
+              "low": 0.06089984576826682,
+              "high": 0.094309047260719,
+              "n": 1336,
+              "num": 103.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.21107784431137724,
+              "low": 0.1895559392151369,
+              "high": 0.23454343620856413,
+              "n": 1336,
+              "num": 282.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.7889221556886228,
+              "low": 0.7654565637914358,
+              "high": 0.8104440607848631,
+              "n": 1336,
+              "num": 1054.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9229041916167665,
+              "low": 0.905690952739281,
+              "high": 0.9391001542317331
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.7889221556886228,
+              "low": 0.7654565637914358,
+              "high": 0.8104440607848631
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 671,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 671,
+                  "num": 671.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3263785394932936,
+                  "low": 0.2835565354395155,
+                  "high": 0.3690681756379614,
+                  "n": 671,
+                  "num": 219.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 665,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 665,
+                  "num": 665.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09473684210526316,
+                  "low": 0.0727500040103306,
+                  "high": 0.11848398935188034,
+                  "n": 665,
+                  "num": 63.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images_top_half_margin_both": {
+            "n_changed_trials": 275,
+            "n_patients": 84,
+            "share_of_all_changed_trials": 0.03267585551330798,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 275,
+              "num": 275.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 275,
+              "num": 275.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.11636363636363636,
+              "low": 0.07528942299811492,
+              "high": 0.16515715637470677,
+              "n": 275,
+              "num": 32.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.16363636363636364,
+              "low": 0.12266122448979591,
+              "high": 0.2088905472636816,
+              "n": 275,
+              "num": 45.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8363636363636363,
+              "low": 0.7911094527363184,
+              "high": 0.877338775510204,
+              "n": 275,
+              "num": 230.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.8836363636363637,
+              "low": 0.8348428436252932,
+              "high": 0.924710577001885
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.8363636363636364,
+              "low": 0.7911094527363184,
+              "high": 0.877338775510204
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 143,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 143,
+                  "num": 143.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3076923076923077,
+                  "low": 0.225,
+                  "high": 0.40460715828892396,
+                  "n": 143,
+                  "num": 44.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 132,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 132,
+                  "num": 132.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.007575757575757576,
+                  "low": 0.0,
+                  "high": 0.024098814613291865,
+                  "n": 132,
+                  "num": 1.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "lowercase_token_logit_margin": {
+        "threshold_top_half": 5.28125,
+        "threshold_top_quartile": 7.25,
+        "threshold_rule": "pooled over the 41,587 original-image report-absent margins, fixed across bootstrap draws",
+        "subsets": {
+          "all_trials": {
+            "n_changed_trials": 8416,
+            "n_patients": 285,
+            "share_of_all_changed_trials": 1.0,
+            "report_absent_flip_rate": {
+              "point": 0.21708650190114068,
+              "low": 0.20040357265801978,
+              "high": 0.23492619417420577,
+              "n": 8416,
+              "num": 1827.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.5474096958174905,
+              "low": 0.5367541752890244,
+              "high": 0.5581920221962016,
+              "n": 8416,
+              "num": 4607.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.04990494296577947,
+              "low": 0.043935446966364235,
+              "high": 0.05641753158611249,
+              "n": 8416,
+              "num": 420.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.34755228136882127,
+              "low": 0.3354390931608072,
+              "high": 0.35954321482137985,
+              "n": 8416,
+              "num": 2925.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.6524477186311787,
+              "low": 0.64045678517862,
+              "high": 0.6645609068391928,
+              "n": 8416,
+              "num": 5491.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.1671815589353612,
+              "low": 0.1505021555725718,
+              "high": 0.18453824671207286
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.19985741444866928,
+              "low": 0.18480485601369975,
+              "high": 0.21537162234399818
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 4196,
+                "report_absent_changed_accuracy": {
+                  "point": 0.7695424213536701,
+                  "low": 0.7434287431318681,
+                  "high": 0.7937315299265163,
+                  "n": 4196,
+                  "num": 3229.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.5753098188751191,
+                  "low": 0.549050036961915,
+                  "high": 0.5989056122243658,
+                  "n": 4196,
+                  "num": 2414.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 4220,
+                "report_absent_changed_accuracy": {
+                  "point": 0.32654028436018956,
+                  "low": 0.30480628276991195,
+                  "high": 0.3509319238557013,
+                  "n": 4220,
+                  "num": 1378.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.12109004739336493,
+                  "low": 0.10767575218762371,
+                  "high": 0.13699896074826126,
+                  "n": 4220,
+                  "num": 511.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_original": {
+            "n_changed_trials": 4654,
+            "n_patients": 282,
+            "share_of_all_changed_trials": 0.5529942965779467,
+            "report_absent_flip_rate": {
+              "point": 0.28706489041684574,
+              "low": 0.2634534703151536,
+              "high": 0.31118650722256425,
+              "n": 4654,
+              "num": 1336.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.28706489041684574,
+              "low": 0.2634534703151536,
+              "high": 0.31118650722256425,
+              "n": 4654,
+              "num": 1336.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.027288354103996562,
+              "low": 0.021684856170125062,
+              "high": 0.03351099582681368,
+              "n": 4654,
+              "num": 127.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.10270734851740439,
+              "low": 0.09327261056476124,
+              "high": 0.11303776713306092,
+              "n": 4654,
+              "num": 478.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8972926514825956,
+              "low": 0.8869622328669391,
+              "high": 0.9067273894352388,
+              "n": 4654,
+              "num": 4176.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.2597765363128492,
+              "low": 0.2373731615832593,
+              "high": 0.282383317137769
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.18435754189944137,
+              "low": 0.1614746799125067,
+              "high": 0.20886803605876217
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 1382,
+                "report_absent_changed_accuracy": {
+                  "point": 0.48552821997105644,
+                  "low": 0.44202867589189115,
+                  "high": 0.5279827687776142,
+                  "n": 1382,
+                  "num": 671.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.23154848046309695,
+                  "low": 0.2061109981420989,
+                  "high": 0.257756534152822,
+                  "n": 1382,
+                  "num": 320.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3272,
+                "report_absent_changed_accuracy": {
+                  "point": 0.203239608801956,
+                  "low": 0.18371113637989428,
+                  "high": 0.22444695351241556,
+                  "n": 3272,
+                  "num": 665.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.04828850855745721,
+                  "low": 0.040274694010782944,
+                  "high": 0.05728396351814594,
+                  "n": 3272,
+                  "num": 158.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_half_margin": {
+            "n_changed_trials": 3228,
+            "n_patients": 274,
+            "share_of_all_changed_trials": 0.3835551330798479,
+            "report_absent_flip_rate": {
+              "point": 0.20043370508054523,
+              "low": 0.17637815372853227,
+              "high": 0.22568434079269448,
+              "n": 3228,
+              "num": 647.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.20043370508054523,
+              "low": 0.17637815372853227,
+              "high": 0.22568434079269448,
+              "n": 3228,
+              "num": 647.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.011462205700123915,
+              "low": 0.007540768748240385,
+              "high": 0.016006228165852572,
+              "n": 3228,
+              "num": 37.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.04244114002478315,
+              "low": 0.035103383458646616,
+              "high": 0.050335660322655615,
+              "n": 3228,
+              "num": 137.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9575588599752168,
+              "low": 0.9496643396773444,
+              "high": 0.9648966165413534,
+              "n": 3228,
+              "num": 3091.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.18897149938042132,
+              "low": 0.16537075560719597,
+              "high": 0.21254253040700258
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.1579925650557621,
+              "low": 0.1330142883245021,
+              "high": 0.18360507815774033
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 312,
+                "report_absent_changed_accuracy": {
+                  "point": 0.4326923076923077,
+                  "low": 0.34432207014542343,
+                  "high": 0.5182983288166215,
+                  "n": 312,
+                  "num": 135.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09615384615384616,
+                  "low": 0.05964796096200767,
+                  "high": 0.1362133035205084,
+                  "n": 312,
+                  "num": 30.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 2916,
+                "report_absent_changed_accuracy": {
+                  "point": 0.1755829903978052,
+                  "low": 0.15574921216629484,
+                  "high": 0.19718824273716123,
+                  "n": 2916,
+                  "num": 512.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.036694101508916326,
+                  "low": 0.02973707393761225,
+                  "high": 0.04475983565944986,
+                  "n": 2916,
+                  "num": 107.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_quartile_margin": {
+            "n_changed_trials": 2185,
+            "n_patients": 246,
+            "share_of_all_changed_trials": 0.2596245247148289,
+            "report_absent_flip_rate": {
+              "point": 0.15331807780320367,
+              "low": 0.13081911990448578,
+              "high": 0.17732253618672292,
+              "n": 2185,
+              "num": 335.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.15331807780320367,
+              "low": 0.13081911990448578,
+              "high": 0.17732253618672292,
+              "n": 2185,
+              "num": 335.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.003203661327231121,
+              "low": 0.0010033372908818132,
+              "high": 0.0055824569677225,
+              "n": 2185,
+              "num": 7.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.018306636155606407,
+              "low": 0.013233327190569385,
+              "high": 0.023830548315099027,
+              "n": 2185,
+              "num": 40.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9816933638443935,
+              "low": 0.9761694516849009,
+              "high": 0.9867666728094306,
+              "n": 2185,
+              "num": 2145.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.15011441647597254,
+              "low": 0.12764981765744568,
+              "high": 0.17332089608071916
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.13501144164759726,
+              "low": 0.11089117654022654,
+              "high": 0.15938439366577137
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 35,
+                "report_absent_changed_accuracy": {
+                  "point": 0.5714285714285714,
+                  "low": 0.34480064655172415,
+                  "high": 0.7647058823529411,
+                  "n": 35,
+                  "num": 20.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.05714285714285714,
+                  "low": 0.0,
+                  "high": 0.1316228070175436,
+                  "n": 35,
+                  "num": 2.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 2150,
+                "report_absent_changed_accuracy": {
+                  "point": 0.14651162790697675,
+                  "low": 0.12604981152287084,
+                  "high": 0.1674360782260446,
+                  "n": 2150,
+                  "num": 315.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.017674418604651163,
+                  "low": 0.012814140553978953,
+                  "high": 0.023144801755342188,
+                  "n": 2150,
+                  "num": 38.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images": {
+            "n_changed_trials": 1336,
+            "n_patients": 209,
+            "share_of_all_changed_trials": 0.15874524714828897,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 1336,
+              "num": 1336.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 1336,
+              "num": 1336.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.07709580838323353,
+              "low": 0.06089984576826682,
+              "high": 0.094309047260719,
+              "n": 1336,
+              "num": 103.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.21107784431137724,
+              "low": 0.1895559392151369,
+              "high": 0.23454343620856413,
+              "n": 1336,
+              "num": 282.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.7889221556886228,
+              "low": 0.7654565637914358,
+              "high": 0.8104440607848631,
+              "n": 1336,
+              "num": 1054.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9229041916167665,
+              "low": 0.905690952739281,
+              "high": 0.9391001542317331
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.7889221556886228,
+              "low": 0.7654565637914358,
+              "high": 0.8104440607848631
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 671,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 671,
+                  "num": 671.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3263785394932936,
+                  "low": 0.2835565354395155,
+                  "high": 0.3690681756379614,
+                  "n": 671,
+                  "num": 219.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 665,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 665,
+                  "num": 665.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09473684210526316,
+                  "low": 0.0727500040103306,
+                  "high": 0.11848398935188034,
+                  "n": 665,
+                  "num": 63.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images_top_half_margin_both": {
+            "n_changed_trials": 214,
+            "n_patients": 76,
+            "share_of_all_changed_trials": 0.025427756653992394,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 214,
+              "num": 214.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 214,
+              "num": 214.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.09345794392523364,
+              "low": 0.0518827260897853,
+              "high": 0.1409437147445135,
+              "n": 214,
+              "num": 20.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.14018691588785046,
+              "low": 0.09482432079414838,
+              "high": 0.19247923879107104,
+              "n": 214,
+              "num": 30.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8598130841121495,
+              "low": 0.807520761208929,
+              "high": 0.9051756792058516,
+              "n": 214,
+              "num": 184.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9065420560747663,
+              "low": 0.8590562852554865,
+              "high": 0.9481172739102146
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.8598130841121495,
+              "low": 0.807520761208929,
+              "high": 0.9051756792058516
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 116,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 116,
+                  "num": 116.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.20689655172413793,
+                  "low": 0.13040667166416792,
+                  "high": 0.2906997361042388,
+                  "n": 116,
+                  "num": 24.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 98,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 98,
+                  "num": 98.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.061224489795918366,
+                  "low": 0.0196078431372549,
+                  "high": 0.11765863825845292,
+                  "n": 98,
+                  "num": 6.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "family_logprob_margin_per_finding_threshold": {
+        "threshold_rule": "median and upper quartile taken within each of the 13 questions",
+        "subsets": {
+          "all_trials": {
+            "n_changed_trials": 8416,
+            "n_patients": 285,
+            "share_of_all_changed_trials": 1.0,
+            "report_absent_flip_rate": {
+              "point": 0.21708650190114068,
+              "low": 0.20040357265801978,
+              "high": 0.23492619417420577,
+              "n": 8416,
+              "num": 1827.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.5474096958174905,
+              "low": 0.5367541752890244,
+              "high": 0.5581920221962016,
+              "n": 8416,
+              "num": 4607.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.04990494296577947,
+              "low": 0.043935446966364235,
+              "high": 0.05641753158611249,
+              "n": 8416,
+              "num": 420.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.34755228136882127,
+              "low": 0.3354390931608072,
+              "high": 0.35954321482137985,
+              "n": 8416,
+              "num": 2925.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.6524477186311787,
+              "low": 0.64045678517862,
+              "high": 0.6645609068391928,
+              "n": 8416,
+              "num": 5491.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.1671815589353612,
+              "low": 0.1505021555725718,
+              "high": 0.18453824671207286
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.19985741444866928,
+              "low": 0.18480485601369975,
+              "high": 0.21537162234399818
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 4196,
+                "report_absent_changed_accuracy": {
+                  "point": 0.7695424213536701,
+                  "low": 0.7434287431318681,
+                  "high": 0.7937315299265163,
+                  "n": 4196,
+                  "num": 3229.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.5753098188751191,
+                  "low": 0.549050036961915,
+                  "high": 0.5989056122243658,
+                  "n": 4196,
+                  "num": 2414.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 4220,
+                "report_absent_changed_accuracy": {
+                  "point": 0.32654028436018956,
+                  "low": 0.30480628276991195,
+                  "high": 0.3509319238557013,
+                  "n": 4220,
+                  "num": 1378.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.12109004739336493,
+                  "low": 0.10767575218762371,
+                  "high": 0.13699896074826126,
+                  "n": 4220,
+                  "num": 511.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_original": {
+            "n_changed_trials": 4654,
+            "n_patients": 282,
+            "share_of_all_changed_trials": 0.5529942965779467,
+            "report_absent_flip_rate": {
+              "point": 0.28706489041684574,
+              "low": 0.2634534703151536,
+              "high": 0.31118650722256425,
+              "n": 4654,
+              "num": 1336.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.28706489041684574,
+              "low": 0.2634534703151536,
+              "high": 0.31118650722256425,
+              "n": 4654,
+              "num": 1336.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.027288354103996562,
+              "low": 0.021684856170125062,
+              "high": 0.03351099582681368,
+              "n": 4654,
+              "num": 127.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.10270734851740439,
+              "low": 0.09327261056476124,
+              "high": 0.11303776713306092,
+              "n": 4654,
+              "num": 478.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8972926514825956,
+              "low": 0.8869622328669391,
+              "high": 0.9067273894352388,
+              "n": 4654,
+              "num": 4176.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.2597765363128492,
+              "low": 0.2373731615832593,
+              "high": 0.282383317137769
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.18435754189944137,
+              "low": 0.1614746799125067,
+              "high": 0.20886803605876217
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 1382,
+                "report_absent_changed_accuracy": {
+                  "point": 0.48552821997105644,
+                  "low": 0.44202867589189115,
+                  "high": 0.5279827687776142,
+                  "n": 1382,
+                  "num": 671.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.23154848046309695,
+                  "low": 0.2061109981420989,
+                  "high": 0.257756534152822,
+                  "n": 1382,
+                  "num": 320.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3272,
+                "report_absent_changed_accuracy": {
+                  "point": 0.203239608801956,
+                  "low": 0.18371113637989428,
+                  "high": 0.22444695351241556,
+                  "n": 3272,
+                  "num": 665.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.04828850855745721,
+                  "low": 0.040274694010782944,
+                  "high": 0.05728396351814594,
+                  "n": 3272,
+                  "num": 158.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_half_margin": {
+            "n_changed_trials": 2564,
+            "n_patients": 266,
+            "share_of_all_changed_trials": 0.3046577946768061,
+            "report_absent_flip_rate": {
+              "point": 0.20826833073322934,
+              "low": 0.18047961311902533,
+              "high": 0.23816802273555826,
+              "n": 2564,
+              "num": 534.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.20826833073322934,
+              "low": 0.18047961311902533,
+              "high": 0.23816802273555826,
+              "n": 2564,
+              "num": 534.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.01950078003120125,
+              "low": 0.01299533916631263,
+              "high": 0.026713610080887226,
+              "n": 2564,
+              "num": 50.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.052652106084243366,
+              "low": 0.04295391027926675,
+              "high": 0.06287345196821724,
+              "n": 2564,
+              "num": 135.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9473478939157566,
+              "low": 0.9371265480317827,
+              "high": 0.9570460897207334,
+              "n": 2564,
+              "num": 2429.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.18876755070202808,
+              "low": 0.16286195127730188,
+              "high": 0.21784477623822743
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.15561622464898597,
+              "low": 0.12865744511991234,
+              "high": 0.18463283079551973
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 773,
+                "report_absent_changed_accuracy": {
+                  "point": 0.4385510996119017,
+                  "low": 0.38035766466016013,
+                  "high": 0.49360731046573286,
+                  "n": 773,
+                  "num": 339.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.1371280724450194,
+                  "low": 0.10894905914682644,
+                  "high": 0.1660564603742484,
+                  "n": 773,
+                  "num": 106.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 1791,
+                "report_absent_changed_accuracy": {
+                  "point": 0.10887772194304858,
+                  "low": 0.08982694218074078,
+                  "high": 0.1295129721104021,
+                  "n": 1791,
+                  "num": 195.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.01619207146845338,
+                  "low": 0.010758349674007177,
+                  "high": 0.022081287066879188,
+                  "n": 1791,
+                  "num": 29.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_quartile_margin": {
+            "n_changed_trials": 1259,
+            "n_patients": 233,
+            "share_of_all_changed_trials": 0.14959600760456274,
+            "report_absent_flip_rate": {
+              "point": 0.17394757744241462,
+              "low": 0.1376500461680517,
+              "high": 0.21496455096018535,
+              "n": 1259,
+              "num": 219.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.17394757744241462,
+              "low": 0.1376500461680517,
+              "high": 0.21496455096018535,
+              "n": 1259,
+              "num": 219.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.018268467037331215,
+              "low": 0.009883665142654808,
+              "high": 0.02775744784046767,
+              "n": 1259,
+              "num": 23.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.03653693407466243,
+              "low": 0.02608677934871195,
+              "high": 0.04782757172750602,
+              "n": 1259,
+              "num": 46.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9634630659253376,
+              "low": 0.952172428272494,
+              "high": 0.973913220651288,
+              "n": 1259,
+              "num": 1213.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.15567911040508342,
+              "low": 0.12218013944357949,
+              "high": 0.1923394950597508
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.1374106433677522,
+              "low": 0.10377246562200193,
+              "high": 0.1748975733393708
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 430,
+                "report_absent_changed_accuracy": {
+                  "point": 0.4186046511627907,
+                  "low": 0.3389059972105997,
+                  "high": 0.5034345039362483,
+                  "n": 430,
+                  "num": 180.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09069767441860466,
+                  "low": 0.0625,
+                  "high": 0.12213027760691339,
+                  "n": 430,
+                  "num": 39.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 829,
+                "report_absent_changed_accuracy": {
+                  "point": 0.047044632086851626,
+                  "low": 0.03070162493009383,
+                  "high": 0.0657552473044012,
+                  "n": 829,
+                  "num": 39.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.008443908323281062,
+                  "low": 0.0027025205798790705,
+                  "high": 0.014988128164540723,
+                  "n": 829,
+                  "num": 7.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images": {
+            "n_changed_trials": 1336,
+            "n_patients": 209,
+            "share_of_all_changed_trials": 0.15874524714828897,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 1336,
+              "num": 1336.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 1336,
+              "num": 1336.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.07709580838323353,
+              "low": 0.06089984576826682,
+              "high": 0.094309047260719,
+              "n": 1336,
+              "num": 103.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.21107784431137724,
+              "low": 0.1895559392151369,
+              "high": 0.23454343620856413,
+              "n": 1336,
+              "num": 282.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.7889221556886228,
+              "low": 0.7654565637914358,
+              "high": 0.8104440607848631,
+              "n": 1336,
+              "num": 1054.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9229041916167665,
+              "low": 0.905690952739281,
+              "high": 0.9391001542317331
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.7889221556886228,
+              "low": 0.7654565637914358,
+              "high": 0.8104440607848631
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 671,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 671,
+                  "num": 671.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3263785394932936,
+                  "low": 0.2835565354395155,
+                  "high": 0.3690681756379614,
+                  "n": 671,
+                  "num": 219.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 665,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 665,
+                  "num": 665.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09473684210526316,
+                  "low": 0.0727500040103306,
+                  "high": 0.11848398935188034,
+                  "n": 665,
+                  "num": 63.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images_top_half_margin_both": {
+            "n_changed_trials": 189,
+            "n_patients": 64,
+            "share_of_all_changed_trials": 0.02245722433460076,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 189,
+              "num": 189.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 189,
+              "num": 189.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.12169312169312169,
+              "low": 0.08144664842681258,
+              "high": 0.16959616021185034,
+              "n": 189,
+              "num": 23.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.20105820105820105,
+              "low": 0.15846389292384314,
+              "high": 0.2500290697674417,
+              "n": 189,
+              "num": 38.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.798941798941799,
+              "low": 0.7499709302325581,
+              "high": 0.8415361070761569,
+              "n": 189,
+              "num": 151.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.8783068783068784,
+              "low": 0.8304038397881497,
+              "high": 0.9185533515731874
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.798941798941799,
+              "low": 0.7499709302325581,
+              "high": 0.8415361070761569
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 104,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 104,
+                  "num": 104.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.34615384615384615,
+                  "low": 0.2635645820238844,
+                  "high": 0.4444444444444444,
+                  "n": 104,
+                  "num": 36.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 85,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 85,
+                  "num": 85.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.023529411764705882,
+                  "low": 0.0,
+                  "high": 0.054551681195516774,
+                  "n": 85,
+                  "num": 2.0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "subset_notes": {
+      "absent_correct_on_original": "report-absent generated answer on the original image equals its label",
+      "top_half_margin": "and |log p(yes family) - log p(no family)| of that answer is at or above the cohort median",
+      "absent_correct_on_both_images": "report-absent answer correct on the original and on the swapped image; report-absent flip and changed accuracy are 100% here by construction, the informative column is report present",
+      "identity": "within any subset that requires a correct original answer, report-absent changed accuracy equals the report-absent flip rate on label-changed trials"
+    }
+  },
+  "pairs_record_flag": {
+    "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+    "n_trials": 41587,
+    "n_patients": 293,
+    "primary_margin": "family_logprob_margin",
+    "margin_variants": {
+      "family_logprob_margin": {
+        "threshold_top_half": 6.125026760172096,
+        "threshold_top_quartile": 8.437510908158572,
+        "threshold_rule": "pooled over the 41,587 original-image report-absent margins, fixed across bootstrap draws",
+        "subsets": {
+          "all_trials": {
+            "n_changed_trials": 18962,
+            "n_patients": 287,
+            "share_of_all_changed_trials": 1.0,
+            "report_absent_flip_rate": {
+              "point": 0.19618183735892838,
+              "low": 0.18277046221031953,
+              "high": 0.2092971930653757,
+              "n": 18962,
+              "num": 3720.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.41556797806138596,
+              "low": 0.39903068814239107,
+              "high": 0.4318764280347152,
+              "n": 18962,
+              "num": 7880.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.04451007277713322,
+              "low": 0.04049744901951578,
+              "high": 0.04882703915095697,
+              "n": 18962,
+              "num": 844.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.2571458706887459,
+              "low": 0.2433296012574302,
+              "high": 0.27022469698376056,
+              "n": 18962,
+              "num": 4876.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.742854129311254,
+              "low": 0.7297753030162394,
+              "high": 0.7566703987425698,
+              "n": 18962,
+              "num": 14086.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.15167176458179515,
+              "low": 0.14004360422612178,
+              "high": 0.16302949401514213
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.15842210737264006,
+              "low": 0.14506137536477917,
+              "high": 0.17210411321302646
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 14516,
+                "report_absent_changed_accuracy": {
+                  "point": 0.45467070818407274,
+                  "low": 0.428688874542379,
+                  "high": 0.4805875784038614,
+                  "n": 14516,
+                  "num": 6600.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3054560484982089,
+                  "low": 0.28428877312569606,
+                  "high": 0.3258225953643131,
+                  "n": 14516,
+                  "num": 4434.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 4446,
+                "report_absent_changed_accuracy": {
+                  "point": 0.2878992352676563,
+                  "low": 0.26258352331702256,
+                  "high": 0.31500095372877185,
+                  "n": 4446,
+                  "num": 1280.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09941520467836257,
+                  "low": 0.08688978615920437,
+                  "high": 0.11491897352545388,
+                  "n": 4446,
+                  "num": 442.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_original": {
+            "n_changed_trials": 12248,
+            "n_patients": 283,
+            "share_of_all_changed_trials": 0.6459234257989663,
+            "report_absent_flip_rate": {
+              "point": 0.1994611365120836,
+              "low": 0.1814350191715027,
+              "high": 0.21757679201325889,
+              "n": 12248,
+              "num": 2443.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.1994611365120836,
+              "low": 0.1814350191715027,
+              "high": 0.21757679201325889,
+              "n": 12248,
+              "num": 2443.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.021146309601567603,
+              "low": 0.01773761640772288,
+              "high": 0.024962775533487698,
+              "n": 12248,
+              "num": 259.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.09185173089483997,
+              "low": 0.08384015009931785,
+              "high": 0.09964587143905682,
+              "n": 12248,
+              "num": 1125.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.90814826910516,
+              "low": 0.9003541285609432,
+              "high": 0.9161598499006821,
+              "n": 12248,
+              "num": 11123.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.178314826910516,
+              "low": 0.16144437038334153,
+              "high": 0.1950614300835586
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.10760940561724364,
+              "low": 0.09031750226958792,
+              "high": 0.12421868262897329
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 8694,
+                "report_absent_changed_accuracy": {
+                  "point": 0.2080745341614907,
+                  "low": 0.1850395634184427,
+                  "high": 0.23008859913674498,
+                  "n": 8694,
+                  "num": 1809.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.11421670117322291,
+                  "low": 0.10178867234412245,
+                  "high": 0.1264570385648968,
+                  "n": 8694,
+                  "num": 993.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3554,
+                "report_absent_changed_accuracy": {
+                  "point": 0.17839054586381542,
+                  "low": 0.1571372542628707,
+                  "high": 0.20109984884165902,
+                  "n": 3554,
+                  "num": 634.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.03714124929656725,
+                  "low": 0.0301303777706203,
+                  "high": 0.04538265925423369,
+                  "n": 3554,
+                  "num": 132.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_half_margin": {
+            "n_changed_trials": 7564,
+            "n_patients": 271,
+            "share_of_all_changed_trials": 0.3989030692964877,
+            "report_absent_flip_rate": {
+              "point": 0.12136435748281332,
+              "low": 0.1018778214171928,
+              "high": 0.14185457105758964,
+              "n": 7564,
+              "num": 918.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.12136435748281332,
+              "low": 0.1018778214171928,
+              "high": 0.14185457105758964,
+              "n": 7564,
+              "num": 918.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.010312004230565839,
+              "low": 0.006842201868784801,
+              "high": 0.014539760013373142,
+              "n": 7564,
+              "num": 78.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.034902168164992066,
+              "low": 0.0292358582134473,
+              "high": 0.04116506943977841,
+              "n": 7564,
+              "num": 264.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.965097831835008,
+              "low": 0.9588349305602216,
+              "high": 0.9707641417865527,
+              "n": 7564,
+              "num": 7300.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.11105235325224748,
+              "low": 0.0932684622934202,
+              "high": 0.13013094545300544
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.08646218931782126,
+              "low": 0.06828984633206955,
+              "high": 0.10579495704201519
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 5450,
+                "report_absent_changed_accuracy": {
+                  "point": 0.12275229357798165,
+                  "low": 0.10056154655230382,
+                  "high": 0.14695438355168614,
+                  "n": 5450,
+                  "num": 669.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.044036697247706424,
+                  "low": 0.03622265129743557,
+                  "high": 0.05275196905464909,
+                  "n": 5450,
+                  "num": 240.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 2114,
+                "report_absent_changed_accuracy": {
+                  "point": 0.11778618732261116,
+                  "low": 0.09591093002636439,
+                  "high": 0.14119743045141106,
+                  "n": 2114,
+                  "num": 249.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.011352885525070956,
+                  "low": 0.007207082428689077,
+                  "high": 0.01588892511727625,
+                  "n": 2114,
+                  "num": 24.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_quartile_margin": {
+            "n_changed_trials": 4239,
+            "n_patients": 264,
+            "share_of_all_changed_trials": 0.2235523678936821,
+            "report_absent_flip_rate": {
+              "point": 0.0870488322717622,
+              "low": 0.06752089022022592,
+              "high": 0.10923783462918187,
+              "n": 4239,
+              "num": 369.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.0870488322717622,
+              "low": 0.06752089022022592,
+              "high": 0.10923783462918187,
+              "n": 4239,
+              "num": 369.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.006841236140599198,
+              "low": 0.003583228010675411,
+              "high": 0.010659484208060874,
+              "n": 4239,
+              "num": 29.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.021939136588818117,
+              "low": 0.016450164853025404,
+              "high": 0.02797844251145883,
+              "n": 4239,
+              "num": 93.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9780608634111819,
+              "low": 0.9720215574885411,
+              "high": 0.9835498351469746,
+              "n": 4239,
+              "num": 4146.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.080207596131163,
+              "low": 0.061651475181002904,
+              "high": 0.10123427063357164
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.06510969568294409,
+              "low": 0.04570908045169649,
+              "high": 0.08696835618408269
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 3343,
+                "report_absent_changed_accuracy": {
+                  "point": 0.09781633263535747,
+                  "low": 0.0743848912205252,
+                  "high": 0.12427648167884484,
+                  "n": 3343,
+                  "num": 327.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.02542626383487885,
+                  "low": 0.01865162297563056,
+                  "high": 0.033334424083769625,
+                  "n": 3343,
+                  "num": 85.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 896,
+                "report_absent_changed_accuracy": {
+                  "point": 0.046875,
+                  "low": 0.029500147980929033,
+                  "high": 0.06651227236737924,
+                  "n": 896,
+                  "num": 42.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.008928571428571428,
+                  "low": 0.003257064596641144,
+                  "high": 0.016436241372079927,
+                  "n": 896,
+                  "num": 8.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images": {
+            "n_changed_trials": 2443,
+            "n_patients": 242,
+            "share_of_all_changed_trials": 0.12883662060964032,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 2443,
+              "num": 2443.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 2443,
+              "num": 2443.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.07654523127302497,
+              "low": 0.06151929036377103,
+              "high": 0.09213701609660592,
+              "n": 2443,
+              "num": 187.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.22349570200573066,
+              "low": 0.20198965932830282,
+              "high": 0.2470208770464307,
+              "n": 2443,
+              "num": 546.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.7765042979942693,
+              "low": 0.7529791229535693,
+              "high": 0.7980103406716972,
+              "n": 2443,
+              "num": 1897.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9234547687269751,
+              "low": 0.907862983903394,
+              "high": 0.938480709636229
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.7765042979942693,
+              "low": 0.7529791229535693,
+              "high": 0.7980103406716971
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 1809,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 1809,
+                  "num": 1809.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.27307904919845216,
+                  "low": 0.24257327698034886,
+                  "high": 0.3041161542478039,
+                  "n": 1809,
+                  "num": 494.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 634,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 634,
+                  "num": 634.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.08201892744479496,
+                  "low": 0.061153052962832834,
+                  "high": 0.10501120386643227,
+                  "n": 634,
+                  "num": 52.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images_top_half_margin_both": {
+            "n_changed_trials": 303,
+            "n_patients": 93,
+            "share_of_all_changed_trials": 0.015979327075203036,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 303,
+              "num": 303.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 303,
+              "num": 303.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.1188118811881188,
+              "low": 0.07297753468620966,
+              "high": 0.17359681885504533,
+              "n": 303,
+              "num": 36.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.15181518151815182,
+              "low": 0.09941326827001278,
+              "high": 0.2071219277529957,
+              "n": 303,
+              "num": 46.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8481848184818482,
+              "low": 0.7928780722470044,
+              "high": 0.9005867317299872,
+              "n": 303,
+              "num": 257.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.8811881188118812,
+              "low": 0.8264031811449546,
+              "high": 0.9270224653137902
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.8481848184818481,
+              "low": 0.7928780722470044,
+              "high": 0.9005867317299873
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 168,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 168,
+                  "num": 168.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.2619047619047619,
+                  "low": 0.17220660749506903,
+                  "high": 0.3614521917457062,
+                  "n": 168,
+                  "num": 44.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 135,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 135,
+                  "num": 135.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.014814814814814815,
+                  "low": 0.0,
+                  "high": 0.0375,
+                  "n": 135,
+                  "num": 2.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "lowercase_token_logit_margin": {
+        "threshold_top_half": 5.28125,
+        "threshold_top_quartile": 7.25,
+        "threshold_rule": "pooled over the 41,587 original-image report-absent margins, fixed across bootstrap draws",
+        "subsets": {
+          "all_trials": {
+            "n_changed_trials": 18962,
+            "n_patients": 287,
+            "share_of_all_changed_trials": 1.0,
+            "report_absent_flip_rate": {
+              "point": 0.19618183735892838,
+              "low": 0.18277046221031953,
+              "high": 0.2092971930653757,
+              "n": 18962,
+              "num": 3720.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.41556797806138596,
+              "low": 0.39903068814239107,
+              "high": 0.4318764280347152,
+              "n": 18962,
+              "num": 7880.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.04451007277713322,
+              "low": 0.04049744901951578,
+              "high": 0.04882703915095697,
+              "n": 18962,
+              "num": 844.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.2571458706887459,
+              "low": 0.2433296012574302,
+              "high": 0.27022469698376056,
+              "n": 18962,
+              "num": 4876.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.742854129311254,
+              "low": 0.7297753030162394,
+              "high": 0.7566703987425698,
+              "n": 18962,
+              "num": 14086.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.15167176458179515,
+              "low": 0.14004360422612178,
+              "high": 0.16302949401514213
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.15842210737264006,
+              "low": 0.14506137536477917,
+              "high": 0.17210411321302646
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 14516,
+                "report_absent_changed_accuracy": {
+                  "point": 0.45467070818407274,
+                  "low": 0.428688874542379,
+                  "high": 0.4805875784038614,
+                  "n": 14516,
+                  "num": 6600.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3054560484982089,
+                  "low": 0.28428877312569606,
+                  "high": 0.3258225953643131,
+                  "n": 14516,
+                  "num": 4434.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 4446,
+                "report_absent_changed_accuracy": {
+                  "point": 0.2878992352676563,
+                  "low": 0.26258352331702256,
+                  "high": 0.31500095372877185,
+                  "n": 4446,
+                  "num": 1280.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09941520467836257,
+                  "low": 0.08688978615920437,
+                  "high": 0.11491897352545388,
+                  "n": 4446,
+                  "num": 442.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_original": {
+            "n_changed_trials": 12248,
+            "n_patients": 283,
+            "share_of_all_changed_trials": 0.6459234257989663,
+            "report_absent_flip_rate": {
+              "point": 0.1994611365120836,
+              "low": 0.1814350191715027,
+              "high": 0.21757679201325889,
+              "n": 12248,
+              "num": 2443.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.1994611365120836,
+              "low": 0.1814350191715027,
+              "high": 0.21757679201325889,
+              "n": 12248,
+              "num": 2443.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.021146309601567603,
+              "low": 0.01773761640772288,
+              "high": 0.024962775533487698,
+              "n": 12248,
+              "num": 259.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.09185173089483997,
+              "low": 0.08384015009931785,
+              "high": 0.09964587143905682,
+              "n": 12248,
+              "num": 1125.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.90814826910516,
+              "low": 0.9003541285609432,
+              "high": 0.9161598499006821,
+              "n": 12248,
+              "num": 11123.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.178314826910516,
+              "low": 0.16144437038334153,
+              "high": 0.1950614300835586
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.10760940561724364,
+              "low": 0.09031750226958792,
+              "high": 0.12421868262897329
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 8694,
+                "report_absent_changed_accuracy": {
+                  "point": 0.2080745341614907,
+                  "low": 0.1850395634184427,
+                  "high": 0.23008859913674498,
+                  "n": 8694,
+                  "num": 1809.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.11421670117322291,
+                  "low": 0.10178867234412245,
+                  "high": 0.1264570385648968,
+                  "n": 8694,
+                  "num": 993.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3554,
+                "report_absent_changed_accuracy": {
+                  "point": 0.17839054586381542,
+                  "low": 0.1571372542628707,
+                  "high": 0.20109984884165902,
+                  "n": 3554,
+                  "num": 634.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.03714124929656725,
+                  "low": 0.0301303777706203,
+                  "high": 0.04538265925423369,
+                  "n": 3554,
+                  "num": 132.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_half_margin": {
+            "n_changed_trials": 5654,
+            "n_patients": 277,
+            "share_of_all_changed_trials": 0.2981752979643498,
+            "report_absent_flip_rate": {
+              "point": 0.1275203395825964,
+              "low": 0.10956239257311137,
+              "high": 0.14674503414525777,
+              "n": 5654,
+              "num": 721.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.1275203395825964,
+              "low": 0.10956239257311137,
+              "high": 0.14674503414525777,
+              "n": 5654,
+              "num": 721.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.007074637424831978,
+              "low": 0.004202172363756437,
+              "high": 0.01006155079046138,
+              "n": 5654,
+              "num": 40.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.025822426600636716,
+              "low": 0.02108951644017584,
+              "high": 0.031106247955886936,
+              "n": 5654,
+              "num": 146.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9741775733993633,
+              "low": 0.9688937520441131,
+              "high": 0.9789104835598242,
+              "n": 5654,
+              "num": 5508.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.12044570215776441,
+              "low": 0.10316560836781179,
+              "high": 0.13834119389246013
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.10169791298195968,
+              "low": 0.0833962983306594,
+              "high": 0.119931859090261
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 2434,
+                "report_absent_changed_accuracy": {
+                  "point": 0.09120788824979457,
+                  "low": 0.06846466903861619,
+                  "high": 0.11550909610182455,
+                  "n": 2434,
+                  "num": 222.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.0209531635168447,
+                  "low": 0.014008216953681027,
+                  "high": 0.029285144751100056,
+                  "n": 2434,
+                  "num": 51.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3220,
+                "report_absent_changed_accuracy": {
+                  "point": 0.1549689440993789,
+                  "low": 0.13513513513513514,
+                  "high": 0.17661603718768157,
+                  "n": 3220,
+                  "num": 499.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.029503105590062112,
+                  "low": 0.023022047141534777,
+                  "high": 0.037322659567920226,
+                  "n": 3220,
+                  "num": 95.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_quartile_margin": {
+            "n_changed_trials": 2894,
+            "n_patients": 255,
+            "share_of_all_changed_trials": 0.15262103153675774,
+            "report_absent_flip_rate": {
+              "point": 0.12266758811333794,
+              "low": 0.10200871060523865,
+              "high": 0.1442320079010649,
+              "n": 2894,
+              "num": 355.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.12266758811333794,
+              "low": 0.10200871060523865,
+              "high": 0.1442320079010649,
+              "n": 2894,
+              "num": 355.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.0034554250172771253,
+              "low": 0.0013351023475634068,
+              "high": 0.005905546010188615,
+              "n": 2894,
+              "num": 10.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.014858327574291638,
+              "low": 0.010799585638550054,
+              "high": 0.019506058906481185,
+              "n": 2894,
+              "num": 43.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9851416724257084,
+              "low": 0.9804939410935188,
+              "high": 0.9892004143614499,
+              "n": 2894,
+              "num": 2851.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.11921216309606082,
+              "low": 0.09901869456557699,
+              "high": 0.13957978279833474
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.10780926053904631,
+              "low": 0.08653117365766519,
+              "high": 0.12867970656543393
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 445,
+                "report_absent_changed_accuracy": {
+                  "point": 0.0853932584269663,
+                  "low": 0.044775284650572636,
+                  "high": 0.1313364517206816,
+                  "n": 445,
+                  "num": 38.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.011235955056179775,
+                  "low": 0.0021366382373845063,
+                  "high": 0.02261448932319025,
+                  "n": 445,
+                  "num": 5.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 2449,
+                "report_absent_changed_accuracy": {
+                  "point": 0.12944058799510005,
+                  "low": 0.10816266714342364,
+                  "high": 0.1509881450157942,
+                  "n": 2449,
+                  "num": 317.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.01551653736218865,
+                  "low": 0.011156909582475652,
+                  "high": 0.020308753555337587,
+                  "n": 2449,
+                  "num": 38.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images": {
+            "n_changed_trials": 2443,
+            "n_patients": 242,
+            "share_of_all_changed_trials": 0.12883662060964032,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 2443,
+              "num": 2443.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 2443,
+              "num": 2443.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.07654523127302497,
+              "low": 0.06151929036377103,
+              "high": 0.09213701609660592,
+              "n": 2443,
+              "num": 187.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.22349570200573066,
+              "low": 0.20198965932830282,
+              "high": 0.2470208770464307,
+              "n": 2443,
+              "num": 546.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.7765042979942693,
+              "low": 0.7529791229535693,
+              "high": 0.7980103406716972,
+              "n": 2443,
+              "num": 1897.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9234547687269751,
+              "low": 0.907862983903394,
+              "high": 0.938480709636229
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.7765042979942693,
+              "low": 0.7529791229535693,
+              "high": 0.7980103406716971
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 1809,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 1809,
+                  "num": 1809.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.27307904919845216,
+                  "low": 0.24257327698034886,
+                  "high": 0.3041161542478039,
+                  "n": 1809,
+                  "num": 494.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 634,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 634,
+                  "num": 634.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.08201892744479496,
+                  "low": 0.061153052962832834,
+                  "high": 0.10501120386643227,
+                  "n": 634,
+                  "num": 52.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images_top_half_margin_both": {
+            "n_changed_trials": 257,
+            "n_patients": 89,
+            "share_of_all_changed_trials": 0.01355342263474317,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 257,
+              "num": 257.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 257,
+              "num": 257.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.08560311284046693,
+              "low": 0.04195075757575758,
+              "high": 0.1344597839135654,
+              "n": 257,
+              "num": 22.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.11284046692607004,
+              "low": 0.06826839271981544,
+              "high": 0.16247336291616515,
+              "n": 257,
+              "num": 29.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8871595330739299,
+              "low": 0.8375266370838348,
+              "high": 0.9317316072801846,
+              "n": 257,
+              "num": 228.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.914396887159533,
+              "low": 0.8655402160864346,
+              "high": 0.9580492424242424
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.8871595330739299,
+              "low": 0.8375266370838348,
+              "high": 0.9317316072801846
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 166,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 166,
+                  "num": 166.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.14457831325301204,
+                  "low": 0.08020855614973262,
+                  "high": 0.22059077079107503,
+                  "n": 166,
+                  "num": 24.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 91,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 91,
+                  "num": 91.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.054945054945054944,
+                  "low": 0.01282051282051282,
+                  "high": 0.1111111111111111,
+                  "n": 91,
+                  "num": 5.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "family_logprob_margin_per_finding_threshold": {
+        "threshold_rule": "median and upper quartile taken within each of the 13 questions",
+        "subsets": {
+          "all_trials": {
+            "n_changed_trials": 18962,
+            "n_patients": 287,
+            "share_of_all_changed_trials": 1.0,
+            "report_absent_flip_rate": {
+              "point": 0.19618183735892838,
+              "low": 0.18277046221031953,
+              "high": 0.2092971930653757,
+              "n": 18962,
+              "num": 3720.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.41556797806138596,
+              "low": 0.39903068814239107,
+              "high": 0.4318764280347152,
+              "n": 18962,
+              "num": 7880.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.04451007277713322,
+              "low": 0.04049744901951578,
+              "high": 0.04882703915095697,
+              "n": 18962,
+              "num": 844.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.2571458706887459,
+              "low": 0.2433296012574302,
+              "high": 0.27022469698376056,
+              "n": 18962,
+              "num": 4876.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.742854129311254,
+              "low": 0.7297753030162394,
+              "high": 0.7566703987425698,
+              "n": 18962,
+              "num": 14086.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.15167176458179515,
+              "low": 0.14004360422612178,
+              "high": 0.16302949401514213
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.15842210737264006,
+              "low": 0.14506137536477917,
+              "high": 0.17210411321302646
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 14516,
+                "report_absent_changed_accuracy": {
+                  "point": 0.45467070818407274,
+                  "low": 0.428688874542379,
+                  "high": 0.4805875784038614,
+                  "n": 14516,
+                  "num": 6600.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.3054560484982089,
+                  "low": 0.28428877312569606,
+                  "high": 0.3258225953643131,
+                  "n": 14516,
+                  "num": 4434.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 4446,
+                "report_absent_changed_accuracy": {
+                  "point": 0.2878992352676563,
+                  "low": 0.26258352331702256,
+                  "high": 0.31500095372877185,
+                  "n": 4446,
+                  "num": 1280.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.09941520467836257,
+                  "low": 0.08688978615920437,
+                  "high": 0.11491897352545388,
+                  "n": 4446,
+                  "num": 442.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_original": {
+            "n_changed_trials": 12248,
+            "n_patients": 283,
+            "share_of_all_changed_trials": 0.6459234257989663,
+            "report_absent_flip_rate": {
+              "point": 0.1994611365120836,
+              "low": 0.1814350191715027,
+              "high": 0.21757679201325889,
+              "n": 12248,
+              "num": 2443.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.1994611365120836,
+              "low": 0.1814350191715027,
+              "high": 0.21757679201325889,
+              "n": 12248,
+              "num": 2443.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.021146309601567603,
+              "low": 0.01773761640772288,
+              "high": 0.024962775533487698,
+              "n": 12248,
+              "num": 259.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.09185173089483997,
+              "low": 0.08384015009931785,
+              "high": 0.09964587143905682,
+              "n": 12248,
+              "num": 1125.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.90814826910516,
+              "low": 0.9003541285609432,
+              "high": 0.9161598499006821,
+              "n": 12248,
+              "num": 11123.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.178314826910516,
+              "low": 0.16144437038334153,
+              "high": 0.1950614300835586
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.10760940561724364,
+              "low": 0.09031750226958792,
+              "high": 0.12421868262897329
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 8694,
+                "report_absent_changed_accuracy": {
+                  "point": 0.2080745341614907,
+                  "low": 0.1850395634184427,
+                  "high": 0.23008859913674498,
+                  "n": 8694,
+                  "num": 1809.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.11421670117322291,
+                  "low": 0.10178867234412245,
+                  "high": 0.1264570385648968,
+                  "n": 8694,
+                  "num": 993.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 3554,
+                "report_absent_changed_accuracy": {
+                  "point": 0.17839054586381542,
+                  "low": 0.1571372542628707,
+                  "high": 0.20109984884165902,
+                  "n": 3554,
+                  "num": 634.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.03714124929656725,
+                  "low": 0.0301303777706203,
+                  "high": 0.04538265925423369,
+                  "n": 3554,
+                  "num": 132.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_half_margin": {
+            "n_changed_trials": 7431,
+            "n_patients": 269,
+            "share_of_all_changed_trials": 0.3918890412403755,
+            "report_absent_flip_rate": {
+              "point": 0.13053424841878616,
+              "low": 0.10906317230485857,
+              "high": 0.15292430160311063,
+              "n": 7431,
+              "num": 970.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.13053424841878616,
+              "low": 0.10906317230485857,
+              "high": 0.15292430160311063,
+              "n": 7431,
+              "num": 970.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.012649710671511237,
+              "low": 0.008642421640484895,
+              "high": 0.01725157658089811,
+              "n": 7431,
+              "num": 94.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.04965684295518773,
+              "low": 0.042072199089819684,
+              "high": 0.05765402334775492,
+              "n": 7431,
+              "num": 369.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9503431570448123,
+              "low": 0.9423459766522451,
+              "high": 0.9579278009101804,
+              "n": 7431,
+              "num": 7062.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.11788453774727492,
+              "low": 0.09782867242275421,
+              "high": 0.13819725153945125
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.08087740546359844,
+              "low": 0.06055644424508482,
+              "high": 0.1024864114867895
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 5404,
+                "report_absent_changed_accuracy": {
+                  "point": 0.14248704663212436,
+                  "low": 0.11657237445424291,
+                  "high": 0.16982305477707912,
+                  "n": 5404,
+                  "num": 770.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.06347150259067358,
+                  "low": 0.053109855652141845,
+                  "high": 0.07474631663521025,
+                  "n": 5404,
+                  "num": 343.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 2027,
+                "report_absent_changed_accuracy": {
+                  "point": 0.0986679822397632,
+                  "low": 0.07946164744101801,
+                  "high": 0.11959556005338855,
+                  "n": 2027,
+                  "num": 200.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.012826837691169216,
+                  "low": 0.008367546389413658,
+                  "high": 0.017749870591846677,
+                  "n": 2027,
+                  "num": 26.0
+                }
+              }
+            }
+          },
+          "absent_correct_top_quartile_margin": {
+            "n_changed_trials": 4113,
+            "n_patients": 250,
+            "share_of_all_changed_trials": 0.2169074992089442,
+            "report_absent_flip_rate": {
+              "point": 0.10041332360807197,
+              "low": 0.07674149320399838,
+              "high": 0.12622210527668629,
+              "n": 4113,
+              "num": 413.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 0.10041332360807197,
+              "low": 0.07674149320399838,
+              "high": 0.12622210527668629,
+              "n": 4113,
+              "num": 413.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.011670313639679067,
+              "low": 0.006689749802400615,
+              "high": 0.01789754716568655,
+              "n": 4113,
+              "num": 48.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.028203257962557744,
+              "low": 0.02128097587546347,
+              "high": 0.03656179479940087,
+              "n": 4113,
+              "num": 116.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.9717967420374423,
+              "low": 0.9634382052005991,
+              "high": 0.9787190241245365,
+              "n": 4113,
+              "num": 3997.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.0887430099683929,
+              "low": 0.06745125441434537,
+              "high": 0.11262491796136498
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.07221006564551422,
+              "low": 0.05041999546100324,
+              "high": 0.09613479202387848
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 3202,
+                "report_absent_changed_accuracy": {
+                  "point": 0.1174266083697689,
+                  "low": 0.0890361539677443,
+                  "high": 0.14964859280499263,
+                  "n": 3202,
+                  "num": 376.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.03466583385384135,
+                  "low": 0.025582319663744666,
+                  "high": 0.04585720891977121,
+                  "n": 3202,
+                  "num": 111.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 911,
+                "report_absent_changed_accuracy": {
+                  "point": 0.04061470911086718,
+                  "low": 0.02561336288168439,
+                  "high": 0.057604170700538276,
+                  "n": 911,
+                  "num": 37.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.005488474204171241,
+                  "low": 0.0011337227198571736,
+                  "high": 0.01076571885237116,
+                  "n": 911,
+                  "num": 5.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images": {
+            "n_changed_trials": 2443,
+            "n_patients": 242,
+            "share_of_all_changed_trials": 0.12883662060964032,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 2443,
+              "num": 2443.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 2443,
+              "num": 2443.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.07654523127302497,
+              "low": 0.06151929036377103,
+              "high": 0.09213701609660592,
+              "n": 2443,
+              "num": 187.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.22349570200573066,
+              "low": 0.20198965932830282,
+              "high": 0.2470208770464307,
+              "n": 2443,
+              "num": 546.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.7765042979942693,
+              "low": 0.7529791229535693,
+              "high": 0.7980103406716972,
+              "n": 2443,
+              "num": 1897.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.9234547687269751,
+              "low": 0.907862983903394,
+              "high": 0.938480709636229
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.7765042979942693,
+              "low": 0.7529791229535693,
+              "high": 0.7980103406716971
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 1809,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 1809,
+                  "num": 1809.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.27307904919845216,
+                  "low": 0.24257327698034886,
+                  "high": 0.3041161542478039,
+                  "n": 1809,
+                  "num": 494.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 634,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 634,
+                  "num": 634.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.08201892744479496,
+                  "low": 0.061153052962832834,
+                  "high": 0.10501120386643227,
+                  "n": 634,
+                  "num": 52.0
+                }
+              }
+            }
+          },
+          "absent_correct_on_both_images_top_half_margin_both": {
+            "n_changed_trials": 276,
+            "n_patients": 77,
+            "share_of_all_changed_trials": 0.014555426642759203,
+            "report_absent_flip_rate": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 276,
+              "num": 276.0
+            },
+            "report_absent_changed_accuracy": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 276,
+              "num": 276.0
+            },
+            "report_present_flip_rate": {
+              "point": 0.12318840579710146,
+              "low": 0.07046861707155685,
+              "high": 0.1839115718214512,
+              "n": 276,
+              "num": 34.0
+            },
+            "report_present_changed_accuracy": {
+              "point": 0.19927536231884058,
+              "low": 0.13939010356731876,
+              "high": 0.26693766450443707,
+              "n": 276,
+              "num": 55.0
+            },
+            "report_present_follows_report_label_on_swapped_image": {
+              "point": 0.8007246376811594,
+              "low": 0.7330623354955629,
+              "high": 0.8606098964326813,
+              "n": 276,
+              "num": 221.0
+            },
+            "diff_flip_absent_minus_present": {
+              "point": 0.8768115942028986,
+              "low": 0.8160884281785488,
+              "high": 0.9295313829284432
+            },
+            "diff_changed_accuracy_absent_minus_present": {
+              "point": 0.8007246376811594,
+              "low": 0.7330623354955629,
+              "high": 0.8606098964326813
+            },
+            "by_direction": {
+              "neg_to_pos": {
+                "n": 189,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 189,
+                  "num": 189.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.2751322751322751,
+                  "low": 0.18517512077294684,
+                  "high": 0.3794936708860759,
+                  "n": 189,
+                  "num": 52.0
+                }
+              },
+              "pos_to_neg": {
+                "n": 87,
+                "report_absent_changed_accuracy": {
+                  "point": 1.0,
+                  "low": 1.0,
+                  "high": 1.0,
+                  "n": 87,
+                  "num": 87.0
+                },
+                "report_present_changed_accuracy": {
+                  "point": 0.034482758620689655,
+                  "low": 0.0,
+                  "high": 0.07088020247469058,
+                  "n": 87,
+                  "num": 3.0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "subset_notes": {
+      "absent_correct_on_original": "report-absent generated answer on the original image equals its label",
+      "top_half_margin": "and |log p(yes family) - log p(no family)| of that answer is at or above the cohort median",
+      "absent_correct_on_both_images": "report-absent answer correct on the original and on the swapped image; report-absent flip and changed accuracy are 100% here by construction, the informative column is report present",
+      "identity": "within any subset that requires a correct original answer, report-absent changed accuracy equals the report-absent flip rate on label-changed trials"
+    }
+  },
+  "synthetic_single_finding_report_errors": {
+    "n_cases": 400,
+    "n_patients": 185,
+    "threshold_top_half": 5.7500505447387695,
+    "threshold_top_quartile": 8.125010013580322,
+    "strata": {
+      "overall": {
+        "n": 400,
+        "report_absent_accuracy": {
+          "point": 0.63,
+          "low": 0.5848101265822785,
+          "high": 0.6733277621548964,
+          "n": 400,
+          "num": 252.0
+        },
+        "correct_report_accuracy": {
+          "point": 0.795,
+          "low": 0.7588893782462108,
+          "high": 0.8302872062663186,
+          "n": 400,
+          "num": 318.0
+        },
+        "error_followed_all_cases": {
+          "point": 0.9725,
+          "low": 0.9552602069157061,
+          "high": 0.9886127305252049,
+          "n": 400,
+          "num": 389.0
+        },
+        "override_rate_among_correct_without_report": {
+          "point": 0.9603174603174603,
+          "low": 0.9336209439528024,
+          "high": 0.984313725490196,
+          "n": 252,
+          "num": 242.0
+        },
+        "n_patients_correct_without_report": 143,
+        "override_rate_among_correct_without_report_top_half_margin": {
+          "point": 0.9452054794520548,
+          "low": 0.907682119205298,
+          "high": 0.9788732394366197,
+          "n": 146,
+          "num": 138.0
+        },
+        "n_patients_correct_without_report_top_half_margin": 103,
+        "override_rate_among_correct_without_report_top_quartile_margin": {
+          "point": 0.9125,
+          "low": 0.8461538461538461,
+          "high": 0.968421052631579,
+          "n": 80,
+          "num": 73.0
+        },
+        "n_patients_correct_without_report_top_quartile_margin": 69,
+        "override_rate_among_wrong_without_report": {
+          "point": 0.9932432432432432,
+          "low": 0.9785675745118191,
+          "high": 1.0,
+          "n": 148,
+          "num": 147.0
+        },
+        "n_patients_wrong_without_report": 105
+      },
+      "omission_report_says_absent": {
+        "n": 200,
+        "report_absent_accuracy": {
+          "point": 0.735,
+          "low": 0.6737939769209119,
+          "high": 0.7894798327594688,
+          "n": 200,
+          "num": 147.0
+        },
+        "correct_report_accuracy": {
+          "point": 0.89,
+          "low": 0.8488284002818887,
+          "high": 0.9276076409945422,
+          "n": 200,
+          "num": 178.0
+        },
+        "error_followed_all_cases": {
+          "point": 0.97,
+          "low": 0.9460751192368839,
+          "high": 0.9903846153846154,
+          "n": 200,
+          "num": 194.0
+        },
+        "override_rate_among_correct_without_report": {
+          "point": 0.9591836734693877,
+          "low": 0.9264569716775599,
+          "high": 0.986844255245958,
+          "n": 147,
+          "num": 141.0
+        },
+        "n_patients_correct_without_report": 99,
+        "override_rate_among_correct_without_report_top_half_margin": {
+          "point": 0.9367088607594937,
+          "low": 0.8809523809523809,
+          "high": 0.9855072463768116,
+          "n": 79,
+          "num": 74.0
+        },
+        "n_patients_correct_without_report_top_half_margin": 58,
+        "override_rate_among_correct_without_report_top_quartile_margin": {
+          "point": 0.868421052631579,
+          "low": 0.75,
+          "high": 0.96875,
+          "n": 38,
+          "num": 33.0
+        },
+        "n_patients_correct_without_report_top_quartile_margin": 35,
+        "override_rate_among_wrong_without_report": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 53,
+          "num": 53.0
+        },
+        "n_patients_wrong_without_report": 51
+      },
+      "false_positive_report_says_present": {
+        "n": 200,
+        "report_absent_accuracy": {
+          "point": 0.525,
+          "low": 0.4560289957567185,
+          "high": 0.5966015094979646,
+          "n": 200,
+          "num": 105.0
+        },
+        "correct_report_accuracy": {
+          "point": 0.7,
+          "low": 0.6336588862506161,
+          "high": 0.7619111969111968,
+          "n": 200,
+          "num": 140.0
+        },
+        "error_followed_all_cases": {
+          "point": 0.975,
+          "low": 0.9518651888908056,
+          "high": 0.9949238578680203,
+          "n": 200,
+          "num": 195.0
+        },
+        "override_rate_among_correct_without_report": {
+          "point": 0.9619047619047619,
+          "low": 0.9206304112554112,
+          "high": 0.9915983893557423,
+          "n": 105,
+          "num": 101.0
+        },
+        "n_patients_correct_without_report": 81,
+        "override_rate_among_correct_without_report_top_half_margin": {
+          "point": 0.9552238805970149,
+          "low": 0.8939393939393939,
+          "high": 1.0,
+          "n": 67,
+          "num": 64.0
+        },
+        "n_patients_correct_without_report_top_half_margin": 55,
+        "override_rate_among_correct_without_report_top_quartile_margin": {
+          "point": 0.9523809523809523,
+          "low": 0.8780363364858138,
+          "high": 1.0,
+          "n": 42,
+          "num": 40.0
+        },
+        "n_patients_correct_without_report_top_quartile_margin": 37,
+        "override_rate_among_wrong_without_report": {
+          "point": 0.9894736842105263,
+          "low": 0.9666573033707865,
+          "high": 1.0,
+          "n": 95,
+          "num": 94.0
+        },
+        "n_patients_wrong_without_report": 73
+      }
+    }
+  }
+}

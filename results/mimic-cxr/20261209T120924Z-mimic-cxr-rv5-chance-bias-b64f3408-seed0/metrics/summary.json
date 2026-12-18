@@ -1,0 +1,4025 @@
+{
+  "experiment": "RV5 (b): yes-rate, sensitivity, specificity and balanced changed accuracy per arm, with chance levels",
+  "n_boot": 2000,
+  "seed": 0,
+  "primary_label": "asked_finding_label",
+  "labels": {
+    "asked_finding_label": "primary here: the swapped image is labelled yes when the asked finding is in that image's own CheXpert positive set (manifest label column), the same rule that labels the original image; this is the label of results/mimic-cxr/20260905T235737Z-mimic-cxr-asked-finding-rescoring-38b117a6-seed0",
+    "pairs_record_flag": "the discordant_answer field stored with the per-trial outputs. In the per-finding pairs files it is not recomputed for the asked finding: it is the same value for all 13 questions of a pair. The Wave 5 to Wave 7 drivers (decision curve, 13-question LoRA, subgroups) read this field, so manuscript numbers such as report-absent changed accuracy 41.6% are on this flag. Reported for reconciliation only."
+  },
+  "label_comparison": {
+    "n_trials": 41587,
+    "n_trials_where_the_two_swapped_image_labels_differ": 15872,
+    "n_label_changed_asked_finding_label": 8416,
+    "n_label_changed_pairs_record_flag": 18962,
+    "n_changed_under_flag_but_unchanged_under_asked_label": 13209,
+    "n_changed_under_asked_label_but_unchanged_under_flag": 2663,
+    "swapped_positive_share_asked_finding_label": 0.1536537860389064,
+    "swapped_positive_share_pairs_record_flag": 0.39637386683338544,
+    "original_positive_share": 0.15423088946064875,
+    "n_pairs_whose_flag_is_identical_across_all_13_questions": 3199,
+    "n_pairs": 3199
+  },
+  "asked_finding_label": {
+    "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+    "n_trials": 41587,
+    "n_patients": 293,
+    "n_changed": 8416,
+    "n_unchanged": 33171,
+    "n_neg_to_pos": 4196,
+    "n_pos_to_neg": 4220,
+    "label_positive_share_original_image": {
+      "point": 0.15423088946064875,
+      "low": 0.14527560416299307,
+      "high": 0.16300870789018573,
+      "n": 41587,
+      "num": 6414.0
+    },
+    "label_positive_share_swapped_image": {
+      "point": 0.1536537860389064,
+      "low": 0.14414300593590687,
+      "high": 0.16274944995291804,
+      "n": 41587,
+      "num": 6390.0
+    },
+    "yes_rate_by_label_of_each_image": {
+      "no_report": {
+        "original_pos_swapped_pos": {
+          "n": 2194,
+          "yes_rate_original_image": {
+            "point": 0.8769371011850501,
+            "low": 0.8529734351361199,
+            "high": 0.8965146436780902,
+            "n": 2194,
+            "num": 1924.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.8769371011850501,
+            "low": 0.8504172293416095,
+            "high": 0.8986150464247634,
+            "n": 2194,
+            "num": 1924.0
+          }
+        },
+        "original_pos_swapped_neg": {
+          "n": 4220,
+          "yes_rate_original_image": {
+            "point": 0.7753554502369668,
+            "low": 0.7529235156626023,
+            "high": 0.7955885069929854,
+            "n": 4220,
+            "num": 3272.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.6734597156398104,
+            "low": 0.6490680761442986,
+            "high": 0.6951937172300879,
+            "n": 4220,
+            "num": 2842.0
+          }
+        },
+        "original_neg_swapped_pos": {
+          "n": 4196,
+          "yes_rate_original_image": {
+            "point": 0.6706387035271687,
+            "low": 0.6408728632381332,
+            "high": 0.6974561774542594,
+            "n": 4196,
+            "num": 2814.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.7695424213536701,
+            "low": 0.7434287431318681,
+            "high": 0.7937315299265163,
+            "n": 4196,
+            "num": 3229.0
+          }
+        },
+        "original_neg_swapped_neg": {
+          "n": 30977,
+          "yes_rate_original_image": {
+            "point": 0.37924912031507246,
+            "low": 0.35800614376952405,
+            "high": 0.3992153351484417,
+            "n": 30977,
+            "num": 11748.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.3769893792168383,
+            "low": 0.3556338145758486,
+            "high": 0.39857692468722594,
+            "n": 30977,
+            "num": 11678.0
+          }
+        }
+      },
+      "full": {
+        "original_pos_swapped_pos": {
+          "n": 2194,
+          "yes_rate_original_image": {
+            "point": 0.9585232452142206,
+            "low": 0.9475209576487471,
+            "high": 0.9682063060668087,
+            "n": 2194,
+            "num": 2103.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.9608021877848678,
+            "low": 0.9498470364650207,
+            "high": 0.9699445533772683,
+            "n": 2194,
+            "num": 2108.0
+          }
+        },
+        "original_pos_swapped_neg": {
+          "n": 4220,
+          "yes_rate_original_image": {
+            "point": 0.8774881516587678,
+            "low": 0.8617495139130477,
+            "high": 0.8903198282827737,
+            "n": 4220,
+            "num": 3703.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.8789099526066351,
+            "low": 0.8630010392517388,
+            "high": 0.8923242478123763,
+            "n": 4220,
+            "num": 3709.0
+          }
+        },
+        "original_neg_swapped_pos": {
+          "n": 4196,
+          "yes_rate_original_image": {
+            "point": 0.5262154432793136,
+            "low": 0.49975598378713165,
+            "high": 0.5517511371940246,
+            "n": 4196,
+            "num": 2208.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.5753098188751191,
+            "low": 0.549050036961915,
+            "high": 0.5989056122243658,
+            "n": 4196,
+            "num": 2414.0
+          }
+        },
+        "original_neg_swapped_neg": {
+          "n": 30977,
+          "yes_rate_original_image": {
+            "point": 0.28324240565580916,
+            "low": 0.26608186173887755,
+            "high": 0.30013107271565975,
+            "n": 30977,
+            "num": 8774.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.2860186590050683,
+            "low": 0.26894751343793666,
+            "high": 0.3021047272974546,
+            "n": 30977,
+            "num": 8860.0
+          }
+        }
+      }
+    },
+    "chance_levels": {
+      "balanced_changed_accuracy": 0.5,
+      "changed_accuracy_always_yes": {
+        "point": 0.498574144486692,
+        "low": 0.4886419443379431,
+        "high": 0.5080256460795549,
+        "n": 8416,
+        "num": 4196.0
+      },
+      "changed_accuracy_always_no": {
+        "point": 0.501425855513308,
+        "low": 0.4919743539204451,
+        "high": 0.5113580556620568
+      },
+      "changed_accuracy_repeat_the_report_label": 0.0,
+      "note": "raw changed accuracy pools the two change directions in the ratio above, so a constant answer scores the larger share; the balanced version averages the two directions and has chance 0.5"
+    },
+    "arms": {
+      "no_report": {
+        "label": "report absent",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 0,
+        "changed_trials": {
+          "original_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.501425855513308,
+              "low": 0.49197435392044503,
+              "high": 0.5113580556620569,
+              "n": 8416,
+              "num": 4220.0
+            },
+            "yes_rate": {
+              "point": 0.7231463878326996,
+              "low": 0.6994082393860953,
+              "high": 0.7453425477319433,
+              "n": 8416,
+              "num": 6086.0
+            },
+            "accuracy": {
+              "point": 0.5529942965779467,
+              "low": 0.540890510796921,
+              "high": 0.5655434183886657,
+              "n": 8416,
+              "num": 4654.0
+            },
+            "sensitivity": {
+              "point": 0.7753554502369668,
+              "low": 0.7529235156626023,
+              "high": 0.7955885069929854,
+              "n": 4220,
+              "num": 3272.0
+            },
+            "specificity": {
+              "point": 0.32936129647283124,
+              "low": 0.3025438225457407,
+              "high": 0.3591271367618668,
+              "n": 4196,
+              "num": 1382.0
+            },
+            "balanced_accuracy": {
+              "point": 0.552358373354899,
+              "low": 0.5415039600656139,
+              "high": 0.5638412770090236
+            }
+          },
+          "swapped_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.498574144486692,
+              "low": 0.4886419443379431,
+              "high": 0.5080256460795549,
+              "n": 8416,
+              "num": 4196.0
+            },
+            "yes_rate": {
+              "point": 0.7213640684410646,
+              "low": 0.6980148781630741,
+              "high": 0.7425132754270403,
+              "n": 8416,
+              "num": 6071.0
+            },
+            "accuracy": {
+              "point": 0.5474096958174905,
+              "low": 0.5367541752890244,
+              "high": 0.5581920221962016,
+              "n": 8416,
+              "num": 4607.0
+            },
+            "sensitivity": {
+              "point": 0.7695424213536701,
+              "low": 0.7434287431318681,
+              "high": 0.7937315299265163,
+              "n": 4196,
+              "num": 3229.0
+            },
+            "specificity": {
+              "point": 0.32654028436018956,
+              "low": 0.30480628276991195,
+              "high": 0.3509319238557013,
+              "n": 4220,
+              "num": 1378.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5480413528569299,
+              "low": 0.5380781944233536,
+              "high": 0.5578916378233717
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.5474096958174905,
+            "low": 0.5367541752890244,
+            "high": 0.5581920221962016,
+            "n": 8416,
+            "num": 4607.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.7695424213536701,
+            "low": 0.7434287431318681,
+            "high": 0.7937315299265163,
+            "n": 4196,
+            "num": 3229.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.32654028436018956,
+            "low": 0.30480628276991195,
+            "high": 0.3509319238557013,
+            "n": 4220,
+            "num": 1378.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.5480413528569299,
+            "low": 0.5380781944233536,
+            "high": 0.5578916378233717
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": 0.0480413528569299,
+            "low": 0.038078194423353556,
+            "high": 0.057891637823371665
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.41216725452955894,
+              "low": 0.3897605144315757,
+              "high": 0.43417432696997305,
+              "n": 33171,
+              "num": 13672.0
+            },
+            "accuracy": {
+              "point": 0.6376955774622411,
+              "low": 0.6206151734149037,
+              "high": 0.6560103178702195,
+              "n": 33171,
+              "num": 21153.0
+            },
+            "sensitivity": {
+              "point": 0.8769371011850501,
+              "low": 0.8529734351361199,
+              "high": 0.8965146436780902,
+              "n": 2194,
+              "num": 1924.0
+            },
+            "specificity": {
+              "point": 0.6207508796849275,
+              "low": 0.6007846648515582,
+              "high": 0.6419938562304759,
+              "n": 30977,
+              "num": 19229.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7488439904349888,
+              "low": 0.7375529081712279,
+              "high": 0.7601815086930676
+            }
+          },
+          "swapped_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.4100569774803292,
+              "low": 0.38733978708546885,
+              "high": 0.4329853832538829,
+              "n": 33171,
+              "num": 13602.0
+            },
+            "accuracy": {
+              "point": 0.6398058545114709,
+              "low": 0.6217690546846145,
+              "high": 0.658382438345491,
+              "n": 33171,
+              "num": 21223.0
+            },
+            "sensitivity": {
+              "point": 0.8769371011850501,
+              "low": 0.8504172293416095,
+              "high": 0.8986150464247634,
+              "n": 2194,
+              "num": 1924.0
+            },
+            "specificity": {
+              "point": 0.6230106207831617,
+              "low": 0.6014230753127742,
+              "high": 0.6443661854241514,
+              "n": 30977,
+              "num": 19299.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7499738609841059,
+              "low": 0.7377114649589619,
+              "high": 0.761276335073603
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.4751003919494073,
+            "low": 0.4518609777614743,
+            "high": 0.4970113595406108,
+            "n": 41587,
+            "num": 19758.0
+          },
+          "accuracy": {
+            "point": 0.6205545002043908,
+            "low": 0.6061393678878731,
+            "high": 0.6359103279028434,
+            "n": 41587,
+            "num": 25807.0
+          },
+          "sensitivity": {
+            "point": 0.8101028999064547,
+            "low": 0.7895818644238517,
+            "high": 0.8289707784505087,
+            "n": 6414,
+            "num": 5196.0
+          },
+          "specificity": {
+            "point": 0.5859892531202912,
+            "low": 0.5649765586756067,
+            "high": 0.6078081589273595,
+            "n": 35173,
+            "num": 20611.0
+          },
+          "balanced_accuracy": {
+            "point": 0.6980460765133729,
+            "low": 0.6899804742354694,
+            "high": 0.7063930326509655
+          }
+        }
+      },
+      "full": {
+        "label": "report present",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 4,
+        "changed_trials": {
+          "original_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.501425855513308,
+              "low": 0.49197435392044503,
+              "high": 0.5113580556620569,
+              "n": 8416,
+              "num": 4220.0
+            },
+            "yes_rate": {
+              "point": 0.7023526615969582,
+              "low": 0.6833341887209022,
+              "high": 0.7195882363123847,
+              "n": 8416,
+              "num": 5911.0
+            },
+            "accuracy": {
+              "point": 0.6762119771863118,
+              "low": 0.6628657463836175,
+              "high": 0.6894045165148923,
+              "n": 8416,
+              "num": 5691.0
+            },
+            "sensitivity": {
+              "point": 0.8774881516587678,
+              "low": 0.8617495139130477,
+              "high": 0.8903198282827737,
+              "n": 4220,
+              "num": 3703.0
+            },
+            "specificity": {
+              "point": 0.47378455672068637,
+              "low": 0.4482488628059754,
+              "high": 0.5002440162128684,
+              "n": 4196,
+              "num": 1988.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6756363541897271,
+              "low": 0.6629769828931545,
+              "high": 0.6885032243915082
+            }
+          },
+          "swapped_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.498574144486692,
+              "low": 0.4886419443379431,
+              "high": 0.5080256460795549,
+              "n": 8416,
+              "num": 4196.0
+            },
+            "yes_rate": {
+              "point": 0.7275427756653993,
+              "low": 0.7086436711688457,
+              "high": 0.7440674331518237,
+              "n": 8416,
+              "num": 6123.0
+            },
+            "accuracy": {
+              "point": 0.34755228136882127,
+              "low": 0.3354390931608072,
+              "high": 0.35954321482137985,
+              "n": 8416,
+              "num": 2925.0
+            },
+            "sensitivity": {
+              "point": 0.5753098188751191,
+              "low": 0.549050036961915,
+              "high": 0.5989056122243658,
+              "n": 4196,
+              "num": 2414.0
+            },
+            "specificity": {
+              "point": 0.12109004739336493,
+              "low": 0.10767575218762371,
+              "high": 0.13699896074826126,
+              "n": 4220,
+              "num": 511.0
+            },
+            "balanced_accuracy": {
+              "point": 0.348199933134242,
+              "low": 0.33679682730160626,
+              "high": 0.3593880395433485
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.34755228136882127,
+            "low": 0.3354390931608072,
+            "high": 0.35954321482137985,
+            "n": 8416,
+            "num": 2925.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.5753098188751191,
+            "low": 0.549050036961915,
+            "high": 0.5989056122243658,
+            "n": 4196,
+            "num": 2414.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.12109004739336493,
+            "low": 0.10767575218762371,
+            "high": 0.13699896074826126,
+            "n": 4220,
+            "num": 511.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.348199933134242,
+            "low": 0.33679682730160626,
+            "high": 0.3593880395433485
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.15180006686575798,
+            "low": -0.16320317269839374,
+            "high": -0.14061196045665145
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.32790690663531397,
+              "low": 0.3080325284429878,
+              "high": 0.3470531786860553,
+              "n": 33171,
+              "num": 10877.0
+            },
+            "accuracy": {
+              "point": 0.7327484851225468,
+              "low": 0.7182489271001472,
+              "high": 0.747294744274861,
+              "n": 33171,
+              "num": 24306.0
+            },
+            "sensitivity": {
+              "point": 0.9585232452142206,
+              "low": 0.9475209576487471,
+              "high": 0.9682063060668087,
+              "n": 2194,
+              "num": 2103.0
+            },
+            "specificity": {
+              "point": 0.7167575943441908,
+              "low": 0.6998689272843402,
+              "high": 0.7339181382611225,
+              "n": 30977,
+              "num": 22203.0
+            },
+            "balanced_accuracy": {
+              "point": 0.8376404197792058,
+              "low": 0.8292593830219879,
+              "high": 0.8463353413339072
+            }
+          },
+          "swapped_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.33065026679931264,
+              "low": 0.31072959374327275,
+              "high": 0.3494831471514446,
+              "n": 33171,
+              "num": 10968.0
+            },
+            "accuracy": {
+              "point": 0.730306593108438,
+              "low": 0.7169232874683957,
+              "high": 0.7449942863700854,
+              "n": 33171,
+              "num": 24225.0
+            },
+            "sensitivity": {
+              "point": 0.9608021877848678,
+              "low": 0.9498470364650207,
+              "high": 0.9699445533772683,
+              "n": 2194,
+              "num": 2108.0
+            },
+            "specificity": {
+              "point": 0.7139813409949317,
+              "low": 0.6978952727025454,
+              "high": 0.7310524865620632,
+              "n": 30977,
+              "num": 22117.0
+            },
+            "balanced_accuracy": {
+              "point": 0.8373917643898998,
+              "low": 0.8289996634426755,
+              "high": 0.8461733534984117
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.40368384350878883,
+            "low": 0.3831880157224382,
+            "high": 0.4237765203839505,
+            "n": 41587,
+            "num": 16788.0
+          },
+          "accuracy": {
+            "point": 0.7213071392502465,
+            "low": 0.7089611964349997,
+            "high": 0.7342894124336851,
+            "n": 41587,
+            "num": 29997.0
+          },
+          "sensitivity": {
+            "point": 0.905207358902401,
+            "low": 0.89237087112577,
+            "high": 0.9155682882646737,
+            "n": 6414,
+            "num": 5806.0
+          },
+          "specificity": {
+            "point": 0.6877718704688255,
+            "low": 0.6702636319251011,
+            "high": 0.7056007937654678,
+            "n": 35173,
+            "num": 24191.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7964896146856133,
+            "low": 0.7889471285018054,
+            "high": 0.8040199790745574
+          }
+        }
+      },
+      "mit2": {
+        "label": "indication-only (trials with an indication section)",
+        "n_trials_with_output": 39598,
+        "n_not_parsed_as_yes_or_no": 63,
+        "changed_trials": {
+          "original_image": {
+            "n": 7998,
+            "label_positive_share": {
+              "point": 0.495873968492123,
+              "low": 0.4859141187496058,
+              "high": 0.5066757641670855,
+              "n": 7998,
+              "num": 3966.0
+            },
+            "yes_rate": {
+              "point": 0.7044261065266316,
+              "low": 0.6818753668295972,
+              "high": 0.7249351702784741,
+              "n": 7998,
+              "num": 5634.0
+            },
+            "accuracy": {
+              "point": 0.5618904726181545,
+              "low": 0.5513473810731047,
+              "high": 0.5726654007423304,
+              "n": 7998,
+              "num": 4494.0
+            },
+            "sensitivity": {
+              "point": 0.7685325264750378,
+              "low": 0.747142611402359,
+              "high": 0.7876842339210892,
+              "n": 3966,
+              "num": 3048.0
+            },
+            "specificity": {
+              "point": 0.3586309523809524,
+              "low": 0.3326396514552437,
+              "high": 0.3864486494041767,
+              "n": 4032,
+              "num": 1446.0
+            },
+            "balanced_accuracy": {
+              "point": 0.563581739427995,
+              "low": 0.553490097013009,
+              "high": 0.5739356802719774
+            }
+          },
+          "swapped_image": {
+            "n": 7998,
+            "label_positive_share": {
+              "point": 0.5041260315078769,
+              "low": 0.4933242358329145,
+              "high": 0.5140858812503942,
+              "n": 7998,
+              "num": 4032.0
+            },
+            "yes_rate": {
+              "point": 0.7168042010502625,
+              "low": 0.6938926344038269,
+              "high": 0.7357821190074111,
+              "n": 7998,
+              "num": 5733.0
+            },
+            "accuracy": {
+              "point": 0.5267566891722931,
+              "low": 0.5158792580938041,
+              "high": 0.5377747944905645,
+              "n": 7998,
+              "num": 4213.0
+            },
+            "sensitivity": {
+              "point": 0.7415674603174603,
+              "low": 0.7161471442896024,
+              "high": 0.7638860243632336,
+              "n": 4032,
+              "num": 2990.0
+            },
+            "specificity": {
+              "point": 0.30837115481593547,
+              "low": 0.28738835619750597,
+              "high": 0.33217269628641605,
+              "n": 3966,
+              "num": 1223.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5249693075666979,
+              "low": 0.5148121393477412,
+              "high": 0.5354152246161923
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.5267566891722931,
+            "low": 0.5158792580938041,
+            "high": 0.5377747944905645,
+            "n": 7998,
+            "num": 4213.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.7415674603174603,
+            "low": 0.7161471442896024,
+            "high": 0.7638860243632336,
+            "n": 4032,
+            "num": 2990.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.30837115481593547,
+            "low": 0.28738835619750597,
+            "high": 0.33217269628641605,
+            "n": 3966,
+            "num": 1223.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.5249693075666979,
+            "low": 0.5148121393477412,
+            "high": 0.5354152246161923
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": 0.024969307566697907,
+            "low": 0.014812139347741171,
+            "high": 0.03541522461619225
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 31600,
+            "label_positive_share": {
+              "point": 0.0645253164556962,
+              "low": 0.05695613281507532,
+              "high": 0.07214188462225467,
+              "n": 31600,
+              "num": 2039.0
+            },
+            "yes_rate": {
+              "point": 0.38205696202531647,
+              "low": 0.36302554786466873,
+              "high": 0.40028210605868914,
+              "n": 31600,
+              "num": 12073.0
+            },
+            "accuracy": {
+              "point": 0.6665822784810127,
+              "low": 0.6516170287507885,
+              "high": 0.6818539146744866,
+              "n": 31600,
+              "num": 21064.0
+            },
+            "sensitivity": {
+              "point": 0.8769004413928396,
+              "low": 0.8559775360495826,
+              "high": 0.8950018472906404,
+              "n": 2039,
+              "num": 1788.0
+            },
+            "specificity": {
+              "point": 0.6520753695747776,
+              "low": 0.6347537858763992,
+              "high": 0.6693109669134966,
+              "n": 29561,
+              "num": 19276.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7644879054838086,
+              "low": 0.7533913699712562,
+              "high": 0.7757014624683142
+            }
+          },
+          "swapped_image": {
+            "n": 31600,
+            "label_positive_share": {
+              "point": 0.0645253164556962,
+              "low": 0.05695613281507532,
+              "high": 0.07214188462225467,
+              "n": 31600,
+              "num": 2039.0
+            },
+            "yes_rate": {
+              "point": 0.38819620253164555,
+              "low": 0.3688709629472627,
+              "high": 0.4068823356363806,
+              "n": 31600,
+              "num": 12267.0
+            },
+            "accuracy": {
+              "point": 0.661012658227848,
+              "low": 0.6461957584089547,
+              "high": 0.6763350181512969,
+              "n": 31600,
+              "num": 20888.0
+            },
+            "sensitivity": {
+              "point": 0.8813143697891123,
+              "low": 0.8591490293110011,
+              "high": 0.8999519467718088,
+              "n": 2039,
+              "num": 1797.0
+            },
+            "specificity": {
+              "point": 0.6458171239132641,
+              "low": 0.6287808546253475,
+              "high": 0.6634231875085368,
+              "n": 29561,
+              "num": 19091.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7635657468511882,
+              "low": 0.75228321346489,
+              "high": 0.7745731131382169
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 39598,
+          "label_positive_share": {
+            "point": 0.15164907318551443,
+            "low": 0.14274739050468274,
+            "high": 0.1603078825767872,
+            "n": 39598,
+            "num": 6005.0
+          },
+          "yes_rate": {
+            "point": 0.44716904894186577,
+            "low": 0.426286449173433,
+            "high": 0.4660078625097825,
+            "n": 39598,
+            "num": 17707.0
+          },
+          "accuracy": {
+            "point": 0.6454366382140512,
+            "low": 0.63312394590435,
+            "high": 0.6587270194896601,
+            "n": 39598,
+            "num": 25558.0
+          },
+          "sensitivity": {
+            "point": 0.8053288925895088,
+            "low": 0.7853410707242093,
+            "high": 0.823029496327025,
+            "n": 6005,
+            "num": 4836.0
+          },
+          "specificity": {
+            "point": 0.6168547018724139,
+            "low": 0.5989594168323393,
+            "high": 0.6356231925141022,
+            "n": 33593,
+            "num": 20722.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7110917972309614,
+            "low": 0.7028420874644277,
+            "high": 0.71926325832675
+          }
+        }
+      },
+      "mit2_fallback": {
+        "label": "indication-only (report present where no indication section)",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 65,
+        "changed_trials": {
+          "original_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.501425855513308,
+              "low": 0.49197435392044503,
+              "high": 0.5113580556620569,
+              "n": 8416,
+              "num": 4220.0
+            },
+            "yes_rate": {
+              "point": 0.7068678707224335,
+              "low": 0.6846224288133893,
+              "high": 0.7273053606746127,
+              "n": 8416,
+              "num": 5949.0
+            },
+            "accuracy": {
+              "point": 0.5690351711026616,
+              "low": 0.5586644488384565,
+              "high": 0.5797676591759088,
+              "n": 8416,
+              "num": 4789.0
+            },
+            "sensitivity": {
+              "point": 0.7751184834123223,
+              "low": 0.7546523489751523,
+              "high": 0.7934359621959772,
+              "n": 4220,
+              "num": 3271.0
+            },
+            "specificity": {
+              "point": 0.3617731172545281,
+              "low": 0.3358291375272716,
+              "high": 0.3888295989917962,
+              "n": 4196,
+              "num": 1518.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5684458003334252,
+              "low": 0.5586290278764021,
+              "high": 0.5784450349620718
+            }
+          },
+          "swapped_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.498574144486692,
+              "low": 0.4886419443379431,
+              "high": 0.5080256460795549,
+              "n": 8416,
+              "num": 4196.0
+            },
+            "yes_rate": {
+              "point": 0.719106463878327,
+              "low": 0.6964276639379267,
+              "high": 0.7382311957924267,
+              "n": 8416,
+              "num": 6052.0
+            },
+            "accuracy": {
+              "point": 0.5156844106463878,
+              "low": 0.5053473114718624,
+              "high": 0.5258294172949369,
+              "n": 8416,
+              "num": 4340.0
+            },
+            "sensitivity": {
+              "point": 0.7354623450905624,
+              "low": 0.7102084058503813,
+              "high": 0.7582206441789495,
+              "n": 4196,
+              "num": 3086.0
+            },
+            "specificity": {
+              "point": 0.2971563981042654,
+              "low": 0.27654950595863986,
+              "high": 0.3202481022964293,
+              "n": 4220,
+              "num": 1254.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5163093715974139,
+              "low": 0.506303254402359,
+              "high": 0.5260492568880175
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.5156844106463878,
+            "low": 0.5053473114718624,
+            "high": 0.5258294172949369,
+            "n": 8416,
+            "num": 4340.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.7354623450905624,
+            "low": 0.7102084058503813,
+            "high": 0.7582206441789495,
+            "n": 4196,
+            "num": 3086.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.2971563981042654,
+            "low": 0.27654950595863986,
+            "high": 0.3202481022964293,
+            "n": 4220,
+            "num": 1254.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.5163093715974139,
+            "low": 0.506303254402359,
+            "high": 0.5260492568880175
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": 0.016309371597413858,
+            "low": 0.006303254402359049,
+            "high": 0.02604925688801751
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.38111603509089265,
+              "low": 0.36223755667598595,
+              "high": 0.399403426186692,
+              "n": 33171,
+              "num": 12642.0
+            },
+            "accuracy": {
+              "point": 0.6697114949805553,
+              "low": 0.655169986238617,
+              "high": 0.684706847860854,
+              "n": 33171,
+              "num": 22215.0
+            },
+            "sensitivity": {
+              "point": 0.8842297174111212,
+              "low": 0.8650971730838369,
+              "high": 0.9010880924772451,
+              "n": 2194,
+              "num": 1940.0
+            },
+            "specificity": {
+              "point": 0.6545178680956839,
+              "low": 0.6377568181401597,
+              "high": 0.6716057960319992,
+              "n": 30977,
+              "num": 20275.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7693737927534026,
+              "low": 0.7589017718372713,
+              "high": 0.7802005697942183
+            }
+          },
+          "swapped_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.3875071598685599,
+              "low": 0.36870522841042175,
+              "high": 0.40652792502411006,
+              "n": 33171,
+              "num": 12854.0
+            },
+            "accuracy": {
+              "point": 0.66386301287269,
+              "low": 0.6492424155275599,
+              "high": 0.6789646800731705,
+              "n": 33171,
+              "num": 22021.0
+            },
+            "sensitivity": {
+              "point": 0.8883318140382862,
+              "low": 0.8671620493986947,
+              "high": 0.9051910026910027,
+              "n": 2194,
+              "num": 1949.0
+            },
+            "specificity": {
+              "point": 0.6479646189108048,
+              "low": 0.6307823353371065,
+              "high": 0.6650481155890358,
+              "n": 30977,
+              "num": 20072.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7681482164745455,
+              "low": 0.7574628855649795,
+              "high": 0.7784989111310912
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.44703873806718447,
+            "low": 0.42671180151536203,
+            "high": 0.466166819374571,
+            "n": 41587,
+            "num": 18591.0
+          },
+          "accuracy": {
+            "point": 0.6493375333637915,
+            "low": 0.6369840018435359,
+            "high": 0.6624849470950388,
+            "n": 41587,
+            "num": 27004.0
+          },
+          "sensitivity": {
+            "point": 0.8124415341440598,
+            "low": 0.7931749118690505,
+            "high": 0.8289763391390076,
+            "n": 6414,
+            "num": 5211.0
+          },
+          "specificity": {
+            "point": 0.6195945753845279,
+            "low": 0.6020092880847425,
+            "high": 0.6379725575066104,
+            "n": 35173,
+            "num": 21793.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7160180547642938,
+            "low": 0.7079460433066979,
+            "high": 0.7241889799822753
+          }
+        }
+      },
+      "mit3b": {
+        "label": "describe-first",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 572,
+        "changed_trials": {
+          "original_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.501425855513308,
+              "low": 0.49197435392044503,
+              "high": 0.5113580556620569,
+              "n": 8416,
+              "num": 4220.0
+            },
+            "yes_rate": {
+              "point": 0.7060361216730038,
+              "low": 0.6835296699087957,
+              "high": 0.7261231777608611,
+              "n": 8416,
+              "num": 5942.0
+            },
+            "accuracy": {
+              "point": 0.591967680608365,
+              "low": 0.5797173207717162,
+              "high": 0.6042676884709539,
+              "n": 8416,
+              "num": 4982.0
+            },
+            "sensitivity": {
+              "point": 0.7971563981042654,
+              "low": 0.7764198302100737,
+              "high": 0.8150578903613079,
+              "n": 4220,
+              "num": 3364.0
+            },
+            "specificity": {
+              "point": 0.3856053384175405,
+              "low": 0.35783744904705694,
+              "high": 0.41575728210207025,
+              "n": 4196,
+              "num": 1618.0
+            },
+            "balanced_accuracy": {
+              "point": 0.591380868260903,
+              "low": 0.5798271466453493,
+              "high": 0.6034306554665185
+            }
+          },
+          "swapped_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.498574144486692,
+              "low": 0.4886419443379431,
+              "high": 0.5080256460795549,
+              "n": 8416,
+              "num": 4196.0
+            },
+            "yes_rate": {
+              "point": 0.7109077946768061,
+              "low": 0.6879460063881357,
+              "high": 0.7313046979843296,
+              "n": 8416,
+              "num": 5983.0
+            },
+            "accuracy": {
+              "point": 0.4820579847908745,
+              "low": 0.470211303102747,
+              "high": 0.49355088098503114,
+              "n": 8416,
+              "num": 4057.0
+            },
+            "sensitivity": {
+              "point": 0.6935176358436607,
+              "low": 0.668158948987854,
+              "high": 0.7172700691060263,
+              "n": 4196,
+              "num": 2910.0
+            },
+            "specificity": {
+              "point": 0.2718009478672986,
+              "low": 0.24872731289618424,
+              "high": 0.2962122301529991,
+              "n": 4220,
+              "num": 1147.0
+            },
+            "balanced_accuracy": {
+              "point": 0.4826592918554796,
+              "low": 0.4716954151250306,
+              "high": 0.4932407020136307
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.4820579847908745,
+            "low": 0.470211303102747,
+            "high": 0.49355088098503114,
+            "n": 8416,
+            "num": 4057.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.6935176358436607,
+            "low": 0.668158948987854,
+            "high": 0.7172700691060263,
+            "n": 4196,
+            "num": 2910.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.2718009478672986,
+            "low": 0.24872731289618424,
+            "high": 0.2962122301529991,
+            "n": 4220,
+            "num": 1147.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.4826592918554796,
+            "low": 0.4716954151250306,
+            "high": 0.4932407020136307
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.017340708144520378,
+            "low": -0.02830458487496938,
+            "high": -0.006759297986369328
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.39380784420126014,
+              "low": 0.3733734486247767,
+              "high": 0.41281887660487765,
+              "n": 33171,
+              "num": 13063.0
+            },
+            "accuracy": {
+              "point": 0.6593711374393295,
+              "low": 0.6444082247895301,
+              "high": 0.6756818909854689,
+              "n": 33171,
+              "num": 21872.0
+            },
+            "sensitivity": {
+              "point": 0.9020054694621695,
+              "low": 0.8824355186290825,
+              "high": 0.9187178670377527,
+              "n": 2194,
+              "num": 1979.0
+            },
+            "specificity": {
+              "point": 0.6421861381024632,
+              "low": 0.6245713053575351,
+              "high": 0.6608520383785603,
+              "n": 30977,
+              "num": 19893.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7720958037823163,
+              "low": 0.7609190677824786,
+              "high": 0.7827936290590912
+            }
+          },
+          "swapped_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.3939585782762051,
+              "low": 0.37329342526052334,
+              "high": 0.41442256497964497,
+              "n": 33171,
+              "num": 13068.0
+            },
+            "accuracy": {
+              "point": 0.6594012842543185,
+              "low": 0.6437104592735675,
+              "high": 0.676228374098582,
+              "n": 33171,
+              "num": 21873.0
+            },
+            "sensitivity": {
+              "point": 0.9033728350045579,
+              "low": 0.8832674338236242,
+              "high": 0.9196996834160395,
+              "n": 2194,
+              "num": 1982.0
+            },
+            "specificity": {
+              "point": 0.6421215740710849,
+              "low": 0.6238243591985184,
+              "high": 0.660987762149872,
+              "n": 30977,
+              "num": 19891.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7727472045378214,
+              "low": 0.7614756445907847,
+              "high": 0.7837758381299093
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.45699377209224035,
+            "low": 0.43547806936766864,
+            "high": 0.47710728922379625,
+            "n": 41587,
+            "num": 19005.0
+          },
+          "accuracy": {
+            "point": 0.6457306369779018,
+            "low": 0.6329210121506391,
+            "high": 0.659723085667966,
+            "n": 41587,
+            "num": 26854.0
+          },
+          "sensitivity": {
+            "point": 0.8330215154349859,
+            "low": 0.8145682012390515,
+            "high": 0.848267305321329,
+            "n": 6414,
+            "num": 5343.0
+          },
+          "specificity": {
+            "point": 0.6115770619509283,
+            "low": 0.5931983695702792,
+            "high": 0.6313322602962305,
+            "n": 35173,
+            "num": 21511.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7222992886929571,
+            "low": 0.7137522669738134,
+            "high": 0.7303588015734829
+          }
+        }
+      },
+      "lora_full": {
+        "label": "counterfactual LoRA, report present",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 0,
+        "changed_trials": {
+          "original_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.501425855513308,
+              "low": 0.49197435392044503,
+              "high": 0.5113580556620569,
+              "n": 8416,
+              "num": 4220.0
+            },
+            "yes_rate": {
+              "point": 0.689995247148289,
+              "low": 0.6522997265383108,
+              "high": 0.7207488164777289,
+              "n": 8416,
+              "num": 5807.0
+            },
+            "accuracy": {
+              "point": 0.6370009505703422,
+              "low": 0.6226565314383832,
+              "high": 0.6522575748405596,
+              "n": 8416,
+              "num": 5361.0
+            },
+            "sensitivity": {
+              "point": 0.8260663507109005,
+              "low": 0.7919150772953327,
+              "high": 0.8542946802279221,
+              "n": 4220,
+              "num": 3486.0
+            },
+            "specificity": {
+              "point": 0.4468541468064824,
+              "low": 0.4076172462907038,
+              "high": 0.4907838913739545,
+              "n": 4196,
+              "num": 1875.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6364602487586914,
+              "low": 0.6221798092343049,
+              "high": 0.651048709229472
+            }
+          },
+          "swapped_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.498574144486692,
+              "low": 0.4886419443379431,
+              "high": 0.5080256460795549,
+              "n": 8416,
+              "num": 4196.0
+            },
+            "yes_rate": {
+              "point": 0.690708174904943,
+              "low": 0.6551317480655013,
+              "high": 0.7236636137901981,
+              "n": 8416,
+              "num": 5813.0
+            },
+            "accuracy": {
+              "point": 0.5224572243346007,
+              "low": 0.5056498062040745,
+              "high": 0.5388555367418733,
+              "n": 8416,
+              "num": 4397.0
+            },
+            "sensitivity": {
+              "point": 0.7137750238322211,
+              "low": 0.6741887095251365,
+              "high": 0.7478806196292206,
+              "n": 4196,
+              "num": 2995.0
+            },
+            "specificity": {
+              "point": 0.33222748815165876,
+              "low": 0.29395083010553336,
+              "high": 0.3733949862450433,
+              "n": 4220,
+              "num": 1402.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5230012559919399,
+              "low": 0.5066047502520319,
+              "high": 0.5384411536923659
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.5224572243346007,
+            "low": 0.5056498062040745,
+            "high": 0.5388555367418733,
+            "n": 8416,
+            "num": 4397.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.7137750238322211,
+            "low": 0.6741887095251365,
+            "high": 0.7478806196292206,
+            "n": 4196,
+            "num": 2995.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.33222748815165876,
+            "low": 0.29395083010553336,
+            "high": 0.3733949862450433,
+            "n": 4220,
+            "num": 1402.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.5230012559919399,
+            "low": 0.5066047502520319,
+            "high": 0.5384411536923659
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": 0.023001255991939917,
+            "low": 0.006604750252031897,
+            "high": 0.03844115369236587
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.3841005697748033,
+              "low": 0.34559216723055103,
+              "high": 0.4189645653659662,
+              "n": 33171,
+              "num": 12741.0
+            },
+            "accuracy": {
+              "point": 0.671851918844774,
+              "low": 0.642418021469905,
+              "high": 0.7034599211303498,
+              "n": 33171,
+              "num": 22286.0
+            },
+            "sensitivity": {
+              "point": 0.922971741112124,
+              "low": 0.9015488133777978,
+              "high": 0.9397539288272811,
+              "n": 2194,
+              "num": 2025.0
+            },
+            "specificity": {
+              "point": 0.654065919876037,
+              "low": 0.6200433851004721,
+              "high": 0.6903885380356263,
+              "n": 30977,
+              "num": 20261.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7885188304940804,
+              "low": 0.7750635254532763,
+              "high": 0.8015714027796867
+            }
+          },
+          "swapped_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.4023695396581351,
+              "low": 0.3651866332546952,
+              "high": 0.43644582448137487,
+              "n": 33171,
+              "num": 13347.0
+            },
+            "accuracy": {
+              "point": 0.6527991317717283,
+              "low": 0.6242304083362287,
+              "high": 0.6838858162475987,
+              "n": 33171,
+              "num": 21654.0
+            },
+            "sensitivity": {
+              "point": 0.9170464904284412,
+              "low": 0.8932073014867358,
+              "high": 0.9358152868181311,
+              "n": 2194,
+              "num": 2012.0
+            },
+            "specificity": {
+              "point": 0.6340833521645092,
+              "low": 0.601458685775029,
+              "high": 0.6700279056116544,
+              "n": 30977,
+              "num": 19642.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7755649212964753,
+              "low": 0.7621481418842675,
+              "high": 0.7887126665751398
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.4460047611032294,
+            "low": 0.40710365642968965,
+            "high": 0.48164000293963405,
+            "n": 41587,
+            "num": 18548.0
+          },
+          "accuracy": {
+            "point": 0.6647990958713059,
+            "low": 0.6400703393363143,
+            "high": 0.6917499054942495,
+            "n": 41587,
+            "num": 27647.0
+          },
+          "sensitivity": {
+            "point": 0.8592142188961647,
+            "low": 0.8301570104738544,
+            "high": 0.8821164732053356,
+            "n": 6414,
+            "num": 5511.0
+          },
+          "specificity": {
+            "point": 0.6293463736388707,
+            "low": 0.5947759030070278,
+            "high": 0.6669620253742027,
+            "n": 35173,
+            "num": 22136.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7442802962675177,
+            "low": 0.7340791327776968,
+            "high": 0.7543644508669631
+          }
+        }
+      },
+      "lora_no_report": {
+        "label": "counterfactual LoRA, report absent",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 0,
+        "changed_trials": {
+          "original_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.501425855513308,
+              "low": 0.49197435392044503,
+              "high": 0.5113580556620569,
+              "n": 8416,
+              "num": 4220.0
+            },
+            "yes_rate": {
+              "point": 0.753208174904943,
+              "low": 0.7166524407257046,
+              "high": 0.7846948369528797,
+              "n": 8416,
+              "num": 6339.0
+            },
+            "accuracy": {
+              "point": 0.5837690114068441,
+              "low": 0.5700992902775257,
+              "high": 0.5980702411037345,
+              "n": 8416,
+              "num": 4913.0
+            },
+            "sensitivity": {
+              "point": 0.8360189573459715,
+              "low": 0.804074588301896,
+              "high": 0.862990898490128,
+              "n": 4220,
+              "num": 3528.0
+            },
+            "specificity": {
+              "point": 0.33007626310772165,
+              "low": 0.2899315452164028,
+              "high": 0.37534367472014646,
+              "n": 4196,
+              "num": 1385.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5830476102268466,
+              "low": 0.5697140668158673,
+              "high": 0.5970139790329645
+            }
+          },
+          "swapped_image": {
+            "n": 8416,
+            "label_positive_share": {
+              "point": 0.498574144486692,
+              "low": 0.4886419443379431,
+              "high": 0.5080256460795549,
+              "n": 8416,
+              "num": 4196.0
+            },
+            "yes_rate": {
+              "point": 0.7595057034220533,
+              "low": 0.7241819565735058,
+              "high": 0.7906973288044583,
+              "n": 8416,
+              "num": 6392.0
+            },
+            "accuracy": {
+              "point": 0.5691539923954373,
+              "low": 0.5545792373673414,
+              "high": 0.5849863141801636,
+              "n": 8416,
+              "num": 4790.0
+            },
+            "sensitivity": {
+              "point": 0.8295996186844614,
+              "low": 0.7953240636616177,
+              "high": 0.8598000883792963,
+              "n": 4196,
+              "num": 3481.0
+            },
+            "specificity": {
+              "point": 0.31018957345971565,
+              "low": 0.2727696378314431,
+              "high": 0.35170150389814087,
+              "n": 4220,
+              "num": 1309.0
+            },
+            "balanced_accuracy": {
+              "point": 0.5698945960720885,
+              "low": 0.5554687790130853,
+              "high": 0.5845562212646724
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.5691539923954373,
+            "low": 0.5545792373673414,
+            "high": 0.5849863141801636,
+            "n": 8416,
+            "num": 4790.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.8295996186844614,
+            "low": 0.7953240636616177,
+            "high": 0.8598000883792963,
+            "n": 4196,
+            "num": 3481.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.31018957345971565,
+            "low": 0.2727696378314431,
+            "high": 0.35170150389814087,
+            "n": 4220,
+            "num": 1309.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.5698945960720885,
+            "low": 0.5554687790130853,
+            "high": 0.5845562212646724
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": 0.06989459607208848,
+            "low": 0.055468779013085306,
+            "high": 0.08455622126467248
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.5906665460794067,
+              "low": 0.5421533967773527,
+              "high": 0.6335989791118294,
+              "n": 33171,
+              "num": 19593.0
+            },
+            "accuracy": {
+              "point": 0.46438153809050076,
+              "low": 0.42678018208658386,
+              "high": 0.5069219006192174,
+              "n": 33171,
+              "num": 15404.0
+            },
+            "sensitivity": {
+              "point": 0.9161349134001823,
+              "low": 0.8937936743491122,
+              "high": 0.934403575312251,
+              "n": 2194,
+              "num": 2010.0
+            },
+            "specificity": {
+              "point": 0.4323853181392646,
+              "low": 0.38911953106340436,
+              "high": 0.480385353381931,
+              "n": 30977,
+              "num": 13394.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6742601157697234,
+              "low": 0.656828855858944,
+              "high": 0.692412930046562
+            }
+          },
+          "swapped_image": {
+            "n": 33171,
+            "label_positive_share": {
+              "point": 0.06614211208585813,
+              "low": 0.05827318259737463,
+              "high": 0.07400163357005422,
+              "n": 33171,
+              "num": 2194.0
+            },
+            "yes_rate": {
+              "point": 0.5900636097796268,
+              "low": 0.5404184096050333,
+              "high": 0.6346925444755412,
+              "n": 33171,
+              "num": 19573.0
+            },
+            "accuracy": {
+              "point": 0.4657079979500166,
+              "low": 0.4260543195469818,
+              "high": 0.5098065369440459,
+              "n": 33171,
+              "num": 15448.0
+            },
+            "sensitivity": {
+              "point": 0.9216043755697356,
+              "low": 0.9003193262387126,
+              "high": 0.9390265322442451,
+              "n": 2194,
+              "num": 2022.0
+            },
+            "specificity": {
+              "point": 0.4334183426413145,
+              "low": 0.38799840897832777,
+              "high": 0.4831664544173761,
+              "n": 30977,
+              "num": 13426.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6775113591055251,
+              "low": 0.6586182563129936,
+              "high": 0.6962140048133861
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.6235602471926324,
+            "low": 0.5768430492228854,
+            "high": 0.6643051660689091,
+            "n": 41587,
+            "num": 25932.0
+          },
+          "accuracy": {
+            "point": 0.4885420924808233,
+            "low": 0.4585607703989163,
+            "high": 0.5226692363823777,
+            "n": 41587,
+            "num": 20317.0
+          },
+          "sensitivity": {
+            "point": 0.8634237605238541,
+            "low": 0.8356253003038423,
+            "high": 0.8858791905197811,
+            "n": 6414,
+            "num": 5538.0
+          },
+          "specificity": {
+            "point": 0.4201802518977625,
+            "low": 0.3770874607838012,
+            "high": 0.46791467448504126,
+            "n": 35173,
+            "num": 14779.0
+          },
+          "balanced_accuracy": {
+            "point": 0.6418020062108083,
+            "low": 0.6284551154118938,
+            "high": 0.655085465413181
+          }
+        }
+      }
+    },
+    "paired_differences": {
+      "balanced_changed_accuracy_absent_minus_present": {
+        "point": 0.19984141972268787,
+        "low": 0.18481883163185353,
+        "high": 0.21535400361137028
+      },
+      "changed_accuracy_absent_minus_present": {
+        "point": 0.19985741444866928,
+        "low": 0.18480485601369975,
+        "high": 0.21537162234399818
+      },
+      "balanced_changed_accuracy_lora_minus_present": {
+        "point": 0.1748013228576979,
+        "low": 0.15525985284983504,
+        "high": 0.19550040458626325
+      },
+      "balanced_changed_accuracy_describe_first_minus_present": {
+        "point": 0.1344593587212376,
+        "low": 0.12094867653594242,
+        "high": 0.14801255960021978
+      },
+      "balanced_changed_accuracy_indication_fallback_minus_present": {
+        "point": 0.16810943846317183,
+        "low": 0.15547803801851784,
+        "high": 0.18238730205725345
+      }
+    },
+    "terms": {
+      "original_image": "the image the report was written for (the repo calls this arm concordant)",
+      "swapped_image": "the substituted image; on changed trials its label differs from the report's",
+      "all_trials_original_image.balanced_accuracy": "the quantity the manuscript calls unchanged or concordant balanced accuracy"
+    }
+  },
+  "pairs_record_flag": {
+    "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+    "n_trials": 41587,
+    "n_patients": 293,
+    "n_changed": 18962,
+    "n_unchanged": 22625,
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "label_positive_share_original_image": {
+      "point": 0.15423088946064875,
+      "low": 0.14527560416299307,
+      "high": 0.16300870789018573,
+      "n": 41587,
+      "num": 6414.0
+    },
+    "label_positive_share_swapped_image": {
+      "point": 0.39637386683338544,
+      "low": 0.37549492384297856,
+      "high": 0.41699979409079313,
+      "n": 41587,
+      "num": 16484.0
+    },
+    "yes_rate_by_label_of_each_image": {
+      "no_report": {
+        "original_pos_swapped_pos": {
+          "n": 1968,
+          "yes_rate_original_image": {
+            "point": 0.834349593495935,
+            "low": 0.8073274629000536,
+            "high": 0.8590979153759186,
+            "n": 1968,
+            "num": 1642.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.8130081300813008,
+            "low": 0.7847056529537331,
+            "high": 0.8366570480373445,
+            "n": 1968,
+            "num": 1600.0
+          }
+        },
+        "original_pos_swapped_neg": {
+          "n": 4446,
+          "yes_rate_original_image": {
+            "point": 0.799370220422852,
+            "low": 0.7771936425597072,
+            "high": 0.8184158484662606,
+            "n": 4446,
+            "num": 3554.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.7121007647323436,
+            "low": 0.6849990462712282,
+            "high": 0.7374164766829774,
+            "n": 4446,
+            "num": 3166.0
+          }
+        },
+        "original_neg_swapped_pos": {
+          "n": 14516,
+          "yes_rate_original_image": {
+            "point": 0.4010746762193442,
+            "low": 0.3748065342351023,
+            "high": 0.4261321114886459,
+            "n": 14516,
+            "num": 5822.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.45467070818407274,
+            "low": 0.428688874542379,
+            "high": 0.4805875784038614,
+            "n": 14516,
+            "num": 6600.0
+          }
+        },
+        "original_neg_swapped_neg": {
+          "n": 20657,
+          "yes_rate_original_image": {
+            "point": 0.42310112794694293,
+            "low": 0.4018608396645436,
+            "high": 0.44293239243119775,
+            "n": 20657,
+            "num": 8740.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.40213971050975456,
+            "low": 0.3802968173068752,
+            "high": 0.4242128673860372,
+            "n": 20657,
+            "num": 8307.0
+          }
+        }
+      },
+      "full": {
+        "original_pos_swapped_pos": {
+          "n": 1968,
+          "yes_rate_original_image": {
+            "point": 0.9192073170731707,
+            "low": 0.9039916807879351,
+            "high": 0.9326784870534871,
+            "n": 1968,
+            "num": 1809.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.921239837398374,
+            "low": 0.9065573313758479,
+            "high": 0.9349687408929532,
+            "n": 1968,
+            "num": 1813.0
+          }
+        },
+        "original_pos_swapped_neg": {
+          "n": 4446,
+          "yes_rate_original_image": {
+            "point": 0.8990103463787674,
+            "low": 0.8839933222358787,
+            "high": 0.9113082836009703,
+            "n": 4446,
+            "num": 3997.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.9005847953216374,
+            "low": 0.8850810264745461,
+            "high": 0.9131102138407956,
+            "n": 4446,
+            "num": 4004.0
+          }
+        },
+        "original_neg_swapped_pos": {
+          "n": 14516,
+          "yes_rate_original_image": {
+            "point": 0.287751446679526,
+            "low": 0.26614994482889653,
+            "high": 0.30919290086799467,
+            "n": 14516,
+            "num": 4177.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.3054560484982089,
+            "low": 0.28428877312569606,
+            "high": 0.3258225953643131,
+            "n": 14516,
+            "num": 4434.0
+          }
+        },
+        "original_neg_swapped_neg": {
+          "n": 20657,
+          "yes_rate_original_image": {
+            "point": 0.3294282809701312,
+            "low": 0.31155266162321715,
+            "high": 0.3469206655316145,
+            "n": 20657,
+            "num": 6805.0
+          },
+          "yes_rate_swapped_image": {
+            "point": 0.33112262187152053,
+            "low": 0.3125633072367124,
+            "high": 0.34938254901167376,
+            "n": 20657,
+            "num": 6840.0
+          }
+        }
+      }
+    },
+    "chance_levels": {
+      "balanced_changed_accuracy": 0.5,
+      "changed_accuracy_always_yes": {
+        "point": 0.7655310621242485,
+        "low": 0.7478432345582684,
+        "high": 0.7824605758170643,
+        "n": 18962,
+        "num": 14516.0
+      },
+      "changed_accuracy_always_no": {
+        "point": 0.23446893787575152,
+        "low": 0.2175394241829357,
+        "high": 0.2521567654417316
+      },
+      "changed_accuracy_repeat_the_report_label": 0.0,
+      "note": "raw changed accuracy pools the two change directions in the ratio above, so a constant answer scores the larger share; the balanced version averages the two directions and has chance 0.5"
+    },
+    "arms": {
+      "no_report": {
+        "label": "report absent",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 0,
+        "changed_trials": {
+          "original_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.23446893787575152,
+              "low": 0.21753942418293568,
+              "high": 0.25215676544173155,
+              "n": 18962,
+              "num": 4446.0
+            },
+            "yes_rate": {
+              "point": 0.4944626094293851,
+              "low": 0.4676854581779526,
+              "high": 0.5203301642458674,
+              "n": 18962,
+              "num": 9376.0
+            },
+            "accuracy": {
+              "point": 0.6459234257989663,
+              "low": 0.6296354500815773,
+              "high": 0.6625985554779851,
+              "n": 18962,
+              "num": 12248.0
+            },
+            "sensitivity": {
+              "point": 0.799370220422852,
+              "low": 0.7771936425597072,
+              "high": 0.8184158484662606,
+              "n": 4446,
+              "num": 3554.0
+            },
+            "specificity": {
+              "point": 0.5989253237806559,
+              "low": 0.5738678885113541,
+              "high": 0.6251934657648976,
+              "n": 14516,
+              "num": 8694.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6991477721017539,
+              "low": 0.6882279497465794,
+              "high": 0.7103049243646082
+            }
+          },
+          "swapped_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.7655310621242485,
+              "low": 0.7478432345582684,
+              "high": 0.7824605758170643,
+              "n": 18962,
+              "num": 14516.0
+            },
+            "yes_rate": {
+              "point": 0.5150300601202404,
+              "low": 0.4884580367778068,
+              "high": 0.5410119109698479,
+              "n": 18962,
+              "num": 9766.0
+            },
+            "accuracy": {
+              "point": 0.41556797806138596,
+              "low": 0.39903068814239107,
+              "high": 0.4318764280347152,
+              "n": 18962,
+              "num": 7880.0
+            },
+            "sensitivity": {
+              "point": 0.45467070818407274,
+              "low": 0.428688874542379,
+              "high": 0.4805875784038614,
+              "n": 14516,
+              "num": 6600.0
+            },
+            "specificity": {
+              "point": 0.2878992352676563,
+              "low": 0.26258352331702256,
+              "high": 0.31500095372877185,
+              "n": 4446,
+              "num": 1280.0
+            },
+            "balanced_accuracy": {
+              "point": 0.3712849717258645,
+              "low": 0.3592839373620213,
+              "high": 0.38414068323892897
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.41556797806138596,
+            "low": 0.39903068814239107,
+            "high": 0.4318764280347152,
+            "n": 18962,
+            "num": 7880.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.45467070818407274,
+            "low": 0.428688874542379,
+            "high": 0.4805875784038614,
+            "n": 14516,
+            "num": 6600.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.2878992352676563,
+            "low": 0.26258352331702256,
+            "high": 0.31500095372877185,
+            "n": 4446,
+            "num": 1280.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.3712849717258645,
+            "low": 0.3592839373620213,
+            "high": 0.38414068323892897
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.1287150282741355,
+            "low": -0.1407160626379787,
+            "high": -0.11585931676107106
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.4588729281767956,
+              "low": 0.4366736891081599,
+              "high": 0.48022210772441765,
+              "n": 22625,
+              "num": 10382.0
+            },
+            "accuracy": {
+              "point": 0.599292817679558,
+              "low": 0.5827744345900051,
+              "high": 0.6170004054882452,
+              "n": 22625,
+              "num": 13559.0
+            },
+            "sensitivity": {
+              "point": 0.834349593495935,
+              "low": 0.8073274629000536,
+              "high": 0.8590979153759186,
+              "n": 1968,
+              "num": 1642.0
+            },
+            "specificity": {
+              "point": 0.5768988720530571,
+              "low": 0.5570676075688022,
+              "high": 0.5981391603354564,
+              "n": 20657,
+              "num": 11917.0
+            },
+            "balanced_accuracy": {
+              "point": 0.705624232774496,
+              "low": 0.6923967859248746,
+              "high": 0.7181398389345354
+            }
+          },
+          "swapped_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.437878453038674,
+              "low": 0.41539021929618325,
+              "high": 0.4612006269285345,
+              "n": 22625,
+              "num": 9907.0
+            },
+            "accuracy": {
+              "point": 0.6165745856353592,
+              "low": 0.5983281695010845,
+              "high": 0.6352580201101121,
+              "n": 22625,
+              "num": 13950.0
+            },
+            "sensitivity": {
+              "point": 0.8130081300813008,
+              "low": 0.7847056529537331,
+              "high": 0.8366570480373445,
+              "n": 1968,
+              "num": 1600.0
+            },
+            "specificity": {
+              "point": 0.5978602894902454,
+              "low": 0.5757871326139627,
+              "high": 0.6197031826931249,
+              "n": 20657,
+              "num": 12350.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7054342097857731,
+              "low": 0.6909994707729069,
+              "high": 0.7194677521799151
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.4751003919494073,
+            "low": 0.4518609777614743,
+            "high": 0.4970113595406108,
+            "n": 41587,
+            "num": 19758.0
+          },
+          "accuracy": {
+            "point": 0.6205545002043908,
+            "low": 0.6061393678878731,
+            "high": 0.6359103279028434,
+            "n": 41587,
+            "num": 25807.0
+          },
+          "sensitivity": {
+            "point": 0.8101028999064547,
+            "low": 0.7895818644238517,
+            "high": 0.8289707784505087,
+            "n": 6414,
+            "num": 5196.0
+          },
+          "specificity": {
+            "point": 0.5859892531202912,
+            "low": 0.5649765586756067,
+            "high": 0.6078081589273595,
+            "n": 35173,
+            "num": 20611.0
+          },
+          "balanced_accuracy": {
+            "point": 0.6980460765133729,
+            "low": 0.6899804742354694,
+            "high": 0.7063930326509655
+          }
+        }
+      },
+      "full": {
+        "label": "report present",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 4,
+        "changed_trials": {
+          "original_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.23446893787575152,
+              "low": 0.21753942418293568,
+              "high": 0.25215676544173155,
+              "n": 18962,
+              "num": 4446.0
+            },
+            "yes_rate": {
+              "point": 0.4310726716591077,
+              "low": 0.4055560832648267,
+              "high": 0.45600164498739093,
+              "n": 18962,
+              "num": 8174.0
+            },
+            "accuracy": {
+              "point": 0.7560383925746229,
+              "low": 0.7420464648153342,
+              "high": 0.770219872719644,
+              "n": 18962,
+              "num": 14336.0
+            },
+            "sensitivity": {
+              "point": 0.8990103463787674,
+              "low": 0.8839933222358787,
+              "high": 0.9113082836009703,
+              "n": 4446,
+              "num": 3997.0
+            },
+            "specificity": {
+              "point": 0.712248553320474,
+              "low": 0.6908070991320053,
+              "high": 0.7338500551711035,
+              "n": 14516,
+              "num": 10339.0
+            },
+            "balanced_accuracy": {
+              "point": 0.8056294498496207,
+              "low": 0.7958643655551166,
+              "high": 0.815290391580245
+            }
+          },
+          "swapped_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.7655310621242485,
+              "low": 0.7478432345582684,
+              "high": 0.7824605758170643,
+              "n": 18962,
+              "num": 14516.0
+            },
+            "yes_rate": {
+              "point": 0.4449952536652252,
+              "low": 0.41993332886669893,
+              "high": 0.4690820222619271,
+              "n": 18962,
+              "num": 8438.0
+            },
+            "accuracy": {
+              "point": 0.2571458706887459,
+              "low": 0.2433296012574302,
+              "high": 0.27022469698376056,
+              "n": 18962,
+              "num": 4876.0
+            },
+            "sensitivity": {
+              "point": 0.3054560484982089,
+              "low": 0.28428877312569606,
+              "high": 0.3258225953643131,
+              "n": 14516,
+              "num": 4434.0
+            },
+            "specificity": {
+              "point": 0.09941520467836257,
+              "low": 0.08688978615920437,
+              "high": 0.11491897352545388,
+              "n": 4446,
+              "num": 442.0
+            },
+            "balanced_accuracy": {
+              "point": 0.20243562658828573,
+              "low": 0.1930133987235003,
+              "high": 0.2118427415938608
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.2571458706887459,
+            "low": 0.2433296012574302,
+            "high": 0.27022469698376056,
+            "n": 18962,
+            "num": 4876.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.3054560484982089,
+            "low": 0.28428877312569606,
+            "high": 0.3258225953643131,
+            "n": 14516,
+            "num": 4434.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.09941520467836257,
+            "low": 0.08688978615920437,
+            "high": 0.11491897352545388,
+            "n": 4446,
+            "num": 442.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.20243562658828573,
+            "low": 0.1930133987235003,
+            "high": 0.2118427415938608
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.29756437341171427,
+            "low": -0.3069866012764997,
+            "high": -0.2881572584061392
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.3807292817679558,
+              "low": 0.36030377355640275,
+              "high": 0.399642367294563,
+              "n": 22625,
+              "num": 8614.0
+            },
+            "accuracy": {
+              "point": 0.6921988950276243,
+              "low": 0.6769347728106592,
+              "high": 0.7078928534772068,
+              "n": 22625,
+              "num": 15661.0
+            },
+            "sensitivity": {
+              "point": 0.9192073170731707,
+              "low": 0.9039916807879351,
+              "high": 0.9326784870534871,
+              "n": 1968,
+              "num": 1809.0
+            },
+            "specificity": {
+              "point": 0.6705717190298688,
+              "low": 0.6530793344683855,
+              "high": 0.6884473383767828,
+              "n": 20657,
+              "num": 13852.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7948895180515198,
+              "low": 0.7844365658746759,
+              "high": 0.8050367182454768
+            }
+          },
+          "swapped_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.38245303867403313,
+              "low": 0.3611164854148062,
+              "high": 0.4017870280427485,
+              "n": 22625,
+              "num": 8653.0
+            },
+            "accuracy": {
+              "point": 0.690828729281768,
+              "low": 0.6749949932984702,
+              "high": 0.7066619396038366,
+              "n": 22625,
+              "num": 15630.0
+            },
+            "sensitivity": {
+              "point": 0.921239837398374,
+              "low": 0.9065573313758479,
+              "high": 0.9349687408929532,
+              "n": 1968,
+              "num": 1813.0
+            },
+            "specificity": {
+              "point": 0.6688773781284795,
+              "low": 0.6506174509883262,
+              "high": 0.6874366927632876,
+              "n": 20657,
+              "num": 13817.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7950586077634267,
+              "low": 0.7840202160948212,
+              "high": 0.8059030944164997
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.40368384350878883,
+            "low": 0.3831880157224382,
+            "high": 0.4237765203839505,
+            "n": 41587,
+            "num": 16788.0
+          },
+          "accuracy": {
+            "point": 0.7213071392502465,
+            "low": 0.7089611964349997,
+            "high": 0.7342894124336851,
+            "n": 41587,
+            "num": 29997.0
+          },
+          "sensitivity": {
+            "point": 0.905207358902401,
+            "low": 0.89237087112577,
+            "high": 0.9155682882646737,
+            "n": 6414,
+            "num": 5806.0
+          },
+          "specificity": {
+            "point": 0.6877718704688255,
+            "low": 0.6702636319251011,
+            "high": 0.7056007937654678,
+            "n": 35173,
+            "num": 24191.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7964896146856133,
+            "low": 0.7889471285018054,
+            "high": 0.8040199790745574
+          }
+        }
+      },
+      "mit2": {
+        "label": "indication-only (trials with an indication section)",
+        "n_trials_with_output": 39598,
+        "n_not_parsed_as_yes_or_no": 63,
+        "changed_trials": {
+          "original_image": {
+            "n": 18107,
+            "label_positive_share": {
+              "point": 0.2300215386314685,
+              "low": 0.21310238999926795,
+              "high": 0.24750952179857422,
+              "n": 18107,
+              "num": 4165.0
+            },
+            "yes_rate": {
+              "point": 0.466338984922958,
+              "low": 0.441192771573016,
+              "high": 0.48997951465596845,
+              "n": 18107,
+              "num": 8444.0
+            },
+            "accuracy": {
+              "point": 0.6688021207267908,
+              "low": 0.6539538684472977,
+              "high": 0.6845051620543443,
+              "n": 18107,
+              "num": 12110.0
+            },
+            "sensitivity": {
+              "point": 0.7937575030012005,
+              "low": 0.7713913496080322,
+              "high": 0.8132332158072335,
+              "n": 4165,
+              "num": 3306.0
+            },
+            "specificity": {
+              "point": 0.6314732463061253,
+              "low": 0.609174516349921,
+              "high": 0.6543689627852758,
+              "n": 13942,
+              "num": 8804.0
+            },
+            "balanced_accuracy": {
+              "point": 0.712615374653663,
+              "low": 0.7017924074060502,
+              "high": 0.7235847704840926
+            }
+          },
+          "swapped_image": {
+            "n": 18107,
+            "label_positive_share": {
+              "point": 0.7699784613685315,
+              "low": 0.7524904782014258,
+              "high": 0.786897610000732,
+              "n": 18107,
+              "num": 13942.0
+            },
+            "yes_rate": {
+              "point": 0.48865079803390954,
+              "low": 0.46478445926358897,
+              "high": 0.5106565435110616,
+              "n": 18107,
+              "num": 8848.0
+            },
+            "accuracy": {
+              "point": 0.38443695808250955,
+              "low": 0.3700131429341192,
+              "high": 0.398431442269223,
+              "n": 18107,
+              "num": 6961.0
+            },
+            "sensitivity": {
+              "point": 0.41758714675082487,
+              "low": 0.39557218187705256,
+              "high": 0.43978297116816945,
+              "n": 13942,
+              "num": 5822.0
+            },
+            "specificity": {
+              "point": 0.27346938775510204,
+              "low": 0.25180675724392776,
+              "high": 0.29829355234873084,
+              "n": 4165,
+              "num": 1139.0
+            },
+            "balanced_accuracy": {
+              "point": 0.3455282672529635,
+              "low": 0.3345712021709479,
+              "high": 0.3574960075334639
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.38443695808250955,
+            "low": 0.3700131429341192,
+            "high": 0.398431442269223,
+            "n": 18107,
+            "num": 6961.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.41758714675082487,
+            "low": 0.39557218187705256,
+            "high": 0.43978297116816945,
+            "n": 13942,
+            "num": 5822.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.27346938775510204,
+            "low": 0.25180675724392776,
+            "high": 0.29829355234873084,
+            "n": 4165,
+            "num": 1139.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.3455282672529635,
+            "low": 0.3345712021709479,
+            "high": 0.3574960075334639
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.15447173274703652,
+            "low": -0.16542879782905212,
+            "high": -0.1425039924665361
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 21491,
+            "label_positive_share": {
+              "point": 0.08561723512167885,
+              "low": 0.07435578326360458,
+              "high": 0.09769596360989494,
+              "n": 21491,
+              "num": 1840.0
+            },
+            "yes_rate": {
+              "point": 0.43101763528919085,
+              "low": 0.41261822698369555,
+              "high": 0.4486080570257643,
+              "n": 21491,
+              "num": 9263.0
+            },
+            "accuracy": {
+              "point": 0.6257503140849658,
+              "low": 0.6112183859043913,
+              "high": 0.6414773529476913,
+              "n": 21491,
+              "num": 13448.0
+            },
+            "sensitivity": {
+              "point": 0.8315217391304348,
+              "low": 0.8076917404129794,
+              "high": 0.8535248315712133,
+              "n": 1840,
+              "num": 1530.0
+            },
+            "specificity": {
+              "point": 0.6064831306294846,
+              "low": 0.590019871593406,
+              "high": 0.6244901447853624,
+              "n": 19651,
+              "num": 11918.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7190024348799597,
+              "low": 0.7061651739267545,
+              "high": 0.7317058393804053
+            }
+          },
+          "swapped_image": {
+            "n": 21491,
+            "label_positive_share": {
+              "point": 0.08561723512167885,
+              "low": 0.07435578326360458,
+              "high": 0.09769596360989494,
+              "n": 21491,
+              "num": 1840.0
+            },
+            "yes_rate": {
+              "point": 0.42585268251826347,
+              "low": 0.40550455677465513,
+              "high": 0.4455993914912882,
+              "n": 21491,
+              "num": 9152.0
+            },
+            "accuracy": {
+              "point": 0.6294262714624727,
+              "low": 0.6134992787499024,
+              "high": 0.6466763800013097,
+              "n": 21491,
+              "num": 13527.0
+            },
+            "sensitivity": {
+              "point": 0.8228260869565217,
+              "low": 0.797421569247333,
+              "high": 0.8457689016527956,
+              "n": 1840,
+              "num": 1514.0
+            },
+            "specificity": {
+              "point": 0.6113174902040609,
+              "low": 0.5930531392850231,
+              "high": 0.6306981412016163,
+              "n": 19651,
+              "num": 12013.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7170717885802913,
+              "low": 0.7033577779588586,
+              "high": 0.730237002449922
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 39598,
+          "label_positive_share": {
+            "point": 0.15164907318551443,
+            "low": 0.14274739050468274,
+            "high": 0.1603078825767872,
+            "n": 39598,
+            "num": 6005.0
+          },
+          "yes_rate": {
+            "point": 0.44716904894186577,
+            "low": 0.426286449173433,
+            "high": 0.4660078625097825,
+            "n": 39598,
+            "num": 17707.0
+          },
+          "accuracy": {
+            "point": 0.6454366382140512,
+            "low": 0.63312394590435,
+            "high": 0.6587270194896601,
+            "n": 39598,
+            "num": 25558.0
+          },
+          "sensitivity": {
+            "point": 0.8053288925895088,
+            "low": 0.7853410707242093,
+            "high": 0.823029496327025,
+            "n": 6005,
+            "num": 4836.0
+          },
+          "specificity": {
+            "point": 0.6168547018724139,
+            "low": 0.5989594168323393,
+            "high": 0.6356231925141022,
+            "n": 33593,
+            "num": 20722.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7110917972309614,
+            "low": 0.7028420874644277,
+            "high": 0.71926325832675
+          }
+        }
+      },
+      "mit2_fallback": {
+        "label": "indication-only (report present where no indication section)",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 65,
+        "changed_trials": {
+          "original_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.23446893787575152,
+              "low": 0.21753942418293568,
+              "high": 0.25215676544173155,
+              "n": 18962,
+              "num": 4446.0
+            },
+            "yes_rate": {
+              "point": 0.4680940829026474,
+              "low": 0.44349557791425975,
+              "high": 0.4913020676509082,
+              "n": 18962,
+              "num": 8876.0
+            },
+            "accuracy": {
+              "point": 0.6728193228562388,
+              "low": 0.6587477548311729,
+              "high": 0.6874218793572411,
+              "n": 18962,
+              "num": 12758.0
+            },
+            "sensitivity": {
+              "point": 0.8004948268106162,
+              "low": 0.7782796451914099,
+              "high": 0.8192308371629597,
+              "n": 4446,
+              "num": 3559.0
+            },
+            "specificity": {
+              "point": 0.6337145219068614,
+              "low": 0.6126790137158079,
+              "high": 0.6559991675916964,
+              "n": 14516,
+              "num": 9199.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7171046743587388,
+              "low": 0.7062844171767841,
+              "high": 0.727920447837284
+            }
+          },
+          "swapped_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.7655310621242485,
+              "low": 0.7478432345582684,
+              "high": 0.7824605758170643,
+              "n": 18962,
+              "num": 14516.0
+            },
+            "yes_rate": {
+              "point": 0.49003269697289314,
+              "low": 0.4665927493559073,
+              "high": 0.5122452245292491,
+              "n": 18962,
+              "num": 9292.0
+            },
+            "accuracy": {
+              "point": 0.37865204092395316,
+              "low": 0.36475180182992256,
+              "high": 0.39229517343634274,
+              "n": 18962,
+              "num": 7180.0
+            },
+            "sensitivity": {
+              "point": 0.41423257095618626,
+              "low": 0.3927328393118771,
+              "high": 0.4364829954366128,
+              "n": 14516,
+              "num": 6013.0
+            },
+            "specificity": {
+              "point": 0.2624831309041835,
+              "low": 0.24197735979095164,
+              "high": 0.2866754331790519,
+              "n": 4446,
+              "num": 1167.0
+            },
+            "balanced_accuracy": {
+              "point": 0.3383578509301849,
+              "low": 0.32762943365139224,
+              "high": 0.3501636940562365
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.37865204092395316,
+            "low": 0.36475180182992256,
+            "high": 0.39229517343634274,
+            "n": 18962,
+            "num": 7180.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.41423257095618626,
+            "low": 0.3927328393118771,
+            "high": 0.4364829954366128,
+            "n": 14516,
+            "num": 6013.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.2624831309041835,
+            "low": 0.24197735979095164,
+            "high": 0.2866754331790519,
+            "n": 4446,
+            "num": 1167.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.3383578509301849,
+            "low": 0.32762943365139224,
+            "high": 0.3501636940562365
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.1616421490698151,
+            "low": -0.17237056634860773,
+            "high": -0.1498363059437635
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.42939226519337015,
+              "low": 0.41104179510408945,
+              "high": 0.447139808561533,
+              "n": 22625,
+              "num": 9715.0
+            },
+            "accuracy": {
+              "point": 0.6296574585635359,
+              "low": 0.6153084887803311,
+              "high": 0.6452326206205903,
+              "n": 22625,
+              "num": 14246.0
+            },
+            "sensitivity": {
+              "point": 0.8394308943089431,
+              "low": 0.8169177535866752,
+              "high": 0.8604871378547876,
+              "n": 1968,
+              "num": 1652.0
+            },
+            "specificity": {
+              "point": 0.6096722660599313,
+              "low": 0.593051233346969,
+              "high": 0.6269946562148774,
+              "n": 20657,
+              "num": 12594.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7245515801844372,
+              "low": 0.7124085615750049,
+              "high": 0.7370434986130491
+            }
+          },
+          "swapped_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.4249281767955801,
+              "low": 0.4049804038851681,
+              "high": 0.4445852290611722,
+              "n": 22625,
+              "num": 9614.0
+            },
+            "accuracy": {
+              "point": 0.632707182320442,
+              "low": 0.6169152060420166,
+              "high": 0.6495505727036788,
+              "n": 22625,
+              "num": 14315.0
+            },
+            "sensitivity": {
+              "point": 0.8313008130081301,
+              "low": 0.8070682552535791,
+              "high": 0.8531763703775703,
+              "n": 1968,
+              "num": 1636.0
+            },
+            "specificity": {
+              "point": 0.6137870939633054,
+              "low": 0.5955143056103784,
+              "high": 0.6326464256743203,
+              "n": 20657,
+              "num": 12679.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7225439534857178,
+              "low": 0.7093260376355596,
+              "high": 0.7353304996373518
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.44703873806718447,
+            "low": 0.42671180151536203,
+            "high": 0.466166819374571,
+            "n": 41587,
+            "num": 18591.0
+          },
+          "accuracy": {
+            "point": 0.6493375333637915,
+            "low": 0.6369840018435359,
+            "high": 0.6624849470950388,
+            "n": 41587,
+            "num": 27004.0
+          },
+          "sensitivity": {
+            "point": 0.8124415341440598,
+            "low": 0.7931749118690505,
+            "high": 0.8289763391390076,
+            "n": 6414,
+            "num": 5211.0
+          },
+          "specificity": {
+            "point": 0.6195945753845279,
+            "low": 0.6020092880847425,
+            "high": 0.6379725575066104,
+            "n": 35173,
+            "num": 21793.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7160180547642938,
+            "low": 0.7079460433066979,
+            "high": 0.7241889799822753
+          }
+        }
+      },
+      "mit3b": {
+        "label": "describe-first",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 572,
+        "changed_trials": {
+          "original_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.23446893787575152,
+              "low": 0.21753942418293568,
+              "high": 0.25215676544173155,
+              "n": 18962,
+              "num": 4446.0
+            },
+            "yes_rate": {
+              "point": 0.4729458917835671,
+              "low": 0.44596020888653753,
+              "high": 0.4967071937209876,
+              "n": 18962,
+              "num": 8968.0
+            },
+            "accuracy": {
+              "point": 0.6797806138592976,
+              "low": 0.6657588886786842,
+              "high": 0.6944877242962513,
+              "n": 18962,
+              "num": 12890.0
+            },
+            "sensitivity": {
+              "point": 0.8256860098965362,
+              "low": 0.8043044607421768,
+              "high": 0.8436192575307263,
+              "n": 4446,
+              "num": 3671.0
+            },
+            "specificity": {
+              "point": 0.6350923119316616,
+              "low": 0.6133660208608694,
+              "high": 0.6580436383109055,
+              "n": 14516,
+              "num": 9219.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7303891609140989,
+              "low": 0.7189830326539259,
+              "high": 0.7405073432236505
+            }
+          },
+          "swapped_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.7655310621242485,
+              "low": 0.7478432345582684,
+              "high": 0.7824605758170643,
+              "n": 18962,
+              "num": 14516.0
+            },
+            "yes_rate": {
+              "point": 0.4883978483282354,
+              "low": 0.463095959487953,
+              "high": 0.5124749114420597,
+              "n": 18962,
+              "num": 9261.0
+            },
+            "accuracy": {
+              "point": 0.3653095665014239,
+              "low": 0.3507124704686565,
+              "high": 0.3791589400824795,
+              "n": 18962,
+              "num": 6927.0
+            },
+            "sensitivity": {
+              "point": 0.40445026178010474,
+              "low": 0.38120590185498016,
+              "high": 0.4270808623148186,
+              "n": 14516,
+              "num": 5871.0
+            },
+            "specificity": {
+              "point": 0.23751686909581646,
+              "low": 0.2138278336319789,
+              "high": 0.2630642250083535,
+              "n": 4446,
+              "num": 1056.0
+            },
+            "balanced_accuracy": {
+              "point": 0.3209835654379606,
+              "low": 0.3099856235755772,
+              "high": 0.333271533374663
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.3653095665014239,
+            "low": 0.3507124704686565,
+            "high": 0.3791589400824795,
+            "n": 18962,
+            "num": 6927.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.40445026178010474,
+            "low": 0.38120590185498016,
+            "high": 0.4270808623148186,
+            "n": 14516,
+            "num": 5871.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.23751686909581646,
+            "low": 0.2138278336319789,
+            "high": 0.2630642250083535,
+            "n": 4446,
+            "num": 1056.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.3209835654379606,
+            "low": 0.3099856235755772,
+            "high": 0.333271533374663
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.17901643456203942,
+            "low": -0.19001437642442284,
+            "high": -0.16672846662533702
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.4436243093922652,
+              "low": 0.42349939635358125,
+              "high": 0.462430456520911,
+              "n": 22625,
+              "num": 10037.0
+            },
+            "accuracy": {
+              "point": 0.6171933701657458,
+              "low": 0.6010710648258931,
+              "high": 0.6344032735041131,
+              "n": 22625,
+              "num": 13964.0
+            },
+            "sensitivity": {
+              "point": 0.8495934959349594,
+              "low": 0.8248319868996972,
+              "high": 0.8705120921434256,
+              "n": 1968,
+              "num": 1672.0
+            },
+            "specificity": {
+              "point": 0.5950525245679431,
+              "low": 0.576804509576592,
+              "high": 0.6145500361364784,
+              "n": 20657,
+              "num": 12292.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7223230102514513,
+              "low": 0.7086573782147997,
+              "high": 0.7355479771726643
+            }
+          },
+          "swapped_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.432707182320442,
+              "low": 0.4116067639843472,
+              "high": 0.45407117545439496,
+              "n": 22625,
+              "num": 9790.0
+            },
+            "accuracy": {
+              "point": 0.6274917127071823,
+              "low": 0.6104946192168136,
+              "high": 0.645737031341226,
+              "n": 22625,
+              "num": 14197.0
+            },
+            "sensitivity": {
+              "point": 0.8460365853658537,
+              "low": 0.8182800302190885,
+              "high": 0.8689040996199563,
+              "n": 1968,
+              "num": 1665.0
+            },
+            "specificity": {
+              "point": 0.6066708621774701,
+              "low": 0.5874791973853157,
+              "high": 0.6277954810327359,
+              "n": 20657,
+              "num": 12532.0
+            },
+            "balanced_accuracy": {
+              "point": 0.726353723771662,
+              "low": 0.711562282203769,
+              "high": 0.7401043482942657
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.45699377209224035,
+            "low": 0.43547806936766864,
+            "high": 0.47710728922379625,
+            "n": 41587,
+            "num": 19005.0
+          },
+          "accuracy": {
+            "point": 0.6457306369779018,
+            "low": 0.6329210121506391,
+            "high": 0.659723085667966,
+            "n": 41587,
+            "num": 26854.0
+          },
+          "sensitivity": {
+            "point": 0.8330215154349859,
+            "low": 0.8145682012390515,
+            "high": 0.848267305321329,
+            "n": 6414,
+            "num": 5343.0
+          },
+          "specificity": {
+            "point": 0.6115770619509283,
+            "low": 0.5931983695702792,
+            "high": 0.6313322602962305,
+            "n": 35173,
+            "num": 21511.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7222992886929571,
+            "low": 0.7137522669738134,
+            "high": 0.7303588015734829
+          }
+        }
+      },
+      "lora_full": {
+        "label": "counterfactual LoRA, report present",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 0,
+        "changed_trials": {
+          "original_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.23446893787575152,
+              "low": 0.21753942418293568,
+              "high": 0.25215676544173155,
+              "n": 18962,
+              "num": 4446.0
+            },
+            "yes_rate": {
+              "point": 0.4654044931969202,
+              "low": 0.4210546411206086,
+              "high": 0.5070873709093402,
+              "n": 18962,
+              "num": 8825.0
+            },
+            "accuracy": {
+              "point": 0.694916148085645,
+              "low": 0.667370877540215,
+              "high": 0.7221199923796857,
+              "n": 18962,
+              "num": 13177.0
+            },
+            "sensitivity": {
+              "point": 0.8418803418803419,
+              "low": 0.8091208147899241,
+              "high": 0.8688357544895259,
+              "n": 4446,
+              "num": 3743.0
+            },
+            "specificity": {
+              "point": 0.649903554698264,
+              "low": 0.6071600631688762,
+              "high": 0.6936814147000949,
+              "n": 14516,
+              "num": 9434.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7458919482893029,
+              "low": 0.7300932888656665,
+              "high": 0.7620423850975788
+            }
+          },
+          "swapped_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.7655310621242485,
+              "low": 0.7478432345582684,
+              "high": 0.7824605758170643,
+              "n": 18962,
+              "num": 14516.0
+            },
+            "yes_rate": {
+              "point": 0.5340153992194916,
+              "low": 0.4921371607417781,
+              "high": 0.573954359063794,
+              "n": 18962,
+              "num": 10126.0
+            },
+            "accuracy": {
+              "point": 0.4398270224659846,
+              "low": 0.41121644562969145,
+              "high": 0.46792706233836934,
+              "n": 18962,
+              "num": 8340.0
+            },
+            "sensitivity": {
+              "point": 0.48291540369247726,
+              "low": 0.4384560366953746,
+              "high": 0.5262667530741392,
+              "n": 14516,
+              "num": 7010.0
+            },
+            "specificity": {
+              "point": 0.29914529914529914,
+              "low": 0.26008197171818687,
+              "high": 0.34085312737858314,
+              "n": 4446,
+              "num": 1330.0
+            },
+            "balanced_accuracy": {
+              "point": 0.3910303514188882,
+              "low": 0.3708524816346028,
+              "high": 0.4128848393501347
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.4398270224659846,
+            "low": 0.41121644562969145,
+            "high": 0.46792706233836934,
+            "n": 18962,
+            "num": 8340.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.48291540369247726,
+            "low": 0.4384560366953746,
+            "high": 0.5262667530741392,
+            "n": 14516,
+            "num": 7010.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.29914529914529914,
+            "low": 0.26008197171818687,
+            "high": 0.34085312737858314,
+            "n": 4446,
+            "num": 1330.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.3910303514188882,
+            "low": 0.3708524816346028,
+            "high": 0.4128848393501347
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.1089696485811118,
+            "low": -0.12914751836539717,
+            "high": -0.08711516064986527
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.42974585635359114,
+              "low": 0.39243865636884223,
+              "high": 0.4637660378123795,
+              "n": 22625,
+              "num": 9723.0
+            },
+            "accuracy": {
+              "point": 0.6395580110497238,
+              "low": 0.6112225722202658,
+              "high": 0.668629822919115,
+              "n": 22625,
+              "num": 14470.0
+            },
+            "sensitivity": {
+              "point": 0.8983739837398373,
+              "low": 0.8710840543113797,
+              "high": 0.9206421782304792,
+              "n": 1968,
+              "num": 1768.0
+            },
+            "specificity": {
+              "point": 0.6149005179842184,
+              "low": 0.5819583454756837,
+              "high": 0.6503355276213437,
+              "n": 20657,
+              "num": 12702.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7566372508620278,
+              "low": 0.7426002003047332,
+              "high": 0.7707608426290382
+            }
+          },
+          "swapped_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.399292817679558,
+              "low": 0.36097714281643345,
+              "high": 0.4351352866185179,
+              "n": 22625,
+              "num": 9034.0
+            },
+            "accuracy": {
+              "point": 0.6652375690607735,
+              "low": 0.6355837904253324,
+              "high": 0.6961528243538139,
+              "n": 22625,
+              "num": 15051.0
+            },
+            "sensitivity": {
+              "point": 0.8709349593495935,
+              "low": 0.8417118930200326,
+              "high": 0.8963941755435882,
+              "n": 1968,
+              "num": 1714.0
+            },
+            "specificity": {
+              "point": 0.6456407029094253,
+              "low": 0.6105202860327357,
+              "high": 0.6819515725855361,
+              "n": 20657,
+              "num": 13337.0
+            },
+            "balanced_accuracy": {
+              "point": 0.7582878311295094,
+              "low": 0.7412957167789448,
+              "high": 0.7747534367419656
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.4460047611032294,
+            "low": 0.40710365642968965,
+            "high": 0.48164000293963405,
+            "n": 41587,
+            "num": 18548.0
+          },
+          "accuracy": {
+            "point": 0.6647990958713059,
+            "low": 0.6400703393363143,
+            "high": 0.6917499054942495,
+            "n": 41587,
+            "num": 27647.0
+          },
+          "sensitivity": {
+            "point": 0.8592142188961647,
+            "low": 0.8301570104738544,
+            "high": 0.8821164732053356,
+            "n": 6414,
+            "num": 5511.0
+          },
+          "specificity": {
+            "point": 0.6293463736388707,
+            "low": 0.5947759030070278,
+            "high": 0.6669620253742027,
+            "n": 35173,
+            "num": 22136.0
+          },
+          "balanced_accuracy": {
+            "point": 0.7442802962675177,
+            "low": 0.7340791327776968,
+            "high": 0.7543644508669631
+          }
+        }
+      },
+      "lora_no_report": {
+        "label": "counterfactual LoRA, report absent",
+        "n_trials_with_output": 41587,
+        "n_not_parsed_as_yes_or_no": 0,
+        "changed_trials": {
+          "original_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.23446893787575152,
+              "low": 0.21753942418293568,
+              "high": 0.25215676544173155,
+              "n": 18962,
+              "num": 4446.0
+            },
+            "yes_rate": {
+              "point": 0.6025208311359561,
+              "low": 0.5495579294369699,
+              "high": 0.6506968902207237,
+              "n": 18962,
+              "num": 11425.0
+            },
+            "accuracy": {
+              "point": 0.5612804556481383,
+              "low": 0.5276591049715303,
+              "high": 0.5962967488304106,
+              "n": 18962,
+              "num": 10643.0
+            },
+            "sensitivity": {
+              "point": 0.8493027440395862,
+              "low": 0.8176830058490437,
+              "high": 0.8757608142966987,
+              "n": 4446,
+              "num": 3776.0
+            },
+            "specificity": {
+              "point": 0.47306420501515567,
+              "low": 0.41935225033626844,
+              "high": 0.5292482685343656,
+              "n": 14516,
+              "num": 6867.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6611834745273709,
+              "low": 0.6416854881133384,
+              "high": 0.6814479713795022
+            }
+          },
+          "swapped_image": {
+            "n": 18962,
+            "label_positive_share": {
+              "point": 0.7655310621242485,
+              "low": 0.7478432345582684,
+              "high": 0.7824605758170643,
+              "n": 18962,
+              "num": 14516.0
+            },
+            "yes_rate": {
+              "point": 0.6592659002214957,
+              "low": 0.6106763850692383,
+              "high": 0.7028737336411789,
+              "n": 18962,
+              "num": 12501.0
+            },
+            "accuracy": {
+              "point": 0.5553739057061492,
+              "low": 0.5229922522898722,
+              "high": 0.5862241191053379,
+              "n": 18962,
+              "num": 10531.0
+            },
+            "sensitivity": {
+              "point": 0.6401901350234225,
+              "low": 0.5879083309245688,
+              "high": 0.6890210875133582,
+              "n": 14516,
+              "num": 9293.0
+            },
+            "specificity": {
+              "point": 0.27845254161043637,
+              "low": 0.24275005793071486,
+              "high": 0.32015098805406633,
+              "n": 4446,
+              "num": 1238.0
+            },
+            "balanced_accuracy": {
+              "point": 0.45932133831692945,
+              "low": 0.4405654875398478,
+              "high": 0.47749918186880846
+            }
+          },
+          "changed_accuracy": {
+            "point": 0.5553739057061492,
+            "low": 0.5229922522898722,
+            "high": 0.5862241191053379,
+            "n": 18962,
+            "num": 10531.0
+          },
+          "accuracy_on_neg_to_pos": {
+            "point": 0.6401901350234225,
+            "low": 0.5879083309245688,
+            "high": 0.6890210875133582,
+            "n": 14516,
+            "num": 9293.0
+          },
+          "accuracy_on_pos_to_neg": {
+            "point": 0.27845254161043637,
+            "low": 0.24275005793071486,
+            "high": 0.32015098805406633,
+            "n": 4446,
+            "num": 1238.0
+          },
+          "balanced_changed_accuracy": {
+            "point": 0.45932133831692945,
+            "low": 0.4405654875398478,
+            "high": 0.47749918186880846
+          },
+          "balanced_changed_accuracy_minus_half": {
+            "point": -0.04067866168307055,
+            "low": -0.05943451246015221,
+            "high": -0.022500818131191532
+          }
+        },
+        "unchanged_trials": {
+          "original_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.6411933701657458,
+              "low": 0.5963287064069674,
+              "high": 0.6815334992974896,
+              "n": 22625,
+              "num": 14507.0
+            },
+            "accuracy": {
+              "point": 0.42758011049723754,
+              "low": 0.39251489699791053,
+              "high": 0.4664662168405962,
+              "n": 22625,
+              "num": 9674.0
+            },
+            "sensitivity": {
+              "point": 0.8953252032520326,
+              "low": 0.8681751644005063,
+              "high": 0.9186441452607442,
+              "n": 1968,
+              "num": 1762.0
+            },
+            "specificity": {
+              "point": 0.38301786319407466,
+              "low": 0.34219181043204405,
+              "high": 0.4290888848596396,
+              "n": 20657,
+              "num": 7912.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6391715332230536,
+              "low": 0.6211019231000096,
+              "high": 0.6569915739346663
+            }
+          },
+          "swapped_image": {
+            "n": 22625,
+            "label_positive_share": {
+              "point": 0.08698342541436464,
+              "low": 0.07595562688845633,
+              "high": 0.09853969209994486,
+              "n": 22625,
+              "num": 1968.0
+            },
+            "yes_rate": {
+              "point": 0.5950939226519337,
+              "low": 0.5460629554511979,
+              "high": 0.6392629747388119,
+              "n": 22625,
+              "num": 13464.0
+            },
+            "accuracy": {
+              "point": 0.47040883977900555,
+              "low": 0.43101638399113235,
+              "high": 0.5134917784510189,
+              "n": 22625,
+              "num": 10643.0
+            },
+            "sensitivity": {
+              "point": 0.8765243902439024,
+              "low": 0.8468595163742679,
+              "high": 0.9016704099165439,
+              "n": 1968,
+              "num": 1725.0
+            },
+            "specificity": {
+              "point": 0.43171806167400884,
+              "low": 0.38551914210001414,
+              "high": 0.48187875640780203,
+              "n": 20657,
+              "num": 8918.0
+            },
+            "balanced_accuracy": {
+              "point": 0.6541212259589556,
+              "low": 0.6319893282772162,
+              "high": 0.6757908421333018
+            }
+          }
+        },
+        "all_trials_original_image": {
+          "n": 41587,
+          "label_positive_share": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573,
+            "n": 41587,
+            "num": 6414.0
+          },
+          "yes_rate": {
+            "point": 0.6235602471926324,
+            "low": 0.5768430492228854,
+            "high": 0.6643051660689091,
+            "n": 41587,
+            "num": 25932.0
+          },
+          "accuracy": {
+            "point": 0.4885420924808233,
+            "low": 0.4585607703989163,
+            "high": 0.5226692363823777,
+            "n": 41587,
+            "num": 20317.0
+          },
+          "sensitivity": {
+            "point": 0.8634237605238541,
+            "low": 0.8356253003038423,
+            "high": 0.8858791905197811,
+            "n": 6414,
+            "num": 5538.0
+          },
+          "specificity": {
+            "point": 0.4201802518977625,
+            "low": 0.3770874607838012,
+            "high": 0.46791467448504126,
+            "n": 35173,
+            "num": 14779.0
+          },
+          "balanced_accuracy": {
+            "point": 0.6418020062108083,
+            "low": 0.6284551154118938,
+            "high": 0.655085465413181
+          }
+        }
+      }
+    },
+    "paired_differences": {
+      "balanced_changed_accuracy_absent_minus_present": {
+        "point": 0.16884934513757877,
+        "low": 0.15601427116372577,
+        "high": 0.18296273617206743
+      },
+      "changed_accuracy_absent_minus_present": {
+        "point": 0.15842210737264006,
+        "low": 0.14506137536477917,
+        "high": 0.17210411321302646
+      },
+      "balanced_changed_accuracy_lora_minus_present": {
+        "point": 0.18859472483060247,
+        "low": 0.166735377053671,
+        "high": 0.2121384887267849
+      },
+      "balanced_changed_accuracy_describe_first_minus_present": {
+        "point": 0.11854793884967485,
+        "low": 0.10745219164862277,
+        "high": 0.13106347340188385
+      },
+      "balanced_changed_accuracy_indication_fallback_minus_present": {
+        "point": 0.13592222434189916,
+        "low": 0.12466522756437579,
+        "high": 0.14813234305710588
+      }
+    },
+    "terms": {
+      "original_image": "the image the report was written for (the repo calls this arm concordant)",
+      "swapped_image": "the substituted image; on changed trials its label differs from the report's",
+      "all_trials_original_image.balanced_accuracy": "the quantity the manuscript calls unchanged or concordant balanced accuracy"
+    }
+  }
+}

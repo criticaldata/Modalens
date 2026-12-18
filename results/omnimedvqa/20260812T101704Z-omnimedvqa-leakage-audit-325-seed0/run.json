@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T101704Z-omnimedvqa-leakage-audit-325-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA group-level leakage audit for the lane's probe splits (#325)",
+  "started_at": "2026-08-26T19:29:06Z",
+  "finished_at": "2026-08-26T19:29:18Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_leakage_audit.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_leakage_audit.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "cpu on mit-critical-data-1 (cache-only)",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "4f7fbc7beff6bd6db7702c339fdb4985135f1e284ba75ef2dfff559aab726b27"
+  },
+  "artifacts": [],
+  "metrics": {
+    "n": 427,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "n_swap_groups": 40,
+    "audit_A_abstention.split": "omnimedvqa_abstention oof_p_grounded (swap-group k-fold, seed 0, K=5)",
+    "audit_A_abstention.n_group_straddlers": 0,
+    "audit_A_abstention.n_test_cases_whose_concordant_image_appears_in_train": 0,
+    "audit_A_abstention.note": "group straddlers must be 0 by construction; the image exposure is expected and benign for this probe: a case's discordant image is its group partner's concordant image, but the probe reads only concordant residuals and every concordant image belongs to exactly one case in exactly one group.",
+    "audit_B_per_modality_pooled_probe.split": "summarize_omnimedvqa_per_modality pooled probe (stratified per-case, seed 0, 30% test)",
+    "audit_B_per_modality_pooled_probe.n_test": 128,
+    "audit_B_per_modality_pooled_probe.n_train": 299,
+    "audit_B_per_modality_pooled_probe.n_swap_groups_straddling": 29,
+    "audit_B_per_modality_pooled_probe.n_test_cases_in_a_straddling_group": 128,
+    "audit_B_per_modality_pooled_probe.fraction_of_test_set_group_compromised": 1.0,
+    "audit_B_per_modality_pooled_probe.n_test_cases_whose_concordant_image_appears_in_train": 54,
+    "verdict": "Split A is clean at the question-group level by construction (0 straddlers). Split B is not grouped: 29 swap groups straddle train/test and 128 of 128 test cases (100.0%) share a question+option set with a train case, with 54 test cases whose concordant image also appears on the train side. The per-modality probe's balanced accuracy is exposed to group leakage in proportion to that fraction. Routing it through the shared grouped splitter (the enforcement half, landed alongside this audit) does not recover a smaller number so much as remove it: the leakage-free held-out fold carries too few grounded cases to score a probe at all."
+  },
+  "limitations": [
+    "The audit measures split membership only; it does not re-fit the probe under a grouped split, so the SIZE of the accuracy inflation is not quantified here.",
+    "Enforcement (routing the per-modality pooled probe through the shared grouped splitter and re-running #231's breakdown) is the follow-up this record gates.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T101704Z-omnimedvqa-leakage-audit-325-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name."
+  ]
+}

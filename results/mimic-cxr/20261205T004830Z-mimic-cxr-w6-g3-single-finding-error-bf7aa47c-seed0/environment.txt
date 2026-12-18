@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-05T00:48:30Z
+git_commit: bf7aa47c03cc4d5a95a2666939dc660ecce8df2a
+python: 3.12.14
+hardware: MIT ORCD NVIDIA B200, 183359 MiB (mit_normal_gpu), bf16
+torch: 2.13.0+cu130
+transformers: 5.16.1
+numpy: 2.3.5
+scipy: 1.18.1

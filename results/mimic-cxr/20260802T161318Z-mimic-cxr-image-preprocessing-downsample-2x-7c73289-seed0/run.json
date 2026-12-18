@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T161318Z-mimic-cxr-image-preprocessing-downsample-2x-7c73289-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR image preprocessing/resolution ablation (downsample_2x) -- EXP-M45 #100",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "preprocessing": "downsample_2x"
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 200,
+    "manifest_sha256": "f4a7e589bb6b8b70ad86b17132ec62afea852e0f9260ebc35329b4bba5999d00",
+    "pairs_sha256": "a9ae28c422deea9b37efa80f9e0eb08b2549e86511a9f4b46ba07ccd98dd9fd8",
+    "note": "reuses the same 200-case direct/yes-no pool already used for EXP-M42/#97, EXP-M43/#98 and EXP-M44/#99."
+  },
+  "environment": "see environment.txt",
+  "metrics": "see metrics/summary.json",
+  "artifacts": {
+    "readouts_sha256": "0a885068e9f5e045c9104aa9b15ffbdde9b31df02d661cf2f6da7b513b3744a0",
+    "committed": false
+  },
+  "limitations": [
+    "This pool's labels come from the deprecated gemma-derived MIMIC label CSVs (100% 'No Finding' per issue #170), not the official PhysioNet CheXpert/split/metadata join (PR #171, open, unmerged). The flip-rate/commitment-layer numbers here inherit that same caveat as EXP-M42/#97, EXP-M43/#98 and EXP-M44/#99, and should be re-run once #171 lands.",
+    "downsample_2x/downsample_4x shrink the image before handing it to the HF processor, which then resizes it back up to the model's fixed input resolution -- the lost detail from the initial downsample does not come back, but this is not equivalent to controlling the processor's own internal target resolution directly.",
+    "Flip rate is essentially flat across preprocessing levels (native=3.0%, downsample_2x=2.0%, downsample_4x=2.0%, n=200 each) -- no evidence that reduced effective image resolution is driving the text-dominance pattern seen elsewhere in this pool; the small absolute differences (2/200 cases) are consistent with noise at this sample size, not a resolution dose-response."
+  ]
+}

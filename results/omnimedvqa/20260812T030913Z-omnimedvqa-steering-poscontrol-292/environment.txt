@@ -1,0 +1,9 @@
+host: brev-pzwlliwrl (brev mit-critical-data-1)
+gpu: NVIDIA H100 80GB HBM3 (CUDA_VISIBLE_DEVICES=7)
+driver: 595.71.05
+python: Python 3.12.3
+torch: 2.13.0+cu130
+transformers: 5.14.1
+numpy: 2.5.1
+code: fix/issue-389-391-repoint-arms @ 36c3631 (PYTHONPATH tree /home/nvidia/MODALENS-397-36c3631)
+store: /data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz (sha256 47ecd3d91b46828b79e5ef34f36e2ae69717d527d5054b0c6f6ceeaacec71e63)

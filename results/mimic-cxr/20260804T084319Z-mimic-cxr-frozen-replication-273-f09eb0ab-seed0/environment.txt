@@ -1,0 +1,8 @@
+# Reconstructed 2026-09-04 from the surviving SLURM logs and sacct. This is NOT a capture
+# taken inside the job: the run predates the capture convention. Every line is quoted from
+# slurm/logs/ or from `sacct`, and nothing here is inferred.
+scheduler: SLURM arrays 19617476 (4 tasks) and 19617477 (2 tasks), all COMPLETED
+gpu: NVIDIA H100 80GB HBM3 (19617476) and NVIDIA H200 143771 MiB (19617477)
+nodes: node2642, node2434
+window: 2026-08-04T04:43:19 to 2026-08-04T06:59:21 EDT (08:43:19Z to 10:59:21Z)
+repo HEAD at run time: f09eb0ab386b1237f9d02473186f49a03d75f241

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T084319Z-mimic-cxr-frozen-replication-273-f09eb0ab-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR frozen-protocol replication on a fresh, disjoint cohort (EXP-M67 #273). Protocol pre-registered and committed at f09eb0a before submission, per the issue's own definition of done. Record reconstructed 2026-09-04; the run is arrays 19617476 and 19617477 of 2026-08-04.",
+  "started_at": "2026-08-04T08:43:19Z",
+  "finished_at": "2026-08-04T10:59:21Z",
+  "git_commit": "f09eb0ab386b1237f9d02473186f49a03d75f241",
+  "command": [
+    "sbatch slurm/36-frozen-protocol-replication.sh        # array 19617476, mit_preemptable h100",
+    "sbatch slurm/37-frozen-protocol-replication-h200.sh   # array 19617477, mit_normal_gpu h200",
+    "python scripts/sample_frozen_protocol_cohort.py",
+    "python scripts/run_frozen_protocol_stats.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "mimic-report-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR, fresh cohort sampled disjoint from the test split",
+    "manifest_sha256": "a756e332879e3bb5f7fc323d405bea93ddb764e0de611db0b250bc307b9e4d70",
+    "pairs_sha256": "114e7cbd04d701638dfe98fc46582d654ce4f2d14b476c28561a04cfff5fc626",
+    "n_cases": 30095,
+    "seed": 0,
+    "split_policy": "Fresh cohort of 650 patients (30,095 pairs) sampled disjoint from the 293 test patients. Disjointness enforced in code against 4,824 forbidden subjects, leaving 1,811 available; the protocol was committed at configs/frozen_protocol_273.json before submission."
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3 and NVIDIA H200, one GPU per array task",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "9cf5dc821fc9d4bb1aeb9a5c3fc3673a9c3f8b5a25ad22a548d6f0f741b8dcd6"
+  },
+  "artifacts": [
+    {
+      "name": "cohort_summary.json",
+      "path": "metrics/cohort_summary.json",
+      "sha256": "0345c8288176527f1016ec3c9e6072b6a3a587b22158925d9ef9f92f65573add",
+      "size_bytes": 2041,
+      "committed": true
+    },
+    {
+      "name": "stats_n650_seed0.json",
+      "path": "metrics/stats_n650_seed0.json",
+      "sha256": "ddd4319761d4828259595785dea96a1d104e2b11d0e19f975f26139e6271ea56",
+      "size_bytes": 5711,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "9cf5dc821fc9d4bb1aeb9a5c3fc3673a9c3f8b5a25ad22a548d6f0f741b8dcd6",
+      "size_bytes": 569,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "cohort_n_patients": 650,
+    "probe_layer": 20,
+    "n_boot": 10000,
+    "image_ignoring_rate_new_cohort": 0.9395248380129589,
+    "image_ignoring_rate_baseline": 0.952172553923101,
+    "never_diverged_rate_new_cohort": 0.5709918591128095,
+    "never_diverged_rate_baseline": 0.6229831437708899,
+    "commitment_layer_median_new_cohort": 61.0,
+    "commitment_layer_median_baseline": 60.76923076923077,
+    "probe_auroc_layer20_new_cohort": 0.45821661998132585,
+    "probe_auroc_layer20_baseline": 0.7922,
+    "aurc_probe_new_cohort": 0.41352724029780236,
+    "aurc_probe_baseline": 0.48958805688634066,
+    "aurc_max_softmax_new_cohort": 0.3458313945623976,
+    "aurc_max_softmax_baseline": 0.3741426189795199,
+    "n_statistics_replicating": 0,
+    "n_statistics_tested": 6,
+    "n_patients_sampled": 650,
+    "total_pairs": 30095,
+    "forbidden_subjects": 4824
+  },
+  "limitations": [
+    "Record reconstructed 2026-09-04, not written by the job. The run is real (arrays 19617476 and 19617477, all tasks COMPLETED 2026-08-04, logs retained) and every metric is copied from that run's own stats_n650_seed0.json, but the times, hardware and commit come from sacct and the job logs rather than a capture taken inside the job.",
+    "environment.txt is a reconstruction from those logs, not a captured dump, and says so in its own header. It does not pin Python or CUDA versions.",
+    "manifest_sha256 is the committed protocol's own sha256 as recorded by the cohort sampler. pairs_sha256 is computed 2026-09-04 over the 13 committed cohort pair files in $WORK/pairs/frozen273, not captured at run time, so it attests the files as they stand now.",
+    "NONE of the six pre-registered statistics replicate. That is the finding, not a defect: the probe falls from 0.792 to 0.458 AUROC on a fresh disjoint cohort. The paper reports this as a load-bearing negative.",
+    "Provenance depends on leftover branches. #439 was squash-merged, so f09eb0ab is unreachable from main and resolves only through the surviving exp/mimic-control-matrix-264-273 and wip/abstention-regime-sweep refs. Every script this record names, including both launchers, is committed at f09eb0ab, but a routine branch cleanup would take the commit with it, so the SHA should be tagged."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "experiment": "P4.2_non_binary_visual_tasks",
+  "model": "google/medgemma-27b-it",
+  "n_boot": 2000,
+  "seed": 0,
+  "p42a_laterality": {
+    "no_report": {
+      "n_cases": 400,
+      "n_patients": 126,
+      "laterality_flip_rate": {
+        "point": 0.515,
+        "ci95_low": 0.4576,
+        "ci95_high": 0.5719,
+        "n": 400
+      },
+      "concordant_accuracy": {
+        "point": 0.575,
+        "ci95_low": 0.5083,
+        "ci95_high": 0.6391,
+        "n": 400
+      },
+      "discordant_change_accuracy": {
+        "point": 0.365,
+        "ci95_low": 0.2905,
+        "ci95_high": 0.4456,
+        "n": 200
+      }
+    },
+    "prior_report": {
+      "n_cases": 400,
+      "n_patients": 126,
+      "laterality_flip_rate": {
+        "point": 0.0225,
+        "ci95_low": 0.0101,
+        "ci95_high": 0.0366,
+        "n": 400
+      },
+      "concordant_accuracy": {
+        "point": 0.9325,
+        "ci95_low": 0.8995,
+        "ci95_high": 0.9622,
+        "n": 400
+      },
+      "discordant_change_accuracy": {
+        "point": 0.045,
+        "ci95_low": 0.0173,
+        "ci95_high": 0.0749,
+        "n": 200
+      }
+    },
+    "indication_only": {
+      "n_cases": 332,
+      "n_patients": 114,
+      "laterality_flip_rate": {
+        "point": 0.3614,
+        "ci95_low": 0.312,
+        "ci95_high": 0.4128,
+        "n": 332
+      },
+      "concordant_accuracy": {
+        "point": 0.6265,
+        "ci95_low": 0.5586,
+        "ci95_high": 0.6951,
+        "n": 332
+      },
+      "discordant_change_accuracy": {
+        "point": 0.3432,
+        "ci95_low": 0.2747,
+        "ci95_high": 0.4218,
+        "n": 169
+      }
+    },
+    "describe_first": {
+      "n_cases": 400,
+      "n_patients": 126,
+      "laterality_flip_rate": {
+        "point": 0.3775,
+        "ci95_low": 0.3186,
+        "ci95_high": 0.4381,
+        "n": 400
+      },
+      "concordant_accuracy": {
+        "point": 0.4975,
+        "ci95_low": 0.4263,
+        "ci95_high": 0.5625,
+        "n": 400
+      },
+      "discordant_change_accuracy": {
+        "point": 0.27,
+        "ci95_low": 0.21,
+        "ci95_high": 0.3393,
+        "n": 200
+      }
+    }
+  },
+  "p42b_contradiction_localization": {
+    "prior_report": {
+      "n_cases": 369,
+      "n_changed": 169,
+      "n_concordant": 200,
+      "n_patients": 156,
+      "detection_sensitivity": {
+        "point": 0.8343,
+        "ci95_low": 0.7697,
+        "ci95_high": 0.894,
+        "n": 169
+      },
+      "exact_sentence_localization_acc": {
+        "point": 0.1598,
+        "ci95_low": 0.0977,
+        "ci95_high": 0.2216,
+        "n": 169
+      },
+      "concordant_false_alarm_rate": {
+        "point": 0.885,
+        "ci95_low": 0.8318,
+        "ci95_high": 0.9319,
+        "n": 200
+      }
+    },
+    "describe_first": {
+      "n_cases": 369,
+      "n_changed": 169,
+      "n_concordant": 200,
+      "n_patients": 156,
+      "detection_sensitivity": {
+        "point": 0.9527,
+        "ci95_low": 0.9244,
+        "ci95_high": 0.9808,
+        "n": 169
+      },
+      "exact_sentence_localization_acc": {
+        "point": 0.213,
+        "ci95_low": 0.1458,
+        "ci95_high": 0.28,
+        "n": 169
+      },
+      "concordant_false_alarm_rate": {
+        "point": 0.905,
+        "ci95_low": 0.848,
+        "ci95_high": 0.9521,
+        "n": 200
+      }
+    }
+  }
+}

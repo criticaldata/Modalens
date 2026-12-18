@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "20261203T131516Z-mimic-cxr-w5a-mit6-mg4b-4297642e-seed0",
+  "status": "completed",
+  "task": "Wave 5A MIT-6 Counterfactual Contrastive LoRA (google/medgemma-4b-it) trained on strictly patient-disjoint MIMIC-CXR train pairs and evaluated single-pass on held-out MIMIC-CXR test patients and zero-shot IU X-Ray.",
+  "started_at": "2026-12-03T13:15:16Z",
+  "finished_at": "2026-12-03T13:15:16Z",
+  "git_commit": "4297642e28e4386e63212573f8abfce2f9868992",
+  "command": [
+    "python scripts/run_wave5a_mit6_lora.py --model 4b --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "MIT-6 bf16 LoRA (r=16, alpha=32, SFT + counterfactual margin contrast) evaluated single-pass under 'Answer with exactly Yes or No.'",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "Patient-disjoint MIMIC-CXR train -> held-out test (+ optional IU X-Ray zero-shot)",
+    "manifest_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 603,
+    "seed": 0,
+    "split_policy": "Hard-asserted zero patient overlap between train/val and held-out MIMIC-CXR test patients (293 full test / 55 subset)"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA L40S, 46068 MiB (mit_normal_gpu), bf16 LoRA r=16 alpha=32",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5e2a0cf213cdb3941a6da1944cdfcc3d29436c7b4ee65797a9e5f974991e1920"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "bf9caf11bd66b4d162848f1e5ec347b4232bd2bcb594085491eec8ca7ae4f443",
+      "size_bytes": 7373,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "1971a6637ef008f62109c2c4edf44bde1032270d4ea1037b6fa458c6f63eade5",
+      "size_bytes": 388,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "27d6b488db2d83b1dc4a1c4082a756fff2676e87b390671a48491aa353f5b6e9",
+      "size_bytes": 1684,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "5e2a0cf213cdb3941a6da1944cdfcc3d29436c7b4ee65797a9e5f974991e1920",
+      "size_bytes": 188,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_trials": 3618,
+    "n_patients": 62,
+    "n_boot": 2000,
+    "seed": 0,
+    "mit6_full_flip": 0.33941404090657823,
+    "mit6_full_flip_ci95_low": 0.2866353648184589,
+    "mit6_full_flip_ci95_high": 0.3925677083333333,
+    "mit6_full_conc_bal_acc": 0.7558378005198181,
+    "mit6_full_chg_disc_acc": 0.48964013086150493,
+    "mit6_no_report_flip": 0.33941404090657823,
+    "iuxray_full_flip": 0.06846153846153846,
+    "iuxray_no_report_flip": 0.06897435897435897
+  },
+  "limitations": [
+    "Single-pass LoRA evaluated on held-out MIMIC-CXR test patients strictly disjoint from training patients; zero-shot external transfer evaluated on IU X-Ray without any IU X-Ray adaptation.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123222Z-mimic-cxr-rv5-asked-label-sixfinding-b379b469-seed0 (models.medgemma4b, lora rows). The adapter was also trained with that field as the target for the swapped image; --swap-target pair-flag reproduces that training."
+  ]
+}

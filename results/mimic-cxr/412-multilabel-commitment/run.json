@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "20260816T202919Z-mimic-multilabel-commitment-9d4d4b23-seed0",
+  "status": "completed",
+  "task": "#412: multi-label commitment via the open-ended lexicon readout, per-case per-finding trajectories, predictive AUROC vs the binary framing, non-circular (final layer excluded from the predictor)",
+  "started_at": "2026-08-16T16:29:19-04:00",
+  "finished_at": "2026-08-16T17:22:07-04:00",
+  "git_commit": "9d4d4b23034456be7dec049ee3a90bb9089994ae",
+  "command": [
+    "python3",
+    "scripts/mimic_multilabel_commitment_412.py",
+    "--pairs",
+    "/orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_test.json",
+    "--stores-dir",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores",
+    "--split",
+    "test",
+    "--variant",
+    "27b",
+    "--sample",
+    "600",
+    "--seed",
+    "0",
+    "--max-new-tokens",
+    "96",
+    "--out",
+    "results/mimic-cxr/412-multilabel-commitment/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "uncalibrated logit lens read directly off generate()'s own per-step hidden states (output_hidden_states=True, return_dict_in_generate=True), no separate forward pass; final layer taken from last_hidden_state directly per transformers' capture_outputs tie_last_hidden_states convention",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "open-ended MIMIC prompt (report held in context, per this project's own question_for design), same as #269",
+    "answer_labels": [
+      "free-text"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, 600-case sample of the full 3199-pair test cohort, read in place under DUA",
+    "manifest_sha256": "c8faf48d38e2c62b7ac631d4022ce4c1103b7a5bd240eabc4ef6d6861fdb1885",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 600,
+    "seed": 0,
+    "split_policy": "600 cases sampled without replacement (seed 0) from the full 3199-pair test cohort; binary comparator reuses the existing per-finding forced-choice stores for the same cohort at zero new GPU cost"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=8,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "a05b9828f81e2d39b189ddd4e231b56d80761cc605fecb4429e2df31c904a703"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment/summary.json",
+      "sha256": "0d33999716058cb7402b0f7cc6f404896052c1415a7d0eeb98682af5a2a8e5f3",
+      "size_bytes": 8896,
+      "committed": true
+    },
+    {
+      "name": "summary_smoke_n3.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment/summary_smoke_n3.json",
+      "sha256": "addbef65c912881b599fc497f022d2d35348159d2acaced076b8465e39a0a6f0",
+      "size_bytes": 6030,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "auroc_multilabel_wins": 10,
+    "auroc_binary_wins": 0,
+    "depth_pearson_r": -0.0455,
+    "n_skipped": 0
+  },
+  "limitations": [
+    "Predictive AUROC compares one continuous score per framing against the real open-ended flip; the multi-label score explicitly excludes its own final layer to avoid circularity (see predictive_score() in the driver), the binary score does not need this since its final layer is a different quantity (the binary framing's own forced-choice flip)."
+  ],
+  "superseded_by": [
+    "20260825T210203Z-mimic-multilabel-sharded-80cb0ad9-seed0"
+  ]
+}

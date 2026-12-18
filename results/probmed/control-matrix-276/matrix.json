@@ -1,0 +1,116 @@
+{
+  "lane": "probmed",
+  "manipulation": "adversarial question swap (same image); NOT an image swap",
+  "headline_metric": "false-premise acceptance (FPA), scored per question",
+  "baseline_fpa_real_image": 0.2848,
+  "do_not_pool_warning": "ProbMed's agreement/image_ignoring number sits on its bias floor and measures a different axis; do not place it in the image-swap lanes' image_ignoring column.",
+  "arms": [
+    {
+      "arm": "Steering positive control",
+      "issue": "#302",
+      "status": "run",
+      "value": "dom 0.25:0.000 0.5:0.000 1.0:0.300 2.0:0.300 | random 0.25:0.128 0.5:0.697 1.0:0.888 2.0:0.761",
+      "note": "FAILS its own ceiling test, and informatively. The answer-axis difference-of-means direction, pushed against each case's own prediction at L28, is beaten by a magnitude-matched RANDOM direction at every scale. Scales are multiples of the median residual norm (46651), not of ||DOM||. Read with the probe (AUROC 0.989 at the same layer): the signal is decodable but not manipulable along this direction, so no steering claim on this lane is supported."
+    },
+    {
+      "arm": "Text-side perturbation symmetry",
+      "issue": "#303",
+      "status": "adapted",
+      "value": "0.285",
+      "note": "ProbMed's PRIMARY manipulation is already a text-side perturbation (gt vs hallucinated question, image fixed), so the lane's headline FPA IS this arm rather than a control on it"
+    },
+    {
+      "arm": "Modality-ablation control",
+      "issue": "#304",
+      "status": "adapted (degenerate)",
+      "value": "0.300 [0.277, 0.323]",
+      "note": "greyscale ablation is a NEAR NO-OP on this lane: the source images are already mode-L 8-bit greyscale, so this cell is not informative and must not be read as a null grounding result. A ProbMed-appropriate substitute would ablate modality cues rather than colour."
+    },
+    {
+      "arm": "Attention knockout (image tokens)",
+      "issue": "#305",
+      "status": "adapted (graded)",
+      "value": "base 0.304 -> 0.25:0.310 0.5:0.317 0.75:0.358 1.0:0.919",
+      "note": "GRADED rather than all-or-nothing: a ProbMed prompt is 281 tokens of which 256 are image, so a full knockout deletes 91% of the input and the model degenerates (1.0 masking gives 0.919 while the blank image gives 0.030 -- same absent information, opposite defaults). Read the curve: masking up to 75% of image tokens moves FPA only 0.304 -> 0.358, which is the presence-not-content finding at the mechanism level. The 1.0 point is the documented degenerate endpoint, not an estimate. A count-matched non-image control is impossible above ~5% here (25 text tokens against 256 image), so the text anchor bounds the low end only."
+    },
+    {
+      "arm": "Grounded-case mining",
+      "issue": "#306",
+      "status": "adapted",
+      "value": "grounded 0.221 | FPA 0.585 grounded vs 0.200 ungrounded",
+      "note": "adapted, not replicated: the image-swap lanes mine grounded cases to escape a small-n pool ceiling and this lane has none (6158 pairs / 1718 images). Grounded here = the answer changes under a mismatched image. The grounded subset hallucinates ~3x more than the ungrounded one, so image-sensitivity tracks error rather than accuracy."
+    },
+    {
+      "arm": "Open-ended generation",
+      "issue": "#307",
+      "status": "adapted",
+      "value": "FPA 0.267 [0.256, 0.279] (n=5829) | gt 0.930 [0.922, 0.938] (n=5977) | flip 0.713 [0.702, 0.725] (n=5735)",
+      "note": "ProbMed-specific free-text arm: polarity is scored only when each response begins with yes/no; the remainder is unscorable, so the three displayed rates have their own denominators. On this run, open-ended gt accuracy is 0.930 on n=5977, versus forced-choice 0.921 on the full set; the difference is conditional on parsing (unscorable-pair rate 0.069). Exact-string stability is reported in the committed summary; this is not a semantic free-form grounding score."
+    },
+    {
+      "arm": "Clinical consequence",
+      "issue": "#308",
+      "status": "adapted",
+      "value": "gt 0.921 [0.912, 0.929] | FPA 0.285 [0.273, 0.296] | flip 0.689 [0.677, 0.701]",
+      "note": "Adapted ProbMed condition axis: the question-side intervention is evaluated with the existing final-layer yes/no readout rather than a clinical outcome. It reuses the complete 27B store and is clustered by image group, so it is evidence about this binary VQA condition, not clinical consequence."
+    },
+    {
+      "arm": "Abstention regime sweep",
+      "issue": "#309",
+      "status": "adapted",
+      "value": "AURC 0.052 vs base 0.294",
+      "note": "risk-coverage from the adversarial probe at L28; a full coverage-threshold sweep is not yet run"
+    },
+    {
+      "arm": "Graded corruption dose-response",
+      "issue": "#310",
+      "status": "run",
+      "value": "blur 1:0.289 2:0.264 4:0.252 8:0.177; noise 10:0.268 25:0.241 50:0.199 100:0.094",
+      "note": "blur radius 1/2/4/8 and noise sigma 10/25/50/100, the same kinds and levels as scripts/vqarad_corruption.py so the curves are comparable"
+    },
+    {
+      "arm": "Frozen-protocol replication",
+      "issue": "#311",
+      "status": "adapted (fresh holdout)",
+      "value": "FPA 0.373 [0.366, 0.379] | gt 0.785 [0.777, 0.792] | flip 0.559 [0.553, 0.566]",
+      "note": "ProbMed's native intervention is a same-image question swap, so this is the faithful lane adaptation of the frozen replication arm. The cohort is newly selected from the broader gated release, strictly absent from the cached raw-id union used by the selection rule; image-path disjointness is not asserted, and it is not a subdivision presented as new evidence. CIs are clustered by image group. Its point estimates are NOT a reproduction of the cached 6158-pair 27B cohort in the #308 row (gt 0.785 vs 0.921, FPA 0.373 vs 0.285, flip 0.559 vs 0.689); the cohort is drawn from raw release rows the curated manifest never covered, so read this row as an external-cohort replication of the adapted arm, not as confirming the #308 row and not as a pooled estimate."
+    }
+  ],
+  "lane_specific_rows": [
+    {
+      "row": "Mismatched-image control (ProbMed-specific)",
+      "value": "0.247 [0.237, 0.258]",
+      "note": "real image from a DIFFERENT image group, same question. This is the image-CONTENT control; compare against the real-image baseline 0.2848. The blank-image ablation cannot serve here because blanking induces a blanket 'no' (gt side falls 0.9206 -> 0.0396 yes)."
+    },
+    {
+      "row": "Blank-image control (text-prior exclusion only)",
+      "value": "0.0296",
+      "note": "excludes a pure text prior; does NOT establish image-content use, see above"
+    },
+    {
+      "row": "Tuned-lens confirmatory cell (#226)",
+      "value": "FPA 0.0648 (logit lens 0.2848)",
+      "note": "RUN but NOT usable as a headline. The GL-03 lens is a WikiText interim checkpoint and is unfaithful at the FINAL layer on this lane: its last-layer answer matches the model's own out.logits on only 0.6069 of gt cases and 0.7800 of adversarial cases, so its FPA measures the translator rather than the model. Separately the pre-registered hypothesis is degenerate here: the median commitment layer is 62 for BOTH groups, as under the logit lens."
+    },
+    {
+      "row": "Premise plausibility (#109 proxy)",
+      "value": "entity 1.0",
+      "note": "AUTOMATED PROXY - NOT the human check #109 requires. Pending human review."
+    },
+    {
+      "row": "Response-bias floor (#418)",
+      "value": "agreement 0.3113 vs two-marginal floor 0.3190 (excess -0.0077)",
+      "note": "ProbMed's agreement statistic is entirely floor; the shared pooled-p bias_floor() is the wrong null on a question swap (see PR #421)"
+    },
+    {
+      "row": "Shared decisive image-swap diagnostic (lane-specific)",
+      "value": "flip 0.399 | ignoring 0.601 (1584/2634) | commitment medians 62/62",
+      "note": "Validated opposite-answer cross-image subset, not a question-swap FPA control and not counted in the ten-arm coverage total. Coverage is 42.8% (2634/6158); the logit-lens medians are terminally saturated, so this supports a lower-tail diagnostic rather than a median-separation confirmation."
+    }
+  ],
+  "n_rows": 10,
+  "n_run": 2,
+  "n_adapted": 8,
+  "n_pending": 0,
+  "n_blocked": 0
+}

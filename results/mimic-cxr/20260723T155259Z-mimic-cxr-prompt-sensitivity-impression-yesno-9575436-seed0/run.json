@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "20260723T155259Z-mimic-cxr-prompt-sensitivity-impression-yesno-9575436-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR prompt-sensitivity ablation (impression_yesno) -- EXP-M42 #97",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 200,
+    "question_template": "impression",
+    "answer_order": [
+      "yes",
+      "no"
+    ],
+    "manifest_sha256": "cac15bf03409d8907f67e9faea3d641e64ea6c3c639bb056d62a9d5d872c4884",
+    "pairs_sha256": "6c28e12fa630a51b1d200d7b87ac15b6359ce3551545fceb0e3f13a8d2eac595",
+    "note": "200-case capped pool (limit=200), DA-09 pairing (seed=0), same pool used for EXP-M24/M25/SM-04 (#81/#82/#10). Manifest/pairs contain real report text and are NOT committed; only hashes recorded here."
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3, ORCD SLURM (mit_normal_gpu/mit_preemptable)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "a7c285c06ed3efd064e5252de93f52911ed53d6d25bb029080618b762f82dc38"
+  },
+  "metrics": {
+    "prediction_flip_rate": 0.12,
+    "mean_commitment_layer": 37.97727272727273
+  },
+  "artifacts": [
+    {
+      "name": "readouts",
+      "path": "/orcd/pool/006/felipeos/MODALENS/.expm42_readouts_impression_yesno.npz",
+      "sha256": "1aa9df8a190869955573e8df8c27c1908b6758e7921d58fca46fdb1ff3c0549a",
+      "size_bytes": 104444808,
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "sha256": "9a8aa5a7cfab348204183129342ae988cfc607836a145f9fc84f8ebcc6b01887",
+      "size_bytes": 549,
+      "committed": true
+    }
+  ],
+  "limitations": [
+    "Logit-lens baseline (GL-03 tuned lens not yet promoted for this dataset).",
+    "200-case capped pool, not the full split.",
+    "answer_order is a prompt-text hint only (the model is not shown an explicit MCQ list); it tests whether stating the order shifts the answer, not a change to which yes/no tokens are read.",
+    "Confounded by #170 (MIMIC label source is 100% No Finding) like #81/#82/#10 -- the phrasing/order spread is real, but the absolute flip-rate levels should be reinterpreted once real finding labels exist."
+  ]
+}

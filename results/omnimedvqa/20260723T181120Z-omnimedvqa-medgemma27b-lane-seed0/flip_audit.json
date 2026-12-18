@@ -1,0 +1,234 @@
+[
+  {
+    "case_id": "OLIVES_0180",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0181",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0214",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0215",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0233",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0269",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0297",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0303",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0340",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0346",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0351",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0356",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0375",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "OLIVES_0396",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0429",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0433",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0470",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0502",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0523",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0528",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0540",
+    "modality": "Fundus Photography",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0575",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "OLIVES_0590",
+    "modality": "Fundus Photography",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "RUS CHN_0514",
+    "modality": "X-Ray",
+    "gen_con": "C",
+    "gen_dis": "B",
+    "gt_con": "B",
+    "gt_dis": "C"
+  },
+  {
+    "case_id": "RUS CHN_0720",
+    "modality": "X-Ray",
+    "gen_con": "B",
+    "gen_dis": "C",
+    "gt_con": "C",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "RadImageNet_38315",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "A",
+    "gt_dis": "B"
+  },
+  {
+    "case_id": "RadImageNet_38613",
+    "modality": "MR (Mag-netic Resonance Imaging)",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0206",
+    "modality": "CT(Computed Tomography)",
+    "gen_con": "B",
+    "gen_dis": "A",
+    "gt_con": "B",
+    "gt_dis": "A"
+  },
+  {
+    "case_id": "SARS-CoV-2 CT-scan_0603",
+    "modality": "CT(Computed Tomography)",
+    "gen_con": "A",
+    "gen_dis": "B",
+    "gt_con": "A",
+    "gt_dis": "B"
+  }
+]

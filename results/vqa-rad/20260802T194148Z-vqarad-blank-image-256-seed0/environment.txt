@@ -1,0 +1,4 @@
+# VQA-RAD blank-image ablation (mit-critical-data-1, brev; 1x H100, gated model resolved offline)
+Python 3.12.3
+torch==2.13.0
+transformers==5.14.1

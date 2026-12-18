@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T185300Z-vqarad-open-ended-269-seed0",
+  "status": "completed",
+  "task": "VQA-RAD open-ended generation (#269): free-gen scored by a frozen leading-token rule + position-0 yes/no probability floor",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool (hard ceiling 66, #268)"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU4) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/vqarad_open_ended.py",
+    "capture_file": "environment.txt"
+  },
+  "headline": "Uninformative as specified: MedGemma answers this prompt in prose ('Based on the provided CT scan...'), so the strict leading-token rule leaves 92% unmapped and the 0.5 position-0 yes/no floor abstains 100%. On the few mapped cases the free-gen label agrees with the greedy readout, so the constrained readout is the faithful proxy; a full-text-scan rule is the follow-up.",
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "floor": 0.5,
+    "n_answered": 0,
+    "accuracy_answered": null,
+    "abstention_rate": 1.0,
+    "unmapped_rate": 0.9231,
+    "agreement_with_greedy": 1.0
+  },
+  "limitations": [
+    "n=52 hard ceiling (#268).",
+    "Frozen leading-token rule + 0.5 floor is too strict for MedGemma's discursive answers; not re-tuned here (frozen by design). Free-gen yields no usable yes/no accuracy on this lane."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T120924Z-mimic-cxr-rv5-unchanged-flips-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (c): flip rate on label-unchanged trials next to label-changed trials for every arm",
+  "started_at": "2026-12-09T12:09:24.805659+00:00",
+  "finished_at": "2026-12-09T12:09:32.796032+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "overreaction",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "08f31b7b781115e29a4d3426ba168c97b84e34423d98d60f1a4c01698adf4a81"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261209T120924Z-mimic-cxr-rv5-unchanged-flips-b64f3408-seed0/metrics/summary.json",
+      "sha256": "13fa0b3c0daa9ce43acea150266d84b18c653695f22be9edc7ac89948bdb7e3e",
+      "size_bytes": 25001,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261209T120924Z-mimic-cxr-rv5-unchanged-flips-b64f3408-seed0/inputs.sha256",
+      "sha256": "a4fe8be6e99c17e80c97aa20aaf225626318f22b40b8fd85f7eec69f5e9c3ba9",
+      "size_bytes": 12559,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_label_changed_asked": 8416,
+    "n_label_changed_flag": 18962,
+    "no_report_flip_unchanged": 0.194809,
+    "no_report_flip_changed": 0.217087,
+    "full_flip_unchanged": 0.042839,
+    "full_flip_changed": 0.049905,
+    "mit2_fallback_flip_unchanged": 0.133852,
+    "mit2_fallback_flip_changed": 0.166706,
+    "mit3b_flip_unchanged": 0.180911,
+    "mit3b_flip_changed": 0.204729,
+    "lora_full_flip_unchanged": 0.272648,
+    "lora_full_flip_changed": 0.307747,
+    "flag_no_report_flip_unchanged": 0.201945,
+    "flag_no_report_flip_changed": 0.196182,
+    "flag_full_flip_unchanged": 0.044066,
+    "flag_full_flip_changed": 0.04451,
+    "flag_mit2_fallback_flip_unchanged": 0.139006,
+    "flag_mit2_fallback_flip_changed": 0.142285,
+    "flag_mit3b_flip_unchanged": 0.190453,
+    "flag_mit3b_flip_changed": 0.180097,
+    "flag_lora_full_flip_unchanged": 0.272663,
+    "flag_lora_full_flip_changed": 0.288208
+  },
+  "limitations": [
+    "A label-unchanged trial can still differ in severity or location between the two images; a flip there is an error only with respect to the binary report-derived label.",
+    "Two labels for the swapped image are scored. The asked-finding label is primary. The pairs-record flag is the one the Wave 5 to Wave 7 drivers read and is kept only to reconcile with numbers already in the manuscript.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

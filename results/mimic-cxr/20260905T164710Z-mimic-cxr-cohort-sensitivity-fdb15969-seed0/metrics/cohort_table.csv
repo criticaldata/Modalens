@@ -1,0 +1,18 @@
+quantity,value,note
+Unique source patients,293,MIMIC subject id of the source image; the bootstrap cluster
+Unique patients including substitutes,293,the cross-patient substitutes come from patients already in the cohort
+Unique source studies,2816,
+Unique source images (pair records),3199,one record per source image
+Unique substitute studies,1953,
+Unique substitute images,2093,1992 also serve as sources; one image reused up to 6 times
+Distinct images in either role,3300,
+Pairs per source study: 1 / 2 / 3 / 4,2472 / 309 / 31 / 4,source studies with that many pair records
+Pairs per source patient: min / median / max,1 / 8 / 80,
+Same-patient pairs / cross-patient pairs,3180 / 19,cross-patient pairs are the different_label tier
+Same-study pairs,0,
+Reciprocal records (unordered pairs),376 (188),"records whose reverse (substitute, source) record also exists"
+View: AP to AP / PA to PA,1546 / 363,"same view, both known"
+View: known mismatch / unknown on either side,837 / 453,
+Questions per record,14,the 14 CheXpert finding questions
+Total trials,44786,records times questions
+Trials with a changed asked-finding label,9347,paper's policy: uncertain and blank read no

@@ -1,0 +1,8348 @@
+{
+  "retracted": true,
+  "superseded_by": "confirmatory.json (re-run against a real hold-out)",
+  "superseded_reason": "this run was labelled out-of-sample but was not: the exclusion read prior.get('cases_used', []) against a saturation_check.json written before that field existed, so it removed zero cases. It drew 2000 from the full 3333 pool instead of 3034, sharing 175 cases with the exploratory sweep. Retained as evidence.",
+  "task": "EXP-M50 lens causal arbitration (#405)",
+  "cases_skipped_missing_pair_or_gold": 0,
+  "arms_scored": {
+    "A": {
+      "0.125": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.089,
+          "ci95": [
+            0.077,
+            0.1015
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0394,
+          "ci95": [
+            0.0304,
+            0.049
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0496,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.1005,
+          "ci95": [
+            0.0875,
+            0.114
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0406,
+          "ci95": [
+            0.0316,
+            0.0501
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0599,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.134,
+          "ci95": [
+            0.1195,
+            0.149
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0591,
+          "ci95": [
+            0.0484,
+            0.0704
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0749,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    },
+    "B": {
+      "0.125": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.108,
+          "ci95": [
+            0.095,
+            0.122
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.043,
+          "ci95": [
+            0.0334,
+            0.0531
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.065,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.144,
+          "ci95": [
+            0.129,
+            0.1595
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0651,
+          "ci95": [
+            0.0537,
+            0.077
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0789,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.1445,
+          "ci95": [
+            0.1295,
+            0.16
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0651,
+          "ci95": [
+            0.0537,
+            0.077
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0794,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    },
+    "C": {
+      "0.125": {
+        "n": 1762,
+        "flip_rate": {
+          "point": 0.0993,
+          "ci95": [
+            0.0857,
+            0.1135
+          ],
+          "n": 1762
+        },
+        "degradation_rate": {
+          "point": 0.0352,
+          "ci95": [
+            0.0264,
+            0.0446
+          ],
+          "n": 1479
+        },
+        "n_degrade_eligible": 1479,
+        "selective_flip": 0.0641,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 1762,
+        "flip_rate": {
+          "point": 0.122,
+          "ci95": [
+            0.1073,
+            0.1373
+          ],
+          "n": 1762
+        },
+        "degradation_rate": {
+          "point": 0.046,
+          "ci95": [
+            0.0358,
+            0.0575
+          ],
+          "n": 1479
+        },
+        "n_degrade_eligible": 1479,
+        "selective_flip": 0.076,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 1762,
+        "flip_rate": {
+          "point": 0.1453,
+          "ci95": [
+            0.1288,
+            0.1617
+          ],
+          "n": 1762
+        },
+        "degradation_rate": {
+          "point": 0.0636,
+          "ci95": [
+            0.0514,
+            0.0764
+          ],
+          "n": 1479
+        },
+        "n_degrade_eligible": 1479,
+        "selective_flip": 0.0817,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    },
+    "D": {
+      "0.125": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.0515,
+          "ci95": [
+            0.042,
+            0.0615
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0275,
+          "ci95": [
+            0.0197,
+            0.0358
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.024,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.085,
+          "ci95": [
+            0.073,
+            0.0975
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0436,
+          "ci95": [
+            0.034,
+            0.0537
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0414,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 2000,
+        "flip_rate": {
+          "point": 0.1265,
+          "ci95": [
+            0.112,
+            0.1415
+          ],
+          "n": 2000
+        },
+        "degradation_rate": {
+          "point": 0.0627,
+          "ci95": [
+            0.0513,
+            0.0746
+          ],
+          "n": 1675
+        },
+        "n_degrade_eligible": 1675,
+        "selective_flip": 0.0638,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    }
+  },
+  "contrasts_A_vs_B_selective": {
+    "0.125": {
+      "n_paired": 2000,
+      "A_selective": 0.056,
+      "B_selective": 0.072,
+      "A_minus_B": -0.016,
+      "ci95": [
+        -0.022,
+        -0.0105
+      ],
+      "separates": true
+    },
+    "0.25": {
+      "n_paired": 2000,
+      "A_selective": 0.0665,
+      "B_selective": 0.0895,
+      "A_minus_B": -0.023,
+      "ci95": [
+        -0.03,
+        -0.016
+      ],
+      "separates": true
+    },
+    "0.5": {
+      "n_paired": 2000,
+      "A_selective": 0.0845,
+      "B_selective": 0.09,
+      "A_minus_B": -0.0055,
+      "ci95": [
+        -0.0095,
+        -0.0015
+      ],
+      "separates": true
+    }
+  },
+  "verdict": "CONFIRMED, out-of-sample, n=2000. Arm B (tuned-lens commitment layer) yields a higher selective flip than arm A (logit-lens commitment layer) at all three pre-registered scales, every interval excluding zero. The pre-registered bar was 2 of 3.\n\nReading: the tuned lens identifies a depth at which intervention is more effective, which is evidence it locates the model's commitment better than the logit lens does. This resolves #91's r = -0.09 disagreement in favour of the instrument this project does NOT currently use: the paper states that every number uses the uncalibrated logit lens.\n\nLimits, stated plainly. The effect is small in absolute terms, ~2.3 points at its largest, and it concerns which LAYER is the better injection point, not which lens is better for every purpose. It does not retroactively invalidate logit-lens readouts; it says the commitment DEPTH they report is not the most causally relevant one. The main run's null stands as a correct result for the saturated regime it sampled.",
+  "pool_size": 3333,
+  "n_sampled": 2000,
+  "cases_used": [
+    {
+      "finding": "atelectasis",
+      "case_id": "img_000049"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_000300"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_000732"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_001419"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_001564"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_001854"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_001958"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_003063"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_003854"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004011"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004180"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004465"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004548"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004771"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004873"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004949"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_005457"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_005763"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_005877"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_005880"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_005975"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_006288"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000072"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000192"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000233"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000256"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000274"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000332"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000355"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000427"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000560"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000632"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000730"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000762"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000767"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000801"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000846"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000949"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001119"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001187"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001204"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001252"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001275"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001344"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001361"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001385"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001438"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001504"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001517"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001531"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001537"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001683"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001722"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001754"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001821"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001873"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001915"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002028"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002108"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002145"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002223"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002284"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002290"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002309"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002322"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002356"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002373"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002451"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002538"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002550"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002570"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002622"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002630"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002702"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002703"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002731"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002845"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002861"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002958"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003082"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003086"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003105"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003136"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003177"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003206"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003279"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003292"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003311"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003333"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003407"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003459"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003478"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003578"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003605"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003723"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003732"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003806"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003807"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003821"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003872"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003980"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003989"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003995"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004096"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004121"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004129"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004243"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004278"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004355"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004366"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004417"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004483"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004543"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004592"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004608"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004614"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004615"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004666"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004719"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004794"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004812"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004831"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004856"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004979"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005009"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005108"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005112"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005120"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005145"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005274"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005283"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005304"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005368"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005374"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005403"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005416"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005455"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005474"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005527"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005542"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005619"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005639"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005895"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006006"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006095"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006151"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006188"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006204"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006239"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_006329"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000082"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000102"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000137"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000209"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000339"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000352"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000688"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000756"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000961"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000995"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001013"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001088"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001092"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001153"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001180"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001254"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001270"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001306"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001361"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001365"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001373"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001396"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001456"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001545"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001581"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001622"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001697"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001869"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001909"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001973"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002034"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002048"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002085"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002143"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002239"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002316"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002320"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002373"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002543"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002573"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002578"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002982"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003063"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003065"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003104"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003148"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003181"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003370"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003419"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003426"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003516"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003587"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003613"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003614"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003629"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003759"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003763"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003977"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003983"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004027"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004082"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004196"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004355"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004375"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004445"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004451"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004582"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004657"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004697"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004740"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004786"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004812"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004917"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004979"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004986"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004996"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005079"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005096"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005122"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005141"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005204"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005254"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005273"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005466"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005474"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005650"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005723"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005772"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005925"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005978"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006024"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006139"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006151"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006184"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006200"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006234"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006235"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006292"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006312"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006313"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006324"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000048"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000090"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000137"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000191"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000232"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000253"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000294"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000330"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000355"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000372"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000455"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000461"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000482"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000517"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000539"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000549"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000697"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000800"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001030"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001107"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001135"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001231"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001277"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001315"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001405"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001419"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001481"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001527"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001667"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001810"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001856"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001873"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001874"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001937"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002145"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002247"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002356"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002446"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002578"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002712"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002752"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002794"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002846"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002858"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002886"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002933"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002962"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003062"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003092"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003096"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003113"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003217"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003311"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003315"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003405"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003419"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003434"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003603"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003618"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003649"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003701"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003708"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003761"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003799"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003850"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003859"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003900"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003977"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004054"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004072"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004082"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004180"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004195"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004196"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004215"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004331"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004335"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004338"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004341"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004345"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004360"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004369"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004443"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004479"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004561"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004615"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004639"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004652"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004779"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004844"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004998"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005064"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005070"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005094"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005118"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005123"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005220"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005236"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005280"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005301"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005350"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005368"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005475"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005552"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005592"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005648"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005691"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005703"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005713"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005714"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005756"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005763"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005901"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005930"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005977"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006079"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006129"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006143"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006165"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006217"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006317"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_006319"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000046"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000065"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000076"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000079"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000081"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000082"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000093"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000183"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000210"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000321"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000345"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000364"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000443"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000444"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000457"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000546"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000551"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000580"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000730"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000732"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000752"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000827"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000885"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000960"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000968"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000981"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001020"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001030"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001087"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001157"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001204"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001215"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001239"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001315"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001402"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001438"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001504"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001531"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001619"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001645"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001648"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001655"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001695"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001764"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001825"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001831"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001909"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001999"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002035"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002048"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002217"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002236"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002379"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002388"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002421"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002458"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002489"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002492"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002518"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002570"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002611"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002633"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002636"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002650"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002683"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002810"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002827"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002845"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002861"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002875"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002902"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002917"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002930"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003016"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003063"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003199"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003332"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003525"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003552"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003593"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003668"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003723"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003746"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003781"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003782"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003829"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003888"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003945"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004005"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004012"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004043"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004082"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004089"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004174"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004176"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004304"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004342"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004351"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004366"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004396"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004407"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004483"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004586"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004631"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004719"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004722"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004834"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005087"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005098"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005155"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005156"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005176"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005278"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005292"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005416"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005461"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005474"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005480"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005569"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005583"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005639"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005654"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005657"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005683"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005838"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005901"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005926"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006055"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006095"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006103"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006307"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006312"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006331"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000046"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000072"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000074"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000090"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000141"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000162"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000190"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000201"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000240"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000242"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000292"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000294"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000302"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000345"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000409"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000443"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000476"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000507"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000512"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000532"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000568"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000660"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000664"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000734"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000741"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000752"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000831"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000908"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000955"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000960"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000975"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001013"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001030"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001045"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001068"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001092"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001127"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001163"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001172"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001228"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001231"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001259"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001263"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001276"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001289"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001309"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001329"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001353"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001371"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001372"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001385"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001389"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001419"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001443"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001467"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001504"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001531"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001538"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001620"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001645"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001688"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001707"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001720"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001737"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001754"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001767"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001784"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001797"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001803"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001813"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001845"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001873"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001927"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001956"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001958"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001973"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001977"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001983"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001991"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002023"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002035"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002076"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002081"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002085"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002088"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002105"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002115"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002181"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002239"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002258"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002273"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002301"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002308"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002399"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002440"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002496"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002499"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002504"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002516"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002552"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002564"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002566"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002573"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002632"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002675"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002700"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002776"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002821"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002829"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002849"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002858"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002875"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002935"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002963"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002999"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003080"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003116"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003120"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003210"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003217"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003224"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003225"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003263"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003289"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003343"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003390"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003449"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003459"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003475"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003478"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003536"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003593"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003613"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003686"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003724"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003750"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003763"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003775"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003813"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003819"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003830"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003839"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003847"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003877"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003913"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003956"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004067"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004072"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004092"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004096"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004254"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004262"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004267"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004272"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004278"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004291"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004331"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004355"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004359"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004366"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004410"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004418"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004456"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004505"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004523"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004526"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004547"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004561"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004578"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004583"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004598"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004601"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004606"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004611"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004626"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004628"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004673"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004676"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004681"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004728"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004771"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004820"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004886"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004909"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004914"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004917"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004947"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004959"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004996"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005061"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005078"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005087"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005118"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005122"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005136"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005141"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005174"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005199"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005208"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005254"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005260"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005267"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005277"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005330"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005341"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005388"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005391"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005427"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005467"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005520"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005525"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005564"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005599"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005601"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005625"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005676"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005695"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005699"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005701"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005725"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005739"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005766"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005785"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005820"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005852"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005896"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005904"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005990"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006041"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006066"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006067"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006105"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006133"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006165"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006183"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006209"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006241"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006261"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006272"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006297"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006317"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000029"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000060"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000063"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000124"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000132"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000221"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000306"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000345"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000363"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000371"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000512"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000524"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000623"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000657"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000671"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000704"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000707"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000715"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000756"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000777"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000887"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000946"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000967"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001030"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001057"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001127"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001163"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001211"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001237"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001293"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001343"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001394"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001410"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001412"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001417"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001427"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001494"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001538"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001551"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001621"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001645"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001687"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001718"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001789"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001915"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001917"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002061"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002071"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002072"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002080"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002115"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002147"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002213"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002258"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002284"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002324"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002529"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002650"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002653"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002656"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002702"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002805"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002846"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002933"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003016"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003046"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003063"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003129"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003145"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003244"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003311"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003434"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003488"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003530"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003577"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003658"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003696"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003737"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003761"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003826"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003836"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003875"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003888"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003908"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003927"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004051"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004073"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004204"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004345"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004382"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004418"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004439"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004444"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004467"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004494"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004539"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004553"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004696"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004698"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004723"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004771"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004880"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005004"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005085"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005135"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005388"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005549"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005564"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005569"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005701"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005785"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005998"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006012"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006017"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006023"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006071"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006121"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006136"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006175"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_006228"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000085"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000252"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000254"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000619"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000657"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000697"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000995"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001087"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001368"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001419"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001564"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001687"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001936"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001976"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002075"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002145"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002213"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002244"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002295"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002581"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002683"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002731"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002746"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_002756"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003055"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003176"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003194"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003253"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003460"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003504"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003557"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003634"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003678"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003761"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003966"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003994"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004056"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004242"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004272"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004422"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004603"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004608"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004693"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004771"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004853"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004886"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005242"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005397"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005457"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005589"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005802"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005901"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005912"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005925"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_006136"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_006266"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000027"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000084"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000175"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000212"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000217"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000221"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000222"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000294"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000320"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000325"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000335"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000355"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000385"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000420"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000438"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000496"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000504"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000522"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000568"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000674"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000709"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000723"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000807"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000851"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000882"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000945"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000982"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001013"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001036"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001045"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001057"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001092"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001119"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001120"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001152"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001158"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001214"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001237"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001238"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001344"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001405"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001443"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001517"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001528"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001554"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001593"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001600"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001610"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001624"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001630"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001635"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001660"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001667"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001676"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001711"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001759"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001821"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001874"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001886"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001901"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001914"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001938"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001961"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002008"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002023"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002048"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002081"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002084"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002087"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002139"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002217"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002244"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002261"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002263"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002273"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002274"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002276"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002284"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002298"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002328"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002340"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002408"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002436"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002437"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002440"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002447"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002477"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002483"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002496"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002516"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002526"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002534"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002538"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002584"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002632"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002650"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002697"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002715"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002733"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002740"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002755"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002775"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002818"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002829"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002839"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002878"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002902"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002918"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002958"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003028"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003043"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003082"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003121"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003141"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003194"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003197"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003253"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003259"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003263"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003289"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003297"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003303"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003333"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003362"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003363"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003370"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003386"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003434"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003441"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003504"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003516"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003576"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003588"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003626"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003645"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003667"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003700"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003741"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003766"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003836"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003860"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003872"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003884"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003908"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004000"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004004"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004027"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004065"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004066"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004071"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004121"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004126"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004174"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004185"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004195"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004219"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004264"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004269"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004369"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004377"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004382"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004389"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004410"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004483"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004519"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004525"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004537"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004548"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004596"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004628"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004631"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004692"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004722"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004725"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004743"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004786"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004820"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004848"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004857"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004861"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004894"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004906"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004958"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004977"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004983"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005013"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005038"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005052"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005063"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005135"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005160"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005181"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005182"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005265"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005316"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005372"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005424"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005439"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005475"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005489"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005509"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005521"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005553"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005563"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005564"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005586"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005587"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005595"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005671"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005672"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005739"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005756"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005838"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005912"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005982"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005998"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006006"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006015"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006020"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006042"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006057"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006068"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006077"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006082"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006103"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006113"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006138"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006143"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006151"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006188"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006234"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006253"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006276"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006280"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_006281"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000024"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000102"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000106"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000217"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000325"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000331"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000335"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000355"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000476"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000551"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000623"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000640"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000649"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000758"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000801"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000814"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000949"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000960"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001067"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001087"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001119"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001157"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001227"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001242"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001275"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001276"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001294"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001340"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001376"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001561"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001606"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001607"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001616"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001648"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001680"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001683"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001751"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001787"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001808"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001821"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001954"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002022"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002035"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002218"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002232"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002239"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002295"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002356"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002359"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002392"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002574"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002584"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002731"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002752"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_002972"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003156"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003194"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003217"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003232"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003447"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003545"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003558"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003645"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003661"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003696"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003704"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003759"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003854"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003859"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003962"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003975"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003977"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004025"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004085"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004100"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004208"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004223"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004249"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004381"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004490"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004588"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004621"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004639"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004672"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004710"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004740"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004771"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004841"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004989"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005094"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005129"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005337"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005398"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005467"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005494"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005505"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005511"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005756"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005781"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005810"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005874"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005898"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_006136"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_006299"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_006317"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000008"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000012"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000024"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000074"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000081"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000085"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000123"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000130"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000137"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000202"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000217"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000220"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000221"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000223"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000294"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000302"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000320"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000330"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000331"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000335"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000340"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000385"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000389"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000445"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000453"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000485"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000486"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000522"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000530"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000542"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000557"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000575"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000588"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000617"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000619"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000643"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000654"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000671"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000672"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000676"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000678"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000694"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000697"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000699"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000703"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000704"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000707"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000715"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000756"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000767"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000799"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000804"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000844"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000870"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000882"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000902"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000903"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000905"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000917"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000941"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000948"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000955"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001016"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001021"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001036"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001057"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001059"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001070"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001084"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001087"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001090"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001091"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001104"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001109"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001152"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001199"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001206"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001229"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001237"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001239"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001286"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001294"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001329"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001340"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001373"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001376"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001385"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001396"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001398"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001424"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001442"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001448"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001494"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001527"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001561"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001593"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001619"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001624"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001652"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001660"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001718"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001747"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001754"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001759"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001764"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001787"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001829"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001856"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001884"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001886"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001893"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001905"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001914"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001936"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001969"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001976"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001988"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002004"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002010"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002015"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002034"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002054"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002075"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002076"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002081"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002082"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002084"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002107"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002122"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002141"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002147"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002160"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002171"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002213"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002244"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002262"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002287"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002293"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002313"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002325"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002327"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002337"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002342"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002369"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002383"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002437"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002491"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002519"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002534"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002553"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002585"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002598"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002624"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002632"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002647"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002656"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002664"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002699"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002705"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002740"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002752"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002790"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002829"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002841"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002881"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002930"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002962"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002998"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003028"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003044"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003062"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003063"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003079"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003088"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003090"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003096"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003104"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003119"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003151"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003152"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003157"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003201"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003206"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003209"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003232"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003252"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003279"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003289"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003290"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003310"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003311"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003330"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003375"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003399"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003426"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003427"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003438"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003481"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003523"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003525"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003526"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003527"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003558"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003568"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003609"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003626"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003627"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003632"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003647"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003658"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003700"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003767"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003769"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003826"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003829"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003867"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003898"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003921"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003942"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003966"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003988"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004005"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004024"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004027"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004029"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004054"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004055"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004057"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004065"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004078"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004087"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004091"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004092"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004175"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004179"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004195"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004205"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004209"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004234"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004254"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004258"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004267"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004270"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004279"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004328"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004336"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004360"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004382"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004387"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004439"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004484"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004487"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004491"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004541"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004577"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004579"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004587"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004597"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004605"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004610"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004614"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004650"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004657"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004661"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004667"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004725"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004727"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004739"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004740"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004764"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004823"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004841"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004847"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004849"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004856"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004858"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004860"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004861"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004877"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004896"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004956"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004977"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004979"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004983"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005021"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005036"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005056"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005061"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005084"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005087"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005094"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005129"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005134"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005135"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005167"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005175"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005256"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005292"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005314"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005326"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005329"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005374"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005398"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005436"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005437"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005448"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005461"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005463"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005494"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005516"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005527"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005543"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005564"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005569"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005587"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005595"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005601"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005619"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005654"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005657"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005696"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005738"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005746"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005758"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005770"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005796"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005810"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005841"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005850"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005874"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005901"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005907"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005926"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005975"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005990"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006006"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006055"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006085"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006093"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006111"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006121"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006136"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006204"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006205"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006233"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006262"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006266"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006292"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006299"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006301"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006317"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000048"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000063"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000159"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000167"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000302"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000355"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000635"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000786"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000825"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000835"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000861"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000874"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000903"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000934"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000960"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000989"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000996"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001030"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001048"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001109"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001135"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001215"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001242"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001309"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001385"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001424"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001448"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001479"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001538"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001585"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001648"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001707"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001735"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001767"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001800"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001822"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001830"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001873"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001930"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001962"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001986"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001991"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002007"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002048"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002072"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002143"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002148"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002171"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002257"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002327"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002355"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002369"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002407"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002450"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002481"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002625"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002666"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002670"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002702"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002712"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002764"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002858"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002865"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002951"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003072"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003151"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003164"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003218"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003300"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003303"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003377"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003387"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003412"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003502"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003518"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003582"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003593"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003616"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003764"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003829"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003842"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003904"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003942"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003998"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004051"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004065"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004165"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004201"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004291"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004327"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004331"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004451"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004467"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004556"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004596"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004631"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004642"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004657"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004664"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004727"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004786"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004794"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004807"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004830"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004915"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004978"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004995"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004998"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005096"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005119"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005175"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005234"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005433"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005439"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005474"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005476"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005509"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005532"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005581"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005653"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005676"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005738"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005746"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005897"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005899"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005907"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005989"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005990"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006055"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006059"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006080"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006111"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006119"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006136"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006200"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006213"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006217"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006235"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006261"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006292"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006331"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000042"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000079"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000168"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000186"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000238"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000254"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000274"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000307"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000344"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000352"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000355"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000359"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000391"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000438"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000532"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000631"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000649"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000654"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000660"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000669"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000734"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000748"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000758"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000766"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000785"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000833"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000835"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000861"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000886"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001057"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001087"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001107"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001148"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001168"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001250"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001279"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001299"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001302"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001395"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001419"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001443"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001551"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001595"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001610"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001640"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001655"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001661"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001667"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001689"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001705"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001744"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001752"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001759"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001764"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001842"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001847"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001850"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001913"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001972"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001997"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002015"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002022"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002028"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002080"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002088"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002097"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002099"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002101"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002293"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002299"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002356"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002363"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002383"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002436"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002453"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002457"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002516"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002547"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002559"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002589"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002592"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002800"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002824"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002851"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002865"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002878"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002991"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002999"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003082"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003109"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003129"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003132"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003217"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003224"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003251"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003296"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003297"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003313"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003315"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003332"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003336"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003353"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003422"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003442"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003478"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003516"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003523"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003551"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003553"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003587"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003603"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003627"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003648"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003665"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003673"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003686"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003753"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003827"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003847"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003851"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003867"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003942"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003965"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003999"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004001"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004009"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004021"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004055"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004191"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004210"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004226"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004259"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004331"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004342"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004477"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004483"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004490"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004513"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004614"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004636"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004681"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004777"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004806"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004807"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004818"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004856"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004887"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004906"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004949"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005006"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005008"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005021"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005035"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005053"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005070"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005078"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005087"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005096"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005117"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005139"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005146"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005163"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005174"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005181"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005217"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005221"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005260"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005341"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005350"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005355"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005362"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005433"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005486"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005552"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005553"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005564"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005569"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005590"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005639"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005717"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005737"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005805"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005808"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005918"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005958"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005998"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006012"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006020"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006024"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006044"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006062"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006068"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006093"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006113"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006183"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006243"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006272"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006289"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_000420"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_000526"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_000927"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_001247"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_001538"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_001767"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_001806"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_001830"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_002688"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_002731"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_002776"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003037"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003046"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003099"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003233"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003296"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003459"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003785"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_004422"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005141"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005240"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005403"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005474"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005693"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005747"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005845"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005853"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_006128"
+    }
+  ],
+  "held_out_from": "/orcd/pool/005/sebasmos/code/MODALENS-405/results/mimic-cxr/405-lens-arbitration/saturation_check.json",
+  "sampling": "stratified proportional by finding, seed 1, fixed before any result was inspected",
+  "scales_relative": [
+    0.125,
+    0.25,
+    0.5
+  ],
+  "arms": {
+    "A": "logit-lens commitment layer",
+    "B": "tuned-lens commitment layer",
+    "C": "a layer strictly between the two (depth control)",
+    "D": "magnitude-matched random direction at arm A's layer (null)"
+  },
+  "primary_endpoint": "selective flip = flip minus degradation, paired A vs B. Raw flip cannot separate steering from disruption (#392).",
+  "readout": "out.logits directly; never head(norm(hidden_states[-1])) (#382/#388)",
+  "direction": {
+    "source": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_train_atelectasis_resid_bf16.npz",
+    "layer": 41,
+    "disjoint_from_steered_cases": true
+  },
+  "preregistered_rule_outcome": {
+    "rule": "B leads with a CI excluding zero at >=2 of 3 scales -> tuned lens marks the more causally load-bearing depth",
+    "observed": "3 of 3 scales separate, all favouring B",
+    "met": true,
+    "out_of_sample": "yes; all 299 exploratory cases were held out before sampling",
+    "effect_shape": "The lead is largest mid-window (0.0230 at 0.25x) and shrinks toward saturation (0.0055 at 0.5x), which is what the saturation model predicts: as arm B plateaus the gap must close. The shape being coherent with the mechanism is stronger evidence than the three intervals alone."
+  }
+}

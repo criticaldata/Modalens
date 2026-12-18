@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T000723Z-mimic-cxr-nla-l41-verbalization-3a198ec3-seed0",
+  "status": "completed",
+  "task": "P1.7 Step 3 Anthropic NLA Layer-41 RE-01 coherence gate and 400-case paired verbalization (kitft/nla-gemma3-27b-L41-av actor + -ar critic round-trip) across (I_orig,+R), (I_swap,+R), (I_orig,-R), (I_swap,-R) on MedGemma-27B (282 patients, 300 decisive, R11 pre-spec 3a198ec3, repo HEAD 73fdb15b).",
+  "started_at": "2026-11-25T00:07:23Z",
+  "finished_at": "2026-11-25T00:21:07Z",
+  "git_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "command": [
+    "python scripts/run_nla_l41.py --out-dir results/mimic-cxr/20261125T000723Z-mimic-cxr-nla-l41-verbalization-3a198ec3-seed0 --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "Anthropic Natural Language Autoencoder at Layer 41 (kitft/nla-gemma3-27b-L41-av verbalizer + kitft/nla-gemma3-27b-L41-ar critic reconstructor) paired with MedGemma-27B final-logit yes/no predictions",
+    "prompt_version": "mimic-report-question-v1 baseline container 'Report: <report> / Question: <question>', no answer-format instruction; report-absent comparison prompt 'Question: <question>'",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split via $WORK/pairs/mimic_test.json, 400-case stratified subsample over 282 patients, both image sides",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Held-out test split. 400 of 3,199 pairs, stratified 300/100 between cases whose asked-finding label changes between the two images and cases where it does not, each stratum subsampled by round-robin across patients; 282 of 293 patients represented. Sharded by layer, so every shard measures the identical 400 cases and recomputes the same baselines, which the pooling step uses as a consistency gate.",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B300 SXM6 AC, 275040 MiB (mit_preemptable), MedGemma-27B + kitft/nla-gemma3-27b-L41-{av,ar}, bfloat16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "1d175e8989862811f744a3b0d4a127318451f451942b22db5faf63f319d4fc5f"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "a3c84b853ec9f87fa0b8ca6a18266cde5dcf905879b0ad5335e554742b67d9cd",
+      "size_bytes": 7036,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "9d994d41ce1ce2473a09b3f70e8ba80a54b4c3494d52594f78c0628e3ac904ab",
+      "size_bytes": 382,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "8ca2a48de7bd892f6dc6804000533ba6bee116bc6e6f88640ceb0928a784d0d7",
+      "size_bytes": 107,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "1d175e8989862811f744a3b0d4a127318451f451942b22db5faf63f319d4fc5f",
+      "size_bytes": 551,
+      "committed": true
+    },
+    {
+      "name": "medgemma27b_L41_n400.npz",
+      "path": "work/modalens-runs/mitigation-gpu/nla/medgemma27b_L41_n400.npz",
+      "sha256": "a99d8b6e03c01ea9bceeaf6e22acef52795889fa4dbc62dd51d1dcbbf605ce76",
+      "size_bytes": 34627520,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "re01_gate_passed": true,
+    "re01_explanation_tag_rate": 1.0,
+    "re01_cjk_leak_rate": 0.0,
+    "re01_mean_ar_cosine": 0.9827716946601868,
+    "re01_mean_ar_direction_mse": 0.034456576220691204,
+    "raw_l41_cos_orig_swap_present": 0.9997614026069641,
+    "raw_l41_cos_orig_swap_absent": 0.9978973865509033,
+    "ar_recon_cos_orig_swap_present": 0.9992871284484863,
+    "ar_recon_cos_orig_swap_absent": 0.9988287091255188,
+    "lexical_jaccard_orig_swap_present": 0.740980764558371,
+    "lexical_jaccard_orig_swap_absent": 0.6652160905666527,
+    "conflict_hedge_rate_concordant_present": 0.035,
+    "conflict_hedge_rate_discordant_present": 0.03,
+    "medical_concept_rate": 1.0,
+    "binary_decision_concept_rate": 1.0
+  },
+  "limitations": [
+    "kitft/nla-gemma3-27b-L41-{av,ar} were trained on Gemma-3-27B-IT WildChat and Ultra-FineWeb activations rather than medical-domain MedGemma-27B activations; out-of-domain fidelity is explicitly quantified via the RE-01 gate and AR round-trip cosine similarity.",
+    "Committed run artifacts store only aggregate quantitative similarity, reconstruction MSE, and concept-rate statistics; individual verbalization strings stay in untracked private storage."
+  ]
+}

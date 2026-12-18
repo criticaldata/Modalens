@@ -1,0 +1,10 @@
+# VQA-RAD expanded-gap correction (cache-only post-processing)
+Python 3.12.3
+compute=CPU-only cache analysis on mit-critical-data-1 via Brev; no GPU
+source_readout=/data/PROJECTS/modalens/stores/vqarad_relaxed_logit_full.npz
+source_readout_sha256=4653081f3ca853e030bf9a367d8948f3b30580e655b85ea7e22604c867600d71
+source_raw=/data/DATASETS/VQA-RAD/VQA_RAD Dataset Public.json
+source_base_pairs=results/vqa-rad/20260821T060000Z-vqarad-basevsmedical-14ce6bbb-seed0/pairs.json
+source_base_pairs_sha256=afaad0f768fa1e505947c910dbd12a51009e7ca8a84da4eadb86767608cf3f8e
+analysis_started=2026-09-04T21:13:09Z
+analysis_finished=2026-09-04T21:13:12Z

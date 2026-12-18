@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T120924Z-mimic-cxr-rv5-dca-lora-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (e): net benefit with the counterfactual LoRA on the 13-question cohort, six-finding LoRA interval, prevalence by cost grid",
+  "started_at": "2026-12-09T12:09:24.545192+00:00",
+  "finished_at": "2026-12-09T12:09:30.285717+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "dca",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "801e0f6faf2d2aafe9e9a73a8133d6a31624eef16af547ea428df0be36709f53"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261209T120924Z-mimic-cxr-rv5-dca-lora-b64f3408-seed0/metrics/summary.json",
+      "sha256": "b19aecbb79987256fddd87eaba21049a46ab37bc57b3e4d43649884ddf79a3ac",
+      "size_bytes": 126323,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261209T120924Z-mimic-cxr-rv5-dca-lora-b64f3408-seed0/inputs.sha256",
+      "sha256": "ce2945d1a75ff827083dca741e299f372d0cf9c3f0308bece2cd887a14147657",
+      "size_bytes": 13991,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_label_changed_asked": 8416,
+    "n_label_changed_flag": 18962,
+    "p13_full_nb": 0.103581,
+    "p13_no_report_nb": 0.094095,
+    "p13_mit2_fallback_nb": 0.096243,
+    "p13_mit3b_nb": 0.09427,
+    "p13_lora_full_nb": 0.102682,
+    "p13_lora_no_report_nb": 0.081491,
+    "p13_no_report_delta": -0.009486,
+    "p13_mit2_fallback_delta": -0.007338,
+    "p13_mit3b_delta": -0.009311,
+    "p13_lora_full_delta": -0.000899,
+    "p13_lora_no_report_delta": -0.02209,
+    "h6_full_nb": 0.215547,
+    "h6_mit6_27b_nb": 0.214243,
+    "h6_mit6_27b_delta": -0.001304,
+    "h6_mit6_27b_delta_low": -0.010208,
+    "h6_mit6_27b_delta_high": 0.007221,
+    "h6_n_patients": 62,
+    "flag_p13_full_nb": 0.102518,
+    "flag_p13_no_report_nb": 0.093875,
+    "flag_p13_mit2_fallback_nb": 0.094192,
+    "flag_p13_mit3b_nb": 0.094438,
+    "flag_p13_lora_full_nb": 0.10987,
+    "flag_p13_lora_no_report_nb": 0.098262,
+    "flag_p13_no_report_delta": -0.008642,
+    "flag_p13_mit2_fallback_delta": -0.008326,
+    "flag_p13_mit3b_delta": -0.00808,
+    "flag_p13_lora_full_delta": 0.007353,
+    "flag_p13_lora_no_report_delta": -0.004255,
+    "flag_h6_full_nb": 0.209732,
+    "flag_h6_mit6_27b_nb": 0.215515,
+    "flag_h6_mit6_27b_delta": 0.005784,
+    "flag_h6_mit6_27b_delta_low": -0.005004,
+    "flag_h6_mit6_27b_delta_high": 0.015683,
+    "flag_h6_n_patients": 62
+  },
+  "limitations": [
+    "Net benefit mixes the empirical original-image and label-changed strata at an assumed prevalence of change; it is not a prospective deployment estimate.",
+    "The six-finding cohort covers far fewer patients than the 13-question cohort (count in the summary), so its interval is wide.",
+    "Two labels for the swapped image are scored. The asked-finding label is primary. The pairs-record flag is the one the Wave 5 to Wave 7 drivers read and is kept only to reconcile with numbers already in the manuscript.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

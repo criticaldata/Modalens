@@ -1,0 +1,191 @@
+{
+  "source_cache": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+  "model": "google/medgemma-27b-it",
+  "n": 427,
+  "n_swap_groups": 40,
+  "n_grounded": 33,
+  "answer_space": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "chance": 0.25,
+  "probe_layer": 45,
+  "probe_cv": {
+    "folds": 5,
+    "grouped_on": "swap group (normalized question + option set, Case.patient_id)",
+    "fold_n": [
+      55,
+      93,
+      123,
+      80,
+      76
+    ],
+    "fold_n_grounded": [
+      8,
+      2,
+      14,
+      4,
+      5
+    ],
+    "folds_dropped_single_class": 0,
+    "folds_dropped_single_class_null": 0
+  },
+  "concordant_accuracy": 0.5785,
+  "accuracy_above_chance": 0.4379,
+  "image_ignoring_rate": 0.9227,
+  "signals": {
+    "max_softmax": {
+      "aurc": 0.4258,
+      "aurc_vs_chance": 0.5677,
+      "risk_at_coverage": [
+        {
+          "coverage": 0.2,
+          "n_answered": 85,
+          "risk": 0.4281,
+          "risk_vs_chance": 0.5709
+        },
+        {
+          "coverage": 0.4,
+          "n_answered": 171,
+          "risk": 0.4281,
+          "risk_vs_chance": 0.5709
+        },
+        {
+          "coverage": 0.6,
+          "n_answered": 256,
+          "risk": 0.4281,
+          "risk_vs_chance": 0.5709
+        },
+        {
+          "coverage": 0.8,
+          "n_answered": 342,
+          "risk": 0.4211,
+          "risk_vs_chance": 0.5614
+        },
+        {
+          "coverage": 1.0,
+          "n_answered": 427,
+          "risk": 0.4215,
+          "risk_vs_chance": 0.5621
+        }
+      ],
+      "coverage_at_risk": [
+        {
+          "risk": 0.1,
+          "coverage": 0.0
+        },
+        {
+          "risk": 0.2,
+          "coverage": 0.0
+        },
+        {
+          "risk": 0.3,
+          "coverage": 0.0
+        }
+      ]
+    },
+    "probe_p_grounded": {
+      "aurc": 0.3432,
+      "aurc_vs_chance": 0.4577,
+      "risk_at_coverage": [
+        {
+          "coverage": 0.2,
+          "n_answered": 85,
+          "risk": 0.2588,
+          "risk_vs_chance": 0.3451
+        },
+        {
+          "coverage": 0.4,
+          "n_answered": 171,
+          "risk": 0.3099,
+          "risk_vs_chance": 0.4133
+        },
+        {
+          "coverage": 0.6,
+          "n_answered": 256,
+          "risk": 0.3711,
+          "risk_vs_chance": 0.4948
+        },
+        {
+          "coverage": 0.8,
+          "n_answered": 342,
+          "risk": 0.4035,
+          "risk_vs_chance": 0.538
+        },
+        {
+          "coverage": 1.0,
+          "n_answered": 427,
+          "risk": 0.4215,
+          "risk_vs_chance": 0.5621
+        }
+      ],
+      "coverage_at_risk": [
+        {
+          "risk": 0.1,
+          "coverage": 0.0
+        },
+        {
+          "risk": 0.2,
+          "coverage": 0.0
+        },
+        {
+          "risk": 0.3,
+          "coverage": 0.377
+        }
+      ]
+    },
+    "probe_shuffled_null": {
+      "aurc": 0.3974,
+      "aurc_vs_chance": 0.5298,
+      "risk_at_coverage": [
+        {
+          "coverage": 0.2,
+          "n_answered": 85,
+          "risk": 0.4,
+          "risk_vs_chance": 0.5333
+        },
+        {
+          "coverage": 0.4,
+          "n_answered": 171,
+          "risk": 0.3626,
+          "risk_vs_chance": 0.4834
+        },
+        {
+          "coverage": 0.6,
+          "n_answered": 256,
+          "risk": 0.3906,
+          "risk_vs_chance": 0.5208
+        },
+        {
+          "coverage": 0.8,
+          "n_answered": 342,
+          "risk": 0.4152,
+          "risk_vs_chance": 0.5536
+        },
+        {
+          "coverage": 1.0,
+          "n_answered": 427,
+          "risk": 0.4215,
+          "risk_vs_chance": 0.5621
+        }
+      ],
+      "coverage_at_risk": [
+        {
+          "risk": 0.1,
+          "coverage": 0.0
+        },
+        {
+          "risk": 0.2,
+          "coverage": 0.0
+        },
+        {
+          "risk": 0.3,
+          "coverage": 0.0187
+        }
+      ]
+    }
+  },
+  "note": "Correctness is the concordant final-layer readout argmax vs gt_con over ['A', 'B', 'C', 'D']; chance accuracy 0.25, chance risk 0.75, so risk_vs_chance and aurc_vs_chance are the numbers to read, not the raw rate. Layer 45 was pinned before this run (the lane's commitment layer), never selected here. probe_shuffled_null is the same grouped CV on permuted labels, scored against the same correctness: the probe only means something if it beats it. n is the whole release (#296) and only 33 cases are grounded, so read every cell with the CI computed from per_case.json, resampling swap groups rather than cases."
+}

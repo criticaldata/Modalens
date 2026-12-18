@@ -1,0 +1,109 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "chance_pooled": 0.4783,
+  "option_counts": {
+    "2": 390,
+    "4": 37
+  },
+  "per_rotation": [
+    {
+      "rotation": 0,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5761,
+        "ci95": [
+          0.5293,
+          0.623
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.9321,
+        "ci95": [
+          0.9063,
+          0.9555
+        ]
+      }
+    },
+    {
+      "rotation": 1,
+      "n": 427,
+      "accuracy": {
+        "point": 0.5269,
+        "ci95": [
+          0.4801,
+          0.5738
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.9485,
+        "ci95": [
+          0.9251,
+          0.9672
+        ]
+      }
+    },
+    {
+      "rotation": 2,
+      "n": 37,
+      "accuracy": {
+        "point": 0.3243,
+        "ci95": [
+          0.1892,
+          0.4865
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.8108,
+        "ci95": [
+          0.6757,
+          0.9189
+        ]
+      }
+    },
+    {
+      "rotation": 3,
+      "n": 37,
+      "accuracy": {
+        "point": 0.7027,
+        "ci95": [
+          0.5405,
+          0.8378
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.9459,
+        "ci95": [
+          0.8649,
+          1.0
+        ]
+      }
+    }
+  ],
+  "accuracy_band": {
+    "min": 0.3243,
+    "max": 0.7027,
+    "spread": 0.3784
+  },
+  "image_ignoring_band": {
+    "min": 0.8108,
+    "max": 0.9485,
+    "spread": 0.1377
+  },
+  "content_stable_across_all_rotations": {
+    "point": 0.6792,
+    "ci95": [
+      0.6323,
+      0.7214
+    ]
+  },
+  "predicted_position_share": {
+    "0": 0.3168,
+    "1": 0.5679,
+    "2": 0.07,
+    "3": 0.0453
+  },
+  "verdict": "accuracy band 0.324-0.703 (spread 0.378), image-ignoring band 0.811-0.949, and the predicted content survives every rotation on 67.9% of cases. Position shares {'0': 0.3168, '1': 0.5679, '2': 0.07, '3': 0.0453} against a position-blind uniform; the lane's baseline (rotation 0) sits inside the band, so read the band width, not any single cell, as the option-position sensitivity."
+}

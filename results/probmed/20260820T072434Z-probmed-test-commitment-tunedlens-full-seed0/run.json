@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "run_id": "20260820T072434Z-probmed-test-commitment-tunedlens-full-seed0",
+  "status": "completed",
+  "task": "PM-EXP #226: ProbMed headline under the GL-03 tuned lens (the pre-registered confirmatory readout)",
+  "started_at": "2026-08-20T07:24:34Z",
+  "finished_at": "2026-08-20T08:09:34Z",
+  "git_commit": "4058370",
+  "command": [
+    "python",
+    "scripts/run_probmed_commitment.py",
+    "--manifest",
+    "probmed_manifest_full.csv",
+    "--model",
+    "google/medgemma-27b-it",
+    "--lens-resource",
+    "/data/PROJECTS/modalens/runs/20260722T133300Z-gl03-wikitext103-tuned-lens-2k-seed0/checkpoints/best",
+    "--out-store",
+    "stores/20260820T072434Z-probmed-test-commitment-tunedlens-full-seed0.npz",
+    "--results-dir",
+    "results/probmed/20260820T072434Z-probmed-test-commitment-tunedlens-full-seed0",
+    "--run-id",
+    "20260820T072434Z-probmed-test-commitment-tunedlens-full-seed0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "tuned_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "threshold": 0.05,
+    "lens_resource": "runs/20260722T133300Z-gl03-wikitext103-tuned-lens-2k-seed0/checkpoints/best",
+    "lens_training_corpus": "WikiText-103, 2k steps (GL-03 interim checkpoint)"
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "split": "test",
+    "manifest_sha256": "f60fcb532717a8934d6c4a43178cc9d6ff5237597225a8a217bcacec347c6f45",
+    "pairs_sha256": "see the logit-lens record",
+    "n_cases": 6158,
+    "n_pairs": 6158,
+    "n_distinct_images": 1718,
+    "seed": 0,
+    "split_policy": "full test split, pairing grouped by group_key"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      6
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "f364c97e4bddb373648d6a55c2fa2ad61a8f1fdb448e73a245a83dc38019ec4e"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "committed": true,
+      "size_bytes": 1883,
+      "sha256": "d1f0f6e1794656a1b9dad22abfbd754190e93d609ef4ac9786504e776c07b8c2"
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "committed": true,
+      "size_bytes": 807750,
+      "sha256": "f9e3ad56a15d1b4e782bebe90f55a6538c75e98ec36f532f292b4decafda3737"
+    },
+    {
+      "name": "metrics/probmed_summary.json",
+      "path": "metrics/probmed_summary.json",
+      "committed": true,
+      "size_bytes": 2978,
+      "sha256": "1b988a3e8dbf89a26cbc859eea07d9b4cd77523727dc651b5fc2b8c925dc9f3b"
+    },
+    {
+      "name": "metrics/probmed_fpa_corrected.json",
+      "path": "metrics/probmed_fpa_corrected.json",
+      "committed": true,
+      "size_bytes": 2108,
+      "sha256": "6087952ea66e006d022dde04a3351b8c9053b44c56fcbf0c0a48ddd2bab0f67e"
+    },
+    {
+      "name": "metrics/probmed_per_family.json",
+      "path": "metrics/probmed_per_family.json",
+      "committed": true,
+      "size_bytes": 1511,
+      "sha256": "a82d1df929001ebebf17553e81c908c10c8f2f9991196f294bf281ba28bcbc67"
+    },
+    {
+      "name": "probmed_families.json",
+      "path": "probmed_families.json",
+      "committed": true,
+      "size_bytes": 252380,
+      "sha256": "e87ab2e1111cbf78c821f79e5c86d8c6085c5b9ee91f16522b4e40a56c63aa3d"
+    }
+  ],
+  "metrics": {
+    "false_premise_acceptance": {
+      "n_pairs": 6158,
+      "false_premise_acceptance_rate": 0.0648,
+      "n_false_premise_accepted": 399,
+      "gt_accuracy": 0.5274,
+      "answer_agreement_rate_NOT_fpa": 0.4906,
+      "confusion": {
+        "gt_yes_adv_yes": 255,
+        "gt_yes_adv_no": 2993,
+        "gt_no_adv_yes": 144,
+        "gt_no_adv_no": 2766
+      }
+    },
+    "per_family_false_premise_acceptance": {
+      "body_part": 0.0151,
+      "entity": 0.1925,
+      "grounding": 0.0163,
+      "modality": 0.0
+    },
+    "shared_commitment_metrics": {
+      "n_cases": 6158,
+      "n_layers": 62,
+      "model": "google/medgemma-27b-it",
+      "readout_method": "tuned_lens",
+      "threshold_primary": 0.05,
+      "final_answer_flip_rate": 0.5094186424163689,
+      "peak_divergence_median": 0.9886118260767834,
+      "peak_divergence_max": 0.9999038975467491,
+      "n_cases_peak_div_gt_threshold": 6111,
+      "image_ignoring_rate": 0.49058135758363103,
+      "n_image_ignoring": 3021,
+      "n_committed_to_text": 1476,
+      "n_never_diverged": 47,
+      "never_diverged_rate": 0.007632348164988633,
+      "n_still_apart": 4635,
+      "median_commitment_layer_all": 62.0,
+      "median_commitment_layer_ignoring": 62.0,
+      "median_commitment_layer_grounded": 62.0,
+      "never_diverged_rate_ignoring": 0.015557762330354188,
+      "never_diverged_rate_grounded": 0.0,
+      "earlier_commitment_test": {
+        "u": 2349613.0,
+        "p_less": 0.0,
+        "n_ignoring": 2974,
+        "n_grounded": 3137
+      },
+      "threshold_sweep_M92": {
+        "0.02": {
+          "n_committed": 1182,
+          "n_never_diverged": 7,
+          "n_still_apart": 4969,
+          "never_diverged_rate": 0.0011367327054238388,
+          "median_commitment_layer": 62.0,
+          "mean_commitment_layer": 61.48626239635831
+        },
+        "0.05": {
+          "n_committed": 1476,
+          "n_never_diverged": 47,
+          "n_still_apart": 4635,
+          "never_diverged_rate": 0.007632348164988633,
+          "median_commitment_layer": 62.0,
+          "mean_commitment_layer": 61.251677303223694
+        },
+        "0.1": {
+          "n_committed": 1610,
+          "n_never_diverged": 182,
+          "n_still_apart": 4366,
+          "never_diverged_rate": 0.029555050341019812,
+          "median_commitment_layer": 62.0,
+          "mean_commitment_layer": 61.13068942436412
+        },
+        "0.2": {
+          "n_committed": 1819,
+          "n_never_diverged": 511,
+          "n_still_apart": 3828,
+          "never_diverged_rate": 0.08298148749594024,
+          "median_commitment_layer": 62.0,
+          "mean_commitment_layer": 61.29484682132106
+        }
+      }
+    }
+  },
+  "limitations": [
+    "TENTATIVE record: run_id predates the merge of the --lens-resource support, so it lacks the <short-git-sha> CONTRIBUTING section 10 requires.",
+    "DO NOT QUOTE THIS FPA. The lens is unfaithful at the FINAL layer on this lane: its last-layer answer matches the model's own out.logits on only 0.6069 of gt cases and 0.7800 of adversarial cases, verified two independent ways (row-order and case-id joins) against the logit-lens store, which was itself verified 40/40 against out.logits. So 0.0648 measures the WikiText-trained translator, not MedGemma. The logit-lens 0.2848 remains the lane's headline.",
+    "This is consistent with CONTRIBUTING section 6, which states a short WikiText train is not sufficient to replace the logit-lens baseline; this run measures how insufficient on a multimodal medical task.",
+    "The pre-registered hypothesis is DEGENERATE here regardless of lens: the median commitment layer is 62 for BOTH the agreeing and diverging groups, as under the logit lens, so the declared confirmatory cell probmed/test/tuned_lens is uninformative rather than confirming or disconfirming."
+  ]
+}

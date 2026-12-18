@@ -1,0 +1,299 @@
+{
+  "task": "#412: multi-label commitment via the open-ended lexicon readout (#86/#91 follow-up)",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_sampled": 600,
+  "n_scored": 600,
+  "n_skipped": 0,
+  "seed": 0,
+  "max_new_tokens": 96,
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "consolidation",
+    "edema",
+    "enlarged_cardiomediastinum",
+    "fracture",
+    "lung_lesion",
+    "lung_opacity",
+    "no_finding",
+    "pleural_effusion",
+    "pleural_other",
+    "pneumonia",
+    "pneumothorax",
+    "support_devices"
+  ],
+  "per_finding": {
+    "atelectasis": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 53.0,
+      "multilabel_never_diverged_rate": 0.8383333333333334,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.585,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.02,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.972,
+        "auroc_binary": 0.2042,
+        "diff_multilabel_minus_binary": 0.7678,
+        "diff_ci95": [
+          0.6836,
+          0.8444
+        ]
+      }
+    },
+    "cardiomegaly": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 58.0,
+      "multilabel_never_diverged_rate": 0.8566666666666667,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.5933333333333334,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0233,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9218,
+        "auroc_binary": 0.5725,
+        "diff_multilabel_minus_binary": 0.3493,
+        "diff_ci95": [
+          0.1573,
+          0.5341
+        ]
+      }
+    },
+    "consolidation": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 48.5,
+      "multilabel_never_diverged_rate": 0.77,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.58,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0267,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9843,
+        "auroc_binary": 0.4688,
+        "diff_multilabel_minus_binary": 0.5156,
+        "diff_ci95": [
+          0.4045,
+          0.643
+        ]
+      }
+    },
+    "edema": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 43.0,
+      "multilabel_never_diverged_rate": 0.865,
+      "binary_commitment_median": 59.0,
+      "binary_never_diverged_rate": 0.63,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0217,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9968,
+        "auroc_binary": 0.5091,
+        "diff_multilabel_minus_binary": 0.4877,
+        "diff_ci95": [
+          0.3337,
+          0.6483
+        ]
+      }
+    },
+    "enlarged_cardiomediastinum": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 62.0,
+      "multilabel_never_diverged_rate": 0.9933333333333333,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.5566666666666666,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.005,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.8331,
+        "auroc_binary": 0.5678,
+        "diff_multilabel_minus_binary": 0.2652,
+        "diff_ci95": [
+          0.0,
+          0.4565
+        ]
+      }
+    },
+    "fracture": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 46.5,
+      "multilabel_never_diverged_rate": 0.9766666666666667,
+      "binary_commitment_median": 59.0,
+      "binary_never_diverged_rate": 0.6416666666666667,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0033,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 1.0,
+        "auroc_binary": 0.2274,
+        "diff_multilabel_minus_binary": 0.7726,
+        "diff_ci95": [
+          0.0,
+          0.8681
+        ]
+      }
+    },
+    "lung_lesion": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 52.5,
+      "multilabel_never_diverged_rate": 0.9533333333333334,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.5033333333333333,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0017,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9967,
+        "auroc_binary": 0.5075,
+        "diff_multilabel_minus_binary": 0.4891,
+        "diff_ci95": [
+          0.0,
+          0.5242
+        ]
+      }
+    },
+    "lung_opacity": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 47.0,
+      "multilabel_never_diverged_rate": 0.5983333333333334,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.7383333333333333,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0433,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9696,
+        "auroc_binary": 0.4967,
+        "diff_multilabel_minus_binary": 0.4729,
+        "diff_ci95": [
+          0.3645,
+          0.5773
+        ]
+      }
+    },
+    "no_finding": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 50.5,
+      "multilabel_never_diverged_rate": 0.7333333333333333,
+      "binary_commitment_median": 61.0,
+      "binary_never_diverged_rate": 0.43,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0383,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9816,
+        "auroc_binary": 0.4839,
+        "diff_multilabel_minus_binary": 0.4977,
+        "diff_ci95": [
+          0.3667,
+          0.6275
+        ]
+      }
+    },
+    "pleural_effusion": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 57.0,
+      "multilabel_never_diverged_rate": 0.85,
+      "binary_commitment_median": 61.0,
+      "binary_never_diverged_rate": 0.6616666666666666,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.05,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9374,
+        "auroc_binary": 0.428,
+        "diff_multilabel_minus_binary": 0.5094,
+        "diff_ci95": [
+          0.3546,
+          0.6588
+        ]
+      }
+    },
+    "pleural_other": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 62.0,
+      "multilabel_never_diverged_rate": 0.995,
+      "binary_commitment_median": 60.0,
+      "binary_never_diverged_rate": 0.3333333333333333,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0033,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.7496,
+        "auroc_binary": 0.1346,
+        "diff_multilabel_minus_binary": 0.615,
+        "diff_ci95": [
+          0.0,
+          0.7963
+        ]
+      }
+    },
+    "pneumonia": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 43.0,
+      "multilabel_never_diverged_rate": 0.6683333333333333,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.6,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.055,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9941,
+        "auroc_binary": 0.441,
+        "diff_multilabel_minus_binary": 0.5532,
+        "diff_ci95": [
+          0.4713,
+          0.6386
+        ]
+      }
+    },
+    "pneumothorax": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 61.0,
+      "multilabel_never_diverged_rate": 0.9583333333333334,
+      "binary_commitment_median": 59.0,
+      "binary_never_diverged_rate": 0.695,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.02,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 0.9984,
+        "auroc_binary": 0.555,
+        "diff_multilabel_minus_binary": 0.4435,
+        "diff_ci95": [
+          0.3273,
+          0.5827
+        ]
+      }
+    },
+    "support_devices": {
+      "n_cases": 600,
+      "multilabel_commitment_median": 46.0,
+      "multilabel_never_diverged_rate": 0.7883333333333333,
+      "binary_commitment_median": 62.0,
+      "binary_never_diverged_rate": 0.775,
+      "n_binary_matched": 600,
+      "real_flip_rate": 0.0117,
+      "auroc_comparison": {
+        "n_paired": 600,
+        "auroc_multilabel": 1.0,
+        "auroc_binary": 0.6047,
+        "diff_multilabel_minus_binary": 0.3953,
+        "diff_ci95": [
+          0.2215,
+          0.6107
+        ]
+      }
+    }
+  },
+  "depth_pearson_r": -0.045489967744978675,
+  "n_findings_paired_for_depth": 14,
+  "auroc_multilabel_wins": 10,
+  "auroc_binary_wins": 0,
+  "verdict": "Per-finding commitment-depth correlation (multi-label vs binary, n=14 findings): r=-0.045489967744978675. Predictive AUROC for the real open-ended flip, 14 findings with a paired binary comparator: multi-label's continuous divergence score wins with a CI excluding zero on 10, binary wins on 0. MULTI-LABEL framing's grounding signal predicts the real behavioral flip better on this evidence. The paper should report commitment depth via the multi-label framing, citing #412."
+}

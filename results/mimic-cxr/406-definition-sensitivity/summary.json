@@ -1,0 +1,287 @@
+{
+  "task": "EXP-M52 commitment-layer definition sensitivity on MIMIC (#406)",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+  "n_cases": 3199,
+  "n_layers": 62,
+  "readout_is_logits": true,
+  "image_ignoring_rate": 0.9512,
+  "image_ignoring_note": "independent of threshold and metric, since it compares final answers; reported once as the anchor for the grid",
+  "n_cells": 24,
+  "fraction_cells_median_late": 1.0,
+  "fraction_cells_median_saturated": 0.4167,
+  "median_range": [
+    58.0,
+    62.0
+  ],
+  "reconverged_rate_range": [
+    0.041,
+    0.4701
+  ],
+  "cells": [
+    {
+      "metric": "tv",
+      "threshold": 0.01,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.1538,
+      "still_apart_rate": 0.3761,
+      "reconverged_rate": 0.4701,
+      "n_with_a_depth": 2707
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.02,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.3714,
+      "still_apart_rate": 0.3207,
+      "reconverged_rate": 0.3079,
+      "n_with_a_depth": 2011
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.05,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.6155,
+      "still_apart_rate": 0.2257,
+      "reconverged_rate": 0.1588,
+      "n_with_a_depth": 1230
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.1,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.719,
+      "still_apart_rate": 0.1554,
+      "reconverged_rate": 0.1257,
+      "n_with_a_depth": 899
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.2,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8112,
+      "still_apart_rate": 0.0866,
+      "reconverged_rate": 0.1022,
+      "n_with_a_depth": 604
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.3,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8625,
+      "still_apart_rate": 0.0463,
+      "reconverged_rate": 0.0913,
+      "n_with_a_depth": 440
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.005,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.498,
+      "still_apart_rate": 0.3251,
+      "reconverged_rate": 0.1769,
+      "n_with_a_depth": 1606
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.01,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.5924,
+      "still_apart_rate": 0.2682,
+      "reconverged_rate": 0.1394,
+      "n_with_a_depth": 1304
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.05,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.728,
+      "still_apart_rate": 0.1535,
+      "reconverged_rate": 0.1185,
+      "n_with_a_depth": 870
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.1,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.7859,
+      "still_apart_rate": 0.1091,
+      "reconverged_rate": 0.105,
+      "n_with_a_depth": 685
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.5,
+      "n": 3199,
+      "median_commitment_layer": 59.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.9075,
+      "still_apart_rate": 0.025,
+      "reconverged_rate": 0.0675,
+      "n_with_a_depth": 296
+    },
+    {
+      "metric": "kl",
+      "threshold": 1.0,
+      "n": 3199,
+      "median_commitment_layer": 58.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.9459,
+      "still_apart_rate": 0.01,
+      "reconverged_rate": 0.0441,
+      "n_with_a_depth": 173
+    },
+    {
+      "metric": "js",
+      "threshold": 0.01,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.6818,
+      "still_apart_rate": 0.1913,
+      "reconverged_rate": 0.1269,
+      "n_with_a_depth": 1018
+    },
+    {
+      "metric": "js",
+      "threshold": 0.02,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.7415,
+      "still_apart_rate": 0.1416,
+      "reconverged_rate": 0.1169,
+      "n_with_a_depth": 827
+    },
+    {
+      "metric": "js",
+      "threshold": 0.05,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8187,
+      "still_apart_rate": 0.0813,
+      "reconverged_rate": 0.1,
+      "n_with_a_depth": 580
+    },
+    {
+      "metric": "js",
+      "threshold": 0.1,
+      "n": 3199,
+      "median_commitment_layer": 60.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8743,
+      "still_apart_rate": 0.0403,
+      "reconverged_rate": 0.0853,
+      "n_with_a_depth": 402
+    },
+    {
+      "metric": "js",
+      "threshold": 0.2,
+      "n": 3199,
+      "median_commitment_layer": 59.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.9215,
+      "still_apart_rate": 0.0175,
+      "reconverged_rate": 0.061,
+      "n_with_a_depth": 251
+    },
+    {
+      "metric": "js",
+      "threshold": 0.3,
+      "n": 3199,
+      "median_commitment_layer": 58.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.949,
+      "still_apart_rate": 0.01,
+      "reconverged_rate": 0.041,
+      "n_with_a_depth": 163
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.01,
+      "n": 3199,
+      "median_commitment_layer": 62.0,
+      "median_saturated": true,
+      "never_diverged_rate": 0.7096,
+      "still_apart_rate": 0.156,
+      "reconverged_rate": 0.1344,
+      "n_with_a_depth": 929
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.02,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.7471,
+      "still_apart_rate": 0.1244,
+      "reconverged_rate": 0.1285,
+      "n_with_a_depth": 809
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.05,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8021,
+      "still_apart_rate": 0.0882,
+      "reconverged_rate": 0.1097,
+      "n_with_a_depth": 633
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.1,
+      "n": 3199,
+      "median_commitment_layer": 61.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8437,
+      "still_apart_rate": 0.055,
+      "reconverged_rate": 0.1013,
+      "n_with_a_depth": 500
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.2,
+      "n": 3199,
+      "median_commitment_layer": 60.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.8862,
+      "still_apart_rate": 0.0297,
+      "reconverged_rate": 0.0841,
+      "n_with_a_depth": 364
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.3,
+      "n": 3199,
+      "median_commitment_layer": 59.0,
+      "median_saturated": false,
+      "never_diverged_rate": 0.9178,
+      "still_apart_rate": 0.0191,
+      "reconverged_rate": 0.0631,
+      "n_with_a_depth": 263
+    }
+  ],
+  "verdict": "'Commitment is late' holds in 24 of 24 cells (100%). Medians span 58.0 to 62.0 of 62. But 10 of 24 cells (42%) have a median pinned at the ceiling, where the number is set by the still-apart mapping rather than measured, and the reconverged fraction (the only population with a real depth) ranges 0.041 to 0.470 across the grid. Read the lateness claim as robust to the definitional choices ONLY in the cells that are not saturated; elsewhere it is the convention, not the model."
+}

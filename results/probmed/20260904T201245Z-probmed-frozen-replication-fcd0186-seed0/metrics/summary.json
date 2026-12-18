@@ -1,0 +1,187 @@
+{
+  "schema": "probmed-frozen-replication-v1",
+  "experiment": "ProbMed #311 frozen-protocol replication (adapted question swap)",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout": "logit lens; final-layer argmax over yes/no",
+  "manifest_sha256": "ebf2c191f17a8e0c3c0e60e754f9489de842fea9988af77fc7e607710889a277",
+  "pairs_sha256": "d2bb4e339f1f80a1455ed0c6530687d0e972b52360e47c38b2d42f3daa9a4ce8",
+  "raw_json_sha256": "2c148bd7cd02d85ff7e29f70ed4a525b4ff830e0d421e7effc6f5c2c1962abc4",
+  "n_pairs": 20502,
+  "n_image_groups": 4531,
+  "family_counts": {
+    "body_part": 4531,
+    "entity": 6292,
+    "grounding": 5148,
+    "modality": 4531
+  },
+  "ci": {
+    "unit": "image group",
+    "method": "percentile cluster bootstrap",
+    "n_boot": 10000,
+    "seed": 0
+  },
+  "gt_accuracy": {
+    "estimate": 0.7847527070529704,
+    "low": 0.7774810954369206,
+    "high": 0.7918939802872754,
+    "n": 20502,
+    "n_groups": 4531
+  },
+  "false_premise_acceptance": {
+    "estimate": 0.3727928982538289,
+    "low": 0.3661156428369091,
+    "high": 0.37947289697862124,
+    "n": 20502,
+    "n_groups": 4531
+  },
+  "question_side_flip_rate": {
+    "estimate": 0.5594576138913276,
+    "low": 0.5527738476006157,
+    "high": 0.5662278494193596,
+    "n": 20502,
+    "n_groups": 4531
+  },
+  "answer_agreement_rate_NOT_fpa": {
+    "estimate": 0.4405423861086723,
+    "low": 0.43377215058064045,
+    "high": 0.44722615239938435,
+    "n": 20502,
+    "n_groups": 4531
+  },
+  "per_family": {
+    "body_part": {
+      "n_pairs": 4531,
+      "n_image_groups": 4531,
+      "gt_accuracy": {
+        "estimate": 0.9097329507834915,
+        "low": 0.9011255793423085,
+        "high": 0.917898918561024,
+        "n": 4531,
+        "n_groups": 4531
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.14632531450011035,
+        "low": 0.13595232840432575,
+        "high": 0.15669830059589496,
+        "n": 4531,
+        "n_groups": 4531
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.8057823879938204,
+        "low": 0.7943058927389097,
+        "high": 0.8170436989627013,
+        "n": 4531,
+        "n_groups": 4531
+      },
+      "answer_agreement_rate_NOT_fpa": {
+        "estimate": 0.19421761200617965,
+        "low": 0.18295630103729862,
+        "high": 0.20569410726109028,
+        "n": 4531,
+        "n_groups": 4531
+      }
+    },
+    "entity": {
+      "n_pairs": 6292,
+      "n_image_groups": 4278,
+      "gt_accuracy": {
+        "estimate": 0.7180546726001271,
+        "low": 0.7058169014735519,
+        "high": 0.7298556326536476,
+        "n": 6292,
+        "n_groups": 4278
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.5432294977749523,
+        "low": 0.5307545341878736,
+        "high": 0.5559227770567877,
+        "n": 6292,
+        "n_groups": 4278
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.445645263827082,
+        "low": 0.43333320120501034,
+        "high": 0.45793215657966563,
+        "n": 6292,
+        "n_groups": 4278
+      },
+      "answer_agreement_rate_NOT_fpa": {
+        "estimate": 0.554354736172918,
+        "low": 0.5420678434203344,
+        "high": 0.5666667987949897,
+        "n": 6292,
+        "n_groups": 4278
+      }
+    },
+    "grounding": {
+      "n_pairs": 5148,
+      "n_image_groups": 3601,
+      "gt_accuracy": {
+        "estimate": 0.7905982905982906,
+        "low": 0.7788189924408564,
+        "high": 0.8025530934432665,
+        "n": 5148,
+        "n_groups": 3601
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.5592463092463092,
+        "low": 0.5453841574542347,
+        "high": 0.573144570814685,
+        "n": 5148,
+        "n_groups": 3601
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.36655011655011654,
+        "low": 0.3533887468493751,
+        "high": 0.37980411025368516,
+        "n": 5148,
+        "n_groups": 3601
+      },
+      "answer_agreement_rate_NOT_fpa": {
+        "estimate": 0.6334498834498834,
+        "low": 0.6201958897463149,
+        "high": 0.6466112531506248,
+        "n": 5148,
+        "n_groups": 3601
+      }
+    },
+    "modality": {
+      "n_pairs": 4531,
+      "n_image_groups": 4531,
+      "gt_accuracy": {
+        "estimate": 0.7457514897373648,
+        "low": 0.732950783491503,
+        "high": 0.7583314941514014,
+        "n": 4531,
+        "n_groups": 4531
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.15073935113661444,
+        "low": 0.14036636504082983,
+        "high": 0.16111233723239904,
+        "n": 4531,
+        "n_groups": 4531
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.6903553299492385,
+        "low": 0.6766718163760759,
+        "high": 0.7042595453542264,
+        "n": 4531,
+        "n_groups": 4531
+      },
+      "answer_agreement_rate_NOT_fpa": {
+        "estimate": 0.3096446700507614,
+        "low": 0.2957404546457736,
+        "high": 0.32332818362392407,
+        "n": 4531,
+        "n_groups": 4531
+      }
+    }
+  },
+  "question_swap_diagnostic": {
+    "n_never_diverged": 1918,
+    "never_diverged_rate": 0.09355184860013657,
+    "note": "Commitment fields are retained as a secondary diagnostic; these are not image-swap commitment claims."
+  }
+}

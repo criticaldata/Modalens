@@ -1,0 +1,8 @@
+# not captured at run time; written 2026-09-05 from the fields of the original run.json
+# host: mit-critical-data-1 (Brev, brev exec)
+# physical GPU: 6; GPU model not recorded
+# model: google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+# HF_HOME: /data/.cache/huggingface
+# driver: scripts/run_slake_exp_s32_text_swap.py
+# source cache: /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz
+readout: out.logits

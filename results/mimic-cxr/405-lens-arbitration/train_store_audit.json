@@ -1,0 +1,21 @@
+[
+  {
+    "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_train_atelectasis_resid_bf16.npz",
+    "exists": true,
+    "has_residuals": true,
+    "shape": [
+      976,
+      62,
+      5376
+    ],
+    "dtype": "uint16",
+    "residual_storage": "bfloat16-as-uint16",
+    "n_cases": 976,
+    "n_layers": 62,
+    "non_finite_layers": [],
+    "per_layer_detail": [],
+    "first_bad_layer": null,
+    "clean": true,
+    "verdict": "CLEAN: all 62 layers finite across 976 cases."
+  }
+]

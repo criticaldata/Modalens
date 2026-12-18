@@ -1,0 +1,7 @@
+# GPU run completed on Brev
+# host: mit-critical-data-1
+# physical GPU: 4 (CUDA_VISIBLE_DEVICES=4; runner device cuda:0)
+# model: google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+# driver: scripts/run_slake_exp_s36_open_ended.py
+# generation: greedy, max_new_tokens=96, frozen keyword map
+# source cache: /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz

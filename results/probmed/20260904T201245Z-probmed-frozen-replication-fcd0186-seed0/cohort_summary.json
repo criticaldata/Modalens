@@ -1,0 +1,109 @@
+{
+  "schema": "probmed-frozen-replication-cohort-v1",
+  "source": {
+    "raw_json": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/probmed-full-release/test/test.json",
+    "raw_json_sha256": "2c148bd7cd02d85ff7e29f70ed4a525b4ff830e0d421e7effc6f5c2c1962abc4",
+    "dataset_root": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/probmed-full-release/test",
+    "raw_record_count": 57132,
+    "raw_image_field_count": 6301,
+    "raw_id_count": 6251,
+    "raw_id_reused_for_multiple_images": 52,
+    "unpaired_family_row_count": 2252
+  },
+  "cached_stores": [
+    {
+      "path": "/data/PROJECTS/modalens/stores/20260805T174840Z-probmed-test-commitment-logitlens-n300-seed0.npz",
+      "case_id_count": 300,
+      "case_id_dtype": "string",
+      "group_key_count": 300,
+      "raw_id_count": 61,
+      "case_ids_sha256": "99f9f1a61a34daa0a19964b9524d6ab7a6356f7f95261809e47e296b239c1fc1"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/20260805T175716Z-probmed-test-commitment-logitlens-full-seed0.npz",
+      "case_id_count": 6158,
+      "case_id_dtype": "string",
+      "group_key_count": 6158,
+      "raw_id_count": 1718,
+      "case_ids_sha256": "d5a25d16d91af84bbe6bc4c69271db7581596aa41640353d18eab17fb3bd3a30"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0.npz",
+      "case_id_count": 6158,
+      "case_id_dtype": "string",
+      "group_key_count": 6158,
+      "raw_id_count": 1718,
+      "case_ids_sha256": "d5a25d16d91af84bbe6bc4c69271db7581596aa41640353d18eab17fb3bd3a30"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/20260820T072434Z-probmed-test-commitment-tunedlens-full-seed0.npz",
+      "case_id_count": 6158,
+      "case_id_dtype": "string",
+      "group_key_count": 6158,
+      "raw_id_count": 1718,
+      "case_ids_sha256": "d5a25d16d91af84bbe6bc4c69271db7581596aa41640353d18eab17fb3bd3a30"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/20260821T193530Z-probmed-test-commitment-crossimage-decisive-logitlens-full-seed0.npz",
+      "case_id_count": 2634,
+      "case_id_dtype": "string",
+      "group_key_count": 2634,
+      "raw_id_count": 857,
+      "case_ids_sha256": "a145e080ac215e26c0fa95eed1257cb6acb5caa52b01bdbaff8e2a9fc803ee05"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/probmed_adv_resid_27b.npz",
+      "case_id_count": 6158,
+      "case_id_dtype": "object-string",
+      "group_key_count": 6158,
+      "raw_id_count": 1718,
+      "case_ids_sha256": "5219144b11640bbcf881b5858b23c2fbab490639da47ee5eccfb0af5ae20aada"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/probmed_adversarial_bf16.npz",
+      "case_id_count": 6158,
+      "case_id_dtype": "object-string",
+      "group_key_count": 6158,
+      "raw_id_count": 1718,
+      "case_ids_sha256": "5219144b11640bbcf881b5858b23c2fbab490639da47ee5eccfb0af5ae20aada"
+    },
+    {
+      "path": "/data/PROJECTS/modalens/stores/probmed_gt_bf16.npz",
+      "case_id_count": 6158,
+      "case_id_dtype": "object-string",
+      "group_key_count": 6158,
+      "raw_id_count": 1718,
+      "case_ids_sha256": "d5a25d16d91af84bbe6bc4c69271db7581596aa41640353d18eab17fb3bd3a30"
+    }
+  ],
+  "selection": {
+    "rule": "paired image-field group whose raw id is absent from every cached store's case ids",
+    "strict_image_disjoint": false,
+    "strict_raw_id_disjoint": true,
+    "disjoint_unit": "raw_id (conservative over image field; image-path disjointness is not asserted)",
+    "raw_paired_group_key_count": 26853,
+    "unpaired_group_key_count": 1138,
+    "unpaired_row_count": 1174,
+    "cached_group_key_count": 6158,
+    "cached_raw_id_count": 1718,
+    "untouched_group_key_count_before_raw_id_filter": 26853,
+    "excluded_due_cached_raw_id_overlap_count": 6351,
+    "selected_group_key_count": 20502,
+    "selected_image_group_count": 4531,
+    "family_counts": {
+      "body_part": 4531,
+      "entity": 6292,
+      "grounding": 5148,
+      "modality": 4531
+    }
+  },
+  "output": {
+    "manifest": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/manifest.csv",
+    "manifest_sha256": "ebf2c191f17a8e0c3c0e60e754f9489de842fea9988af77fc7e607710889a277",
+    "pairs_sha256": "e4efcef14f8a3fb9f0965dd0c4c7ed2fe2037482df201a84b285cb78797be2ef",
+    "n_pairs": 20502,
+    "n_cases": 41004,
+    "pair_key_order": "lexicographic group_key"
+  },
+  "provenance_note": "Amended after the fcd0186 aggregate wrote this file: untouched_group_key_count_before_raw_id_filter was corrected to the pre-filter value 26853 (the aggregate had written the post-filter 20502), and strict_image_disjoint plus disjoint_unit were made explicit. scripts/prepare_probmed_frozen_cohort.py now emits these values; the file was re-hashed in run.json and checksums.sha256 after the amendment."
+}

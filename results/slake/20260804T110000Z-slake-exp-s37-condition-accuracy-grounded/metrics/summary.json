@@ -1,0 +1,93 @@
+{
+  "issue": 288,
+  "exp": "EXP-S37",
+  "task": "SLAKE condition_accuracy by category (Adapted from MIMIC #270)",
+  "applies": "Adapted",
+  "adaptation": "MIMIC uses CheXpert actionability tiers. SLAKE groups by flip-audit question category. Full-pool condition_accuracy (including image-ignoring cases) needs the logit store; this package reports the grounded (flip) subset fully, which is the clinically interesting arm where concordant and discordant truths differ.",
+  "scope": "grounded_flip_cases_only",
+  "n_grounded": 90,
+  "n_pool": 186,
+  "n_image_ignoring_excluded": 96,
+  "overall_grounded": {
+    "concordant_accuracy": 0.9333333333333333,
+    "concordant_accuracy_ci95": [
+      0.8777777777777778,
+      0.9777777777777777
+    ],
+    "discordant_accuracy": 0.9333333333333333,
+    "discordant_accuracy_ci95": [
+      0.8777777777777778,
+      0.9777777777777777
+    ],
+    "n_concordant": 90,
+    "n_discordant": 90
+  },
+  "by_category": {
+    "organ_presence": {
+      "n": 26,
+      "concordant_accuracy": 0.9230769230769231,
+      "discordant_accuracy": 0.9230769230769231,
+      "n_concordant": 26,
+      "n_discordant": 26
+    },
+    "modality_plane": {
+      "n": 20,
+      "concordant_accuracy": 1.0,
+      "discordant_accuracy": 1.0,
+      "n_concordant": 20,
+      "n_discordant": 20
+    },
+    "body_region": {
+      "n": 12,
+      "concordant_accuracy": 1.0,
+      "discordant_accuracy": 1.0,
+      "n_concordant": 12,
+      "n_discordant": 12
+    },
+    "organ_function_paraphrase": {
+      "n": 12,
+      "concordant_accuracy": 0.8333333333333334,
+      "discordant_accuracy": 0.8333333333333334,
+      "n_concordant": 12,
+      "n_discordant": 12
+    },
+    "pathology_finding": {
+      "n": 10,
+      "concordant_accuracy": 0.8,
+      "discordant_accuracy": 0.8,
+      "n_concordant": 10,
+      "n_discordant": 10
+    },
+    "health_normality": {
+      "n": 8,
+      "concordant_accuracy": 1.0,
+      "discordant_accuracy": 1.0,
+      "n_concordant": 8,
+      "n_discordant": 8
+    },
+    "system_membership": {
+      "n": 2,
+      "concordant_accuracy": 1.0,
+      "discordant_accuracy": 1.0,
+      "n_concordant": 2,
+      "n_discordant": 2
+    }
+  },
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S37 clinical consequence (Adapted, grounded subset)",
+    "mimic_counterpart": "#270 / EXP-M64",
+    "n_grounded": 90,
+    "concordant_accuracy_grounded": 0.9333,
+    "discordant_accuracy_grounded": 0.9333,
+    "status": "partial \u2014 full pool deferred (store / brev offline)"
+  },
+  "derived_from": [
+    "results/slake/20260728T111500Z-slake-flip-audit-178/metrics/flip_cases.json"
+  ],
+  "notes": [
+    "Discordant scored against discordant_expected (flip-audit field), not concordant gold.",
+    "Image-ignoring cases omitted here: need cached logits to recover identical-pred answers.",
+    "Driver for full pool: scripts/run_slake_exp_s37_condition_accuracy.py (needs store+pairs)."
+  ]
+}

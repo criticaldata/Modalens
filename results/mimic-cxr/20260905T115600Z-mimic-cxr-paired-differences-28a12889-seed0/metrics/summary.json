@@ -1,0 +1,164 @@
+{
+  "task": "paired, patient-clustered CIs on flip-rate differences, MIMIC-CXR test cohort",
+  "n_boot": 2000,
+  "seed": 0,
+  "resample_unit": "patient (MIMIC subject id from the pairs file image path)",
+  "inputs": {
+    "cell_d_dir": "results/mimic-cxr/20260904T211933Z-mimic-cxr-modality-ablation-cell-d-78ed7fbf-seed0",
+    "order_dir": "results/mimic-cxr/20260904T221815Z-mimic-cxr-modality-order-full-6d99c213-seed0",
+    "pairs": "/orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_test.json",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256_matches_cell_d_record": true,
+    "n_pairs": 3199,
+    "n_patients_in_pairs_file": 293,
+    "n_distinct_questions": 14,
+    "cell_d_arm": "image_only",
+    "cell_d_answer_mismatches_vs_pairs_file": 0,
+    "cell_d_answers_agree_between_arms": true
+  },
+  "A_report_absent_minus_report_present_image_first": {
+    "a": "cell D flip: image+question, substituted vs original image, report absent",
+    "b": "modality-order image_first flip: report present",
+    "overlap": {
+      "n_a": 3199,
+      "n_b": 3199,
+      "n_pairs_file": 3199,
+      "n_common": 3199,
+      "n_only_a": 0,
+      "n_only_b": 0,
+      "n_not_in_pairs_file": 0,
+      "identical_case_sets": true
+    },
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "seed": 0,
+    "alpha": 0.05,
+    "rate_a": 0.10284463894967177,
+    "rate_a_ci95": [
+      0.0883204366025769,
+      0.11959108951023277
+    ],
+    "n_flips_a": 329,
+    "rate_b": 0.014066895904970303,
+    "rate_b_ci95": [
+      0.009865243542840834,
+      0.019039024397528286
+    ],
+    "n_flips_b": 45,
+    "difference": 0.08877774304470147,
+    "difference_ci95": [
+      0.07460618137667774,
+      0.10565118503729166
+    ],
+    "difference_excludes_zero": true,
+    "ratio": 7.311111111111112,
+    "ratio_ci95": [
+      5.338333333333333,
+      10.514307359307361
+    ],
+    "ratio_boot_undefined": 0,
+    "n_flip_both": 10,
+    "n_flip_only_a": 319,
+    "n_flip_only_b": 35,
+    "n_flip_neither": 2835
+  },
+  "B_text_first_minus_image_first_report_present": {
+    "a": "modality-order text_first flip",
+    "b": "modality-order image_first flip",
+    "overlap": {
+      "n_a": 3199,
+      "n_b": 3199,
+      "n_pairs_file": 3199,
+      "n_common": 3199,
+      "n_only_a": 0,
+      "n_only_b": 0,
+      "n_not_in_pairs_file": 0,
+      "identical_case_sets": true
+    },
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "seed": 0,
+    "alpha": 0.05,
+    "rate_a": 0.028446389496717725,
+    "rate_a_ci95": [
+      0.021158291424963054,
+      0.037076722404044936
+    ],
+    "n_flips_a": 91,
+    "rate_b": 0.014066895904970303,
+    "rate_b_ci95": [
+      0.009865243542840834,
+      0.019039024397528286
+    ],
+    "n_flips_b": 45,
+    "difference": 0.014379493591747422,
+    "difference_ci95": [
+      0.005754588153629073,
+      0.02327061700286144
+    ],
+    "difference_excludes_zero": true,
+    "ratio": 2.022222222222222,
+    "ratio_ci95": [
+      1.3478039041703638,
+      3.060653409090909
+    ],
+    "ratio_boot_undefined": 0,
+    "n_flip_both": 5,
+    "n_flip_only_a": 86,
+    "n_flip_only_b": 40,
+    "n_flip_neither": 3068
+  },
+  "C_prompt_robustness": {
+    "per_case_available": false,
+    "variants": {},
+    "committed_records": {
+      "clinical_yesno": {
+        "run_id": "20260804T135316Z-mimic-cxr-prompt-sensitivity-clinical-yesno-016e5f0-seed0",
+        "n_cases": 185,
+        "n_flips": 3,
+        "flip_rate": 0.016216216216216217,
+        "flip_rate_wilson_ci95_case_level": [
+          0.0055300416798543875,
+          0.046584885212542886
+        ],
+        "per_case_committed": false
+      },
+      "direct_noyes": {
+        "run_id": "20260804T135316Z-mimic-cxr-prompt-sensitivity-direct-noyes-016e5f0-seed0",
+        "n_cases": 185,
+        "n_flips": 8,
+        "flip_rate": 0.043243243243243246,
+        "flip_rate_wilson_ci95_case_level": [
+          0.022072326950170185,
+          0.08299707330019374
+        ],
+        "per_case_committed": false
+      },
+      "direct_yesno": {
+        "run_id": "20260804T135316Z-mimic-cxr-prompt-sensitivity-direct-yesno-016e5f0-seed0",
+        "n_cases": 185,
+        "n_flips": 3,
+        "flip_rate": 0.016216216216216217,
+        "flip_rate_wilson_ci95_case_level": [
+          0.0055300416798543875,
+          0.046584885212542886
+        ],
+        "per_case_committed": false
+      },
+      "impression_yesno": {
+        "run_id": "20260804T135316Z-mimic-cxr-prompt-sensitivity-impression-yesno-016e5f0-seed0",
+        "n_cases": 185,
+        "n_flips": 2,
+        "flip_rate": 0.010810810810810811,
+        "flip_rate_wilson_ci95_case_level": [
+          0.00296973816864389,
+          0.03855429405216006
+        ],
+        "per_case_committed": false
+      }
+    },
+    "reason": "the prompt-sensitivity records commit metrics/summary.json only (artifacts.committed is false) and no readouts_<variant>.npz store was given, so no per-case flip vector exists to pair or cluster"
+  }
+}

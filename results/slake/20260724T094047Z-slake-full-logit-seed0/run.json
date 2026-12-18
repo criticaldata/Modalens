@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "run_id": "20260724T094047Z-slake-full-logit-seed0",
+  "status": "completed",
+  "task": "SLAKE full English yes/no pool MedGemma logit-lens (#179)",
+  "started_at": "2026-07-24T09:40:47Z",
+  "finished_at": "2026-07-24T09:43:51Z",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"]
+  },
+  "dataset": {
+    "name": "slake",
+    "n_cases": 186,
+    "n_pairs": 186,
+    "swap_source": "same_patient",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "note": "Full English image-decisive adapter yield; not a subsample"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "cuda_visible_devices": "7"
+  },
+  "metrics": {
+    "prediction_flip_rate": 0.4838709677419355,
+    "prediction_flip_rate_ci95": [0.41397849462365593, 0.5591397849462365],
+    "concordant_accuracy": 0.7096774193548387,
+    "concordant_accuracy_ci95": [0.6451612903225806, 0.7741935483870968],
+    "n_flips": 90,
+    "n_boot": 10000
+  },
+  "artifacts": [
+    {
+      "name": "readouts",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "committed": true
+    }
+  ],
+  "limitations": [
+    "Logit-lens baseline, not the GL-03 tuned lens (#177).",
+    "Cross-image yes/no pilot construction, not region-mask (#121)."
+  ]
+}

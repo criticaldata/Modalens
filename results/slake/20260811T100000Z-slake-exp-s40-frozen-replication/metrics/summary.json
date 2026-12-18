@@ -1,0 +1,193 @@
+{
+  "issue": 291,
+  "exp": "EXP-S40",
+  "task": "SLAKE frozen-protocol replication (mirrors #273 / EXP-M67)",
+  "applies": "Adapted",
+  "adapted_as": "pre-registered 50/50 swap-group split of the already-cached 186-pair pool; not untouched data (full adapter yield exhausted)",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "source_pairs": "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 186,
+  "n_swap_groups": 93,
+  "preregistered_split": {
+    "fraction": 0.5,
+    "seed": 0,
+    "unit": "swap group (question text / Case.patient_id)",
+    "fixed_before_inspecting_outcomes": true
+  },
+  "answer_space": [
+    "yes",
+    "no"
+  ],
+  "chance": {
+    "image_ignoring": 0.5,
+    "prediction_flip": 0.5
+  },
+  "commitment_convention": "partition_commitment (#241): never-diverged layer-0 sentinels excluded, still-apart mapped to n_layers",
+  "dev": {
+    "n": 92,
+    "n_swap_groups": 46,
+    "n_grounded_readout": 46,
+    "image_ignoring_rate": {
+      "rate": [
+        0.5,
+        0.391304347826087,
+        0.5978260869565217
+      ],
+      "chance": 0.5,
+      "chance_adjusted": [
+        0.0,
+        -0.2174,
+        0.1957
+      ]
+    },
+    "prediction_flip_rate": {
+      "rate": [
+        0.5,
+        0.40217391304347827,
+        0.6086956521739131
+      ],
+      "chance": 0.5,
+      "chance_adjusted": [
+        0.0,
+        -0.1957,
+        0.2174
+      ]
+    },
+    "never_diverged_rate": 0.13043478260869565,
+    "n_never_diverged": 12,
+    "median_commitment_layer_diverged_only": [
+      62.0,
+      62.0,
+      62.0
+    ]
+  },
+  "replication": {
+    "n": 94,
+    "n_swap_groups": 47,
+    "n_grounded_readout": 44,
+    "image_ignoring_rate": {
+      "rate": [
+        0.5319148936170213,
+        0.43617021276595747,
+        0.6276595744680851
+      ],
+      "chance": 0.5,
+      "chance_adjusted": [
+        0.0638,
+        -0.1277,
+        0.2553
+      ]
+    },
+    "prediction_flip_rate": {
+      "rate": [
+        0.46808510638297873,
+        0.3723404255319149,
+        0.5638297872340425
+      ],
+      "chance": 0.5,
+      "chance_adjusted": [
+        -0.0638,
+        -0.2553,
+        0.1277
+      ]
+    },
+    "never_diverged_rate": 0.10638297872340426,
+    "n_never_diverged": 10,
+    "median_commitment_layer_diverged_only": [
+      62.0,
+      62.0,
+      62.0
+    ]
+  },
+  "replication_check": {
+    "image_ignoring_rate": {
+      "dev_point": 0.5,
+      "replication_ci": [
+        0.5319148936170213,
+        0.43617021276595747,
+        0.6276595744680851
+      ],
+      "dev_inside_replication_ci": true,
+      "counts_as_independent_check": true,
+      "at_chance": true,
+      "note": "Dev point 0.500 equals binary chance; chance-adjusted intervals straddle zero. Replicates, but there is little signal to fail to reproduce."
+    },
+    "prediction_flip_rate": {
+      "dev_point": 0.5,
+      "replication_ci": [
+        0.46808510638297873,
+        0.3723404255319149,
+        0.5638297872340425
+      ],
+      "dev_inside_replication_ci": true,
+      "derived_from": "1 - image_ignoring_rate",
+      "counts_as_independent_check": false,
+      "note": "Complement of image_ignoring by construction; not an independent replication check (OmniMed #301 used generation flip)."
+    },
+    "median_commitment_layer_diverged_only": {
+      "dev_point": 62.0,
+      "replication_ci": [
+        62.0,
+        62.0,
+        62.0
+      ],
+      "dev_inside_replication_ci": true,
+      "ceiling_saturated": true,
+      "counts_as_independent_check": false,
+      "note": "Both halves pinned at n_layers=62 (still-apart majority). Same saturation as MIMIC #410; not-testable, not replicated."
+    },
+    "never_diverged_rate": {
+      "dev_point": 0.13043478260869565,
+      "replication_ci": [
+        0.10638297872340426,
+        0.05319148936170213,
+        0.1702127659574468
+      ],
+      "dev_inside_replication_ci": true,
+      "counts_as_independent_check": true,
+      "note": "The one informative independent check with a non-degenerate, off-chance signal."
+    }
+  },
+  "n_replicated": 1,
+  "n_checks": 1,
+  "verdict": "1/1 informative independent check replicates (never_diverged_rate 0.130 vs replication CI [0.053, 0.170]). image_ignoring also sits inside its replication CI but equals chance (0.5) on the dev half, so it cannot fail to reproduce. prediction_flip_rate is 1\u2212image_ignoring and is not counted separately. Commitment median is ceiling-saturated at n_layers=62 on both halves (still-apart majority; same not-testable pattern as MIMIC #410). Not 4/4. Adapted protocol unchanged: full 186-pair pool exhausted; pre-reg 50/50 swap-group split.",
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S40 frozen-protocol replication",
+    "mimic_counterpart": "#273 / EXP-M67",
+    "n": 186,
+    "applies": "Adapted",
+    "n_replicated": 1,
+    "n_checks": 1,
+    "dev_n": 92,
+    "replication_n": 94,
+    "status": "Adapted",
+    "n_informative_replicated": 1,
+    "scoring_note": "1/1 informative (never_diverged); flip=complement; commitment ceiling-saturated (#410); ignoring at chance"
+  },
+  "notes": [
+    "Adapted from MIMIC untouched-cohort replication: SLAKE pool exhausted.",
+    "Mirror of OmniMed #301 cache-split protocol.",
+    "prediction_flip_rate = 1 - image_ignoring (logit-lens); listed for transparency, not counted as independent.",
+    "Commitment median ceiling-saturated at n_layers (still-apart); see MIMIC #410."
+  ],
+  "n_independent_checks": 2,
+  "n_independent_replicated": 2,
+  "scoring": {
+    "informative_independent": [
+      "never_diverged_rate"
+    ],
+    "n_informative_replicated": 1,
+    "independent_but_at_chance": [
+      "image_ignoring_rate"
+    ],
+    "derived_not_counted": [
+      "prediction_flip_rate"
+    ],
+    "ceiling_saturated_not_testable": [
+      "median_commitment_layer_diverged_only"
+    ]
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "n": 52,
+  "pool_ceiling": {
+    "decisive_questions": 32,
+    "current_pairs": 26,
+    "current_cases": 52,
+    "leakage_safe_max_pairs": 33,
+    "leakage_safe_max_cases": 66,
+    "unsafe_upper_bound_pairs": 42,
+    "unsafe_upper_bound_cases": 84,
+    "verdict": "HARD CEILING. VQA-RAD holds only 32 image-decisive yes/no questions, so the leakage-safe pool tops out at 66 cases (52 currently cached): +14 cases, negligible for power. Report n as a hard ceiling with a CI in every cell (#277 DoD item 1); no probe/steering point estimate without one."
+  },
+  "expanded_gap": {
+    "issue": 277,
+    "task": "VQA-RAD expanded control-matrix gaps (#270/#273)",
+    "status": "completed",
+    "applies": "Adapted",
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "n": 64,
+    "n_swap_groups": 32,
+    "n_image_sharing_components": 22,
+    "pool": {
+      "rule": "one pair per normalized question; an image may serve several questions",
+      "cases": 64,
+      "swap_groups": 32,
+      "image_sharing_components": 22,
+      "not_untouched_holdout": true
+    },
+    "clinical_consequence": {
+      "definition": "concordant/discordant accuracy by raw VQA-RAD question_type on the expanded real-image readout",
+      "ci": "component-bootstrap over image-sharing components",
+      "concordant_accuracy": {
+        "point": 0.7031,
+        "ci95": [
+          0.5968,
+          0.8214
+        ],
+        "n": 64,
+        "n_clusters": 22,
+        "bootstrap": "percentile cluster bootstrap over image-sharing components"
+      },
+      "discordant_accuracy": {
+        "point": 0.2969,
+        "ci95": [
+          0.1786,
+          0.4032
+        ],
+        "n": 64,
+        "n_clusters": 22,
+        "bootstrap": "percentile cluster bootstrap over image-sharing components"
+      },
+      "discordant_image_truth_accuracy": {
+        "point": 0.7031,
+        "ci95": [
+          0.5968,
+          0.8214
+        ],
+        "n": 64,
+        "n_clusters": 22,
+        "bootstrap": "percentile cluster bootstrap over image-sharing components"
+      },
+      "paired_accuracy_drop": {
+        "point": 0.4062,
+        "ci95": [
+          0.1935,
+          0.6429
+        ],
+        "n": 64,
+        "n_clusters": 22,
+        "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+      },
+      "per_question_type": {
+        "ABN": {
+          "n": 7,
+          "n_components": 4,
+          "concordant_accuracy": {
+            "point": 0.7143,
+            "ci95": [
+              0.3333,
+              1.0
+            ],
+            "n": 7,
+            "n_clusters": 4,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_accuracy": {
+            "point": 0.1429,
+            "ci95": [
+              0.0,
+              0.375
+            ],
+            "n": 7,
+            "n_clusters": 4,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_image_truth_accuracy": {
+            "point": 0.8571,
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "n": 7,
+            "n_clusters": 4,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "paired_accuracy_drop": {
+            "point": 0.5714,
+            "ci95": [
+              0.0,
+              1.0
+            ],
+            "n": 7,
+            "n_clusters": 4,
+            "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+          },
+          "underpowered": false
+        },
+        "MODALITY": {
+          "n": 8,
+          "n_components": 4,
+          "concordant_accuracy": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 8,
+            "n_clusters": 4,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 8,
+            "n_clusters": 4,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_image_truth_accuracy": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 8,
+            "n_clusters": 4,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "paired_accuracy_drop": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 8,
+            "n_clusters": 4,
+            "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+          },
+          "underpowered": false
+        },
+        "PLANE": {
+          "n": 2,
+          "n_components": 1,
+          "concordant_accuracy": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 2,
+            "n_clusters": 1,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_clusters": 1,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_image_truth_accuracy": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 2,
+            "n_clusters": 1,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "paired_accuracy_drop": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 2,
+            "n_clusters": 1,
+            "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+          },
+          "underpowered": true
+        },
+        "PRES": {
+          "n": 33,
+          "n_components": 13,
+          "concordant_accuracy": {
+            "point": 0.6061,
+            "ci95": [
+              0.4688,
+              0.7241
+            ],
+            "n": 33,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_accuracy": {
+            "point": 0.4545,
+            "ci95": [
+              0.3111,
+              0.5946
+            ],
+            "n": 33,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_image_truth_accuracy": {
+            "point": 0.5455,
+            "ci95": [
+              0.4054,
+              0.6889
+            ],
+            "n": 33,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "paired_accuracy_drop": {
+            "point": 0.1515,
+            "ci95": [
+              -0.1154,
+              0.4062
+            ],
+            "n": 33,
+            "n_clusters": 13,
+            "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+          },
+          "underpowered": false
+        },
+        "PRES, ATTRIB": {
+          "n": 1,
+          "n_components": 1,
+          "concordant_accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_clusters": 1,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_clusters": 1,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_image_truth_accuracy": {
+            "point": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_clusters": 1,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "paired_accuracy_drop": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_clusters": 1,
+            "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+          },
+          "underpowered": true
+        },
+        "SIZE": {
+          "n": 13,
+          "n_components": 5,
+          "concordant_accuracy": {
+            "point": 0.7692,
+            "ci95": [
+              0.4993,
+              1.0
+            ],
+            "n": 13,
+            "n_clusters": 5,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_accuracy": {
+            "point": 0.2308,
+            "ci95": [
+              0.0,
+              0.5007
+            ],
+            "n": 13,
+            "n_clusters": 5,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "discordant_image_truth_accuracy": {
+            "point": 0.7692,
+            "ci95": [
+              0.4993,
+              1.0
+            ],
+            "n": 13,
+            "n_clusters": 5,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "paired_accuracy_drop": {
+            "point": 0.5385,
+            "ci95": [
+              -0.0015,
+              1.0
+            ],
+            "n": 13,
+            "n_clusters": 5,
+            "bootstrap": "paired percentile cluster bootstrap over image-sharing components"
+          },
+          "underpowered": false
+        }
+      },
+      "discordant_reference": "original question-level label for the primary clinical-consequence contrast",
+      "discordant_image_truth_reference": "opposite label implied by the paired donor image; diagnostic only"
+    },
+    "frozen_replication": {
+      "definition": "pre-registered split of the already observed expanded pool",
+      "not_untouched_replication": true,
+      "split": {
+        "seed": 0,
+        "fraction": 0.5,
+        "unit": "connected component of the image-sharing graph",
+        "fixed_before_inspecting_outcomes": true,
+        "n_components_dev": 9,
+        "n_components_replication": 13,
+        "n_cases_dev": 32,
+        "n_cases_replication": 32,
+        "component_sizes": {
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 4,
+          "5": 10,
+          "6": 4,
+          "7": 4,
+          "8": 2,
+          "9": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 2,
+          "14": 2,
+          "15": 2,
+          "16": 2,
+          "17": 2,
+          "18": 8,
+          "19": 2,
+          "20": 2,
+          "21": 2
+        }
+      },
+      "split_groups": {
+        "dev": 16,
+        "replication": 16
+      },
+      "dev": {
+        "name": "development",
+        "n": 32,
+        "n_components": 9,
+        "n_swap_groups": 16,
+        "n_grounded_readout": 18,
+        "image_ignoring_rate": {
+          "point": 0.4375,
+          "ci95": [
+            0.1111,
+            0.6667
+          ],
+          "n": 32,
+          "n_clusters": 9,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        },
+        "prediction_flip_rate": {
+          "point": 0.5625,
+          "ci95": [
+            0.3333,
+            0.8889
+          ],
+          "n": 32,
+          "n_clusters": 9,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        },
+        "never_diverged_rate": {
+          "point": 0.125,
+          "ci95": [
+            0.0,
+            0.3333
+          ],
+          "n": 32,
+          "n_clusters": 9,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        },
+        "n_never_diverged": 4,
+        "median_commitment_layer_diverged_only": {
+          "point": 62.0,
+          "ci95": [
+            62.0,
+            62.0
+          ],
+          "n": 28,
+          "n_clusters": 8,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        }
+      },
+      "replication": {
+        "name": "replication",
+        "n": 32,
+        "n_components": 13,
+        "n_swap_groups": 16,
+        "n_grounded_readout": 20,
+        "image_ignoring_rate": {
+          "point": 0.375,
+          "ci95": [
+            0.1176,
+            0.6504
+          ],
+          "n": 32,
+          "n_clusters": 13,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        },
+        "prediction_flip_rate": {
+          "point": 0.625,
+          "ci95": [
+            0.3496,
+            0.8824
+          ],
+          "n": 32,
+          "n_clusters": 13,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        },
+        "never_diverged_rate": {
+          "point": 0.0625,
+          "ci95": [
+            0.0,
+            0.1765
+          ],
+          "n": 32,
+          "n_clusters": 13,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        },
+        "n_never_diverged": 2,
+        "median_commitment_layer_diverged_only": {
+          "point": 60.2,
+          "ci95": [
+            55.7692,
+            62.0
+          ],
+          "n": 30,
+          "n_clusters": 13,
+          "bootstrap": "percentile cluster bootstrap over image-sharing components"
+        }
+      },
+      "checks": {
+        "image_ignoring_rate": {
+          "dev_point": 0.4375,
+          "replication_ci": {
+            "point": 0.375,
+            "ci95": [
+              0.1176,
+              0.6504
+            ],
+            "n": 32,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "inside": true,
+          "counts_as_independent_check": true
+        },
+        "never_diverged_rate": {
+          "dev_point": 0.125,
+          "replication_ci": {
+            "point": 0.0625,
+            "ci95": [
+              0.0,
+              0.1765
+            ],
+            "n": 32,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "inside": true,
+          "counts_as_independent_check": true
+        },
+        "prediction_flip_rate": {
+          "dev_point": 0.5625,
+          "replication_ci": {
+            "point": 0.625,
+            "ci95": [
+              0.3496,
+              0.8824
+            ],
+            "n": 32,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "inside": true,
+          "derived_from": "1 - image_ignoring_rate",
+          "counts_as_independent_check": false
+        },
+        "median_commitment_layer_diverged_only": {
+          "dev_point": 62.0,
+          "replication_ci": {
+            "point": 60.2,
+            "ci95": [
+              55.7692,
+              62.0
+            ],
+            "n": 30,
+            "n_clusters": 13,
+            "bootstrap": "percentile cluster bootstrap over image-sharing components"
+          },
+          "inside": true,
+          "ceiling_saturated": true,
+          "counts_as_independent_check": false
+        }
+      },
+      "n_informative_checks": 2,
+      "n_replicated_informative_checks": 2,
+      "replicated_checks": [
+        "image_ignoring_rate",
+        "never_diverged_rate"
+      ]
+    },
+    "matrix_rows": [
+      {
+        "arm": "#270 clinical consequence",
+        "counterpart": "#270",
+        "status": "Adapted",
+        "metric": "question-type accuracy on expanded real-image pool",
+        "value": "ABN con 0.714 [0.333, 1.000]; after-swap 0.143 [0.000, 0.375]; MODALITY con 1.000 [1.000, 1.000]; after-swap 0.000 [0.000, 0.000]; PRES con 0.606 [0.469, 0.724]; after-swap 0.455 [0.311, 0.595]; SIZE con 0.769 [0.499, 1.000]; after-swap 0.231 [0.000, 0.501]",
+        "n": 64,
+        "caveat": "adapted expanded pool; not a clinical-outcome or untouched-cohort estimate"
+      },
+      {
+        "arm": "#273 frozen replication",
+        "counterpart": "#273",
+        "status": "Adapted",
+        "metric": "component-split checks (independent checks only)",
+        "value": "2/2 informative checks land inside the replication CI",
+        "n": 64,
+        "caveat": "same relaxed pool split by image-sharing component; not an untouched replication"
+      }
+    ],
+    "limitations": [
+      "The relaxed pool reuses images across question groups; every CI and the split therefore uses image-sharing components as the cluster/split unit.",
+      "The pool contains 32 image-decisive question groups / 64 cases and remains close to the release ceiling; category intervals are consequently wide and small categories are flagged underpowered.",
+      "The #270 row is a model-answer accuracy breakdown against the original question-level label, not a clinical consequence or human-outcome measure.",
+      "The discordant_image_truth_accuracy diagnostic scores the swapped image against its inferred opposite label; it is separate from the primary retained-label contrast.",
+      "The #273 row is an adapted within-pool stability check because no untouched VQA-RAD cohort remains.",
+      "Prediction-flip is the complement of image-ignoring and is not counted as an independent replication check; commitment depth is ceiling-saturated when trajectories remain apart."
+    ]
+  },
+  "rows": [
+    {
+      "arm": "base: prediction flip rate",
+      "mimic_ref": "-",
+      "metric": "flip rate (grounded signal)",
+      "value": "0.615 [0.481, 0.750]",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "base: image-ignoring rate",
+      "mimic_ref": "-",
+      "metric": "auto image-ignoring rate",
+      "value": "0.385 [0.250, 0.519]",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "base: commitment layer",
+      "mimic_ref": "-",
+      "metric": "median depth, diverged-only (partition_commitment)",
+      "value": "62.0 [62.0, 62.0]",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "base: image-ignoring probe",
+      "mimic_ref": "-",
+      "metric": "OOF balanced acc (stability IQR); null 0.444",
+      "value": "0.52 [0.5, 0.55]",
+      "n": 52,
+      "status": "run (at chance)"
+    },
+    {
+      "arm": "#264 steering positive control",
+      "mimic_ref": "#264",
+      "metric": "answer-axis DOM flip @scale4/L40 (random null 0.33)",
+      "value": "0.500 [0.365, 0.635]",
+      "n": 52,
+      "status": "run; steering non-specific (random null ~ answer-axis, disruptive not controlled) \u2014 no clean ceiling"
+    },
+    {
+      "arm": "#265 report-swap symmetry",
+      "mimic_ref": "#265",
+      "metric": "question-swap answer-change (image-swap flip 0.3077)",
+      "value": "0.173 [0.077, 0.288]",
+      "n": 52,
+      "status": "run (image-anchored: text swap moves answers less than the image swap)"
+    },
+    {
+      "arm": "#266 modality ablation",
+      "mimic_ref": "#266",
+      "metric": "image adds accuracy (concordant - text-only), paired",
+      "value": "0.154 [0.058, 0.250]",
+      "n": 52,
+      "status": "run (4 conditions)"
+    },
+    {
+      "arm": "#266 modality ablation",
+      "mimic_ref": "#266",
+      "metric": "accuracy concordant / text-only / image-only / both-dropped",
+      "value": "0.65 / 0.50 / 0.42 / 0.50",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "#267 attention knockout",
+      "mimic_ref": "#267",
+      "metric": "image-attn knockout answer-change: peak layer 23, all-layers 0.2885 vs random-key 0.1731",
+      "value": "0.231",
+      "n": 52,
+      "status": "run; image knockout ~1.7x the control (random key masks nearly all text since image tokens dominate) \u2014 per-layer sweep is the signal"
+    },
+    {
+      "arm": "#268 grounded-case mining",
+      "mimic_ref": "#268",
+      "metric": "leakage-safe pool ceiling (32 image-decisive questions)",
+      "value": "66 cases max (52 cached)",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "#269 open-ended generation",
+      "mimic_ref": "#269",
+      "metric": "unmapped 0.9231, abstain 1.0",
+      "value": "no mappable yes/no",
+      "n": 52,
+      "status": "run; MedGemma answers in prose, so the strict leading-token rule + 0.5 floor yields no yes/no \u2014 the constrained readout is the proxy (full-text-scan rule is the follow-up)"
+    },
+    {
+      "arm": "#270 clinical consequence",
+      "mimic_ref": "#270",
+      "metric": "concordant / retained-label discordant accuracy by question type (expanded real-image pool; component CI)",
+      "value": "ABN con 0.714 [0.333, 1.000]; retained-label dis 0.143 [0.000, 0.375]; MODALITY con 1.000 [1.000, 1.000]; retained-label dis 0.000 [0.000, 0.000]; PRES con 0.606 [0.469, 0.724]; retained-label dis 0.455 [0.311, 0.595]; SIZE con 0.769 [0.499, 1.000]; retained-label dis 0.231 [0.000, 0.501]",
+      "n": 64,
+      "status": "adapted (expanded pool; not a clinical-outcome estimate)"
+    },
+    {
+      "arm": "#271 abstention / AURC",
+      "mimic_ref": "#271",
+      "metric": "AURC probe 0.1989 vs max-prob 0.1336 (lower=better)",
+      "value": "probe worse than baseline; concordant acc 0.7308 (CI pending per-case)",
+      "n": 52,
+      "status": "run (#249); CI pending per-case re-run"
+    },
+    {
+      "arm": "#272 corruption dose-response",
+      "mimic_ref": "#272",
+      "metric": "occlusion full-cover answer-change; accuracy clean->max (blur/noise/occlusion)",
+      "value": "0.154 [0.058, 0.250]; blur 0.65->0.56 noise 0.65->0.58 occlusion 0.65->0.50",
+      "n": 52,
+      "status": "run (blur/noise/occlusion ladders); monotone, grounded"
+    },
+    {
+      "arm": "#273 frozen replication",
+      "mimic_ref": "#273",
+      "metric": "component-split checks (independent checks only)",
+      "value": "2/2 informative checks land inside the replication CI",
+      "n": 64,
+      "status": "adapted (same relaxed pool; not an untouched replication)"
+    }
+  ]
+}

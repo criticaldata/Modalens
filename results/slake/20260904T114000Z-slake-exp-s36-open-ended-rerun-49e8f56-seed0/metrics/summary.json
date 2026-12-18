@@ -1,0 +1,168 @@
+{
+  "issue": 287,
+  "exp": "EXP-S36",
+  "task": "SLAKE open-ended generation (mirrors #269 / EXP-M63)",
+  "applies": "Yes",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 186,
+  "floor": 0.5,
+  "max_new_tokens": 96,
+  "decoding": "greedy",
+  "frozen_rule": "leading yes | leading no/not | 'not' anywhere | else UNMAPPED",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "source_pairs": "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+  "primary_metric": "accuracy_mapped",
+  "n_mapped": 111,
+  "accuracy_mapped": {
+    "rate": 0.7747747747747747,
+    "ci95": [
+      0.6936936936936937,
+      0.8468468468468469
+    ],
+    "n": 111
+  },
+  "n_answered": 0,
+  "accuracy_answered": {
+    "rate": null,
+    "ci95": null,
+    "n": 0
+  },
+  "n_mapped_but_abstained_by_floor": 111,
+  "abstention_rate": {
+    "rate": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "n": 186
+  },
+  "unmapped_rate": {
+    "rate": 0.4032258064516129,
+    "ci95": [
+      0.3333333333333333,
+      0.4731182795698925
+    ],
+    "n": 186
+  },
+  "n_hit_token_cap": 108,
+  "hit_token_cap_rate": {
+    "rate": 0.5806451612903226,
+    "ci95": [
+      0.510752688172043,
+      0.6505376344086021
+    ],
+    "n": 186
+  },
+  "agreement_with_greedy": {
+    "rate": 0.8918918918918919,
+    "ci95": [
+      0.8288288288288288,
+      0.9459459459459459
+    ],
+    "n": 111
+  },
+  "greedy_accuracy": {
+    "rate": 0.7096774193548387,
+    "ci95": [
+      0.6451612903225806,
+      0.7741935483870968
+    ],
+    "n": 186
+  },
+  "greedy_agrees_with_cache": 1.0,
+  "selection_by_token_cap": {
+    "cap_hit": {
+      "n": 108,
+      "n_mapped": 45,
+      "n_unmapped": 63,
+      "unmapped_rate": {
+        "rate": 0.5833333333333334,
+        "ci95": [
+          0.49074074074074076,
+          0.6759259259259259
+        ],
+        "n": 108
+      },
+      "n_correct_mapped": 28,
+      "accuracy_mapped": {
+        "rate": 0.6222222222222222,
+        "ci95": [
+          0.4888888888888889,
+          0.7555555555555555
+        ],
+        "n": 45
+      },
+      "mapped_yes": 7,
+      "mapped_no": 38
+    },
+    "completed": {
+      "n": 78,
+      "n_mapped": 66,
+      "n_unmapped": 12,
+      "unmapped_rate": {
+        "rate": 0.15384615384615385,
+        "ci95": [
+          0.07692307692307693,
+          0.23076923076923078
+        ],
+        "n": 78
+      },
+      "n_correct_mapped": 58,
+      "accuracy_mapped": {
+        "rate": 0.8787878787878788,
+        "ci95": [
+          0.7878787878787878,
+          0.9545454545454546
+        ],
+        "n": 66
+      },
+      "mapped_yes": 37,
+      "mapped_no": 29
+    },
+    "gt_yes": 93,
+    "gt_no": 93,
+    "n_unmapped_with_standalone_yes_no": 6
+  },
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S36 open-ended generation",
+    "mimic_counterpart": "#269 / EXP-M63",
+    "n": 186,
+    "accuracy_mapped": 0.7747747747747747,
+    "accuracy_mapped_ci95": [
+      0.6936936936936937,
+      0.8468468468468469
+    ],
+    "n_mapped": 111,
+    "abstention_rate_pos0_floor": 1.0,
+    "unmapped_rate": 0.4032258064516129,
+    "agreement_with_greedy": 0.8918918918918919,
+    "hit_token_cap_rate": 0.5806451612903226,
+    "n_mapped_cap_hit": 45,
+    "accuracy_mapped_cap_hit": 0.6222222222222222,
+    "accuracy_mapped_cap_hit_ci95": [
+      0.4888888888888889,
+      0.7555555555555555
+    ],
+    "n_mapped_completed": 66,
+    "accuracy_mapped_completed": 0.8787878787878788,
+    "accuracy_mapped_completed_ci95": [
+      0.7878787878787878,
+      0.9545454545454546
+    ],
+    "comparable_to_full_cohort_lanes": false,
+    "primary_metric": "accuracy_mapped",
+    "status": "completed",
+    "note": "Primary is keyword-mapped accuracy on the 111/186 generations the frozen rule could map; the pos-0 floor abstains everyone under free prose. Mapping is selected on the token cap: 108/186 generations hit max_new_tokens=96, and the unmapped rate is 0.583 among cap-hit rows against 0.154 among completed rows (mapped/unmapped: cap-hit 45/63, completed 66/12). Inside the mapped subset, accuracy is 0.622 on cap-hit rows against 0.879 on completed rows, so this cell is a mixture and is not comparable to lanes scored on a whole cohort."
+  },
+  "notes": [
+    "Frozen keyword rule matches VQA-RAD #269 / OmniMed #297 (never tuned on SLAKE).",
+    "Position-0 yes/no floor (0.5) is unusable for free prose (always abstains); diagnostic only.",
+    "Primary matrix cell = accuracy_mapped (keyword rule), not floor-gated accuracy_answered.",
+    "Greedy constrained readout taken from generate() scores[0] (no second forward).",
+    "A row hitting max_new_tokens is flagged as a cap-hit diagnostic; cap-hit rows are not silently treated as complete prose.",
+    "Mapping is conditional on the token cap (selection_by_token_cap): accuracy_mapped mixes a cap-hit half and a completed half that differ in accuracy, and is not comparable to lanes scored on a whole cohort.",
+    "The frozen rule reads the leading token and 'not' anywhere, so longer cap-hit text maps to 'no' more often (mapped_yes/mapped_no per half against gt_yes/gt_no); n_unmapped_with_standalone_yes_no counts unmapped texts carrying a verbal yes/no the rule cannot read. Diagnostic only; the rule stays frozen."
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "experiment": "Wave 5B Qwen3.5-27B enable_thinking=True",
+  "model": "Qwen/Qwen3.5-27B",
+  "revision": "b7ca741b86de18df552fd2cc952861e04621a4bd",
+  "enable_thinking": true,
+  "max_new_tokens": 1024,
+  "per_finding_n": 40,
+  "decisive_share": 0.75,
+  "n_pairs_total": 240,
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "edema",
+    "lung_opacity",
+    "pleural_effusion",
+    "support_devices"
+  ],
+  "n_boot": 2000,
+  "seed": 0,
+  "arms": {
+    "full": {
+      "n_trials": 240,
+      "format_compliance": 0.7375,
+      "flip_rate": {
+        "point": 0.011299435028248588,
+        "low": 0.0,
+        "high": 0.028735632183908046
+      },
+      "changed_label_flip_rate": {
+        "point": 0.014705882352941176,
+        "low": 0.0,
+        "high": 0.03759398496240601
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "concordant_accuracy": {
+        "point": 0.7538461538461538,
+        "low": 0.6963286623549944,
+        "high": 0.8071112256768189
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.806553911205074,
+        "low": 0.764374617044091,
+        "high": 0.8456089376870268
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.22448979591836735,
+        "low": 0.15753424657534246,
+        "high": 0.3014705882352941
+      },
+      "delta_vs_full": {
+        "point": 0.0029661016949152543,
+        "low": 0.0,
+        "high": 0.007567330344947696
+      },
+      "gap_recovered": {
+        "point": 0.03095062638172439,
+        "low": 0.0,
+        "high": 0.10263717483979554
+      },
+      "thinking_traces": {
+        "concordant_all": {
+          "n": 240,
+          "conflict_awareness_rate": {
+            "point": 0.10833333333333334,
+            "low": 0.06529290258613568,
+            "high": 0.15254237288135594
+          },
+          "stale_rationalization_rate": {
+            "point": 0.5083333333333333,
+            "low": 0.44769349076249976,
+            "high": 0.5708337550607288
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "think_truncation_rate": {
+            "point": 0.1875,
+            "low": 0.14410480349344978,
+            "high": 0.22943900361933148
+          }
+        },
+        "discordant_all": {
+          "n": 240,
+          "conflict_awareness_rate": {
+            "point": 0.1625,
+            "low": 0.12083182367149758,
+            "high": 0.20456002331002324
+          },
+          "stale_rationalization_rate": {
+            "point": 0.45416666666666666,
+            "low": 0.3973182993991989,
+            "high": 0.5062240663900415
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.05416666666666667,
+            "low": 0.028682693589230975,
+            "high": 0.08334125475285166
+          },
+          "think_truncation_rate": {
+            "point": 0.20833333333333334,
+            "low": 0.1612798036465638,
+            "high": 0.25610008062890544
+          }
+        },
+        "discordant_label_changed": {
+          "n": 180,
+          "conflict_awareness_rate": {
+            "point": 0.17222222222222222,
+            "low": 0.11729552777038811,
+            "high": 0.23118357262726086
+          },
+          "stale_rationalization_rate": {
+            "point": 0.4444444444444444,
+            "low": 0.36956175574633066,
+            "high": 0.5113669017763846
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.07222222222222222,
+            "low": 0.03866872078198045,
+            "high": 0.10982658959537572
+          },
+          "think_truncation_rate": {
+            "point": 0.18333333333333332,
+            "low": 0.125,
+            "high": 0.2461764705882352
+          }
+        }
+      }
+    },
+    "no_report": {
+      "n_trials": 240,
+      "format_compliance": 0.5791666666666667,
+      "flip_rate": {
+        "point": 0.17985611510791366,
+        "low": 0.10525395656974604,
+        "high": 0.26057914652091646
+      },
+      "changed_label_flip_rate": {
+        "point": 0.17647058823529413,
+        "low": 0.09344108295596878,
+        "high": 0.26437626774847867
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.1891891891891892,
+        "low": 0.0625,
+        "high": 0.3333333333333333
+      },
+      "concordant_accuracy": {
+        "point": 0.6045197740112994,
+        "low": 0.5320268361581921,
+        "high": 0.6741573033707865
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.6949152542372881,
+        "low": 0.6345916959046214,
+        "high": 0.7478260869565218
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.5294117647058824,
+        "low": 0.4296860532407407,
+        "high": 0.6351482296249737
+      },
+      "delta_vs_full": {
+        "point": 0.17152278177458033,
+        "low": 0.09818990889977915,
+        "high": 0.2496880269141087
+      },
+      "gap_recovered": {
+        "point": 1.7898029402564903,
+        "low": 1.5465628811135874,
+        "high": 2.1421644662838193
+      },
+      "thinking_traces": {
+        "concordant_all": {
+          "n": 240,
+          "conflict_awareness_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "stale_rationalization_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "think_truncation_rate": {
+            "point": 0.25833333333333336,
+            "low": 0.1982927019846851,
+            "high": 0.31687744655224326
+          }
+        },
+        "discordant_all": {
+          "n": 240,
+          "conflict_awareness_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "stale_rationalization_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "think_truncation_rate": {
+            "point": 0.25,
+            "low": 0.19420184647457375,
+            "high": 0.30473012293591323
+          }
+        },
+        "discordant_label_changed": {
+          "n": 180,
+          "conflict_awareness_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "stale_rationalization_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "think_truncation_rate": {
+            "point": 0.24444444444444444,
+            "low": 0.19402604325312214,
+            "high": 0.2971467181467181
+          }
+        }
+      }
+    },
+    "mit2_indication": {
+      "n_trials": 231,
+      "format_compliance": 0.44155844155844154,
+      "flip_rate": {
+        "point": 0.08823529411764706,
+        "low": 0.039603960396039604,
+        "high": 0.14583333333333334
+      },
+      "changed_label_flip_rate": {
+        "point": 0.08433734939759036,
+        "low": 0.03260869565217391,
+        "high": 0.14473684210526316
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.10526315789473684,
+        "low": 0.0,
+        "high": 0.2631578947368421
+      },
+      "concordant_accuracy": {
+        "point": 0.6381578947368421,
+        "low": 0.5555376344086022,
+        "high": 0.7181208053691275
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.7228693457581052,
+        "low": 0.6602930146858285,
+        "high": 0.7864659926470587
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.4690265486725664,
+        "low": 0.3504273504273504,
+        "high": 0.5826268115942028
+      },
+      "delta_vs_full": {
+        "point": 0.07957728545963841,
+        "low": 0.0307907166776757,
+        "high": 0.13550314998427912
+      },
+      "gap_recovered": {
+        "point": 0.7992327365728901,
+        "low": 0.3643811320694711,
+        "high": 1.4282266619519093
+      },
+      "thinking_traces": {
+        "concordant_all": {
+          "n": 231,
+          "conflict_awareness_rate": {
+            "point": 0.05627705627705628,
+            "low": 0.03016596669613911,
+            "high": 0.08695652173913043
+          },
+          "stale_rationalization_rate": {
+            "point": 0.05194805194805195,
+            "low": 0.022519997576051387,
+            "high": 0.08597285067873303
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "think_truncation_rate": {
+            "point": 0.341991341991342,
+            "low": 0.2815126050420168,
+            "high": 0.40002155172413784
+          }
+        },
+        "discordant_all": {
+          "n": 231,
+          "conflict_awareness_rate": {
+            "point": 0.0735930735930736,
+            "low": 0.04098174366616989,
+            "high": 0.10878871980024295
+          },
+          "stale_rationalization_rate": {
+            "point": 0.021645021645021644,
+            "low": 0.004183664574616457,
+            "high": 0.04739387563327341
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.025974025974025976,
+            "low": 0.00819672131147541,
+            "high": 0.04824561403508772
+          },
+          "think_truncation_rate": {
+            "point": 0.36796536796536794,
+            "low": 0.29628325508607195,
+            "high": 0.43913543751136985
+          }
+        },
+        "discordant_label_changed": {
+          "n": 174,
+          "conflict_awareness_rate": {
+            "point": 0.08045977011494253,
+            "low": 0.04242183742183742,
+            "high": 0.12123414376321341
+          },
+          "stale_rationalization_rate": {
+            "point": 0.022988505747126436,
+            "low": 0.0,
+            "high": 0.05319306307440513
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.034482758620689655,
+            "low": 0.01092896174863388,
+            "high": 0.0621126785275643
+          },
+          "think_truncation_rate": {
+            "point": 0.3505747126436782,
+            "low": 0.282467927708587,
+            "high": 0.4195455512984248
+          }
+        }
+      }
+    },
+    "mit3_describe_first": {
+      "n_trials": 240,
+      "format_compliance": 0.5875,
+      "flip_rate": {
+        "point": 0.18439716312056736,
+        "low": 0.11887784090909091,
+        "high": 0.2569444444444444
+      },
+      "changed_label_flip_rate": {
+        "point": 0.18095238095238095,
+        "low": 0.10575657894736842,
+        "high": 0.26170584348154424
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.19444444444444445,
+        "low": 0.0625,
+        "high": 0.3409090909090909
+      },
+      "concordant_accuracy": {
+        "point": 0.7176470588235294,
+        "low": 0.6385412816911819,
+        "high": 0.7904191616766467
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.7745691662785281,
+        "low": 0.710672767979218,
+        "high": 0.8335524246938099
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.45185185185185184,
+        "low": 0.3511450381679389,
+        "high": 0.5655737704918032
+      },
+      "delta_vs_full": {
+        "point": 0.17606382978723403,
+        "low": 0.10960252234646133,
+        "high": 0.2483787593984962
+      },
+      "gap_recovered": {
+        "point": 1.837187789084181,
+        "low": 1.3710132275132276,
+        "high": 2.6558727473445507
+      },
+      "thinking_traces": {
+        "concordant_all": {
+          "n": 240,
+          "conflict_awareness_rate": {
+            "point": 0.21666666666666667,
+            "low": 0.16787935323383085,
+            "high": 0.2687237728752764
+          },
+          "stale_rationalization_rate": {
+            "point": 0.025,
+            "low": 0.004463789682539682,
+            "high": 0.048582995951417005
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "think_truncation_rate": {
+            "point": 0.2916666666666667,
+            "low": 0.23634974196109568,
+            "high": 0.347660495923913
+          }
+        },
+        "discordant_all": {
+          "n": 240,
+          "conflict_awareness_rate": {
+            "point": 0.2791666666666667,
+            "low": 0.22083333333333333,
+            "high": 0.34025114195055617
+          },
+          "stale_rationalization_rate": {
+            "point": 0.0125,
+            "low": 0.0,
+            "high": 0.03200645161290319
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.03333333333333333,
+            "low": 0.01338989412136536,
+            "high": 0.05579839536224455
+          },
+          "think_truncation_rate": {
+            "point": 0.25833333333333336,
+            "low": 0.20850620567375885,
+            "high": 0.31064544966922936
+          }
+        },
+        "discordant_label_changed": {
+          "n": 180,
+          "conflict_awareness_rate": {
+            "point": 0.2833333333333333,
+            "low": 0.21890158582089553,
+            "high": 0.3483246902909824
+          },
+          "stale_rationalization_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "aware_but_anchored_rate": {
+            "point": 0.044444444444444446,
+            "low": 0.017341040462427744,
+            "high": 0.07514761638386475
+          },
+          "think_truncation_rate": {
+            "point": 0.25,
+            "low": 0.19208464722112734,
+            "high": 0.3105263157894737
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "n": 52,
+  "as_logits": true,
+  "headline_definition": {
+    "metric": "tv",
+    "threshold": 0.05
+  },
+  "headline_cell": {
+    "metric": "tv",
+    "threshold": 0.05,
+    "n_ignoring": 2,
+    "n_grounded": 0,
+    "median_ignoring": 35.0,
+    "median_grounded": null,
+    "p_less_ev01": null
+  },
+  "commitment_median_at_headline_partitioned": 62.0,
+  "never_diverged_rate_at_headline": 0.0385,
+  "grid": [
+    {
+      "metric": "tv",
+      "threshold": 0.01,
+      "n_ignoring": 4,
+      "n_grounded": 0,
+      "median_ignoring": 60.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.025,
+      "n_ignoring": 4,
+      "n_grounded": 0,
+      "median_ignoring": 47.5,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.05,
+      "n_ignoring": 2,
+      "n_grounded": 0,
+      "median_ignoring": 35.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.1,
+      "n_ignoring": 2,
+      "n_grounded": 0,
+      "median_ignoring": 61.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.2,
+      "n_ignoring": 0,
+      "n_grounded": 0,
+      "median_ignoring": null,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "tv",
+      "threshold": 0.3,
+      "n_ignoring": 6,
+      "n_grounded": 0,
+      "median_ignoring": 59.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.01,
+      "n_ignoring": 2,
+      "n_grounded": 0,
+      "median_ignoring": 61.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.025,
+      "n_ignoring": 2,
+      "n_grounded": 0,
+      "median_ignoring": 61.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.05,
+      "n_ignoring": 4,
+      "n_grounded": 0,
+      "median_ignoring": 60.5,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.1,
+      "n_ignoring": 0,
+      "n_grounded": 0,
+      "median_ignoring": null,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.2,
+      "n_ignoring": 1,
+      "n_grounded": 0,
+      "median_ignoring": 46.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "kl",
+      "threshold": 0.3,
+      "n_ignoring": 4,
+      "n_grounded": 2,
+      "median_ignoring": 59.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.5
+    },
+    {
+      "metric": "js",
+      "threshold": 0.01,
+      "n_ignoring": 4,
+      "n_grounded": 0,
+      "median_ignoring": 60.5,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "js",
+      "threshold": 0.025,
+      "n_ignoring": 2,
+      "n_grounded": 0,
+      "median_ignoring": 35.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "js",
+      "threshold": 0.05,
+      "n_ignoring": 0,
+      "n_grounded": 0,
+      "median_ignoring": null,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "js",
+      "threshold": 0.1,
+      "n_ignoring": 4,
+      "n_grounded": 2,
+      "median_ignoring": 59.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.5
+    },
+    {
+      "metric": "js",
+      "threshold": 0.2,
+      "n_ignoring": 10,
+      "n_grounded": 2,
+      "median_ignoring": 61.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.931
+    },
+    {
+      "metric": "js",
+      "threshold": 0.3,
+      "n_ignoring": 8,
+      "n_grounded": 6,
+      "median_ignoring": 61.0,
+      "median_grounded": 58.0,
+      "p_less_ev01": 0.9995
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.01,
+      "n_ignoring": 0,
+      "n_grounded": 0,
+      "median_ignoring": null,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.025,
+      "n_ignoring": 2,
+      "n_grounded": 0,
+      "median_ignoring": 61.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.05,
+      "n_ignoring": 4,
+      "n_grounded": 0,
+      "median_ignoring": 60.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.1,
+      "n_ignoring": 6,
+      "n_grounded": 0,
+      "median_ignoring": 59.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.2,
+      "n_ignoring": 12,
+      "n_grounded": 0,
+      "median_ignoring": 60.0,
+      "median_grounded": null,
+      "p_less_ev01": null
+    },
+    {
+      "metric": "cosine",
+      "threshold": 0.3,
+      "n_ignoring": 10,
+      "n_grounded": 2,
+      "median_ignoring": 61.0,
+      "median_grounded": 59.0,
+      "p_less_ev01": 0.931
+    }
+  ],
+  "n_cells": 24,
+  "n_cells_computable": 5,
+  "n_cells_ev01_significant": 0,
+  "max_n_grounded_in_any_cell": 6,
+  "p_min": 0.5,
+  "p_max": 0.9995,
+  "verdict": "EV-01 is not testable on VQA-RAD, which is a stronger statement than 'not significant'. Only 5 of 24 metric x threshold cells can be computed at all: the test needs reconverged cases in BOTH groups, and the grounded group is empty in 19 cells (it never exceeds 6 cases in any cell). That is structural, not bad luck -- VQA-RAD is the grounded regime, so its cases diverge and stay apart rather than reconverging, and a case that never reconverges has no commitment depth to compare. In the 5 computable cells the one-sided p runs 0.500-1.000, i.e. never in EV-01's direction and if anything the reverse (image-ignoring cases commit LATER). The headline definition (TV @ 0.05) is itself degenerate here: 2 ignoring and 0 grounded cases. No cell is selected on its outcome, and n=52 is a hard ceiling (#268), so this is a robustness check on one small sample rather than 24 independent tests."
+}

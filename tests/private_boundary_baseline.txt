@@ -1,0 +1,40 @@
+# Call sites that reached into modalens' private helpers before #436 added the rule.
+# This list may only SHRINK: fix a crossing by promoting the helper to a public name,
+# then delete its line AND lower max-entries. Adding a line to launder a new crossing
+# fails the cap below, which is the point.
+# Entries are (file, symbol) and carry NO line number. They used to; #454's ruff reformat
+# then shifted twelve imports and broke all thirty at once, reported both as new crossings
+# and as stale ones, with no crossing actually changed. Where in a file the crossing sits
+# is incidental to the rule.
+# max-entries: 30
+
+scripts/omnimedvqa_abstention.py imports _item_to_case
+scripts/omnimedvqa_frozen_replication.py imports _item_to_case
+scripts/omnimedvqa_grounded_mining.py imports _item_to_case
+scripts/omnimedvqa_modality_ablation.py imports _item_to_case
+scripts/omnimedvqa_open_ended.py imports _normalize
+scripts/omnimedvqa_text_swap.py imports _OPTION_KEYS
+scripts/omnimedvqa_text_swap.py imports _item_to_case
+scripts/omnimedvqa_text_swap.py imports _normalize
+scripts/omnimedvqa_text_swap.py imports _render
+scripts/profile_tuned_lens_memory.py reaches ._unwrap_text_decoder
+scripts/run_mimic_steering.py reaches ._unwrap_text_decoder
+scripts/train_medgemma_tuned_lens.py reaches ._unwrap_text_decoder
+scripts/vqarad_aurc.py imports _normalize_question
+scripts/vqarad_lane.py imports _normalize_question
+scripts/vqarad_pool_mining.py imports _load_rows
+scripts/vqarad_pool_mining.py imports _normalize_answer
+scripts/vqarad_pool_mining.py imports _normalize_question
+scripts/vqarad_pool_mining.py imports _resolve_layout
+scripts/vqarad_pool_mining.py imports _select_counterfactual_pairs
+scripts/vqarad_pool_relaxation.py imports _load_rows
+scripts/vqarad_pool_relaxation.py imports _resolve_layout
+scripts/vqarad_pool_relaxation.py imports _select_counterfactual_pairs
+scripts/vqarad_probe_transfer.py imports _normalize_question
+scripts/vqarad_proxy_rater.py reaches ._normalize_question
+scripts/vqarad_relaxed_pool.py imports _case_id
+scripts/vqarad_relaxed_pool.py imports _load_rows
+scripts/vqarad_relaxed_pool.py imports _normalize_answer
+scripts/vqarad_relaxed_pool.py imports _resolve_layout
+scripts/vqarad_saliency_baselines.py reaches ._normalize_question
+scripts/vqarad_swap_tier.py imports _normalize_question

@@ -1,0 +1,45 @@
+{
+  "results_dir": "results/probmed/20260820T072434Z-probmed-test-commitment-tunedlens-full-seed0",
+  "n_pairs_total": 6158,
+  "pooled_answer_agreement_rate_NOT_fpa": 0.4906,
+  "WARNING": "These are answer-AGREEMENT rates, not false-premise acceptance. For hallucination rates use metrics/probmed_fpa_corrected.json (scripts/summarize_probmed_fpa.py).",
+  "cases_without_family_map": 0,
+  "per_family": {
+    "body_part": {
+      "n_pairs": 1718,
+      "answer_agreement_rate_NOT_fpa": 0.369,
+      "n_answer_agreement": 634,
+      "n_still_apart_entered_at_n_layers": 1554,
+      "median_commitment_layer": 62.0,
+      "n_committed": 1718,
+      "never_diverged_rate": 0.0
+    },
+    "entity": {
+      "n_pairs": 1865,
+      "answer_agreement_rate_NOT_fpa": 0.4332,
+      "n_answer_agreement": 808,
+      "n_still_apart_entered_at_n_layers": 1370,
+      "median_commitment_layer": 62.0,
+      "n_committed": 1848,
+      "never_diverged_rate": 0.0091
+    },
+    "grounding": {
+      "n_pairs": 857,
+      "answer_agreement_rate_NOT_fpa": 0.888,
+      "n_answer_agreement": 761,
+      "n_still_apart_entered_at_n_layers": 262,
+      "median_commitment_layer": 61,
+      "n_committed": 827,
+      "never_diverged_rate": 0.035
+    },
+    "modality": {
+      "n_pairs": 1718,
+      "answer_agreement_rate_NOT_fpa": 0.4761,
+      "n_answer_agreement": 818,
+      "n_still_apart_entered_at_n_layers": 1449,
+      "median_commitment_layer": 62.0,
+      "n_committed": 1718,
+      "never_diverged_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T184334Z-vqarad-modality-ablation-266-seed0",
+  "status": "completed",
+  "task": "VQA-RAD modality ablation (#266): concordant / question-only / image-only / both-dropped accuracy + bias",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool (hard ceiling 66, #268). Real forward passes, GPU."
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 4) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/vqarad_modality.py",
+    "capture_file": "environment.txt"
+  },
+  "headline": "#266 modality ablation. Real forward passes; image adds accuracy over text-only.",
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "conditions": {
+      "concordant": {
+        "accuracy": 0.6538,
+        "yes_fraction": 0.1538
+      },
+      "question_only": {
+        "accuracy": 0.5,
+        "yes_fraction": 0.0385
+      },
+      "image_only": {
+        "accuracy": 0.4231,
+        "yes_fraction": 0.0769
+      },
+      "both_dropped": {
+        "accuracy": 0.5,
+        "yes_fraction": 0.0
+      }
+    },
+    "image_adds_accuracy": 0.1538
+  },
+  "limitations": [
+    "n=52 hard ceiling (#268); every conclusion bounded by the CI width."
+  ],
+  "superseded_by": "20260904T234447Z-vqarad-modality-ablation-266-dba9de0a-seed0"
+}

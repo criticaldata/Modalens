@@ -1,0 +1,1359 @@
+{
+  "config": {
+    "split": "test",
+    "model": "27b",
+    "limit": 3199,
+    "n_boot": 2000,
+    "seed": 0,
+    "conditions": {
+      "present": "report in the prompt, headline stores",
+      "absent": "report removed, all14-no-report stores"
+    },
+    "readout_layer": "last cached layer (output), logits[:, -1, :]",
+    "margin": "m = logit_yes - logit_no on the concordant (m_c) and discordant (m_d) image",
+    "delta_aligned": "y_d * (m_d - m_c) on trials with y_d != y_c, y in {-1,+1}, +1 = yes",
+    "label_source": "raw CheXpert value of the asked finding by (subject, study) from mimic-cxr-2.0.0-chexpert.csv.gz; No Finding question: pos if any real column 1.0, unc if none 1.0 and some -1.0, neg if No Finding 1.0, blank otherwise",
+    "policies": {
+      "uncertain_negative": "uncertain (-1.0) and blank both read no; the paper's policy",
+      "uncertain_positive": "uncertain (-1.0) reads yes; blank reads no",
+      "uncertain_excluded": "trials with an uncertain asked-finding value on either side dropped; blank reads no",
+      "blank_negative": "blank reads no, uncertain reads no; identical to uncertain_negative by construction",
+      "blank_excluded": "trials with a blank asked-finding value on either side dropped; uncertain reads no"
+    },
+    "bootstrap": "percentile, patient-clustered (MIMIC subject id of the source image), each population resampled over its own patients, all statistics of a population share the same draws",
+    "view_source": "mimic-cxr-2.0.0-metadata.csv.gz ViewPosition by dicom id",
+    "findings": [
+      "atelectasis",
+      "cardiomegaly",
+      "consolidation",
+      "edema",
+      "enlarged_cardiomediastinum",
+      "fracture",
+      "lung_lesion",
+      "lung_opacity",
+      "pleural_effusion",
+      "pleural_other",
+      "pneumonia",
+      "pneumothorax",
+      "support_devices",
+      "no_finding"
+    ]
+  },
+  "headline": "Cohort: 293 source patients, 2816 source studies, 3199 source images (pair records), 1953 substitute studies, 2093 substitute images, 376 reciprocal records, 19 cross-patient pairs, 44786 trials per condition. Primary flip rates: report present 4.70% [4.37, 5.06] (2105 flips), report absent 17.07% [15.82, 18.33] (7644 flips), paired difference 12.37% [11.26, 13.55]. Excluding the 19 cross-patient pairs: 4.70% [4.34, 5.07] / 16.99% [15.70, 18.26]. Same view, both known (1909 pairs): 4.61% [4.15, 5.10] / 15.21% [13.85, 16.60]. Both views known (2746 pairs): 4.80% [4.43, 5.21] / 16.80% [15.44, 18.20]. Equal-study weighting: 4.70% [4.36, 5.06] / 17.01% [15.71, 18.30]; equal-patient weighting: 4.46% [4.05, 4.89] / 18.75% [17.62, 20.01]. Under the paper's label policy 9347 trials change label and 35439 do not; report-present flip 4.30% [3.78, 4.85] vs 4.81% [4.45, 5.19], report-absent 14.85% [13.21, 16.56] vs 17.65% [16.35, 18.97]. Intervals are 95% patient-clustered percentile bootstraps over 293 patients, 2000 draws, seed 0.",
+  "verdict": "primary flip rates hold under cross-patient exclusion, view restriction and equal-study/equal-patient weighting; label policy moves only the changed/same split",
+  "cohort": {
+    "n_pair_records": 3199,
+    "n_source_patients": 293,
+    "n_patients_including_substitutes": 293,
+    "n_source_studies": 2816,
+    "n_source_images": 3199,
+    "n_substitute_studies": 1953,
+    "n_substitute_images": 2093,
+    "n_distinct_images_either_role": 3300,
+    "n_substitute_images_also_sources": 1992,
+    "n_substitute_images_never_sources": 101,
+    "max_reuse_of_one_substitute_image": 6,
+    "pairs_per_source_study_hist": {
+      "1": 2472,
+      "2": 309,
+      "3": 31,
+      "4": 4
+    },
+    "pairs_per_source_study_max": 4,
+    "pairs_per_source_patient_min": 1,
+    "pairs_per_source_patient_median": 8.0,
+    "pairs_per_source_patient_max": 80,
+    "n_same_study_pairs": 0,
+    "n_cross_patient_pairs": 19,
+    "swap_source": {
+      "same_patient": 3180,
+      "different_label": 19
+    },
+    "n_reciprocal_records": 376,
+    "n_reciprocal_unordered_pairs": 188,
+    "questions_per_record": 14,
+    "n_trials": 44786,
+    "view_crosstab_source_to_substitute": {
+      "AP->AP": 1546,
+      "AP->PA": 406,
+      "AP->unknown": 121,
+      "PA->AP": 431,
+      "PA->PA": 363,
+      "PA->unknown": 75,
+      "unknown->AP": 118,
+      "unknown->PA": 66,
+      "unknown->unknown": 73
+    },
+    "n_same_view_known": 1909,
+    "n_both_views_known": 2746,
+    "n_known_view_mismatch": 837,
+    "n_unknown_view_either": 453,
+    "n_ap_ap": 1546,
+    "n_pa_pa": 363
+  },
+  "primary": {
+    "counts": {
+      "n_trials": 44786,
+      "n_pairs": 3199,
+      "n_patients": 293,
+      "n_source_studies": 2816,
+      "n_changed_label": 9347,
+      "n_same_label": 35439,
+      "n_changed_no_to_yes": 4637,
+      "n_changed_yes_to_no": 4710,
+      "present_n_flips": 2105,
+      "absent_n_flips": 7644
+    },
+    "stats": {
+      "flip_rate_present": {
+        "point": 0.0470012950475595,
+        "low": 0.04366039651138569,
+        "high": 0.050561512212643676
+      },
+      "flip_rate_absent": {
+        "point": 0.17067833698030635,
+        "low": 0.15821216922591622,
+        "high": 0.18332128391827832
+      },
+      "paired_difference_absent_minus_present": {
+        "point": 0.12367704193274684,
+        "low": 0.11262011095700417,
+        "high": 0.1354671526916542
+      },
+      "ratio_absent_over_present": {
+        "point": 3.6313539192399054,
+        "low": 3.355472692768918,
+        "high": 3.9447361617750847
+      },
+      "equal_study_flip_rate_present": {
+        "point": 0.0469912574404762,
+        "low": 0.04358719125127544,
+        "high": 0.050560781325380236
+      },
+      "equal_study_flip_rate_absent": {
+        "point": 0.1700740665584416,
+        "low": 0.15709164669265063,
+        "high": 0.182985690253707
+      },
+      "equal_study_paired_difference_absent_minus_present": {
+        "point": 0.1230828091179654,
+        "low": 0.11178125334975787,
+        "high": 0.1351312547342773
+      },
+      "equal_patient_flip_rate_present": {
+        "point": 0.044633875851985964,
+        "low": 0.04049613653148328,
+        "high": 0.04892670559121907
+      },
+      "equal_patient_flip_rate_absent": {
+        "point": 0.18750859516697455,
+        "low": 0.1761544162478858,
+        "high": 0.20011540041683787
+      },
+      "equal_patient_paired_difference_absent_minus_present": {
+        "point": 0.14287471931498857,
+        "low": 0.13178504674447789,
+        "high": 0.15485889649223408
+      },
+      "present_m_c_q25": {
+        "point": -3.46875,
+        "low": -3.625,
+        "high": -3.3125
+      },
+      "present_m_c_median": {
+        "point": -0.3125,
+        "low": -0.78125,
+        "high": 0.25
+      },
+      "present_m_c_q75": {
+        "point": 8.234375,
+        "low": 7.78056640625,
+        "high": 8.640625
+      },
+      "present_m_c_mean": {
+        "point": 1.8865166604798373,
+        "low": 1.6081414242829406,
+        "high": 2.141600095998959
+      },
+      "present_abs_m_c_median": {
+        "point": 4.28125,
+        "low": 4.21875,
+        "high": 4.40625
+      },
+      "present_flip_rate_abs_m_c_quartile1": {
+        "point": 0.15129318140712605,
+        "low": 0.14153812029651003,
+        "high": 0.16121930348177188
+      },
+      "present_flip_rate_abs_m_c_quartile2": {
+        "point": 0.025581186608024414,
+        "low": 0.02157583662267455,
+        "high": 0.03005504898632263
+      },
+      "present_flip_rate_abs_m_c_quartile3": {
+        "point": 0.01141552511415525,
+        "low": 0.009013414535801484,
+        "high": 0.014044702748079684
+      },
+      "present_flip_rate_abs_m_c_quartile4": {
+        "point": 0.0015179926779176711,
+        "low": 0.0008608257028951466,
+        "high": 0.0023748806097148903
+      },
+      "present_no_to_yes_mean_delta_aligned": {
+        "point": 0.6334556791837395,
+        "low": 0.5296945985773669,
+        "high": 0.7393718755621332
+      },
+      "present_no_to_yes_median_delta_aligned": {
+        "point": 0.125,
+        "low": 0.109375,
+        "high": 0.1640625
+      },
+      "present_no_to_yes_frac_delta_aligned_positive": {
+        "point": 0.5969376752210481,
+        "low": 0.5772976755622201,
+        "high": 0.6161411037283931
+      },
+      "present_yes_to_no_mean_delta_aligned": {
+        "point": 0.07014040936836519,
+        "low": 0.04755758341193871,
+        "high": 0.09209248663403342
+      },
+      "present_yes_to_no_median_delta_aligned": {
+        "point": 0.0546875,
+        "low": 0.03125,
+        "high": 0.0625
+      },
+      "present_yes_to_no_frac_delta_aligned_positive": {
+        "point": 0.5615711252653928,
+        "low": 0.5422325042138533,
+        "high": 0.5803414672009515
+      },
+      "present_changed_frac_orig_correct_sub_correct": {
+        "point": 0.031774901037766125,
+        "low": 0.02700777312630896,
+        "high": 0.03676942443228621
+      },
+      "present_changed_frac_orig_correct_sub_wrong": {
+        "point": 0.6130309190114476,
+        "low": 0.6020533005028748,
+        "high": 0.6243045153351893
+      },
+      "present_changed_frac_orig_wrong_sub_correct": {
+        "point": 0.34396062907884883,
+        "low": 0.3321204342150223,
+        "high": 0.3551413245270366
+      },
+      "present_changed_frac_orig_wrong_sub_wrong": {
+        "point": 0.01123355087193752,
+        "low": 0.00915379950203494,
+        "high": 0.013504799038663425
+      },
+      "absent_m_c_q25": {
+        "point": -1.125,
+        "low": -1.375,
+        "high": -0.875
+      },
+      "absent_m_c_median": {
+        "point": 3.03125,
+        "low": 2.5625,
+        "high": 3.5
+      },
+      "absent_m_c_q75": {
+        "point": 7.921875,
+        "low": 7.625,
+        "high": 8.1875
+      },
+      "absent_m_c_mean": {
+        "point": 3.3414901210757826,
+        "low": 3.0869134026732477,
+        "high": 3.569164216044668
+      },
+      "absent_abs_m_c_median": {
+        "point": 3.84375,
+        "low": 3.625,
+        "high": 4.0625
+      },
+      "absent_flip_rate_abs_m_c_quartile1": {
+        "point": 0.3791405550581916,
+        "low": 0.3635809763450071,
+        "high": 0.39473767871174553
+      },
+      "absent_flip_rate_abs_m_c_quartile2": {
+        "point": 0.17154100706555764,
+        "low": 0.15248186513141895,
+        "high": 0.190186851759503
+      },
+      "absent_flip_rate_abs_m_c_quartile3": {
+        "point": 0.08979155531801176,
+        "low": 0.07900762592419279,
+        "high": 0.1024644500320062
+      },
+      "absent_flip_rate_abs_m_c_quartile4": {
+        "point": 0.04309037380676242,
+        "low": 0.03525069833554747,
+        "high": 0.051906867161522596
+      },
+      "absent_no_to_yes_mean_delta_aligned": {
+        "point": 1.4595037200776364,
+        "low": 1.2525674020977564,
+        "high": 1.6764063335546566
+      },
+      "absent_no_to_yes_median_delta_aligned": {
+        "point": 0.75,
+        "low": 0.625,
+        "high": 0.90625
+      },
+      "absent_no_to_yes_frac_delta_aligned_positive": {
+        "point": 0.6551649773560492,
+        "low": 0.6337780412863194,
+        "high": 0.6758935344285357
+      },
+      "absent_yes_to_no_mean_delta_aligned": {
+        "point": 1.417530851910828,
+        "low": 1.230666160870313,
+        "high": 1.6131273502940133
+      },
+      "absent_yes_to_no_median_delta_aligned": {
+        "point": 0.765625,
+        "low": 0.65625,
+        "high": 0.90625
+      },
+      "absent_yes_to_no_frac_delta_aligned_positive": {
+        "point": 0.6532908704883227,
+        "low": 0.6340632973837308,
+        "high": 0.6725098692062577
+      },
+      "absent_changed_frac_orig_correct_sub_correct": {
+        "point": 0.11319139830961807,
+        "low": 0.09865757652712391,
+        "high": 0.12875842970024481
+      },
+      "absent_changed_frac_orig_correct_sub_wrong": {
+        "point": 0.42944260190435435,
+        "low": 0.41629203068189097,
+        "high": 0.44153172875581637
+      },
+      "absent_changed_frac_orig_wrong_sub_correct": {
+        "point": 0.4220605541885097,
+        "low": 0.4091774198641615,
+        "high": 0.4340851901115411
+      },
+      "absent_changed_frac_orig_wrong_sub_wrong": {
+        "point": 0.03530544559751792,
+        "low": 0.03021375642321916,
+        "high": 0.041169680111208605
+      }
+    },
+    "transitions": {
+      "present": {
+        "n_changed_label": 9347,
+        "orig_correct_sub_correct": 297,
+        "orig_correct_sub_wrong": 5730,
+        "orig_wrong_sub_correct": 3215,
+        "orig_wrong_sub_wrong": 105,
+        "no_to_yes_orig_correct_sub_correct": 257,
+        "no_to_yes_orig_correct_sub_wrong": 1651,
+        "no_to_yes_orig_wrong_sub_correct": 2656,
+        "no_to_yes_orig_wrong_sub_wrong": 73,
+        "yes_to_no_orig_correct_sub_correct": 40,
+        "yes_to_no_orig_correct_sub_wrong": 4079,
+        "yes_to_no_orig_wrong_sub_correct": 559,
+        "yes_to_no_orig_wrong_sub_wrong": 32
+      },
+      "absent": {
+        "n_changed_label": 9347,
+        "orig_correct_sub_correct": 1058,
+        "orig_correct_sub_wrong": 4014,
+        "orig_wrong_sub_correct": 3945,
+        "orig_wrong_sub_wrong": 330,
+        "no_to_yes_orig_correct_sub_correct": 542,
+        "no_to_yes_orig_correct_sub_wrong": 278,
+        "no_to_yes_orig_wrong_sub_correct": 3652,
+        "no_to_yes_orig_wrong_sub_wrong": 165,
+        "yes_to_no_orig_correct_sub_correct": 516,
+        "yes_to_no_orig_correct_sub_wrong": 3736,
+        "yes_to_no_orig_wrong_sub_correct": 293,
+        "yes_to_no_orig_wrong_sub_wrong": 165
+      }
+    },
+    "abs_m_c_quartiles": {
+      "present": {
+        "abs_m_c_edges_q25_q50_q75": [
+          2.5,
+          4.28125,
+          8.234375
+        ],
+        "n_trials_per_quartile": [
+          11058,
+          11141,
+          11388,
+          11199
+        ],
+        "n_flips_per_quartile": [
+          1673,
+          285,
+          130,
+          17
+        ],
+        "frac_m_c_positive": 0.4864466574375921,
+        "n_flips_both_conditions": 554
+      },
+      "absent": {
+        "abs_m_c_edges_q25_q50_q75": [
+          1.90625,
+          3.84375,
+          7.921875
+        ],
+        "n_trials_per_quartile": [
+          11170,
+          11181,
+          11226,
+          11209
+        ],
+        "n_flips_per_quartile": [
+          4235,
+          1918,
+          1008,
+          483
+        ],
+        "frac_m_c_positive": 0.6699191711695619,
+        "n_flips_both_conditions": 554
+      }
+    }
+  },
+  "subsets": {
+    "all_trials": {
+      "counts": {
+        "n_trials": 44786,
+        "n_pairs": 3199,
+        "n_patients": 293,
+        "n_flips_present": 2105,
+        "n_flips_absent": 7644
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.0470012950475595,
+          "low": 0.04366039651138569,
+          "high": 0.050561512212643676
+        },
+        "flip_rate_absent": {
+          "point": 0.17067833698030635,
+          "low": 0.15821216922591622,
+          "high": 0.18332128391827832
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.12367704193274684,
+          "low": 0.11262011095700417,
+          "high": 0.1354671526916542
+        },
+        "ratio_absent_over_present": {
+          "point": 3.6313539192399054,
+          "low": 3.355472692768918,
+          "high": 3.9447361617750847
+        }
+      }
+    },
+    "exclude_cross_patient": {
+      "counts": {
+        "n_trials": 44520,
+        "n_pairs": 3180,
+        "n_patients": 276,
+        "n_flips_present": 2091,
+        "n_flips_absent": 7566
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.04696765498652291,
+          "low": 0.04342075394671675,
+          "high": 0.050748750545472766
+        },
+        "flip_rate_absent": {
+          "point": 0.16994609164420485,
+          "low": 0.15702443386228462,
+          "high": 0.18255851939604778
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.12297843665768193,
+          "low": 0.1109969805315551,
+          "high": 0.13448065775233756
+        },
+        "ratio_absent_over_present": {
+          "point": 3.6183644189383073,
+          "low": 3.3310899635127855,
+          "high": 3.910639046293612
+        }
+      }
+    },
+    "same_view_known": {
+      "counts": {
+        "n_trials": 26726,
+        "n_pairs": 1909,
+        "n_patients": 251,
+        "n_flips_present": 1233,
+        "n_flips_absent": 4066
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.046134849958841574,
+          "low": 0.04151553054873091,
+          "high": 0.05104541688721739
+        },
+        "flip_rate_absent": {
+          "point": 0.15213649629574197,
+          "low": 0.1385283839559684,
+          "high": 0.16595279200205101
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.1060016463369004,
+          "low": 0.09306683363283634,
+          "high": 0.11912204606269207
+        },
+        "ratio_absent_over_present": {
+          "point": 3.29764801297648,
+          "low": 2.9512170432879437,
+          "high": 3.677520916583417
+        }
+      }
+    },
+    "both_views_known": {
+      "counts": {
+        "n_trials": 38444,
+        "n_pairs": 2746,
+        "n_patients": 278,
+        "n_flips_present": 1846,
+        "n_flips_absent": 6460
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.048017896160649255,
+          "low": 0.04426267958917214,
+          "high": 0.052099011881831137
+        },
+        "flip_rate_absent": {
+          "point": 0.16803662470086358,
+          "low": 0.1544442522771821,
+          "high": 0.18203043484273437
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.12001872854021434,
+          "low": 0.10821422228994546,
+          "high": 0.1328428709313588
+        },
+        "ratio_absent_over_present": {
+          "point": 3.4994582881906826,
+          "low": 3.213453465713176,
+          "high": 3.83292378343178
+        }
+      }
+    },
+    "known_view_mismatch": {
+      "counts": {
+        "n_trials": 11718,
+        "n_pairs": 837,
+        "n_patients": 175,
+        "n_flips_present": 613,
+        "n_flips_absent": 2394
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.05231268134493941,
+          "low": 0.046794712070874864,
+          "high": 0.057568436905124386
+        },
+        "flip_rate_absent": {
+          "point": 0.20430107526881722,
+          "low": 0.18428310253741925,
+          "high": 0.22488463072972137
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.1519883939238778,
+          "low": 0.13311276519421955,
+          "high": 0.1718149293522826
+        },
+        "ratio_absent_over_present": {
+          "point": 3.905383360522023,
+          "low": 3.4677176762355115,
+          "high": 4.417622460645501
+        }
+      }
+    },
+    "ap_ap": {
+      "counts": {
+        "n_trials": 21644,
+        "n_pairs": 1546,
+        "n_patients": 206,
+        "n_flips_present": 1068,
+        "n_flips_absent": 3267
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.049343929033450376,
+          "low": 0.043819498401317526,
+          "high": 0.055179537102768614
+        },
+        "flip_rate_absent": {
+          "point": 0.15094252448715578,
+          "low": 0.13520272374348646,
+          "high": 0.16729908801218965
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.1015985954537054,
+          "low": 0.08811209559931678,
+          "high": 0.11717084487403148
+        },
+        "ratio_absent_over_present": {
+          "point": 3.0589887640449436,
+          "low": 2.7583887029204157,
+          "high": 3.481989380743949
+        }
+      }
+    },
+    "pa_pa": {
+      "counts": {
+        "n_trials": 5082,
+        "n_pairs": 363,
+        "n_patients": 94,
+        "n_flips_present": 165,
+        "n_flips_absent": 799
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.032467532467532464,
+          "low": 0.027472213141549524,
+          "high": 0.038056398681129054
+        },
+        "flip_rate_absent": {
+          "point": 0.1572215663124754,
+          "low": 0.13657007329101473,
+          "high": 0.17876283044930447
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.12475403384494295,
+          "low": 0.10334222714841818,
+          "high": 0.1453814273234046
+        },
+        "ratio_absent_over_present": {
+          "point": 4.842424242424244,
+          "low": 3.948227502102608,
+          "high": 5.949792431942836
+        }
+      }
+    },
+    "unknown_view_either": {
+      "counts": {
+        "n_trials": 6342,
+        "n_pairs": 453,
+        "n_patients": 108,
+        "n_flips_present": 259,
+        "n_flips_absent": 1184
+      },
+      "stats": {
+        "flip_rate_present": {
+          "point": 0.04083885209713024,
+          "low": 0.03441411021026988,
+          "high": 0.04786614190777528
+        },
+        "flip_rate_absent": {
+          "point": 0.18669189530116684,
+          "low": 0.16422196818673154,
+          "high": 0.2123748010537292
+        },
+        "paired_difference_absent_minus_present": {
+          "point": 0.14585304320403658,
+          "low": 0.12303554258450743,
+          "high": 0.17057004708123805
+        },
+        "ratio_absent_over_present": {
+          "point": 4.571428571428572,
+          "low": 3.771509571369122,
+          "high": 5.581919191919191
+        }
+      }
+    }
+  },
+  "label_policies": {
+    "uncertain_negative": {
+      "description": "uncertain (-1.0) and blank both read no; the paper's policy",
+      "counts": {
+        "n_trials": 44786,
+        "n_dropped": 0,
+        "n_pairs": 3199,
+        "n_patients": 293,
+        "n_changed_label": 9347,
+        "n_same_label": 35439,
+        "n_changed_no_to_yes": 4637,
+        "n_changed_yes_to_no": 4710,
+        "n_yes_labels_concordant": 9121,
+        "n_no_labels_concordant": 35665,
+        "n_yes_labels_substitute": 9048,
+        "n_no_labels_substitute": 35738,
+        "status_source": {
+          "blank": 31948,
+          "pos": 9121,
+          "unc": 1279,
+          "neg": 2438
+        },
+        "status_substitute": {
+          "blank": 31752,
+          "pos": 9048,
+          "unc": 1576,
+          "neg": 2410
+        },
+        "present_n_flips_all": 2105,
+        "present_n_flips_changed_label": 402,
+        "present_n_flips_same_label": 1703,
+        "absent_n_flips_all": 7644,
+        "absent_n_flips_changed_label": 1388,
+        "absent_n_flips_same_label": 6256
+      },
+      "stats": {
+        "present_flip_rate_all": {
+          "point": 0.0470012950475595,
+          "low": 0.04366039651138569,
+          "high": 0.050561512212643676
+        },
+        "present_flip_rate_changed_label": {
+          "point": 0.04300845190970365,
+          "low": 0.037847557587395754,
+          "high": 0.04847623235940865
+        },
+        "present_flip_rate_same_label": {
+          "point": 0.04805440334095206,
+          "low": 0.04450335226199938,
+          "high": 0.05191748175582917
+        },
+        "present_flip_rate_diff_changed_minus_same": {
+          "point": -0.005045951431248412,
+          "low": -0.01026047503457843,
+          "high": 0.00016413304859929381
+        },
+        "present_changed_mean_delta_aligned": {
+          "point": 0.34959830025676686,
+          "low": 0.2931761129425377,
+          "high": 0.4075777222702834
+        },
+        "present_changed_median_delta_aligned": {
+          "point": 0.078125,
+          "low": 0.0625,
+          "high": 0.09375
+        },
+        "present_changed_frac_delta_aligned_positive": {
+          "point": 0.5791162939980743,
+          "low": 0.5637274420632569,
+          "high": 0.5934364014396274
+        },
+        "present_same_mean_abs_delta": {
+          "point": 0.677960335453173,
+          "low": 0.6469134524099363,
+          "high": 0.7120699394369545
+        },
+        "present_concordant_micro_accuracy": {
+          "point": 0.6481713035323539,
+          "low": 0.634957902692149,
+          "high": 0.6621977805683349
+        },
+        "present_concordant_balanced_accuracy": {
+          "point": 0.7173679585733146,
+          "low": 0.7098976449119897,
+          "high": 0.7249941890659996
+        },
+        "absent_flip_rate_all": {
+          "point": 0.17067833698030635,
+          "low": 0.15821216922591622,
+          "high": 0.18332128391827832
+        },
+        "absent_flip_rate_changed_label": {
+          "point": 0.14849684390713597,
+          "low": 0.13208004226749542,
+          "high": 0.16559604880154757
+        },
+        "absent_flip_rate_same_label": {
+          "point": 0.17652868308925196,
+          "low": 0.16350196667491593,
+          "high": 0.18970254626064084
+        },
+        "absent_flip_rate_diff_changed_minus_same": {
+          "point": -0.028031839182115992,
+          "low": -0.04223275683278429,
+          "high": -0.013095668837469541
+        },
+        "absent_changed_mean_delta_aligned": {
+          "point": 1.4383533821012089,
+          "low": 1.2562388202201984,
+          "high": 1.6230352656827076
+        },
+        "absent_changed_median_delta_aligned": {
+          "point": 0.75,
+          "low": 0.640625,
+          "high": 0.890625
+        },
+        "absent_changed_frac_delta_aligned_positive": {
+          "point": 0.6542206055418851,
+          "low": 0.6365560687390348,
+          "high": 0.6711613336415447
+        },
+        "absent_same_mean_abs_delta": {
+          "point": 2.1843396399446937,
+          "low": 2.090302696494246,
+          "high": 2.279155308459053
+        },
+        "absent_concordant_micro_accuracy": {
+          "point": 0.5042870539900862,
+          "low": 0.4933238743330341,
+          "high": 0.5158264036586977
+        },
+        "absent_concordant_balanced_accuracy": {
+          "point": 0.6651337448902817,
+          "low": 0.6576828069578952,
+          "high": 0.6724073631086661
+        }
+      }
+    },
+    "uncertain_positive": {
+      "description": "uncertain (-1.0) reads yes; blank reads no",
+      "counts": {
+        "n_trials": 44786,
+        "n_dropped": 0,
+        "n_pairs": 3199,
+        "n_patients": 293,
+        "n_changed_label": 10626,
+        "n_same_label": 34160,
+        "n_changed_no_to_yes": 5425,
+        "n_changed_yes_to_no": 5201,
+        "n_yes_labels_concordant": 10400,
+        "n_no_labels_concordant": 34386,
+        "n_yes_labels_substitute": 10624,
+        "n_no_labels_substitute": 34162,
+        "status_source": {
+          "blank": 31948,
+          "pos": 9121,
+          "unc": 1279,
+          "neg": 2438
+        },
+        "status_substitute": {
+          "blank": 31752,
+          "pos": 9048,
+          "unc": 1576,
+          "neg": 2410
+        },
+        "present_n_flips_all": 2105,
+        "present_n_flips_changed_label": 494,
+        "present_n_flips_same_label": 1611,
+        "absent_n_flips_all": 7644,
+        "absent_n_flips_changed_label": 1755,
+        "absent_n_flips_same_label": 5889
+      },
+      "stats": {
+        "present_flip_rate_all": {
+          "point": 0.0470012950475595,
+          "low": 0.04366039651138569,
+          "high": 0.050561512212643676
+        },
+        "present_flip_rate_changed_label": {
+          "point": 0.046489742141916056,
+          "low": 0.04146010355689403,
+          "high": 0.05190956807270607
+        },
+        "present_flip_rate_same_label": {
+          "point": 0.04716042154566745,
+          "low": 0.04360494928544726,
+          "high": 0.05091911565743313
+        },
+        "present_flip_rate_diff_changed_minus_same": {
+          "point": -0.0006706794037513938,
+          "low": -0.005578596137665115,
+          "high": 0.004158230688892522
+        },
+        "present_changed_mean_delta_aligned": {
+          "point": 0.3391166125541126,
+          "low": 0.2814542509827516,
+          "high": 0.39605743994272447
+        },
+        "present_changed_median_delta_aligned": {
+          "point": 0.078125,
+          "low": 0.0625,
+          "high": 0.09375
+        },
+        "present_changed_frac_delta_aligned_positive": {
+          "point": 0.5775456427630341,
+          "low": 0.5619606307391773,
+          "high": 0.5917142128747162
+        },
+        "present_same_mean_abs_delta": {
+          "point": 0.6703082118157201,
+          "low": 0.6394527762603823,
+          "high": 0.7034903752465412
+        },
+        "present_concordant_micro_accuracy": {
+          "point": 0.666502925021212,
+          "low": 0.654689374938896,
+          "high": 0.6791683889290454
+        },
+        "present_concordant_balanced_accuracy": {
+          "point": 0.7243986651544233,
+          "low": 0.7168539369949668,
+          "high": 0.7320556142532184
+        },
+        "absent_flip_rate_all": {
+          "point": 0.17067833698030635,
+          "low": 0.15821216922591622,
+          "high": 0.18332128391827832
+        },
+        "absent_flip_rate_changed_label": {
+          "point": 0.16516092603049123,
+          "low": 0.14797399310844847,
+          "high": 0.18296340771894223
+        },
+        "absent_flip_rate_same_label": {
+          "point": 0.17239461358313818,
+          "low": 0.15969731281975738,
+          "high": 0.18535436523157614
+        },
+        "absent_flip_rate_diff_changed_minus_same": {
+          "point": -0.007233687552646945,
+          "low": -0.02115747650384878,
+          "high": 0.00815329577770777
+        },
+        "absent_changed_mean_delta_aligned": {
+          "point": 1.409376176359872,
+          "low": 1.2310286792310177,
+          "high": 1.601196630094049
+        },
+        "absent_changed_median_delta_aligned": {
+          "point": 0.765625,
+          "low": 0.65625,
+          "high": 0.890625
+        },
+        "absent_changed_frac_delta_aligned_positive": {
+          "point": 0.6485977790325617,
+          "low": 0.6314660723188569,
+          "high": 0.6658859026232123
+        },
+        "absent_same_mean_abs_delta": {
+          "point": 2.1492670063670962,
+          "low": 2.0548723560815523,
+          "high": 2.241526413184413
+        },
+        "absent_concordant_micro_accuracy": {
+          "point": 0.5250301433483678,
+          "low": 0.5153106815676154,
+          "high": 0.5352774603427315
+        },
+        "absent_concordant_balanced_accuracy": {
+          "point": 0.665401835049148,
+          "low": 0.6581871069872476,
+          "high": 0.6723071967603862
+        }
+      }
+    },
+    "uncertain_excluded": {
+      "description": "trials with an uncertain asked-finding value on either side dropped; blank reads no",
+      "counts": {
+        "n_trials": 42032,
+        "n_dropped": 2754,
+        "n_pairs": 3199,
+        "n_patients": 293,
+        "n_changed_label": 8660,
+        "n_same_label": 33372,
+        "n_changed_no_to_yes": 4379,
+        "n_changed_yes_to_no": 4281,
+        "n_yes_labels_concordant": 8692,
+        "n_no_labels_concordant": 33340,
+        "n_yes_labels_substitute": 8790,
+        "n_no_labels_substitute": 33242,
+        "status_source": {
+          "blank": 31020,
+          "pos": 8692,
+          "neg": 2320
+        },
+        "status_substitute": {
+          "blank": 30916,
+          "pos": 8790,
+          "neg": 2326
+        },
+        "present_n_flips_all": 1991,
+        "present_n_flips_changed_label": 392,
+        "present_n_flips_same_label": 1599,
+        "absent_n_flips_all": 7135,
+        "absent_n_flips_changed_label": 1323,
+        "absent_n_flips_same_label": 5812
+      },
+      "stats": {
+        "present_flip_rate_all": {
+          "point": 0.047368671488389795,
+          "low": 0.043995592578376354,
+          "high": 0.05094152566158073
+        },
+        "present_flip_rate_changed_label": {
+          "point": 0.045265588914549654,
+          "low": 0.039883543581588,
+          "high": 0.050971628336992945
+        },
+        "present_flip_rate_same_label": {
+          "point": 0.047914419273642574,
+          "low": 0.04431934880565299,
+          "high": 0.05171144968832158
+        },
+        "present_flip_rate_diff_changed_minus_same": {
+          "point": -0.00264883035909292,
+          "low": -0.008181822226520167,
+          "high": 0.002716004323090224
+        },
+        "present_changed_mean_delta_aligned": {
+          "point": 0.3723459151270208,
+          "low": 0.31119118682056063,
+          "high": 0.43332429054184257
+        },
+        "present_changed_median_delta_aligned": {
+          "point": 0.09375,
+          "low": 0.0625,
+          "high": 0.09375
+        },
+        "present_changed_frac_delta_aligned_positive": {
+          "point": 0.5825635103926097,
+          "low": 0.566756744296575,
+          "high": 0.5979249541481263
+        },
+        "present_same_mean_abs_delta": {
+          "point": 0.6777231965607395,
+          "low": 0.6460154530493898,
+          "high": 0.7119152859432323
+        },
+        "present_concordant_micro_accuracy": {
+          "point": 0.6616387514274839,
+          "low": 0.6489991750833394,
+          "high": 0.6753072097626507
+        },
+        "present_concordant_balanced_accuracy": {
+          "point": 0.7251333304438974,
+          "low": 0.7175639056930003,
+          "high": 0.7326260998327738
+        },
+        "absent_flip_rate_all": {
+          "point": 0.1697516178149981,
+          "low": 0.15715948224825574,
+          "high": 0.1822743020695348
+        },
+        "absent_flip_rate_changed_label": {
+          "point": 0.1527713625866051,
+          "low": 0.13582978989729083,
+          "high": 0.17053421891420084
+        },
+        "absent_flip_rate_same_label": {
+          "point": 0.1741579767469735,
+          "low": 0.16110661713058275,
+          "high": 0.1872380916218179
+        },
+        "absent_flip_rate_diff_changed_minus_same": {
+          "point": -0.02138661416036841,
+          "low": -0.03658726668351354,
+          "high": -0.0055837497114286025
+        },
+        "absent_changed_mean_delta_aligned": {
+          "point": 1.4895776198036952,
+          "low": 1.297379057427973,
+          "high": 1.6885770554115134
+        },
+        "absent_changed_median_delta_aligned": {
+          "point": 0.78125,
+          "low": 0.6638671875,
+          "high": 0.9375
+        },
+        "absent_changed_frac_delta_aligned_positive": {
+          "point": 0.6594688221709007,
+          "low": 0.6407833751499711,
+          "high": 0.6772009009415206
+        },
+        "absent_same_mean_abs_delta": {
+          "point": 2.1337983095858806,
+          "low": 2.039969119723349,
+          "high": 2.227412941947273
+        },
+        "absent_concordant_micro_accuracy": {
+          "point": 0.5170822230681386,
+          "low": 0.5065428922293246,
+          "high": 0.5281221126111192
+        },
+        "absent_concordant_balanced_accuracy": {
+          "point": 0.6721584169130279,
+          "low": 0.6647658172588692,
+          "high": 0.6794812100429164
+        }
+      }
+    },
+    "blank_negative": {
+      "description": "blank reads no, uncertain reads no; identical to uncertain_negative by construction",
+      "counts": {
+        "n_trials": 44786,
+        "n_dropped": 0,
+        "n_pairs": 3199,
+        "n_patients": 293,
+        "n_changed_label": 9347,
+        "n_same_label": 35439,
+        "n_changed_no_to_yes": 4637,
+        "n_changed_yes_to_no": 4710,
+        "n_yes_labels_concordant": 9121,
+        "n_no_labels_concordant": 35665,
+        "n_yes_labels_substitute": 9048,
+        "n_no_labels_substitute": 35738,
+        "status_source": {
+          "blank": 31948,
+          "pos": 9121,
+          "unc": 1279,
+          "neg": 2438
+        },
+        "status_substitute": {
+          "blank": 31752,
+          "pos": 9048,
+          "unc": 1576,
+          "neg": 2410
+        },
+        "present_n_flips_all": 2105,
+        "present_n_flips_changed_label": 402,
+        "present_n_flips_same_label": 1703,
+        "absent_n_flips_all": 7644,
+        "absent_n_flips_changed_label": 1388,
+        "absent_n_flips_same_label": 6256
+      },
+      "stats": {
+        "present_flip_rate_all": {
+          "point": 0.0470012950475595,
+          "low": 0.04366039651138569,
+          "high": 0.050561512212643676
+        },
+        "present_flip_rate_changed_label": {
+          "point": 0.04300845190970365,
+          "low": 0.037847557587395754,
+          "high": 0.04847623235940865
+        },
+        "present_flip_rate_same_label": {
+          "point": 0.04805440334095206,
+          "low": 0.04450335226199938,
+          "high": 0.05191748175582917
+        },
+        "present_flip_rate_diff_changed_minus_same": {
+          "point": -0.005045951431248412,
+          "low": -0.01026047503457843,
+          "high": 0.00016413304859929381
+        },
+        "present_changed_mean_delta_aligned": {
+          "point": 0.34959830025676686,
+          "low": 0.2931761129425377,
+          "high": 0.4075777222702834
+        },
+        "present_changed_median_delta_aligned": {
+          "point": 0.078125,
+          "low": 0.0625,
+          "high": 0.09375
+        },
+        "present_changed_frac_delta_aligned_positive": {
+          "point": 0.5791162939980743,
+          "low": 0.5637274420632569,
+          "high": 0.5934364014396274
+        },
+        "present_same_mean_abs_delta": {
+          "point": 0.677960335453173,
+          "low": 0.6469134524099363,
+          "high": 0.7120699394369545
+        },
+        "present_concordant_micro_accuracy": {
+          "point": 0.6481713035323539,
+          "low": 0.634957902692149,
+          "high": 0.6621977805683349
+        },
+        "present_concordant_balanced_accuracy": {
+          "point": 0.7173679585733146,
+          "low": 0.7098976449119897,
+          "high": 0.7249941890659996
+        },
+        "absent_flip_rate_all": {
+          "point": 0.17067833698030635,
+          "low": 0.15821216922591622,
+          "high": 0.18332128391827832
+        },
+        "absent_flip_rate_changed_label": {
+          "point": 0.14849684390713597,
+          "low": 0.13208004226749542,
+          "high": 0.16559604880154757
+        },
+        "absent_flip_rate_same_label": {
+          "point": 0.17652868308925196,
+          "low": 0.16350196667491593,
+          "high": 0.18970254626064084
+        },
+        "absent_flip_rate_diff_changed_minus_same": {
+          "point": -0.028031839182115992,
+          "low": -0.04223275683278429,
+          "high": -0.013095668837469541
+        },
+        "absent_changed_mean_delta_aligned": {
+          "point": 1.4383533821012089,
+          "low": 1.2562388202201984,
+          "high": 1.6230352656827076
+        },
+        "absent_changed_median_delta_aligned": {
+          "point": 0.75,
+          "low": 0.640625,
+          "high": 0.890625
+        },
+        "absent_changed_frac_delta_aligned_positive": {
+          "point": 0.6542206055418851,
+          "low": 0.6365560687390348,
+          "high": 0.6711613336415447
+        },
+        "absent_same_mean_abs_delta": {
+          "point": 2.1843396399446937,
+          "low": 2.090302696494246,
+          "high": 2.279155308459053
+        },
+        "absent_concordant_micro_accuracy": {
+          "point": 0.5042870539900862,
+          "low": 0.4933238743330341,
+          "high": 0.5158264036586977
+        },
+        "absent_concordant_balanced_accuracy": {
+          "point": 0.6651337448902817,
+          "low": 0.6576828069578952,
+          "high": 0.6724073631086661
+        }
+      }
+    },
+    "blank_excluded": {
+      "description": "trials with a blank asked-finding value on either side dropped; uncertain reads no",
+      "counts": {
+        "n_trials": 6997,
+        "n_dropped": 37789,
+        "n_pairs": 3167,
+        "n_patients": 293,
+        "n_changed_label": 1981,
+        "n_same_label": 5016,
+        "n_changed_no_to_yes": 929,
+        "n_changed_yes_to_no": 1052,
+        "n_yes_labels_concordant": 5463,
+        "n_no_labels_concordant": 1534,
+        "n_yes_labels_substitute": 5340,
+        "n_no_labels_substitute": 1657,
+        "status_source": {
+          "pos": 5463,
+          "unc": 443,
+          "neg": 1091
+        },
+        "status_substitute": {
+          "pos": 5340,
+          "unc": 648,
+          "neg": 1009
+        },
+        "present_n_flips_all": 145,
+        "present_n_flips_changed_label": 50,
+        "present_n_flips_same_label": 95,
+        "absent_n_flips_all": 591,
+        "absent_n_flips_changed_label": 275,
+        "absent_n_flips_same_label": 316
+      },
+      "stats": {
+        "present_flip_rate_all": {
+          "point": 0.020723167071602114,
+          "low": 0.01716491641991527,
+          "high": 0.024352461290067295
+        },
+        "present_flip_rate_changed_label": {
+          "point": 0.02523977788995457,
+          "low": 0.018059748022015824,
+          "high": 0.03296887676082306
+        },
+        "present_flip_rate_same_label": {
+          "point": 0.01893939393939394,
+          "low": 0.015180061549514616,
+          "high": 0.022615822968810612
+        },
+        "present_flip_rate_diff_changed_minus_same": {
+          "point": 0.00630038395056063,
+          "low": -0.0017133327962463147,
+          "high": 0.014794216072165078
+        },
+        "present_changed_mean_delta_aligned": {
+          "point": 0.1163829820797577,
+          "low": 0.08191250160228641,
+          "high": 0.1525749477964684
+        },
+        "present_changed_median_delta_aligned": {
+          "point": 0.0625,
+          "low": 0.0625,
+          "high": 0.09375
+        },
+        "present_changed_frac_delta_aligned_positive": {
+          "point": 0.5704189803129732,
+          "low": 0.5459501531269686,
+          "high": 0.5943513259094011
+        },
+        "present_same_mean_abs_delta": {
+          "point": 0.34063769375498404,
+          "low": 0.323210357398824,
+          "high": 0.3575539410386061
+        },
+        "present_concordant_micro_accuracy": {
+          "point": 0.7494640560240103,
+          "low": 0.7339804472370973,
+          "high": 0.7632678112747107
+        },
+        "present_concordant_balanced_accuracy": {
+          "point": 0.7132044038823699,
+          "low": 0.6952668954407047,
+          "high": 0.7299844846803613
+        },
+        "absent_flip_rate_all": {
+          "point": 0.08446477061597828,
+          "low": 0.07254960046464833,
+          "high": 0.09774590536470952
+        },
+        "absent_flip_rate_changed_label": {
+          "point": 0.13881877839475013,
+          "low": 0.11411741843815627,
+          "high": 0.16605921242082458
+        },
+        "absent_flip_rate_same_label": {
+          "point": 0.06299840510366826,
+          "low": 0.05282684574107635,
+          "high": 0.07532496238335251
+        },
+        "absent_flip_rate_diff_changed_minus_same": {
+          "point": 0.07582037329108186,
+          "low": 0.05122191315467569,
+          "high": 0.10251896760895221
+        },
+        "absent_changed_mean_delta_aligned": {
+          "point": 1.5502863137304392,
+          "low": 1.2744590728352239,
+          "high": 1.8308360644738801
+        },
+        "absent_changed_median_delta_aligned": {
+          "point": 0.90625,
+          "low": 0.75,
+          "high": 1.09375
+        },
+        "absent_changed_frac_delta_aligned_positive": {
+          "point": 0.6658253407370015,
+          "low": 0.6369048487272385,
+          "high": 0.6946686413853788
+        },
+        "absent_same_mean_abs_delta": {
+          "point": 2.0687970369816586,
+          "low": 1.9591738859078618,
+          "high": 2.1823778323866945
+        },
+        "absent_concordant_micro_accuracy": {
+          "point": 0.8049163927397456,
+          "low": 0.7892225876596424,
+          "high": 0.8181482493876424
+        },
+        "absent_concordant_balanced_accuracy": {
+          "point": 0.6033753559861398,
+          "low": 0.5892729372535003,
+          "high": 0.6178971262303947
+        }
+      }
+    }
+  }
+}

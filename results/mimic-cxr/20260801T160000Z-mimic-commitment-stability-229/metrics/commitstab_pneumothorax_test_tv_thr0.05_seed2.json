@@ -1,0 +1,43 @@
+{
+  "issue": 229,
+  "task": "MIMIC commitment-layer seed + subsample stability",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_pneumothorax_test_n3199_27b.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout_method": "logit_lens",
+  "n_cases": 3199,
+  "n_layers": 62,
+  "n_diverged": 985,
+  "threshold": 0.05,
+  "metric": "tv",
+  "n_resamples": 200,
+  "seed": 2,
+  "observed": {
+    "median_commitment_layer_diverged_only": 59.0,
+    "never_diverged_rate": 0.6920912785245389,
+    "image_ignoring_rate": 0.9918724601437949
+  },
+  "bands": {
+    "median_commitment_layer_diverged_only": {
+      "point": 59.0,
+      "ci_low": 59.0,
+      "ci_high": 59.0,
+      "sign_stable": true,
+      "ci_width": 0.0
+    },
+    "never_diverged_rate": {
+      "point": 0.6914660831509847,
+      "ci_low": 0.6786495779931229,
+      "ci_high": 0.7077289778055642,
+      "sign_stable": true,
+      "ci_width": 0.029079399812441342
+    },
+    "image_ignoring_rate": {
+      "point": 0.9921850578305721,
+      "ci_low": 0.9878086902156924,
+      "ci_high": 0.9946936542669584,
+      "sign_stable": true,
+      "ci_width": 0.00688496405126604
+    }
+  }
+}

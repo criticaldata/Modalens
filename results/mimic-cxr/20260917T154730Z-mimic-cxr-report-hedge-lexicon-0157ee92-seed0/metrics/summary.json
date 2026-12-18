@@ -1,0 +1,2046 @@
+{
+  "config": {
+    "split": "test",
+    "n_pairs": 3199,
+    "n_trials": 41587,
+    "n_boot": 2000,
+    "seed": 0,
+    "n_patients": 293,
+    "lexicon": "configs/hedging_lexicon.csv",
+    "lexicon_terms": 50,
+    "hedge_grades": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "group_sizes": {
+      "mentioned_certain": 12069,
+      "hedged": 7414,
+      "hedged_excluding_threshold": 6012,
+      "hedged_g1": 1764,
+      "hedged_g2": 3969,
+      "hedged_g3": 2779,
+      "hedged_g4": 181,
+      "not_mentioned": 22104
+    },
+    "grade_combinations": {
+      "3": 1798,
+      "2": 2868,
+      "12": 171,
+      "4": 56,
+      "23": 808,
+      "13": 78,
+      "34": 39,
+      "1": 1473,
+      "24": 66,
+      "234": 15,
+      "123": 37,
+      "1234": 4,
+      "14": 1
+    },
+    "comparative_flagged": 6926,
+    "technical_flagged": 373
+  },
+  "crosstab": {
+    "mentioned_certain": {
+      "pos": 3364,
+      "neg": 1258,
+      "unc": 459,
+      "blank": 6988
+    },
+    "hedged": {
+      "pos": 2961,
+      "neg": 680,
+      "unc": 792,
+      "blank": 2981
+    },
+    "not_mentioned": {
+      "pos": 89,
+      "neg": 8,
+      "unc": 28,
+      "blank": 21979
+    }
+  },
+  "agreement": {
+    "chexpert_uncertain_that_text_calls_hedged": 0.619233776387803,
+    "text_hedged_that_chexpert_calls_uncertain": 0.10682492581602374,
+    "text_hedged_that_chexpert_calls_positive": 0.3993795521985433,
+    "n_chexpert_uncertain": 1279,
+    "n_text_hedged": 7414
+  },
+  "models": {
+    "27b": {
+      "model": {
+        "name": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+      },
+      "label": "MedGemma-27B",
+      "groups": {
+        "mentioned_certain": {
+          "n": 12069,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.01358853260419256,
+                "low": 0.011436364277486542,
+                "high": 0.01578642964538233
+              },
+              "yes_on_original": {
+                "point": 0.5358356118982517,
+                "low": 0.5036193808080505,
+                "high": 0.5644068712517766
+              },
+              "yes_on_substitute": {
+                "point": 0.5383213190819455,
+                "low": 0.5063323246581427,
+                "high": 0.5674018618317564
+              },
+              "follows_substitute_label": {
+                "point": 0.5869583229762201,
+                "low": 0.5681645185383873,
+                "high": 0.6063741902482143
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.7039522744220731,
+                "low": 0.687297933860946,
+                "high": 0.7197443603915332
+              },
+              "correct_on_original": {
+                "point": 0.706603695418013,
+                "low": 0.6902690090177772,
+                "high": 0.7224206774086043
+              },
+              "transitions": {
+                "correct_to_correct": 6138,
+                "correct_to_wrong": 2390,
+                "wrong_to_correct": 946,
+                "wrong_to_wrong": 2595,
+                "total": 12069
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.19545944154445272,
+                "low": 0.17980052288355064,
+                "high": 0.2120931029320516
+              },
+              "yes_on_original": {
+                "point": 0.6233325047642722,
+                "low": 0.5897233115046804,
+                "high": 0.6531599895456814
+              },
+              "yes_on_substitute": {
+                "point": 0.6280553484132902,
+                "low": 0.5945538625530503,
+                "high": 0.656469727632351
+              },
+              "follows_substitute_label": {
+                "point": 0.5328527632778192,
+                "low": 0.5135509565621664,
+                "high": 0.5531861975533859
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5747783577761206,
+                "low": 0.5576583194752472,
+                "high": 0.5934073641273929
+              },
+              "correct_on_original": {
+                "point": 0.6043582732620764,
+                "low": 0.5882699129726323,
+                "high": 0.6205337641542189
+              },
+              "transitions": {
+                "correct_to_correct": 4591,
+                "correct_to_wrong": 2703,
+                "wrong_to_correct": 1840,
+                "wrong_to_wrong": 2935,
+                "total": 12069
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8074405501698566,
+            "low": 0.7969665840353409,
+            "high": 0.8181143068949083
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7636092468307233,
+            "low": 0.7501883738816708,
+            "high": 0.7774703651385849
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.18187090894026015,
+            "low": 0.16640674384847706,
+            "high": 0.1985564185410911
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": -0.05410555969840092,
+            "low": -0.06807807312564054,
+            "high": -0.040361656123817036
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.08973402933134478,
+            "low": 0.07322125155758931,
+            "high": 0.10579792157240214
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.08749689286602047,
+            "low": 0.07408264212198133,
+            "high": 0.10104912857248358
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 14.384146341463413,
+            "low": 12.218083215690228,
+            "high": 17.30013888888889
+          }
+        },
+        "hedged": {
+          "n": 7414,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.016050714863771243,
+                "low": 0.013002516976140716,
+                "high": 0.019526332041155343
+              },
+              "yes_on_original": {
+                "point": 0.7070407337469652,
+                "low": 0.6724266515987325,
+                "high": 0.7393156654285529
+              },
+              "yes_on_substitute": {
+                "point": 0.7069058537901268,
+                "low": 0.6723226474518499,
+                "high": 0.7382484077691184
+              },
+              "follows_substitute_label": {
+                "point": 0.4616940922578905,
+                "low": 0.4409268200355776,
+                "high": 0.48420915046718666
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6436471540329107,
+                "low": 0.6274206382969401,
+                "high": 0.6613187628715431
+              },
+              "correct_on_original": {
+                "point": 0.6448610736444564,
+                "low": 0.6284462755523436,
+                "high": 0.6625343190144819
+              },
+              "transitions": {
+                "correct_to_correct": 2742,
+                "correct_to_wrong": 2039,
+                "wrong_to_correct": 681,
+                "wrong_to_wrong": 1952,
+                "total": 7414
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.1797949824656056,
+                "low": 0.16466730371571245,
+                "high": 0.1956528604697146
+              },
+              "yes_on_original": {
+                "point": 0.7398165632586997,
+                "low": 0.710951459214683,
+                "high": 0.7668223131919373
+              },
+              "yes_on_substitute": {
+                "point": 0.7162125708119773,
+                "low": 0.6849968447259637,
+                "high": 0.7446844660561441
+              },
+              "follows_substitute_label": {
+                "point": 0.47127056919341787,
+                "low": 0.4518718940022638,
+                "high": 0.4911445087885937
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5698678176422983,
+                "low": 0.5539806334050374,
+                "high": 0.5857012855635048
+              },
+              "correct_on_original": {
+                "point": 0.591583490693283,
+                "low": 0.5769796504381712,
+                "high": 0.6069388266047958
+              },
+              "transitions": {
+                "correct_to_correct": 2354,
+                "correct_to_wrong": 2032,
+                "wrong_to_correct": 1140,
+                "wrong_to_wrong": 1888,
+                "total": 7414
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8293768545994066,
+            "low": 0.816479811021072,
+            "high": 0.8412838869707088
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.772187752899919,
+            "low": 0.7557639520005064,
+            "high": 0.7869981625836986
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.16374426760183436,
+            "low": 0.14852568660355953,
+            "high": 0.17967091782637365
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.009576476935527378,
+            "low": -0.008404828687687323,
+            "high": 0.026664972878429807
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.009306717021850486,
+            "low": -0.008494664263018351,
+            "high": 0.028073582222144976
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.03277582951173452,
+            "low": 0.017236196280920053,
+            "high": 0.048516685460891024
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 11.201680672268907,
+            "low": 9.19056519138756,
+            "high": 13.937824876237622
+          }
+        },
+        "hedged_excluding_threshold": {
+          "n": 6012,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.01679973386560213,
+                "low": 0.013463927974755473,
+                "high": 0.020720899318261914
+              },
+              "yes_on_original": {
+                "point": 0.6588489687292083,
+                "low": 0.6207781621828203,
+                "high": 0.6959594629801591
+              },
+              "yes_on_substitute": {
+                "point": 0.6583499667332002,
+                "low": 0.6198781380950111,
+                "high": 0.695798234914257
+              },
+              "follows_substitute_label": {
+                "point": 0.48852295409181634,
+                "low": 0.4633016274482903,
+                "high": 0.5147597094258725
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6551896207584831,
+                "low": 0.636390122529586,
+                "high": 0.6755212448799951
+              },
+              "correct_on_original": {
+                "point": 0.6563539587491684,
+                "low": 0.6367687688640818,
+                "high": 0.6768427605033823
+              },
+              "transitions": {
+                "correct_to_correct": 2385,
+                "correct_to_wrong": 1561,
+                "wrong_to_correct": 552,
+                "wrong_to_wrong": 1514,
+                "total": 6012
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.1823020625415835,
+                "low": 0.16631377439660955,
+                "high": 0.19918105015795295
+              },
+              "yes_on_original": {
+                "point": 0.7129075182967398,
+                "low": 0.6811644958464005,
+                "high": 0.7436536276967703
+              },
+              "yes_on_substitute": {
+                "point": 0.6966067864271457,
+                "low": 0.6623959359114157,
+                "high": 0.728636203418776
+              },
+              "follows_substitute_label": {
+                "point": 0.47654690618762474,
+                "low": 0.4547440375170203,
+                "high": 0.49962262753889003
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5657019294743846,
+                "low": 0.5472480726550114,
+                "high": 0.5837311106931163
+              },
+              "correct_on_original": {
+                "point": 0.5909846972721224,
+                "low": 0.5738449744746423,
+                "high": 0.6089967480541635
+              },
+              "transitions": {
+                "correct_to_correct": 1939,
+                "correct_to_wrong": 1614,
+                "wrong_to_correct": 926,
+                "wrong_to_wrong": 1533,
+                "total": 6012
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8201929474384564,
+            "low": 0.8060899260167029,
+            "high": 0.83297773152292
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7624750499001997,
+            "low": 0.7444684657814127,
+            "high": 0.7791531159340852
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.16550232867598136,
+            "low": 0.1487896901688748,
+            "high": 0.18213300415833822
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": -0.0119760479041916,
+            "low": -0.03345566497646448,
+            "high": 0.008675931476384662
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.038256819693945454,
+            "low": 0.017136260188419603,
+            "high": 0.060651058886404784
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.05405854956753153,
+            "low": 0.03505003029081866,
+            "high": 0.07279316626595905
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 10.85148514851485,
+            "low": 8.704795081967212,
+            "high": 13.70493827160493
+          }
+        },
+        "hedged_g1": {
+          "n": 1764,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.010770975056689343,
+                "low": 0.005534876866181597,
+                "high": 0.016854341105032318
+              },
+              "yes_on_original": {
+                "point": 0.1377551020408163,
+                "low": 0.11161143790940072,
+                "high": 0.1652600963024255
+              },
+              "yes_on_substitute": {
+                "point": 0.13945578231292516,
+                "low": 0.11304300623887209,
+                "high": 0.16805152092785997
+              },
+              "follows_substitute_label": {
+                "point": 0.8412698412698413,
+                "low": 0.8128701443602037,
+                "high": 0.8659328190483471
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.8877551020408163,
+                "low": 0.8667711750785614,
+                "high": 0.9079463332117151
+              },
+              "correct_on_original": {
+                "point": 0.8883219954648526,
+                "low": 0.8669177434569167,
+                "high": 0.9079952218561239
+              },
+              "transitions": {
+                "correct_to_correct": 1384,
+                "correct_to_wrong": 183,
+                "wrong_to_correct": 100,
+                "wrong_to_wrong": 97,
+                "total": 1764
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.2568027210884354,
+                "low": 0.22584196278182128,
+                "high": 0.2900130922693266
+              },
+              "yes_on_original": {
+                "point": 0.3611111111111111,
+                "low": 0.3163106014809178,
+                "high": 0.4094309744914583
+              },
+              "yes_on_substitute": {
+                "point": 0.42290249433106575,
+                "low": 0.3703100356176689,
+                "high": 0.47568660738743584
+              },
+              "follows_substitute_label": {
+                "point": 0.6383219954648526,
+                "low": 0.5936280576278804,
+                "high": 0.6827332893641852
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6111111111111112,
+                "low": 0.5660267317760773,
+                "high": 0.6555235987416839
+              },
+              "correct_on_original": {
+                "point": 0.6785714285714286,
+                "low": 0.6397961735071863,
+                "high": 0.7167518585067895
+              },
+              "transitions": {
+                "correct_to_correct": 871,
+                "correct_to_wrong": 326,
+                "wrong_to_correct": 255,
+                "wrong_to_wrong": 312,
+                "total": 1764
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.7324263038548753,
+            "low": 0.6994992369740571,
+            "high": 0.7632021059986399
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.6655328798185941,
+            "low": 0.6249242609034162,
+            "high": 0.7083834447605614
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.24603174603174605,
+            "low": 0.21528450351700773,
+            "high": 0.27809218590398366
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": -0.2029478458049887,
+            "low": -0.23934425135144227,
+            "high": -0.16865893555384312
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.2834467120181406,
+            "low": 0.2421823601264376,
+            "high": 0.3228498819049946
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.2233560090702948,
+            "low": 0.19214563183333058,
+            "high": 0.2554529535055807
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 23.842105263157894,
+            "low": 15.192281105990784,
+            "high": 45.11742424242421
+          }
+        },
+        "hedged_g2": {
+          "n": 3969,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.016628873771730914,
+                "low": 0.012651002506849663,
+                "high": 0.021130262905827635
+              },
+              "yes_on_original": {
+                "point": 0.8599143361048123,
+                "low": 0.8396393827897748,
+                "high": 0.8787181974174275
+              },
+              "yes_on_substitute": {
+                "point": 0.8594104308390023,
+                "low": 0.8385411740723827,
+                "high": 0.8786828092380911
+              },
+              "follows_substitute_label": {
+                "point": 0.35752078609221466,
+                "low": 0.33918415481428155,
+                "high": 0.3775063115182697
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5749559082892416,
+                "low": 0.5586849926211056,
+                "high": 0.591647600603105
+              },
+              "correct_on_original": {
+                "point": 0.5764676240866717,
+                "low": 0.560454040051786,
+                "high": 0.5932031020976273
+              },
+              "transitions": {
+                "correct_to_correct": 1015,
+                "correct_to_wrong": 1273,
+                "wrong_to_correct": 404,
+                "wrong_to_wrong": 1277,
+                "total": 3969
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.17787855883093978,
+                "low": 0.15949647754294732,
+                "high": 0.19581709676021208
+              },
+              "yes_on_original": {
+                "point": 0.8344671201814059,
+                "low": 0.8150178028789044,
+                "high": 0.8523629835350999
+              },
+              "yes_on_substitute": {
+                "point": 0.7876039304610734,
+                "low": 0.7630280054454727,
+                "high": 0.8105659734530024
+              },
+              "follows_substitute_label": {
+                "point": 0.4313429075333837,
+                "low": 0.4136867798404669,
+                "high": 0.4509663679456557
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5585789871504158,
+                "low": 0.540842819776353,
+                "high": 0.5755684954935355
+              },
+              "correct_on_original": {
+                "point": 0.5716805240614764,
+                "low": 0.5545557556473544,
+                "high": 0.5887252949949472
+              },
+              "transitions": {
+                "correct_to_correct": 1079,
+                "correct_to_wrong": 1190,
+                "wrong_to_correct": 633,
+                "wrong_to_wrong": 1067,
+                "total": 3969
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8420256991685563,
+            "low": 0.8250551021108044,
+            "high": 0.8584622031902348
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7785336356764928,
+            "low": 0.7569048005391483,
+            "high": 0.7996671607381345
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.16124968505920886,
+            "low": 0.1437792370322458,
+            "high": 0.17874494688857354
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.07382212144116906,
+            "low": 0.05336900381130182,
+            "high": 0.09471396147182974
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.0718065003779289,
+            "low": -0.0940070144212189,
+            "high": -0.049640601071413014
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.025447215923406374,
+            "low": -0.0437327385877241,
+            "high": -0.007612922741480032
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 10.696969696969697,
+            "low": 8.482564655172414,
+            "high": 13.930558539205151
+          }
+        },
+        "hedged_g3": {
+          "n": 2779,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.019791291831594098,
+                "low": 0.014007775454343634,
+                "high": 0.026738276972852307
+              },
+              "yes_on_original": {
+                "point": 0.8898884490824037,
+                "low": 0.859691896804465,
+                "high": 0.9148270150014464
+              },
+              "yes_on_substitute": {
+                "point": 0.8895286074127384,
+                "low": 0.8613969749566079,
+                "high": 0.9136380941393633
+              },
+              "follows_substitute_label": {
+                "point": 0.3501259445843829,
+                "low": 0.3267416828535019,
+                "high": 0.3734719339305851
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5757466714645556,
+                "low": 0.5555165789492509,
+                "high": 0.5958126692251661
+              },
+              "correct_on_original": {
+                "point": 0.5775458798128823,
+                "low": 0.556769948913599,
+                "high": 0.5987755728970848
+              },
+              "transitions": {
+                "correct_to_correct": 674,
+                "correct_to_wrong": 931,
+                "wrong_to_correct": 299,
+                "wrong_to_wrong": 875,
+                "total": 2779
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.13386110111550917,
+                "low": 0.11825395446546398,
+                "high": 0.1509375298676464
+              },
+              "yes_on_original": {
+                "point": 0.8700971572508096,
+                "low": 0.8478328856314377,
+                "high": 0.8891382104460462
+              },
+              "yes_on_substitute": {
+                "point": 0.8233177401943145,
+                "low": 0.7993591289849257,
+                "high": 0.8461587503984699
+              },
+              "follows_substitute_label": {
+                "point": 0.41705649514213744,
+                "low": 0.3952786138207576,
+                "high": 0.43867324248914485
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5620726880172724,
+                "low": 0.5385907148133269,
+                "high": 0.5843573693949065
+              },
+              "correct_on_original": {
+                "point": 0.5642317380352645,
+                "low": 0.540630542317669,
+                "high": 0.5869750282590197
+              },
+              "transitions": {
+                "correct_to_correct": 717,
+                "correct_to_wrong": 851,
+                "wrong_to_correct": 442,
+                "wrong_to_wrong": 769,
+                "total": 2779
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8758546239654552,
+            "low": 0.8584564679951738,
+            "high": 0.89177661177755
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.8294350485786254,
+            "low": 0.8114559518736434,
+            "high": 0.8462517728079585
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.11406980928391507,
+            "low": 0.0966889713688023,
+            "high": 0.13207811549884113
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.06693055055775454,
+            "low": 0.04517724097630654,
+            "high": 0.08844675167507896
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.06621086721842395,
+            "low": -0.09048866661113335,
+            "high": -0.04140570749786761
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.019791291831594116,
+            "low": -0.04024172970949945,
+            "high": 0.0007444222191112008
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 6.763636363636364,
+            "low": 4.899963768115941,
+            "high": 9.731747967479675
+          }
+        },
+        "hedged_g4": {
+          "n": 181,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.0055248618784530384,
+                "low": 0.0,
+                "high": 0.018786049631120016
+              },
+              "yes_on_original": {
+                "point": 0.9171270718232044,
+                "low": 0.8641779584462511,
+                "high": 0.9593082067482188
+              },
+              "yes_on_substitute": {
+                "point": 0.9226519337016574,
+                "low": 0.8731313669746505,
+                "high": 0.9619701086956521
+              },
+              "follows_substitute_label": {
+                "point": 0.27624309392265195,
+                "low": 0.21891839125341664,
+                "high": 0.33784016775396086
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.46408839779005523,
+                "low": 0.3783716552373269,
+                "high": 0.5540581243894497
+              },
+              "correct_on_original": {
+                "point": 0.4585635359116022,
+                "low": 0.37564484126984127,
+                "high": 0.5476253799392098
+              },
+              "transitions": {
+                "correct_to_correct": 34,
+                "correct_to_wrong": 49,
+                "wrong_to_correct": 16,
+                "wrong_to_wrong": 82,
+                "total": 181
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.19337016574585636,
+                "low": 0.11711316579737632,
+                "high": 0.2798080870279144
+              },
+              "yes_on_original": {
+                "point": 0.8287292817679558,
+                "low": 0.7658452481076535,
+                "high": 0.8855512654645427
+              },
+              "yes_on_substitute": {
+                "point": 0.7790055248618785,
+                "low": 0.6944387052341597,
+                "high": 0.8550757426716507
+              },
+              "follows_substitute_label": {
+                "point": 0.36464088397790057,
+                "low": 0.2968724798387097,
+                "high": 0.4330810043594336
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.4419889502762431,
+                "low": 0.36089132715509703,
+                "high": 0.5265506362255852
+              },
+              "correct_on_original": {
+                "point": 0.49171270718232046,
+                "low": 0.4157266890412958,
+                "high": 0.5728180622977346
+              },
+              "transitions": {
+                "correct_to_correct": 36,
+                "correct_to_wrong": 53,
+                "wrong_to_correct": 30,
+                "wrong_to_wrong": 62,
+                "total": 181
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8674033149171271,
+            "low": 0.8079460844838553,
+            "high": 0.9183701197870453
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.8232044198895028,
+            "low": 0.7434119152046784,
+            "high": 0.8982362652171959
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.18784530386740333,
+            "low": 0.10935146837349398,
+            "high": 0.2780494326333638
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.08839779005524862,
+            "low": 0.013059563448020728,
+            "high": 0.16770394764266952
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.14364640883977897,
+            "low": -0.23117087583841955,
+            "high": -0.06109848484848492
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.08839779005524862,
+            "low": -0.15669167852920607,
+            "high": -0.019099323248407688
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 35.0,
+            "low": 8.4975,
+            "high": NaN
+          }
+        },
+        "not_mentioned": {
+          "n": 22104,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.07718060079623598,
+                "low": 0.07109142810164305,
+                "high": 0.08355568873468922
+              },
+              "yes_on_original": {
+                "point": 0.3840028954035469,
+                "low": 0.3620851052240513,
+                "high": 0.40373328764559
+              },
+              "yes_on_substitute": {
+                "point": 0.39802750633369527,
+                "low": 0.3761530670833796,
+                "high": 0.4188969522570628
+              },
+              "follows_substitute_label": {
+                "point": 0.6401556279406442,
+                "low": 0.6248497175220833,
+                "high": 0.657030559457309
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6057274701411509,
+                "low": 0.5848986372210087,
+                "high": 0.6274258732437368
+              },
+              "correct_on_original": {
+                "point": 0.61957111834962,
+                "low": 0.5997082614294802,
+                "high": 0.6414798580355519
+              },
+              "transitions": {
+                "correct_to_correct": 12116,
+                "correct_to_wrong": 1579,
+                "wrong_to_correct": 2034,
+                "wrong_to_wrong": 6375,
+                "total": 22104
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.1742671009771987,
+                "low": 0.16022012265564708,
+                "high": 0.1878061491700571
+              },
+              "yes_on_original": {
+                "point": 0.633414766558089,
+                "low": 0.6154129489424383,
+                "high": 0.6503516212939432
+              },
+              "yes_on_substitute": {
+                "point": 0.636672095548317,
+                "low": 0.6202491508648047,
+                "high": 0.6520149561325673
+              },
+              "follows_substitute_label": {
+                "point": 0.45218060079623595,
+                "low": 0.4396793288817586,
+                "high": 0.46533214997867656
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.3669019182048498,
+                "low": 0.351229034776941,
+                "high": 0.3837593323309344
+              },
+              "correct_on_original": {
+                "point": 0.3704306912775968,
+                "low": 0.3536832143009736,
+                "high": 0.3883169829290558
+              },
+              "transitions": {
+                "correct_to_correct": 6282,
+                "correct_to_wrong": 1906,
+                "wrong_to_correct": 3713,
+                "wrong_to_wrong": 10203,
+                "total": 22104
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.7091476655808904,
+            "low": 0.696104686949265,
+            "high": 0.7221631430057971
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7000995294969237,
+            "low": 0.686175118120164,
+            "high": 0.7133628665435193
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.09708650018096271,
+            "low": 0.08463107355542195,
+            "high": 0.11006180862163643
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": -0.18797502714440822,
+            "low": -0.20252098845289992,
+            "high": -0.1731630604952616
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.23864458921462178,
+            "low": 0.2230904152373413,
+            "high": 0.2546610365789994
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.24941187115454216,
+            "low": 0.23495636255861566,
+            "high": 0.2636992895690698
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 2.2579132473622505,
+            "low": 2.0690086517862296,
+            "high": 2.4686231071464704
+          }
+        }
+      },
+      "contrasts": {
+        "hedged_minus_certain_flip_rate_report_present": {
+          "point": 0.0024621822595786835,
+          "low": -0.0014357446690243926,
+          "high": 0.006781009559514588
+        },
+        "hedged_present_minus_hedged_absent_flip_rate": {
+          "point": -0.16374426760183436,
+          "low": -0.17967091782637365,
+          "high": -0.14852568660355953
+        },
+        "hedged_yes_on_original_present_minus_absent": {
+          "point": -0.03277582951173452,
+          "low": -0.048516685460891024,
+          "high": -0.017236196280920057
+        },
+        "hedged_minus_not_mentioned_flip_rate_report_present": {
+          "point": -0.06112988593246474,
+          "low": -0.06784515601851605,
+          "high": -0.054194590074285294
+        },
+        "hedged_excl_threshold_minus_certain_flip_rate_report_present": {
+          "point": 0.0032112012614095697,
+          "low": -0.0009142992600022031,
+          "high": 0.0077139984337896384
+        },
+        "hedged_excl_threshold_present_minus_absent_flip_rate": {
+          "point": -0.16550232867598136,
+          "low": -0.18213300415833822,
+          "high": -0.1487896901688748
+        }
+      }
+    },
+    "4b": {
+      "model": {
+        "name": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+      },
+      "label": "MedGemma-4B",
+      "groups": {
+        "mentioned_certain": {
+          "n": 12069,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.029579915485955753,
+                "low": 0.025709456480129796,
+                "high": 0.03341948864539221
+              },
+              "yes_on_original": {
+                "point": 0.5449498715717955,
+                "low": 0.5133867707632274,
+                "high": 0.5740252363393633
+              },
+              "yes_on_substitute": {
+                "point": 0.551826994780015,
+                "low": 0.5196933809043117,
+                "high": 0.5816445424187924
+              },
+              "follows_substitute_label": {
+                "point": 0.5761040682740907,
+                "low": 0.5574116852961932,
+                "high": 0.595290058342545
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6921037368464662,
+                "low": 0.6759538877882648,
+                "high": 0.7076891916142952
+              },
+              "correct_on_original": {
+                "point": 0.6984837186179468,
+                "low": 0.6830416396844956,
+                "high": 0.7127734100206178
+              },
+              "transitions": {
+                "correct_to_correct": 5976,
+                "correct_to_wrong": 2454,
+                "wrong_to_correct": 977,
+                "wrong_to_wrong": 2662,
+                "total": 12069
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.18758803546275582,
+                "low": 0.17443026280837645,
+                "high": 0.20119229675901104
+              },
+              "yes_on_original": {
+                "point": 0.5712983677189494,
+                "low": 0.5380315471756606,
+                "high": 0.6021216006607618
+              },
+              "yes_on_substitute": {
+                "point": 0.5693098019719943,
+                "low": 0.5357552071946967,
+                "high": 0.5984845272644627
+              },
+              "follows_substitute_label": {
+                "point": 0.5811583395476013,
+                "low": 0.5638236912803949,
+                "high": 0.5997246593130084
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5969011517109951,
+                "low": 0.5803038115917203,
+                "high": 0.6143264840360161
+              },
+              "correct_on_original": {
+                "point": 0.6383296047725578,
+                "low": 0.6222028530863807,
+                "high": 0.6540282143299258
+              },
+              "transitions": {
+                "correct_to_correct": 5316,
+                "correct_to_wrong": 2388,
+                "wrong_to_correct": 1698,
+                "wrong_to_wrong": 2667,
+                "total": 12069
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.834120473941503,
+            "low": 0.8246303578912286,
+            "high": 0.8428981521610651
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7803463418675947,
+            "low": 0.7670989699450811,
+            "high": 0.7915910392656279
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.15800811997680006,
+            "low": 0.1446510540480729,
+            "high": 0.17224620240388513
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.005054271273510658,
+            "low": -0.006944916213768093,
+            "high": 0.01769624444071834
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.017482807191979366,
+            "low": 0.0035472651864872,
+            "high": 0.030680939454800257
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.026348496147153844,
+            "low": 0.014835299423785437,
+            "high": 0.03746374546907099
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 6.341736694677872,
+            "low": 5.528644390581717,
+            "high": 7.400729028697571
+          }
+        },
+        "hedged": {
+          "n": 7414,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.03156190990018883,
+                "low": 0.02703797034176247,
+                "high": 0.0367089312950494
+              },
+              "yes_on_original": {
+                "point": 0.6904504990558403,
+                "low": 0.655499081247947,
+                "high": 0.7224948019541458
+              },
+              "yes_on_substitute": {
+                "point": 0.6939573779336391,
+                "low": 0.6590183097028339,
+                "high": 0.7256621091235353
+              },
+              "follows_substitute_label": {
+                "point": 0.4689776099271648,
+                "low": 0.4473311160747159,
+                "high": 0.49154520977939276
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6522794712705692,
+                "low": 0.6351947362880304,
+                "high": 0.6697161761156467
+              },
+              "correct_on_original": {
+                "point": 0.6560561100620448,
+                "low": 0.6399280810964327,
+                "high": 0.6726058293356008
+              },
+              "transitions": {
+                "correct_to_correct": 2776,
+                "correct_to_wrong": 2088,
+                "wrong_to_correct": 701,
+                "wrong_to_wrong": 1849,
+                "total": 7414
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.2253844078769895,
+                "low": 0.20906952940753953,
+                "high": 0.24245105770398095
+              },
+              "yes_on_original": {
+                "point": 0.6726463447531696,
+                "low": 0.6371654793353264,
+                "high": 0.705251389452049
+              },
+              "yes_on_substitute": {
+                "point": 0.6296196385217157,
+                "low": 0.5937447293248759,
+                "high": 0.6638817104440206
+              },
+              "follows_substitute_label": {
+                "point": 0.533585109252765,
+                "low": 0.5137852697325044,
+                "high": 0.5550380349252189
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5728351766927434,
+                "low": 0.5568671914155628,
+                "high": 0.5894744964262507
+              },
+              "correct_on_original": {
+                "point": 0.6050714863771244,
+                "low": 0.5908601625489687,
+                "high": 0.6207398960514221
+              },
+              "transitions": {
+                "correct_to_correct": 2688,
+                "correct_to_wrong": 1798,
+                "wrong_to_correct": 1268,
+                "wrong_to_wrong": 1660,
+                "total": 7414
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8273536552468304,
+            "low": 0.814918454448976,
+            "high": 0.8393930414325734
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7514162395468034,
+            "low": 0.7343513838748496,
+            "high": 0.7673612801802964
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.19382249797680065,
+            "low": 0.17853824723952813,
+            "high": 0.21080720708089595
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.06460749932560023,
+            "low": 0.047922612551364756,
+            "high": 0.08240225386092707
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.06433773941192344,
+            "low": -0.08314041839292236,
+            "high": -0.046449300252343326
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.017804154302670683,
+            "low": -0.0329532089604557,
+            "high": -0.002588527826724206
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 7.141025641025641,
+            "low": 6.213576779026218,
+            "high": 8.386984101232965
+          }
+        },
+        "hedged_excluding_threshold": {
+          "n": 6012,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.03176979374584165,
+                "low": 0.02690223700601659,
+                "high": 0.03679412707217049
+              },
+              "yes_on_original": {
+                "point": 0.6447105788423154,
+                "low": 0.6039852750159199,
+                "high": 0.6833165513466825
+              },
+              "yes_on_substitute": {
+                "point": 0.6488689288090486,
+                "low": 0.6092685046065224,
+                "high": 0.6873354670952291
+              },
+              "follows_substitute_label": {
+                "point": 0.4930139720558882,
+                "low": 0.466541739058888,
+                "high": 0.5208197133468951
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6606786427145709,
+                "low": 0.6404857120710653,
+                "high": 0.6813231345305841
+              },
+              "correct_on_original": {
+                "point": 0.664836992681304,
+                "low": 0.6450428743470566,
+                "high": 0.6848000475481193
+              },
+              "transitions": {
+                "correct_to_correct": 2395,
+                "correct_to_wrong": 1602,
+                "wrong_to_correct": 569,
+                "wrong_to_wrong": 1446,
+                "total": 6012
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.22438456420492348,
+                "low": 0.20807823531341796,
+                "high": 0.24257968361899374
+              },
+              "yes_on_original": {
+                "point": 0.6482035928143712,
+                "low": 0.6088428400741978,
+                "high": 0.6862585823664983
+              },
+              "yes_on_substitute": {
+                "point": 0.6127744510978044,
+                "low": 0.573690676236496,
+                "high": 0.6509011530411688
+              },
+              "follows_substitute_label": {
+                "point": 0.5377578176979375,
+                "low": 0.5136347006691286,
+                "high": 0.5628599629547298
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.575016633399867,
+                "low": 0.5563035387006557,
+                "high": 0.59521519817563
+              },
+              "correct_on_original": {
+                "point": 0.6087824351297405,
+                "low": 0.5907372364991819,
+                "high": 0.6279951364013322
+              },
+              "transitions": {
+                "correct_to_correct": 2230,
+                "correct_to_wrong": 1430,
+                "wrong_to_correct": 1003,
+                "wrong_to_wrong": 1349,
+                "total": 6012
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8271789753825682,
+            "low": 0.8135985231822985,
+            "high": 0.8398094854501877
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7506653359946773,
+            "low": 0.7320681895747508,
+            "high": 0.7676587326437317
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.19261477045908182,
+            "low": 0.17642069630001528,
+            "high": 0.21064740095903464
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.04474384564204931,
+            "low": 0.026022562202251395,
+            "high": 0.06338980841768838
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.03609447771124419,
+            "low": -0.05551326585786764,
+            "high": -0.01682805750586333
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.003493013972055814,
+            "low": -0.014319242225406578,
+            "high": 0.021143347973922953
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 7.0628272251308895,
+            "low": 6.1126241318881025,
+            "high": 8.429509493670885
+          }
+        },
+        "hedged_g1": {
+          "n": 1764,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.01870748299319728,
+                "low": 0.011982570806100218,
+                "high": 0.02615610537981155
+              },
+              "yes_on_original": {
+                "point": 0.14342403628117914,
+                "low": 0.11627769774301983,
+                "high": 0.17279642852685834
+              },
+              "yes_on_substitute": {
+                "point": 0.14965986394557823,
+                "low": 0.12065537450640443,
+                "high": 0.17993314683988432
+              },
+              "follows_substitute_label": {
+                "point": 0.8208616780045351,
+                "low": 0.7903017828981816,
+                "high": 0.8482005354087764
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.8752834467120182,
+                "low": 0.8517124971808595,
+                "high": 0.8980033039550802
+              },
+              "correct_on_original": {
+                "point": 0.8826530612244898,
+                "low": 0.8597661098969567,
+                "high": 0.9037497802660246
+              },
+              "transitions": {
+                "correct_to_correct": 1357,
+                "correct_to_wrong": 200,
+                "wrong_to_correct": 91,
+                "wrong_to_wrong": 116,
+                "total": 1764
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.20804988662131518,
+                "low": 0.1823213652593104,
+                "high": 0.23600155613359092
+              },
+              "yes_on_original": {
+                "point": 0.2789115646258503,
+                "low": 0.23495630196247624,
+                "high": 0.32438032345292583
+              },
+              "yes_on_substitute": {
+                "point": 0.33276643990929705,
+                "low": 0.2871046477604266,
+                "high": 0.3801995191106323
+              },
+              "follows_substitute_label": {
+                "point": 0.7103174603174603,
+                "low": 0.6738404973996243,
+                "high": 0.7470357282689942
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6797052154195011,
+                "low": 0.6401663147125561,
+                "high": 0.7198623694953958
+              },
+              "correct_on_original": {
+                "point": 0.7392290249433107,
+                "low": 0.7028179900071796,
+                "high": 0.7750875521837318
+              },
+              "transitions": {
+                "correct_to_correct": 1031,
+                "correct_to_wrong": 273,
+                "wrong_to_correct": 222,
+                "wrong_to_wrong": 238,
+                "total": 1764
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8021541950113379,
+            "low": 0.7717434200116847,
+            "high": 0.8314448398491202
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7284580498866213,
+            "low": 0.6906780641570089,
+            "high": 0.7648541921872872
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.1893424036281179,
+            "low": 0.1645269898649159,
+            "high": 0.21589799318614716
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": -0.11054421768707479,
+            "low": -0.13854844141151168,
+            "high": -0.08287588467533098
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.18310657596371882,
+            "low": 0.14903839129164234,
+            "high": 0.2178716552692886
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.13548752834467118,
+            "low": 0.10520013397525306,
+            "high": 0.16666885849552868
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 11.121212121212121,
+            "low": 8.12724586288416,
+            "high": 17.190714285714282
+          }
+        },
+        "hedged_g2": {
+          "n": 3969,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.033761652809271854,
+                "low": 0.027836094218075383,
+                "high": 0.040571163331788354
+              },
+              "yes_on_original": {
+                "point": 0.8377425044091711,
+                "low": 0.8172300596074742,
+                "high": 0.85683165256871
+              },
+              "yes_on_substitute": {
+                "point": 0.8377425044091711,
+                "low": 0.8163513577638822,
+                "high": 0.8583430013656405
+              },
+              "follows_substitute_label": {
+                "point": 0.37364575459813554,
+                "low": 0.3540723981829366,
+                "high": 0.3937434989194868
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5930964978584026,
+                "low": 0.577224550064939,
+                "high": 0.609260945411861
+              },
+              "correct_on_original": {
+                "point": 0.5956160241874527,
+                "low": 0.5792953929453245,
+                "high": 0.6113239580484136
+              },
+              "transitions": {
+                "correct_to_correct": 1066,
+                "correct_to_wrong": 1298,
+                "wrong_to_correct": 417,
+                "wrong_to_wrong": 1188,
+                "total": 3969
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.24615772234819855,
+                "low": 0.2261998570216948,
+                "high": 0.2661346731623296
+              },
+              "yes_on_original": {
+                "point": 0.763416477702192,
+                "low": 0.7398039145439997,
+                "high": 0.7849904667956773
+              },
+              "yes_on_substitute": {
+                "point": 0.690098261526833,
+                "low": 0.6601815554366831,
+                "high": 0.7182798715941708
+              },
+              "follows_substitute_label": {
+                "point": 0.5046611237087427,
+                "low": 0.48651640951882846,
+                "high": 0.5246001354457964
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5532879818594104,
+                "low": 0.5368672089103974,
+                "high": 0.5690829603160474
+              },
+              "correct_on_original": {
+                "point": 0.5711766187956664,
+                "low": 0.5552724853157122,
+                "high": 0.5873387586078938
+              },
+              "transitions": {
+                "correct_to_correct": 1241,
+                "correct_to_wrong": 1026,
+                "wrong_to_correct": 762,
+                "wrong_to_wrong": 940,
+                "total": 3969
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8097757621567145,
+            "low": 0.793003567077595,
+            "high": 0.8252057785872167
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7349458301839255,
+            "low": 0.7141171642452441,
+            "high": 0.7551021620049444
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.2123960695389267,
+            "low": 0.19339957443009345,
+            "high": 0.2320241575089403
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.13101536911060718,
+            "low": 0.10890776447132489,
+            "high": 0.1546038062562609
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.14764424288233813,
+            "low": -0.17413776704273878,
+            "high": -0.12414337367679866
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.07432602670697908,
+            "low": -0.09553155641473314,
+            "high": -0.054378614099602304
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 7.291044776119404,
+            "low": 6.094313063063062,
+            "high": 8.808342391304349
+          }
+        },
+        "hedged_g3": {
+          "n": 2779,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.03490464195753868,
+                "low": 0.026972549622125728,
+                "high": 0.0444303404313891
+              },
+              "yes_on_original": {
+                "point": 0.8657790572148255,
+                "low": 0.8334537222100366,
+                "high": 0.8940472507707905
+              },
+              "yes_on_substitute": {
+                "point": 0.8740554156171285,
+                "low": 0.8452160622846996,
+                "high": 0.8988919156293116
+              },
+              "follows_substitute_label": {
+                "point": 0.36272040302267,
+                "low": 0.3396077959863768,
+                "high": 0.38501172187439664
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5847427132061893,
+                "low": 0.5640549032400541,
+                "high": 0.605040387887101
+              },
+              "correct_on_original": {
+                "point": 0.5894206549118388,
+                "low": 0.5679475116379696,
+                "high": 0.6105394254780319
+              },
+              "transitions": {
+                "correct_to_correct": 693,
+                "correct_to_wrong": 945,
+                "wrong_to_correct": 315,
+                "wrong_to_wrong": 826,
+                "total": 2779
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.215545160129543,
+                "low": 0.19327889343215984,
+                "high": 0.23993806974141024
+              },
+              "yes_on_original": {
+                "point": 0.8211586901763224,
+                "low": 0.7837035428912598,
+                "high": 0.8506406347115435
+              },
+              "yes_on_substitute": {
+                "point": 0.7574667146455559,
+                "low": 0.7215058218185332,
+                "high": 0.788422411093232
+              },
+              "follows_substitute_label": {
+                "point": 0.4526808204390068,
+                "low": 0.43055934551602965,
+                "high": 0.47629327520371995
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5271680460597337,
+                "low": 0.5070985699132915,
+                "high": 0.5457623452648495
+              },
+              "correct_on_original": {
+                "point": 0.5541561712846348,
+                "low": 0.5347450585622294,
+                "high": 0.57437386851142
+              },
+              "transitions": {
+                "correct_to_correct": 755,
+                "correct_to_wrong": 785,
+                "wrong_to_correct": 503,
+                "wrong_to_wrong": 736,
+                "total": 2779
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8603814321698453,
+            "low": 0.8409968932150513,
+            "high": 0.8779661640396217
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7848146815401223,
+            "low": 0.7587522111841177,
+            "high": 0.8086864343768279
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.18064051817200433,
+            "low": 0.15981468717665445,
+            "high": 0.20337426980065035
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.08996041741633681,
+            "low": 0.06780904569962834,
+            "high": 0.11248930567538708
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.11658870097157259,
+            "low": -0.13944468252915762,
+            "high": -0.09441003791407399
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.04462036703850314,
+            "low": -0.06434990483036719,
+            "high": -0.02523825445115984
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 6.175257731958763,
+            "low": 4.9384375,
+            "high": 8.0
+          }
+        },
+        "hedged_g4": {
+          "n": 181,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.055248618784530384,
+                "low": 0.02027027027027027,
+                "high": 0.09910096046459682
+              },
+              "yes_on_original": {
+                "point": 0.856353591160221,
+                "low": 0.7926806684733514,
+                "high": 0.9103791185581526
+              },
+              "yes_on_substitute": {
+                "point": 0.8674033149171271,
+                "low": 0.7976861409303606,
+                "high": 0.9230882352941177
+              },
+              "follows_substitute_label": {
+                "point": 0.32044198895027626,
+                "low": 0.25663485150349813,
+                "high": 0.38961191390768857
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.4861878453038674,
+                "low": 0.40525427833387145,
+                "high": 0.5699069062567655
+              },
+              "correct_on_original": {
+                "point": 0.4861878453038674,
+                "low": 0.4057112887112887,
+                "high": 0.5751678753693258
+              },
+              "transitions": {
+                "correct_to_correct": 37,
+                "correct_to_wrong": 51,
+                "wrong_to_correct": 21,
+                "wrong_to_wrong": 72,
+                "total": 181
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.2265193370165746,
+                "low": 0.15819209039548024,
+                "high": 0.30828203057980513
+              },
+              "yes_on_original": {
+                "point": 0.7569060773480663,
+                "low": 0.6687447331460674,
+                "high": 0.8345406243812289
+              },
+              "yes_on_substitute": {
+                "point": 0.6850828729281768,
+                "low": 0.5738581307258632,
+                "high": 0.7845325116872078
+              },
+              "follows_substitute_label": {
+                "point": 0.4585635359116022,
+                "low": 0.3714242942686057,
+                "high": 0.5503702846563293
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.4143646408839779,
+                "low": 0.3245599512025096,
+                "high": 0.5083392857142857
+              },
+              "correct_on_original": {
+                "point": 0.4861878453038674,
+                "low": 0.399006729128433,
+                "high": 0.5751648446989415
+              },
+              "transitions": {
+                "correct_to_correct": 48,
+                "correct_to_wrong": 40,
+                "wrong_to_correct": 35,
+                "wrong_to_wrong": 58,
+                "total": 181
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.8011049723756906,
+            "low": 0.7262569832402235,
+            "high": 0.870018707482993
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7292817679558011,
+            "low": 0.6423718006085555,
+            "high": 0.8152913633606309
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.1712707182320442,
+            "low": 0.10373175241330382,
+            "high": 0.2512597905729766
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": 0.13812154696132595,
+            "low": 0.04782937806873981,
+            "high": 0.2238240418118466
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": -0.18232044198895025,
+            "low": -0.28663681654789686,
+            "high": -0.07499281609195402
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": -0.09944751381215478,
+            "low": -0.18932875795112156,
+            "high": -0.016837989675068454
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 4.1000000000000005,
+            "low": 2.3333333333333335,
+            "high": 11.0
+          }
+        },
+        "not_mentioned": {
+          "n": 22104,
+          "conditions": {
+            "present": {
+              "flip_rate": {
+                "point": 0.11355410785378212,
+                "low": 0.10541892281312955,
+                "high": 0.12125416065291679
+              },
+              "yes_on_original": {
+                "point": 0.30094100615273256,
+                "low": 0.28183153633175495,
+                "high": 0.3194254464146846
+              },
+              "yes_on_substitute": {
+                "point": 0.3272710821570756,
+                "low": 0.3067631218174696,
+                "high": 0.34655788385778225
+              },
+              "follows_substitute_label": {
+                "point": 0.7021353601158161,
+                "low": 0.6876599103797316,
+                "high": 0.7174869643586832
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.6744028230184582,
+                "low": 0.6553850363599332,
+                "high": 0.6945110575062811
+              },
+              "correct_on_original": {
+                "point": 0.70109482446616,
+                "low": 0.6829010734146013,
+                "high": 0.7201648717546402
+              },
+              "transitions": {
+                "correct_to_correct": 13469,
+                "correct_to_wrong": 2028,
+                "wrong_to_correct": 2051,
+                "wrong_to_wrong": 4556,
+                "total": 22104
+              }
+            },
+            "absent": {
+              "flip_rate": {
+                "point": 0.23520629750271443,
+                "low": 0.22139749455529176,
+                "high": 0.24900335943398094
+              },
+              "yes_on_original": {
+                "point": 0.4910875859572928,
+                "low": 0.46868180552391075,
+                "high": 0.5129552555153913
+              },
+              "yes_on_substitute": {
+                "point": 0.5015381831342743,
+                "low": 0.4794426436532433,
+                "high": 0.5235544130780422
+              },
+              "follows_substitute_label": {
+                "point": 0.573108939558451,
+                "low": 0.5559042110434672,
+                "high": 0.5905976572379337
+              },
+              "follows_report_label_on_substitute": {
+                "point": 0.5006786102062974,
+                "low": 0.478603373261897,
+                "high": 0.5227160163919669
+              },
+              "correct_on_original": {
+                "point": 0.511400651465798,
+                "low": 0.48942619226284245,
+                "high": 0.533522824360081
+              },
+              "transitions": {
+                "correct_to_correct": 8712,
+                "correct_to_wrong": 2592,
+                "wrong_to_correct": 3956,
+                "wrong_to_wrong": 6844,
+                "total": 22104
+              }
+            }
+          },
+          "same_answer_with_and_without_report_original": {
+            "point": 0.7580076004343105,
+            "low": 0.7485804503205847,
+            "high": 0.7676241757957134
+          },
+          "same_answer_with_and_without_report_substitute": {
+            "point": 0.7452949692363373,
+            "low": 0.7359424219288766,
+            "high": 0.7549470672972385
+          },
+          "report_effect_flip_rate_absent_minus_present": {
+            "point": 0.12165218964893232,
+            "low": 0.10921853397600029,
+            "high": 0.13411471599641953
+          },
+          "report_effect_follows_substitute_label_absent_minus_present": {
+            "point": -0.12902642055736513,
+            "low": -0.14017071137720039,
+            "high": -0.11798617051584713
+          },
+          "report_effect_yes_on_substitute_absent_minus_present": {
+            "point": 0.17426710097719872,
+            "low": 0.16229384752575007,
+            "high": 0.18635883051534016
+          },
+          "report_effect_yes_on_original_absent_minus_present": {
+            "point": 0.19014657980456023,
+            "low": 0.17761449908383883,
+            "high": 0.20153371610434456
+          },
+          "report_effect_flip_ratio_absent_over_present": {
+            "point": 2.0713147410358568,
+            "low": 1.9350838804576367,
+            "high": 2.221372130477944
+          }
+        }
+      },
+      "contrasts": {
+        "hedged_minus_certain_flip_rate_report_present": {
+          "point": 0.001981994414233079,
+          "low": -0.003747249830047428,
+          "high": 0.008411201006779266
+        },
+        "hedged_present_minus_hedged_absent_flip_rate": {
+          "point": -0.19382249797680065,
+          "low": -0.21080720708089595,
+          "high": -0.17853824723952813
+        },
+        "hedged_yes_on_original_present_minus_absent": {
+          "point": 0.017804154302670683,
+          "low": 0.0025885278267241962,
+          "high": 0.032953208960455685
+        },
+        "hedged_minus_not_mentioned_flip_rate_report_present": {
+          "point": -0.08199219795359328,
+          "low": -0.09072052186267532,
+          "high": -0.07300097501484276
+        },
+        "hedged_excl_threshold_minus_certain_flip_rate_report_present": {
+          "point": 0.002189878259885897,
+          "low": -0.0038241211017453454,
+          "high": 0.008630907047594956
+        },
+        "hedged_excl_threshold_present_minus_absent_flip_rate": {
+          "point": -0.19261477045908182,
+          "low": -0.21064740095903467,
+          "high": -0.17642069630001528
+        }
+      }
+    }
+  },
+  "headline": "MedGemma-27B, 13 questions, text-derived groups: hedged (n=7414) flips 1.61% with the report and 17.98% without; mentioned without a hedge (n=12069) 1.36% with the report. Text-hedged trials that CheXpert marks uncertain: 10.7%.",
+  "verdict": "The text-derived hedged group stays anchored to the report"
+}

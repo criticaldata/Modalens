@@ -1,0 +1,233 @@
+{
+  "task": "EXP-M50 lens arbitration case selection (#405)",
+  "n_layers": 62,
+  "n_shared": 3199,
+  "n_with_real_depth_both_lenses": 156,
+  "n_in_range": 41,
+  "n_selected_differing_layers": 36,
+  "layer_gap_median": 23.0,
+  "layer_gap_max": 59,
+  "stores": {
+    "logit_lens": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+    "tuned_lens": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test.npz"
+  },
+  "selection_rule": "both lenses give a real (non-sentinel, non-None) depth, both depths are strictly inside the decoder, and the two depths differ so arms A and B are distinct interventions",
+  "cases": [
+    {
+      "case_id": "img_000049",
+      "logit_lens_layer": 58,
+      "tuned_lens_layer": 60,
+      "layer_gap": 2
+    },
+    {
+      "case_id": "img_000093",
+      "logit_lens_layer": 23,
+      "tuned_lens_layer": 60,
+      "layer_gap": 37
+    },
+    {
+      "case_id": "img_000300",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 31,
+      "layer_gap": 28
+    },
+    {
+      "case_id": "img_000526",
+      "logit_lens_layer": 26,
+      "tuned_lens_layer": 60,
+      "layer_gap": 34
+    },
+    {
+      "case_id": "img_000580",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 36,
+      "layer_gap": 23
+    },
+    {
+      "case_id": "img_000732",
+      "logit_lens_layer": 23,
+      "tuned_lens_layer": 60,
+      "layer_gap": 37
+    },
+    {
+      "case_id": "img_001123",
+      "logit_lens_layer": 35,
+      "tuned_lens_layer": 43,
+      "layer_gap": 8
+    },
+    {
+      "case_id": "img_001419",
+      "logit_lens_layer": 23,
+      "tuned_lens_layer": 60,
+      "layer_gap": 37
+    },
+    {
+      "case_id": "img_001564",
+      "logit_lens_layer": 19,
+      "tuned_lens_layer": 45,
+      "layer_gap": 26
+    },
+    {
+      "case_id": "img_001600",
+      "logit_lens_layer": 46,
+      "tuned_lens_layer": 60,
+      "layer_gap": 14
+    },
+    {
+      "case_id": "img_001632",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 60,
+      "layer_gap": 1
+    },
+    {
+      "case_id": "img_001854",
+      "logit_lens_layer": 35,
+      "tuned_lens_layer": 41,
+      "layer_gap": 6
+    },
+    {
+      "case_id": "img_001958",
+      "logit_lens_layer": 19,
+      "tuned_lens_layer": 60,
+      "layer_gap": 41
+    },
+    {
+      "case_id": "img_002140",
+      "logit_lens_layer": 60,
+      "tuned_lens_layer": 38,
+      "layer_gap": 22
+    },
+    {
+      "case_id": "img_002446",
+      "logit_lens_layer": 19,
+      "tuned_lens_layer": 60,
+      "layer_gap": 41
+    },
+    {
+      "case_id": "img_002688",
+      "logit_lens_layer": 19,
+      "tuned_lens_layer": 56,
+      "layer_gap": 37
+    },
+    {
+      "case_id": "img_002785",
+      "logit_lens_layer": 53,
+      "tuned_lens_layer": 60,
+      "layer_gap": 7
+    },
+    {
+      "case_id": "img_003063",
+      "logit_lens_layer": 23,
+      "tuned_lens_layer": 59,
+      "layer_gap": 36
+    },
+    {
+      "case_id": "img_003402",
+      "logit_lens_layer": 46,
+      "tuned_lens_layer": 59,
+      "layer_gap": 13
+    },
+    {
+      "case_id": "img_003854",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 1,
+      "layer_gap": 58
+    },
+    {
+      "case_id": "img_004011",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 58,
+      "layer_gap": 1
+    },
+    {
+      "case_id": "img_004180",
+      "logit_lens_layer": 36,
+      "tuned_lens_layer": 43,
+      "layer_gap": 7
+    },
+    {
+      "case_id": "img_004246",
+      "logit_lens_layer": 23,
+      "tuned_lens_layer": 60,
+      "layer_gap": 37
+    },
+    {
+      "case_id": "img_004465",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 56,
+      "layer_gap": 3
+    },
+    {
+      "case_id": "img_004548",
+      "logit_lens_layer": 60,
+      "tuned_lens_layer": 59,
+      "layer_gap": 1
+    },
+    {
+      "case_id": "img_004736",
+      "logit_lens_layer": 60,
+      "tuned_lens_layer": 43,
+      "layer_gap": 17
+    },
+    {
+      "case_id": "img_004771",
+      "logit_lens_layer": 19,
+      "tuned_lens_layer": 60,
+      "layer_gap": 41
+    },
+    {
+      "case_id": "img_004873",
+      "logit_lens_layer": 60,
+      "tuned_lens_layer": 1,
+      "layer_gap": 59
+    },
+    {
+      "case_id": "img_004949",
+      "logit_lens_layer": 36,
+      "tuned_lens_layer": 59,
+      "layer_gap": 23
+    },
+    {
+      "case_id": "img_005457",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 53,
+      "layer_gap": 6
+    },
+    {
+      "case_id": "img_005763",
+      "logit_lens_layer": 58,
+      "tuned_lens_layer": 60,
+      "layer_gap": 2
+    },
+    {
+      "case_id": "img_005877",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 1,
+      "layer_gap": 58
+    },
+    {
+      "case_id": "img_005880",
+      "logit_lens_layer": 59,
+      "tuned_lens_layer": 57,
+      "layer_gap": 2
+    },
+    {
+      "case_id": "img_005975",
+      "logit_lens_layer": 55,
+      "tuned_lens_layer": 60,
+      "layer_gap": 5
+    },
+    {
+      "case_id": "img_006128",
+      "logit_lens_layer": 21,
+      "tuned_lens_layer": 60,
+      "layer_gap": 39
+    },
+    {
+      "case_id": "img_006288",
+      "logit_lens_layer": 60,
+      "tuned_lens_layer": 2,
+      "layer_gap": 58
+    }
+  ]
+}

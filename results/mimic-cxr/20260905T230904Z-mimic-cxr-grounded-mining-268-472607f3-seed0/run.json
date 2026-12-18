@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T230904Z-mimic-cxr-grounded-mining-268-472607f3-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR grounded-case mining, stage 1 (EXP-M62 #268, control-matrix arm 5): the 14 cached per-finding train readout stores, 168,000 pairs, mined on CPU for image-grounded cases plus a patient-disjoint matched sample of image-ignoring controls, with patient disjointness from the 293 test patients asserted. SLURM rerun on 2026-09-05 of the 2026-08-03 login-node run that left no job, no log and no commit; reproduces it exactly.",
+  "started_at": "2026-09-05T19:09:04-04:00",
+  "finished_at": "2026-09-05T19:09:14-04:00",
+  "git_commit": "472607f361b2f1af0aa5c995960b870f960097e8",
+  "command": [
+    "python",
+    "scripts/build_grounded_cohort.py",
+    "--stores",
+    "$WORK/stores/perfinding_*_train_n12000_27b.npz",
+    "--pairs-dir",
+    "$WORK/pairs",
+    "--test-pairs",
+    "$WORK/pairs/mimic_test.json",
+    "--out-pairs",
+    "$WORK/pairs/mimic_grounded_cohort_480.json",
+    "--out-summary",
+    "$WORK/results/mine480/stage1_summary.json",
+    "--match-ratio",
+    "1.0",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG train split, read in place under DUA; cached per-finding train readout stores perfinding_<finding>_train_n12000_27b.npz and pair files mimic_train_<finding>.json under $WORK, 14 findings",
+    "manifest_sha256": "e289dfddea1973f5b4dd9c2117c2d4f32692d76a5bb89232014cd95dfdaf5be5",
+    "pairs_sha256": "216017f63b557c9fb6b7af673af4a0734ba12caa431bb3ab71264f6799cedd9a",
+    "n_cases": 168000,
+    "seed": 0,
+    "split_policy": "MIMIC-CXR train split, 12,000 pairs per finding for 14 findings (168,000 screened); grounded cohort and controls both asserted patient-disjoint from the 293 test patients. The hashed manifest and pairs file are the atelectasis pair of the 14 train files; the driver opened the 14 train pair files, the 14 train stores and the test pair file, all hashed by the job in inputs.sha256, and did not open the manifest CSV.",
+    "pairing_tiers": {
+      "same_patient": 16111,
+      "different_label": 2909,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "SLURM job 22063795_0 on mit_normal, node1604, 4 CPU cores, 64 GB, no GPU, 10 s; launcher slurm/68-mimic-cpu-arms-268-270.sh at 472607f3 (array task 0), submitted from the worktree named in run.log",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "430a0bee5de15abeb298864fd1279b39393c990de364b595a56b15468ec8e446"
+  },
+  "artifacts": [
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20260905T230904Z-mimic-cxr-grounded-mining-268-472607f3-seed0/inputs.sha256",
+      "sha256": "a3daf3da64841c192981feecfeb5da75251e53beb954da6d28d7b33f5f36c506",
+      "size_bytes": 4280,
+      "committed": true
+    },
+    {
+      "name": "outputs_kept_in_work.sha256",
+      "path": "results/mimic-cxr/20260905T230904Z-mimic-cxr-grounded-mining-268-472607f3-seed0/outputs_kept_in_work.sha256",
+      "sha256": "097dbe208d1a10a673cb8497633412f42dc676e1f527adeb95c17be8adf9b406",
+      "size_bytes": 287,
+      "committed": true
+    },
+    {
+      "name": "run.log",
+      "path": "results/mimic-cxr/20260905T230904Z-mimic-cxr-grounded-mining-268-472607f3-seed0/run.log",
+      "sha256": "618f09c0c8564fc42b005a8e727d1dfad7081495903a64e5684a983f9667ff47",
+      "size_bytes": 2002,
+      "committed": true
+    },
+    {
+      "name": "stage1_summary.json",
+      "path": "results/mimic-cxr/20260905T230904Z-mimic-cxr-grounded-mining-268-472607f3-seed0/stage1_summary.json",
+      "sha256": "2dcd0ddeb7beee4d58aace08c1866e2b243d391d00659e387c03e31272e201cf",
+      "size_bytes": 3313,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_stores": 14,
+    "n_train_pairs_screened": 168000,
+    "n_grounded_observations": 9809,
+    "n_grounded_cases": 6029,
+    "n_grounded_patients": 2426,
+    "n_control_cases": 1409,
+    "n_control_patients": 825,
+    "test_patient_overlap": 0,
+    "match_ratio": 1.0,
+    "seed": 0,
+    "stage2_residual_estimate_gb": 9.4427734375,
+    "grounded_rate_pooled_observations": 0.058386904761904765,
+    "grounded_rate_atelectasis": 0.08358333333333333,
+    "n_grounded_atelectasis": 1003,
+    "grounded_rate_cardiomegaly": 0.06716666666666667,
+    "n_grounded_cardiomegaly": 806,
+    "grounded_rate_consolidation": 0.052083333333333336,
+    "n_grounded_consolidation": 625,
+    "grounded_rate_edema": 0.041833333333333333,
+    "n_grounded_edema": 502,
+    "grounded_rate_enlarged_cardiomediastinum": 0.051,
+    "n_grounded_enlarged_cardiomediastinum": 612,
+    "grounded_rate_fracture": 0.0225,
+    "n_grounded_fracture": 270,
+    "grounded_rate_lung_lesion": 0.095,
+    "n_grounded_lung_lesion": 1140,
+    "grounded_rate_lung_opacity": 0.08466666666666667,
+    "n_grounded_lung_opacity": 1016,
+    "grounded_rate_no_finding": 0.041666666666666664,
+    "n_grounded_no_finding": 500,
+    "grounded_rate_pleural_effusion": 0.06783333333333333,
+    "n_grounded_pleural_effusion": 814,
+    "grounded_rate_pleural_other": 0.04733333333333333,
+    "n_grounded_pleural_other": 568,
+    "grounded_rate_pneumonia": 0.04225,
+    "n_grounded_pneumonia": 507,
+    "grounded_rate_pneumothorax": 0.008833333333333334,
+    "n_grounded_pneumothorax": 106,
+    "grounded_rate_support_devices": 0.11166666666666666,
+    "n_grounded_support_devices": 1340,
+    "summary_leaves_identical_to_20260803": 97,
+    "summary_leaves_different_from_20260803": 1,
+    "cohort_pairs_byte_identical_to_20260803": true
+  },
+  "limitations": [
+    "Rerun of the arm closed on 2026-08-04. The original ran interactively on a login node on 2026-08-03 (its summary is dated 13:46:02Z) with no SLURM job, no log and no committed tree, so its run-time commit is unrecoverable; scripts/build_grounded_cohort.py was first committed eleven minutes later at 012c25dc on a branch that #439 later squash-merged. This record is the SLURM rerun from 472607f3, whose driver is byte-identical to the 012c25dc version and to main.",
+    "The rerun reproduces the 2026-08-03 output exactly: 97 of the 98 JSON leaves of stage1_summary.json are identical and the only difference is the cohort pair file path (mimic_grounded_cohort_480.json instead of mimic_grounded_cohort.json). The cohort pair file and its arms sidecar are byte-identical to the 2026-08-03 files, which are kept untouched under $WORK/results/mine and $WORK/pairs.",
+    "Stage 1 only. The stage 2 the issue asked for (residual caching for the 7,438-case cohort, estimated 9.4 GB) was never run, and no grounded-cohort residual store exists under $WORK; the closing comment of #268 claimed stage 1 only.",
+    "The cohort pair file and its arms sidecar carry dicom-derived case ids and image paths and stay in $WORK under the PhysioNet DUA; their sha256 are in outputs_kept_in_work.sha256. The committed summary is aggregate counts only.",
+    "Controls are 1,409 cases against 6,029 grounded cases, about 4:1 rather than the requested 1:1 match ratio, because controls are drawn only from patients who contribute no grounded case under any finding and are not in test, and that pool holds exactly 1,409 cases. Relaxing the rule would put one patient on both sides of the contrast.",
+    "Grounded means label_image_ignoring is false over the cached logit-lens readouts of the concordant and discordant conditions; a case is grounded if any of its 14 per-finding stores labels it so, and n_grounded_observations counts store-level hits while n_grounded_cases counts distinct cases.",
+    "gpu_ids is empty: the job ran on mit_normal with no GPU allocated."
+  ]
+}

@@ -1,0 +1,14 @@
+# Captured from the job, 2026-09-05. Quoted from slurm/logs and sacct.
+scheduler: SLURM job 22040848, COMPLETED
+partition: mit_preemptable   tres: billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB
+node: node2501
+window: 2026-09-05T16:14:00Z to 2026-09-05T16:17:58Z
+worktree HEAD at run time: 7d4d7b13f6aa43e1317b0c4d0e0ca07b586feb70
+launcher: slurm/40-image-distance.sh (stages: distances on the GPU, analyze on the CPU)
+Python 3.11.15
+torch==2.10.0+cu128
+transformers==5.3.0
+safetensors==0.7.0
+numpy==2.4.6
+PIL==12.3.0

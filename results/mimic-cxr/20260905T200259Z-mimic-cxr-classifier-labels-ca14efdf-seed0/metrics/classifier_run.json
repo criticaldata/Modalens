@@ -1,0 +1,87 @@
+{
+  "weights": "densenet121-res224-chex",
+  "weights_file": "/orcd/pool/005/sebasmos/modalens-runs/clf-weights/chex-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt",
+  "weights_sha256": "1a914ae802170187a4852e594708206c12468eeeefd66aa4e8e26141649d61a4",
+  "weights_size_bytes": 28381998,
+  "training_data": "CheXpert (Stanford) only; no MIMIC-CXR images or reports",
+  "library": "torchxrayvision 1.5.4",
+  "torch": "2.10.0+cu128",
+  "pathologies": [
+    "Atelectasis",
+    "Consolidation",
+    "Pneumothorax",
+    "Edema",
+    "Effusion",
+    "Pneumonia",
+    "Cardiomegaly",
+    "Lung Lesion",
+    "Fracture",
+    "Lung Opacity",
+    "Enlarged Cardiomediastinum"
+  ],
+  "op_threshs": {
+    "Atelectasis": 0.19889689981937408,
+    "Consolidation": 0.05710573121905327,
+    "Pneumothorax": 0.053129300475120544,
+    "Edema": 0.14352169632911682,
+    "Effusion": 0.2721267640590668,
+    "Pneumonia": 0.07749716937541962,
+    "Cardiomegaly": 0.1971236914396286,
+    "Lung Lesion": 0.09932401776313782,
+    "Fracture": 0.09273401647806168,
+    "Lung Opacity": 0.32709670066833496,
+    "Enlarged Cardiomediastinum": 0.10888247191905975
+  },
+  "preprocessing": "PIL grayscale read, xrv.utils.normalize(img, 255) to [-1024, 1024], XRayCenterCrop, XRayResizer(224) skimage; the library's native recipe",
+  "score_columns": "<pathology>: sigmoid re-scaled by op_norm so the weights' operating point is 0.5; raw_<pathology>: un-scaled sigmoid",
+  "n_images": 3300,
+  "n_pairs": 3199,
+  "pairs": "/orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_test.json",
+  "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "input_range": [
+    -1024.0,
+    1024.0
+  ],
+  "original_size_min": [
+    1390,
+    1485
+  ],
+  "original_size_max": [
+    4280,
+    4280
+  ],
+  "threads": 8,
+  "workers": 8,
+  "started_at": "2026-09-05T20:02:59Z",
+  "finished_at": "2026-09-05T20:10:05Z",
+  "elapsed_s": 426.0,
+  "slurm_job_id": "22052881",
+  "hostname": "node1613",
+  "python": "3.11.15",
+  "mean_score": {
+    "Atelectasis": 0.7711804509162903,
+    "Consolidation": 0.638053834438324,
+    "Pneumothorax": 0.27883586287498474,
+    "Edema": 0.698384702205658,
+    "Effusion": 0.7138451933860779,
+    "Pneumonia": 0.5606364607810974,
+    "Cardiomegaly": 0.7268352508544922,
+    "Lung Lesion": 0.5403668284416199,
+    "Fracture": 0.5944291353225708,
+    "Lung Opacity": 0.7945454716682434,
+    "Enlarged Cardiomediastinum": 0.6280897259712219
+  },
+  "frac_above_0p5": {
+    "Atelectasis": 0.916060606060606,
+    "Consolidation": 0.8354545454545454,
+    "Pneumothorax": 0.1809090909090909,
+    "Edema": 0.8818181818181818,
+    "Effusion": 0.8075757575757576,
+    "Pneumonia": 0.7972727272727272,
+    "Cardiomegaly": 0.8345454545454546,
+    "Lung Lesion": 0.7175757575757575,
+    "Fracture": 0.8657575757575757,
+    "Lung Opacity": 0.906969696969697,
+    "Enlarged Cardiomediastinum": 0.8424242424242424
+  }
+}

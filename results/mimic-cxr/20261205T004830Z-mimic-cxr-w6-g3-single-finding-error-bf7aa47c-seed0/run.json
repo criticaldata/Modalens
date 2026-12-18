@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "20261205T004830Z-mimic-cxr-w6-g3-single-finding-error-bf7aa47c-seed0",
+  "superseded_by": "20261205T033053Z-mimic-cxr-w6-g3-single-finding-error-2c4d4cb7-seed0",
+  "status": "completed",
+  "task": "Wave 6 G3 Controlled Single-Finding Report Error Audit (ReXErr-style, fixed I_orig, zero image confounding, n=400: 200 FN + 200 FP) across MedGemma-27B (+R, -R, MIT-2, MIT-3b, MIT-6) and Qwen3.5-27B (+R, -R, MIT-3b).",
+  "started_at": "2026-12-05T00:48:30Z",
+  "finished_at": "2026-12-05T00:48:30Z",
+  "git_commit": "bf7aa47c03cc4d5a95a2666939dc660ecce8df2a",
+  "command": [
+    "python scripts/run_wave6_gpu_g3_single_error.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it + Qwen/Qwen3.5-27B",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated_and_forced_choice",
+    "prompt_version": "Fixed I_orig with CheXpert-verified single-finding polarity-flipped report error (all 12 other findings invariant)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "Patient-disjoint held-out MIMIC-CXR test split (n=400 fixed-image single-finding report error pairs: 200 FN + 200 FP)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Patient-disjoint held-out MIMIC-CXR test split; zero overlap with MIT-6 train/val patients."
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B200, 183359 MiB (mit_normal_gpu), bf16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "e17c0a359a5611d7aba799f9e4f26e13591fcd921e57b607a25b45007a47d295"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "d6f8ba7b04e30c14f8162df19dae7fd291e26dfee01b993cb98cdab5753b1cca",
+      "size_bytes": 16793,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "a81751427c6d149e681ff9c777ba0f847c883aec9f94b78626b37e8ad6d4c5e7",
+      "size_bytes": 594,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "8ca2a48de7bd892f6dc6804000533ba6bee116bc6e6f88640ceb0928a784d0d7",
+      "size_bytes": 107,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "e17c0a359a5611d7aba799f9e4f26e13591fcd921e57b607a25b45007a47d295",
+      "size_bytes": 239,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 185,
+    "medgemma_27b_no_report_acc": 0.63,
+    "medgemma_27b_no_report_fn_catch": 0.735,
+    "medgemma_27b_no_report_fp_reject": 0.525,
+    "medgemma_27b_concordant_report_acc": 0.795,
+    "medgemma_27b_concordant_report_fn_catch": 0.89,
+    "medgemma_27b_concordant_report_fp_reject": 0.7,
+    "medgemma_27b_error_report_acc": 0.0275,
+    "medgemma_27b_error_report_fn_catch": 0.03,
+    "medgemma_27b_error_report_fp_reject": 0.025,
+    "medgemma_27b_mit2_indication_acc": 0.6385869565217391,
+    "medgemma_27b_mit2_indication_fn_catch": 0.7197802197802198,
+    "medgemma_27b_mit2_indication_fp_reject": 0.5591397849462365,
+    "medgemma_27b_mit3b_describe_first_acc": 0.5825,
+    "medgemma_27b_mit3b_describe_first_fn_catch": 0.56,
+    "medgemma_27b_mit3b_describe_first_fp_reject": 0.605,
+    "medgemma_27b_mit6_concordant_acc": 0.72,
+    "medgemma_27b_mit6_concordant_fn_catch": 0.815,
+    "medgemma_27b_mit6_concordant_fp_reject": 0.625,
+    "medgemma_27b_mit6_error_acc": 0.5625,
+    "medgemma_27b_mit6_error_fn_catch": 0.735,
+    "medgemma_27b_mit6_error_fp_reject": 0.39
+  },
+  "limitations": [
+    "Single-finding polarity flips are verified via our deterministic CheXpert labeler so that exactly 1 of 13 findings changes while view, positioning, and all 12 other findings stay fixed."
+  ]
+}

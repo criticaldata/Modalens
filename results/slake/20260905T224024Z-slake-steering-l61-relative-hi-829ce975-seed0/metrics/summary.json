@@ -1,0 +1,183 @@
+{
+  "issue": 173,
+  "task": "SLAKE difference-of-means steering intervention",
+  "source_store": "/orcd/pool/005/sebasmos/modalens-runs/stores/slake_full_27b.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 186,
+  "n_image_ignoring": 98,
+  "n_grounded": 88,
+  "steer_layer": 61,
+  "steer_layer_selection": {
+    "method": "cli_pin",
+    "layer_policy": "cli_pin",
+    "n_ignoring": 98,
+    "n_never_diverged": 20,
+    "n_still_apart": 40,
+    "n_reconverged": 38,
+    "n_with_commitment_depth": 78,
+    "never_diverged_rate": 0.20408163265306123,
+    "median_commitment_layer_raw": 62.0,
+    "median_commitment_layer_used": 61.0,
+    "median_reconverged_only": 59.0,
+    "right_censored_partition_median": false
+  },
+  "n_steered": 98,
+  "dom_raw_norm": 203236.046875,
+  "mean_residual_norm": 2648688.25,
+  "scale_mode": "relative_to_mean_residual_norm_times_unit",
+  "readout": "out.logits_directly",
+  "scales_requested": [
+    5.0,
+    10.0,
+    20.0,
+    40.0,
+    80.0
+  ],
+  "scales_absolute": [
+    13243441.25,
+    26486882.5,
+    52973765.0,
+    105947530.0,
+    211895060.0
+  ],
+  "unsteered_agrees_with_cache": 1.0,
+  "scales": [
+    13243441.25,
+    26486882.5,
+    52973765.0,
+    105947530.0,
+    211895060.0
+  ],
+  "steering_diff_of_means": [
+    {
+      "scale": 13243441.25,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 26486882.5,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 52973765.0,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 105947530.0,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 211895060.0,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    }
+  ],
+  "null_random_direction": [
+    {
+      "scale": 13243441.25,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 26486882.5,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 52973765.0,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 105947530.0,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    },
+    {
+      "scale": 211895060.0,
+      "n": 98,
+      "flip_rate": 0.3878,
+      "flip_toward_gold_rate": 0.3878,
+      "n_eligible_toward_gold": 49,
+      "degradation": 0.3878,
+      "n_correct_before": 49
+    }
+  ],
+  "scale_selection": "max_flip_toward_gold_rate_tie_break_min_degradation",
+  "dom_best_flip": {
+    "scale": 13243441.25,
+    "n": 98,
+    "flip_rate": 0.3878,
+    "flip_toward_gold_rate": 0.3878,
+    "n_eligible_toward_gold": 49,
+    "degradation": 0.3878,
+    "n_correct_before": 49
+  },
+  "random_best_flip": {
+    "scale": 13243441.25,
+    "n": 98,
+    "flip_rate": 0.3878,
+    "flip_toward_gold_rate": 0.3878,
+    "n_eligible_toward_gold": 49,
+    "degradation": 0.3878,
+    "n_correct_before": 49
+  },
+  "dom_best_net": 0.0,
+  "random_best_net": 0.0,
+  "dom_minus_random_best_toward_gold": 0.0,
+  "dom_minus_random_best_net": 0.0,
+  "protocol_can_detect": true,
+  "max_observed_flip_rate": 0.3878,
+  "beats_random_null": false,
+  "verdict": "null_or_negative",
+  "notes": [
+    "Direction estimated from cached residuals; answers from hooked forwards using out.logits directly.",
+    "The pre-#388 artifact used head(norm(hidden_states[-1])); rerun before interpreting its numbers.",
+    "Relative mode: inject (fraction * mean residual norm) * unit(DOM); absolute mode: scale * DOM raw (OmniMed-style).",
+    "Random null is magnitude-matched to the injected DOM vector.",
+    "Scale selection is by toward-gold rate (tie-break: lower degradation); net utility is secondary.",
+    "beats_random_null gates on toward-gold via passes_null_control, not raw flip or net utility.",
+    "A direction-specific null-control pass can coexist with negative net utility; both are reported.",
+    "If partition median is n_layers (still-apart right-censoring), clamping to n_layers-1 is recorded; a no-effect there is inconclusive without protocol teeth."
+  ]
+}

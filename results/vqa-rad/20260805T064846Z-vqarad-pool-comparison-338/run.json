@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T064846Z-vqarad-pool-comparison-338",
+  "status": "completed",
+  "task": "Does any VQA-RAD headline move on the relaxed 64-case pool? (#338 fold-in; the #380 review asked for this instead of closing on an argument from CI width)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "pool_builder": "scripts/vqarad_relaxed_pool.py",
+    "comparison": "scripts/vqarad_pool_comparison.py",
+    "cache": "modalens cache --dataset vqa-rad (logit lens), fresh 64-case store",
+    "note": "both pools' headlines are recomputed by ONE code path, so any difference is the pool and not the method",
+    "swap_unit": "normalized question (same question, opposite answer)",
+    "split_unit": "connected component of the image-sharing graph (#120/#338), 22 components",
+    "comparison_rule": "a headline 'moved' if the relaxed point estimate falls outside the shipped pool's 95% CI (or the commitment median changed). The pools share most cases, so this is not an independent-sample test -- it answers 'would a reader of the shipped table read a different number'."
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "shipped_n": 52,
+    "relaxed_n": 64,
+    "shared_cases": 49,
+    "relaxed_only_cases": 15,
+    "shipped_only_cases": 3
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "shipped_pool": {
+      "n": 52,
+      "concordant_accuracy": {
+        "point": 0.7308,
+        "ci95": [
+          0.6154,
+          0.8462
+        ],
+        "n": 52
+      },
+      "flip_rate": {
+        "point": 0.6154,
+        "ci95": [
+          0.4808,
+          0.75
+        ],
+        "n": 52
+      },
+      "image_ignoring_rate": {
+        "point": 0.3846,
+        "ci95": [
+          0.25,
+          0.5192
+        ],
+        "n": 52
+      },
+      "commitment_layer_median": 62.0,
+      "never_diverged_rate": 0.0385
+    },
+    "relaxed_pool": {
+      "n": 64,
+      "concordant_accuracy": {
+        "point": 0.7031,
+        "ci95": [
+          0.5938,
+          0.8125
+        ],
+        "n": 64
+      },
+      "flip_rate": {
+        "point": 0.5938,
+        "ci95": [
+          0.4688,
+          0.7188
+        ],
+        "n": 64
+      },
+      "image_ignoring_rate": {
+        "point": 0.4062,
+        "ci95": [
+          0.2812,
+          0.5312
+        ],
+        "n": 64
+      },
+      "commitment_layer_median": 62.0,
+      "never_diverged_rate": 0.0938
+    },
+    "shared_cases": 49,
+    "relaxed_only_cases": 15,
+    "headlines_that_moved": [],
+    "comparison_rule": "a headline 'moved' if the relaxed point estimate falls outside the shipped pool's 95% CI (or the commitment median changed). The pools share most cases, so this is not an independent-sample test -- it answers 'would a reader of the shipped table read a different number'.",
+    "verdict": "No headline moves: every relaxed estimate sits inside the shipped pool's own 95% CI and the commitment median is unchanged. The 12 extra cases buy precision, not a different result -- which is the citable version of #338's 'the ceiling holds'."
+  },
+  "headline": "No headline moves. Relaxing the one-image-once rule takes the pool 52 -> 64 cases and every headline stays inside the shipped pool's own 95% CI: concordant accuracy 0.7308 -> 0.7031, flip rate 0.6154 -> 0.5938, image-ignoring 0.3846 -> 0.4062, and the commitment-layer median is 62.0 on both. The 12 extra cases buy precision, not a different result -- the measured version of #338's 'the ceiling holds'.",
+  "limitations": [
+    "The relaxed pool is NOT a superset. It shares 49 cases with the shipped pool, adds 15, and DROPS 3: the two rules can pick different partner images for the same question. So this is a comparison of two overlapping pools, not a pool plus extra cases.",
+    "Heavy overlap means this is not an independent-sample test. The question it answers is 'would a reader of the shipped table read a different number', which is the question #380's review actually asked.",
+    "never_diverged_rate is the one statistic that shifted noticeably, 0.0385 -> 0.0938 (2/52 -> 6/64). It was not part of the moved-headline gate and is a small-count statistic, but it should not be read as stable across the two pools.",
+    "Cache-derived headlines only. The probe and steering arms need their own forward passes and, on the relaxed pool, a different CV split unit (image-sharing components, not question groups), so folding them in here would confound a pool comparison with a grouping change."
+  ]
+}

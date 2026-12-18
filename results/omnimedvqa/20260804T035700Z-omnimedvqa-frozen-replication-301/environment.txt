@@ -1,0 +1,3 @@
+# OmniMedVQA frozen-protocol replication (#301, arm 10 of 10; mirrors MIMIC #273) (mit-critical-data-1; CPU-only, cache-based)
+Python 3.12.3
+numpy==2.5.1

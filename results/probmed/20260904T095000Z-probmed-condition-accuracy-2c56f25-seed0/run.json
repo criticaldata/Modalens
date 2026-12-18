@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T095000Z-probmed-condition-accuracy-2c56f25-seed0",
+  "status": "completed",
+  "task": "ProbMed #308 adapted clinical-consequence analysis from the committed 27B store",
+  "started_at": "2026-09-04T09:31:12Z",
+  "finished_at": "2026-09-04T09:31:43Z",
+  "git_commit": "2c56f25c2648a23ef2f39d037da1c889fb24d10a",
+  "command": [
+    "python",
+    "scripts/summarize_probmed_condition_accuracy.py",
+    "--manifest",
+    "/data/PROJECTS/modalens/probmed_manifest_full.csv",
+    "--store",
+    "/data/PROJECTS/modalens/stores/20260805T175716Z-probmed-test-commitment-logitlens-full-seed0.npz",
+    "--results-dir",
+    "results/probmed/20260904T095000Z-probmed-condition-accuracy-2c56f25-seed0",
+    "--run-id",
+    "20260904T095000Z-probmed-condition-accuracy-2c56f25-seed0",
+    "--git-commit",
+    "2c56f25c2648a23ef2f39d037da1c889fb24d10a",
+    "--seed",
+    "0",
+    "--n-boot",
+    "10000"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "cached_logit_lens_final_layer",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "manifest_sha256": "f60fcb532717a8934d6c4a43178cc9d6ff5237597225a8a217bcacec347c6f45",
+    "pairs_sha256": "a1551b410e0a8a99cff36a97eb5b790fc424c84231b92168765a4975533069f3",
+    "n_cases": 6158,
+    "seed": 0,
+    "split_policy": "full test split; paired ground-truth and hallucinated questions on the same image"
+  },
+  "environment": {
+    "hardware": "CPU post-processing of existing NVIDIA H100 27B store",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "de11ed8210b444c5e0d945d252da41e3479fa2e8f5e279d4f921f95845325df4"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "2193346cf48ef2db0f0da274bfacd0502b9749e644d7c09ee073ac758135f119",
+      "size_bytes": 3715,
+      "committed": true
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "c24411dcdc34be743d5da9ba8ecfce21015fd94bda8f9807e0f7ae84008fbadd",
+      "size_bytes": 2028748,
+      "committed": true
+    },
+    {
+      "name": "pairing.json",
+      "path": "pairing.json",
+      "sha256": "284d6080ed45c28d2e0592935c97fa5a2c871e233ddf1c0a358d7b1c866b3993",
+      "size_bytes": 368,
+      "committed": true
+    },
+    {
+      "name": "existing_27b_store",
+      "path": "/data/PROJECTS/modalens/stores/20260805T175716Z-probmed-test-commitment-logitlens-full-seed0.npz",
+      "sha256": "496f72afd04aa0e59419c8e6d9b76e27a10ab8f9945129aa2719db0074793378",
+      "size_bytes": 3214060780,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_pairs": 6158,
+    "n_image_groups": 1718,
+    "gt_accuracy": 0.9205911010068204,
+    "false_premise_acceptance": 0.2848327379019162,
+    "question_side_flip_rate": 0.6886976291003573
+  },
+  "limitations": [
+    "This is an adapted clinical-consequence arm: ground-truth accuracy and false-premise acceptance replace the MIMIC condition axis.",
+    "No new model inference was performed; the analysis reads the existing 27B full-test logit-lens store.",
+    "ProbMed's manipulation is a question swap on a fixed image, not an image swap.",
+    "Intervals are clustered by ProbMed image group, not by individual question row."
+  ],
+  "supersedes": "20260904T072039Z-probmed-condition-accuracy-a77f59a-seed0"
+}

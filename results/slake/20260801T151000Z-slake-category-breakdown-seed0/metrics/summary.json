@@ -1,0 +1,457 @@
+{
+  "issue": 185,
+  "task": "SLAKE per-category grounding breakdown",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "n_cases": 186,
+  "n_meta_matched": 186,
+  "overall": {
+    "n": 186,
+    "flip_rate": 0.4838709677419355,
+    "flip_rate_ci": [
+      0.41397849462365593,
+      0.5591397849462365
+    ],
+    "concordant_accuracy": 0.7096774193548387,
+    "concordant_accuracy_ci": [
+      0.6451612903225806,
+      0.7741935483870968
+    ],
+    "image_ignoring_rate": 0.5161290322580645,
+    "n_ignoring": 96,
+    "n_ignoring_never_diverged": 22,
+    "n_ignoring_with_commitment": 74,
+    "never_diverged_rate_ignoring": 0.22916666666666666,
+    "median_commitment_layer_ignoring": 62.0
+  },
+  "answer_type": {
+    "by_category": {
+      "CLOSED": {
+        "n": 186,
+        "flip_rate": 0.4838709677419355,
+        "flip_rate_ci": [
+          0.40860215053763443,
+          0.553763440860215
+        ],
+        "concordant_accuracy": 0.7096774193548387,
+        "concordant_accuracy_ci": [
+          0.6451612903225806,
+          0.7741935483870968
+        ],
+        "image_ignoring_rate": 0.5161290322580645,
+        "n_ignoring": 96,
+        "n_ignoring_never_diverged": 22,
+        "n_ignoring_with_commitment": 74,
+        "never_diverged_rate_ignoring": 0.22916666666666666,
+        "median_commitment_layer_ignoring": 62.0
+      }
+    },
+    "ranked_most_to_least_flip": [
+      "CLOSED"
+    ]
+  },
+  "content_type": {
+    "by_category": {
+      "Abnormality": {
+        "n": 50,
+        "flip_rate": 0.36,
+        "flip_rate_ci": [
+          0.24,
+          0.5
+        ],
+        "concordant_accuracy": 0.64,
+        "concordant_accuracy_ci": [
+          0.5,
+          0.76
+        ],
+        "image_ignoring_rate": 0.64,
+        "n_ignoring": 32,
+        "n_ignoring_never_diverged": 8,
+        "n_ignoring_with_commitment": 24,
+        "never_diverged_rate_ignoring": 0.25,
+        "median_commitment_layer_ignoring": 61.5
+      },
+      "Color": {
+        "n": 2,
+        "flip_rate": 0.0,
+        "flip_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "concordant_accuracy": 0.5,
+        "concordant_accuracy_ci": [
+          0.0,
+          1.0
+        ],
+        "image_ignoring_rate": 1.0,
+        "n_ignoring": 2,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 0,
+        "never_diverged_rate_ignoring": 1.0,
+        "median_commitment_layer_ignoring": null
+      },
+      "KG": {
+        "n": 54,
+        "flip_rate": 0.25925925925925924,
+        "flip_rate_ci": [
+          0.14814814814814814,
+          0.3888888888888889
+        ],
+        "concordant_accuracy": 0.5925925925925926,
+        "concordant_accuracy_ci": [
+          0.46296296296296297,
+          0.7222222222222222
+        ],
+        "image_ignoring_rate": 0.7407407407407407,
+        "n_ignoring": 40,
+        "n_ignoring_never_diverged": 6,
+        "n_ignoring_with_commitment": 34,
+        "never_diverged_rate_ignoring": 0.15,
+        "median_commitment_layer_ignoring": 61.0
+      },
+      "Modality": {
+        "n": 20,
+        "flip_rate": 0.8,
+        "flip_rate_ci": [
+          0.6,
+          0.95
+        ],
+        "concordant_accuracy": 0.9,
+        "concordant_accuracy_ci": [
+          0.75,
+          1.0
+        ],
+        "image_ignoring_rate": 0.19999999999999996,
+        "n_ignoring": 4,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 2,
+        "never_diverged_rate_ignoring": 0.5,
+        "median_commitment_layer_ignoring": 62.0
+      },
+      "Organ": {
+        "n": 42,
+        "flip_rate": 0.8095238095238095,
+        "flip_rate_ci": [
+          0.6904761904761905,
+          0.9047619047619048
+        ],
+        "concordant_accuracy": 0.8571428571428571,
+        "concordant_accuracy_ci": [
+          0.7380952380952381,
+          0.9523809523809523
+        ],
+        "image_ignoring_rate": 0.19047619047619047,
+        "n_ignoring": 8,
+        "n_ignoring_never_diverged": 4,
+        "n_ignoring_with_commitment": 4,
+        "never_diverged_rate_ignoring": 0.5,
+        "median_commitment_layer_ignoring": 62.0
+      },
+      "Plane": {
+        "n": 8,
+        "flip_rate": 0.5,
+        "flip_rate_ci": [
+          0.125,
+          0.875
+        ],
+        "concordant_accuracy": 0.75,
+        "concordant_accuracy_ci": [
+          0.375,
+          1.0
+        ],
+        "image_ignoring_rate": 0.5,
+        "n_ignoring": 4,
+        "n_ignoring_never_diverged": 0,
+        "n_ignoring_with_commitment": 4,
+        "never_diverged_rate_ignoring": 0.0,
+        "median_commitment_layer_ignoring": 35.5
+      },
+      "Position": {
+        "n": 10,
+        "flip_rate": 0.4,
+        "flip_rate_ci": [
+          0.1,
+          0.7
+        ],
+        "concordant_accuracy": 0.7,
+        "concordant_accuracy_ci": [
+          0.4,
+          1.0
+        ],
+        "image_ignoring_rate": 0.6,
+        "n_ignoring": 6,
+        "n_ignoring_never_diverged": 0,
+        "n_ignoring_with_commitment": 6,
+        "never_diverged_rate_ignoring": 0.0,
+        "median_commitment_layer_ignoring": 62.0
+      }
+    },
+    "ranked_most_to_least_flip": [
+      "Organ",
+      "Modality",
+      "Plane",
+      "Position",
+      "Abnormality",
+      "KG",
+      "Color"
+    ]
+  },
+  "body_part_location": {
+    "by_category": {
+      "Abdomen": {
+        "n": 46,
+        "flip_rate": 0.43478260869565216,
+        "flip_rate_ci": [
+          0.2826086956521739,
+          0.5869565217391305
+        ],
+        "concordant_accuracy": 0.717391304347826,
+        "concordant_accuracy_ci": [
+          0.5869565217391305,
+          0.8478260869565217
+        ],
+        "image_ignoring_rate": 0.5652173913043479,
+        "n_ignoring": 26,
+        "n_ignoring_never_diverged": 8,
+        "n_ignoring_with_commitment": 18,
+        "never_diverged_rate_ignoring": 0.3076923076923077,
+        "median_commitment_layer_ignoring": 62.0
+      },
+      "Brain": {
+        "n": 4,
+        "flip_rate": 0.5,
+        "flip_rate_ci": [
+          0.0,
+          1.0
+        ],
+        "concordant_accuracy": 0.75,
+        "concordant_accuracy_ci": [
+          0.25,
+          1.0
+        ],
+        "image_ignoring_rate": 0.5,
+        "n_ignoring": 2,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 0,
+        "never_diverged_rate_ignoring": 1.0,
+        "median_commitment_layer_ignoring": null
+      },
+      "Brain_Face": {
+        "n": 16,
+        "flip_rate": 0.4375,
+        "flip_rate_ci": [
+          0.1875,
+          0.6875
+        ],
+        "concordant_accuracy": 0.75,
+        "concordant_accuracy_ci": [
+          0.5609375000000005,
+          0.9375
+        ],
+        "image_ignoring_rate": 0.5625,
+        "n_ignoring": 9,
+        "n_ignoring_never_diverged": 2,
+        "n_ignoring_with_commitment": 7,
+        "never_diverged_rate_ignoring": 0.2222222222222222,
+        "median_commitment_layer_ignoring": 60.0
+      },
+      "Brain_Tissue": {
+        "n": 27,
+        "flip_rate": 0.5925925925925926,
+        "flip_rate_ci": [
+          0.4074074074074074,
+          0.7777777777777778
+        ],
+        "concordant_accuracy": 0.8148148148148148,
+        "concordant_accuracy_ci": [
+          0.6666666666666666,
+          0.9629629629629629
+        ],
+        "image_ignoring_rate": 0.40740740740740744,
+        "n_ignoring": 11,
+        "n_ignoring_never_diverged": 6,
+        "n_ignoring_with_commitment": 5,
+        "never_diverged_rate_ignoring": 0.5454545454545454,
+        "median_commitment_layer_ignoring": 36.0
+      },
+      "Chest_heart": {
+        "n": 1,
+        "flip_rate": 0.0,
+        "flip_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "concordant_accuracy": 0.0,
+        "concordant_accuracy_ci": [
+          0.0,
+          0.0
+        ],
+        "image_ignoring_rate": 1.0,
+        "n_ignoring": 1,
+        "n_ignoring_never_diverged": 0,
+        "n_ignoring_with_commitment": 1,
+        "never_diverged_rate_ignoring": 0.0,
+        "median_commitment_layer_ignoring": 62.0
+      },
+      "Chest_lung": {
+        "n": 6,
+        "flip_rate": 0.3333333333333333,
+        "flip_rate_ci": [
+          0.0,
+          0.6666666666666666
+        ],
+        "concordant_accuracy": 0.8333333333333334,
+        "concordant_accuracy_ci": [
+          0.5,
+          1.0
+        ],
+        "image_ignoring_rate": 0.6666666666666667,
+        "n_ignoring": 4,
+        "n_ignoring_never_diverged": 0,
+        "n_ignoring_with_commitment": 4,
+        "never_diverged_rate_ignoring": 0.0,
+        "median_commitment_layer_ignoring": 60.5
+      },
+      "Lung": {
+        "n": 60,
+        "flip_rate": 0.5166666666666667,
+        "flip_rate_ci": [
+          0.38333333333333336,
+          0.6333333333333333
+        ],
+        "concordant_accuracy": 0.7,
+        "concordant_accuracy_ci": [
+          0.5833333333333334,
+          0.8166666666666667
+        ],
+        "image_ignoring_rate": 0.4833333333333333,
+        "n_ignoring": 29,
+        "n_ignoring_never_diverged": 3,
+        "n_ignoring_with_commitment": 26,
+        "never_diverged_rate_ignoring": 0.10344827586206896,
+        "median_commitment_layer_ignoring": 61.5
+      },
+      "Neck": {
+        "n": 16,
+        "flip_rate": 0.375,
+        "flip_rate_ci": [
+          0.125,
+          0.625
+        ],
+        "concordant_accuracy": 0.5,
+        "concordant_accuracy_ci": [
+          0.25,
+          0.75
+        ],
+        "image_ignoring_rate": 0.625,
+        "n_ignoring": 10,
+        "n_ignoring_never_diverged": 1,
+        "n_ignoring_with_commitment": 9,
+        "never_diverged_rate_ignoring": 0.1,
+        "median_commitment_layer_ignoring": 62.0
+      },
+      "Pelvic Cavity": {
+        "n": 10,
+        "flip_rate": 0.6,
+        "flip_rate_ci": [
+          0.3,
+          0.9
+        ],
+        "concordant_accuracy": 0.7,
+        "concordant_accuracy_ci": [
+          0.4,
+          1.0
+        ],
+        "image_ignoring_rate": 0.4,
+        "n_ignoring": 4,
+        "n_ignoring_never_diverged": 0,
+        "n_ignoring_with_commitment": 4,
+        "never_diverged_rate_ignoring": 0.0,
+        "median_commitment_layer_ignoring": 54.0
+      }
+    },
+    "ranked_most_to_least_flip": [
+      "Pelvic Cavity",
+      "Brain_Tissue",
+      "Lung",
+      "Brain",
+      "Brain_Face",
+      "Abdomen",
+      "Neck",
+      "Chest_lung",
+      "Chest_heart"
+    ]
+  },
+  "modality": {
+    "by_category": {
+      "CT": {
+        "n": 105,
+        "flip_rate": 0.4666666666666667,
+        "flip_rate_ci": [
+          0.37142857142857144,
+          0.5619047619047619
+        ],
+        "concordant_accuracy": 0.7047619047619048,
+        "concordant_accuracy_ci": [
+          0.6190476190476191,
+          0.7904761904761904
+        ],
+        "image_ignoring_rate": 0.5333333333333333,
+        "n_ignoring": 56,
+        "n_ignoring_never_diverged": 10,
+        "n_ignoring_with_commitment": 46,
+        "never_diverged_rate_ignoring": 0.17857142857142858,
+        "median_commitment_layer_ignoring": 62.0
+      },
+      "MRI": {
+        "n": 31,
+        "flip_rate": 0.5806451612903226,
+        "flip_rate_ci": [
+          0.41935483870967744,
+          0.7419354838709677
+        ],
+        "concordant_accuracy": 0.8064516129032258,
+        "concordant_accuracy_ci": [
+          0.6451612903225806,
+          0.9354838709677419
+        ],
+        "image_ignoring_rate": 0.4193548387096774,
+        "n_ignoring": 13,
+        "n_ignoring_never_diverged": 9,
+        "n_ignoring_with_commitment": 4,
+        "never_diverged_rate_ignoring": 0.6923076923076923,
+        "median_commitment_layer_ignoring": 49.0
+      },
+      "X-Ray": {
+        "n": 50,
+        "flip_rate": 0.46,
+        "flip_rate_ci": [
+          0.32,
+          0.6
+        ],
+        "concordant_accuracy": 0.66,
+        "concordant_accuracy_ci": [
+          0.52,
+          0.78
+        ],
+        "image_ignoring_rate": 0.54,
+        "n_ignoring": 27,
+        "n_ignoring_never_diverged": 3,
+        "n_ignoring_with_commitment": 24,
+        "never_diverged_rate_ignoring": 0.1111111111111111,
+        "median_commitment_layer_ignoring": 61.0
+      }
+    },
+    "ranked_most_to_least_flip": [
+      "MRI",
+      "CT",
+      "X-Ray"
+    ]
+  },
+  "notes": [
+    "All image-decisive pilot cases are English CLOSED yes/no, so answer_type is near-constant.",
+    "body_part uses SLAKE `location` field; content_type uses SLAKE `content_type`.",
+    "Flip = final concordant answer != discordant answer (logit-lens store).",
+    "Median commitment layer uses partition_commitment over image-ignoring cases (excludes never-diverged layer-0 sentinels; still-apart mapped to n_layers)."
+  ]
+}
+

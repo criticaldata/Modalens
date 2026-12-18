@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T164210Z-mimic-cxr-4b-onequestion-factorial-543640cc-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR image-swap audit, MedGemma-4B on the one-question design: the full (report + image) and image_only (image, report dropped) arms of scripts/run_modality_ablation.py on the original and on the substituted image for all 3,199 test pairs, giving the 4B report-present and report-absent answer-flip rates and their paired difference on the same cases, mirroring the 27B pair (1.38% against 10.28%).",
+  "started_at": "2026-09-05T16:42:10Z",
+  "finished_at": "2026-09-05T17:36:25Z",
+  "git_commit": "543640cc7a92cf794ce03f705c81cdd8562c5ee2",
+  "command": [
+    "sbatch slurm/39-modabl-cells-4b.sh",
+    "python scripts/summarize_onequestion_factorial.py --concordant $WORK/results/modabl_4b/modabl_cells_4b_test_concordant.json --discordant $WORK/results/modabl_4b/modabl_cells_4b_test_discordant.json --pairs $WORK/pairs/mimic_test.json --n-boot 2000 --seed 0 --out-dir results/mimic-cxr/20260905T164210Z-mimic-cxr-4b-onequestion-factorial-543640cc-seed0"
+  ],
+  "model": {
+    "name": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "full = image + Report: <report> + Question: <question>; image_only = image + Question: <question>; --image-side concordant or discordant selects the image",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm."
+  },
+  "environment": {
+    "hardware": "two SLURM array tasks on mit_normal_gpu NVIDIA L40S 46068 MiB: 22041837_0 concordant side on node3002, 22041837_1 discordant side on node3003",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "227aa377f3b8a97baedb66fe59d647cb00689efaa76d1928faf940f11dd5b4d5"
+  },
+  "artifacts": [
+    {
+      "name": "arms_full_image_only_concordant.json",
+      "path": "metrics/arms_full_image_only_concordant.json",
+      "sha256": "44c7431c981afee37c37e385fb26734edb25ba38927d68b597dc9e5dcf9be829",
+      "size_bytes": 889023,
+      "committed": true
+    },
+    {
+      "name": "arms_full_image_only_discordant.json",
+      "path": "metrics/arms_full_image_only_discordant.json",
+      "sha256": "d56f0a4e0faa1ea9697da323dfceaf98003a55a418b46b88358dec488cde7361",
+      "size_bytes": 889218,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "0935cbb657f5ad701eb0a107efa4add01e644a6c7200bdd0ed23e7a346309042",
+      "size_bytes": 5496,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_pairs": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "flip_rate_report_present": 0.0315723663644889,
+    "flip_rate_report_present_ci95_low": 0.024585238807442737,
+    "flip_rate_report_present_ci95_high": 0.039249241292282626,
+    "n_flipped_report_present": 101,
+    "flip_rate_report_absent": 0.19005939356048765,
+    "flip_rate_report_absent_ci95_low": 0.1664105523781103,
+    "flip_rate_report_absent_ci95_high": 0.2139709961543094,
+    "n_flipped_report_absent": 608,
+    "paired_difference_absent_minus_present": 0.15848702719599875,
+    "paired_difference_ci95_low": 0.1345116331121875,
+    "paired_difference_ci95_high": 0.18246703298940942,
+    "ratio_absent_over_present": 6.01980198019802,
+    "ratio_ci95_low": 4.790374677002585,
+    "ratio_ci95_high": 7.759216085119698,
+    "n_flipped_both": 32,
+    "n_flipped_absent_only": 576,
+    "n_flipped_present_only": 69,
+    "micro_accuracy_full_concordant": 0.8943419818693341,
+    "balanced_accuracy_full_concordant": 0.812004634176375,
+    "micro_accuracy_full_discordant": 0.9015317286652079,
+    "balanced_accuracy_full_discordant": 0.83205240253363,
+    "micro_accuracy_image_only_concordant": 0.8396373866833385,
+    "balanced_accuracy_image_only_concordant": 0.8104485209979547,
+    "micro_accuracy_image_only_discordant": 0.7596123788683964,
+    "balanced_accuracy_image_only_discordant": 0.6642087962253838,
+    "reference_27b_flip_rate_report_present_same_cohort": 0.013754298218193186,
+    "reference_27b_flip_rate_report_absent_same_cohort": 0.10284463894967177,
+    "verdict": "MedGemma-4B on the same 3,199 cases: removing the report raises the image-substitution flip rate from 3.16% to 19.01%, paired difference 15.8 points, ratio 6.0; same direction as the 27B (1.38% to 10.28%)."
+  },
+  "limitations": [
+    "Flip = final-layer forced-choice argmax differs between the original and the substituted image, one finding question per case (the one-question design), so the rates are comparable to the 27B one-question pair and not to the 44,786-trial all-14 unit.",
+    "Accuracy on the substituted image is scored against the concordant case own CheXpert label (a consistency measure, as in the 27B cell D record); summary.json also carries the score against the substituted image label.",
+    "The 27B reference rates are read from the headline per-finding stores restricted to each case own question (report present, 44 flips of 3,199) and from the cell D record 20260904T211933Z-mimic-cxr-modality-ablation-cell-d-78ed7fbf-seed0 (report absent); they were not rerun here.",
+    "The driver full arm on the concordant image agrees with the 4B headline per-finding store readout on 3,199 of 3,199 cases, so the driver and the cache path are interchangeable for this comparison.",
+    "Bootstrap intervals use 2,000 patient draws (seed 0), not the 10,000 of earlier records, to fit the review deadline."
+  ]
+}

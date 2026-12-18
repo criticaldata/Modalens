@@ -1,0 +1,47 @@
+{
+  "cases": 52,
+  "readout_shape": [
+    52,
+    62,
+    2
+  ],
+  "residual_shape": [
+    52,
+    62,
+    5376
+  ],
+  "readout_method": "tuned_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "prediction_flip_rate": 0.3076923076923077,
+  "n_flips": 16,
+  "mean_final_tv_divergence": 0.3044940233230591,
+  "median_final_tv_divergence": 0.0059561533853411674,
+  "mean_peak_divergence_layer": 50.76923076923077,
+  "label_to_idx": {
+    "yes": 0,
+    "no": 1
+  },
+  "concordant_accuracy": 0.6538461538461539,
+  "discordant_accuracy": 0.6538461538461539,
+  "flipped_correct_both": 16,
+  "flipped_wrong_both": 0,
+  "no_flip": 36,
+  "baseline_comparison": {
+    "baseline_readout_method": "logit_lens",
+    "baseline_prediction_flip_rate": 0.6153846153846154,
+    "tuned_prediction_flip_rate": 0.3076923076923077,
+    "baseline_concordant_accuracy": 0.7307692307692307,
+    "tuned_concordant_accuracy": 0.6538461538461539,
+    "baseline_discordant_accuracy": 0.7307692307692307,
+    "tuned_discordant_accuracy": 0.6538461538461539,
+    "baseline_mean_final_tv_divergence": 0.5242314587264432,
+    "tuned_mean_final_tv_divergence": 0.3044940233230591,
+    "baseline_mean_peak_divergence_layer": 50,
+    "tuned_mean_peak_divergence_layer": 50.76923076923077
+  }
+}

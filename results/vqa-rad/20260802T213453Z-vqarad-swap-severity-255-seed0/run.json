@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T213453Z-vqarad-swap-severity-255-seed0",
+  "status": "completed",
+  "task": "VQA-RAD swap-severity dose-response (#255; mirrors OmniMedVQA #193 / MIMIC #80)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "severity_metric": "peak concordant/discordant trajectory divergence over layers 0..n-2 (mid-network visual conflict, excludes the final layer)",
+    "binning": "low/mid/high tertiles",
+    "commitment": "partition_commitment (#241)"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_pairs": 52,
+    "note": "full 52-case pool (#254 capped)"
+  },
+  "environment": {
+    "hardware": "CPU on mit-critical-data-1",
+    "driver": "scripts/vqarad_dose.py"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "severity_metric": "peak concordant/discordant trajectory divergence over layers 0..n-2 (mid-network visual conflict, excludes the final layer)",
+    "tertiles": [
+      {
+        "tertile": "low",
+        "n": 16,
+        "mean_severity": 0.3781,
+        "flip_rate": 0.125,
+        "median_commitment_layer_diverged_only": 62.0,
+        "never_diverged_rate": 0.125
+      },
+      {
+        "tertile": "mid",
+        "n": 18,
+        "mean_severity": 0.9266,
+        "flip_rate": 0.6667,
+        "median_commitment_layer_diverged_only": 62.0,
+        "never_diverged_rate": 0.0
+      },
+      {
+        "tertile": "high",
+        "n": 18,
+        "mean_severity": 0.9971,
+        "flip_rate": 1.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "never_diverged_rate": 0.0
+      }
+    ],
+    "monotone_flip_increase": true,
+    "verdict": "dose-response: flip rate rises with visual conflict"
+  },
+  "headline": "Clean dose-response: flip rate rises with mid-network visual conflict \u2014 low 0.125 (sev 0.38) -> mid 0.667 (0.93) -> high 1.000 (1.00). The never-diverged cases (12.5%) sit in the low-conflict tertile. Commitment stays at layer 62 (grounded).",
+  "limitations": [
+    "52-case pool; severity is an internal (mid-network divergence) proxy, not an input-side image-difference measure. Logit-lens (#252)."
+  ]
+}

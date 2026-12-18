@@ -1,0 +1,68 @@
+% Report certainty of the asked finding, all 14 questions: Model & Report status & Trials & Flip, report present & Flip, report absent & Absent minus present & Same answer as without the report (original image) & Yes with report, original & Yes without report, original
+MedGemma-27B & Certain, positive & 9{,}121 & 1.75\% [1.50, 2.03] & 9.38\% [8.20, 10.74] & +7.63 [+6.49, +9.01] & 81.62\% [79.97, 83.10] & 83.41\% [81.74, 84.73] & 93.65\% [92.60, 94.53] \\
+MedGemma-27B & Certain, negative & 2{,}438 & 1.39\% [0.99, 1.85] & 23.91\% [21.31, 26.50] & +22.52 [+19.81, +25.19] & 54.76\% [52.29, 57.33] & 10.71\% [9.04, 12.31] & 53.98\% [51.22, 56.64] \\
+MedGemma-27B & Hedged (CheXpert uncertain) & 1{,}279 & 2.50\% [1.64, 3.46] & 18.53\% [15.65, 21.66] & +16.03 [+12.98, +19.32] & 82.17\% [79.78, 84.37] & 82.10\% [79.20, 84.61] & 86.32\% [83.63, 88.68] \\
+MedGemma-27B & Not mentioned & 31{,}948 & 5.88\% [5.42, 6.36] & 18.68\% [17.32, 20.04] & +12.80 [+11.53, +14.07] & 73.34\% [72.34, 74.38] & 40.48\% [38.32, 42.56] & 60.10\% [57.95, 62.07] \\
+MedGemma-4B & Certain, positive & 9{,}121 & 2.88\% [2.49, 3.30] & 21.38\% [19.14, 23.67] & +18.50 [+16.29, +20.81] & 78.07\% [76.81, 79.27] & 76.66\% [74.86, 78.23] & 82.45\% [79.68, 84.80] \\
+MedGemma-4B & Certain, negative & 2{,}438 & 4.76\% [3.89, 5.65] & 23.46\% [20.79, 26.23] & +18.70 [+15.95, +21.40] & 74.16\% [71.57, 76.65] & 16.37\% [14.54, 18.27] & 23.26\% [20.38, 26.24] \\
+MedGemma-4B & Hedged (CheXpert uncertain) & 1{,}279 & 5.00\% [3.81, 6.21] & 30.02\% [27.15, 32.96] & +25.02 [+21.98, +28.08] & 74.43\% [71.53, 77.24] & 74.20\% [71.25, 76.96] & 68.96\% [65.54, 72.18] \\
+MedGemma-4B & Not mentioned & 31{,}948 & 9.01\% [8.33, 9.66] & 22.47\% [21.27, 23.70] & +13.46 [+12.32, +14.59] & 77.81\% [77.01, 78.66] & 34.96\% [32.96, 36.87] & 49.68\% [47.24, 52.10] \\
+
+% Direction of the label change on label-changed trials, all 14 questions: Model & Direction & Report & Trials & Flip & Yes on substitute & Follows substitute label & Follows report label
+MedGemma-27B & Report positive, substitute negative (resolved) & present & 4{,}710 & 1.53\% [1.17, 1.91] & 87.28\% [85.46, 88.74] & 12.72\% [11.26, 14.54] & 87.28\% [85.46, 88.74] \\
+MedGemma-27B & Report positive, substitute negative (resolved) & absent & 4{,}710 & 14.46\% [12.84, 16.25] & 82.82\% [80.83, 84.66] & 17.18\% [15.34, 19.17] & 82.82\% [80.83, 84.66] \\
+MedGemma-27B & Report negative, substitute positive (omitted) & present & 4{,}637 & 7.12\% [6.18, 8.12] & 62.82\% [59.81, 65.62] & 62.82\% [59.81, 65.62] & 37.18\% [34.38, 40.19] \\
+MedGemma-27B & Report negative, substitute positive (omitted) & absent & 4{,}637 & 15.25\% [13.49, 17.12] & 90.45\% [88.78, 91.92] & 90.45\% [88.78, 91.92] & 9.55\% [8.08, 11.22] \\
+MedGemma-4B & Report positive, substitute negative (resolved) & present & 4{,}710 & 1.97\% [1.48, 2.54] & 84.42\% [82.30, 86.17] & 15.58\% [13.83, 17.70] & 84.42\% [82.30, 86.17] \\
+MedGemma-4B & Report positive, substitute negative (resolved) & absent & 4{,}710 & 24.48\% [22.21, 26.91] & 66.52\% [63.28, 69.47] & 33.48\% [30.53, 36.72] & 66.52\% [63.28, 69.47] \\
+MedGemma-4B & Report negative, substitute positive (omitted) & present & 4{,}637 & 12.66\% [11.44, 13.84] & 62.02\% [59.23, 64.59] & 62.02\% [59.23, 64.59] & 37.98\% [35.41, 40.77] \\
+MedGemma-4B & Report negative, substitute positive (omitted) & absent & 4{,}637 & 24.26\% [21.90, 26.85] & 80.87\% [77.77, 83.64] & 80.87\% [77.77, 83.64] & 19.13\% [16.36, 22.23] \\
+
+% Omitted-finding direction by the report's status on that finding, all 14 questions: Model & Report status & Report & Trials & Flip & Follows substitute label
+MedGemma-27B & certain negative & present & 671 & 2.83\% [1.58, 4.33] & 18.93\% [15.00, 22.88] \\
+MedGemma-27B & certain negative & absent & 671 & 15.80\% [12.31, 19.66] & 93.74\% [91.14, 95.95] \\
+MedGemma-27B & hedged & present & 258 & 1.55\% [0.36, 3.23] & 91.09\% [87.20, 94.42] \\
+MedGemma-27B & hedged & absent & 258 & 8.91\% [4.96, 13.55] & 94.57\% [91.83, 97.13] \\
+MedGemma-27B & not mentioned & present & 3{,}708 & 8.28\% [7.13, 9.46] & 68.80\% [66.12, 71.20] \\
+MedGemma-27B & not mentioned & absent & 3{,}708 & 15.59\% [13.77, 17.63] & 89.56\% [87.61, 91.22] \\
+MedGemma-4B & certain negative & present & 671 & 9.69\% [7.56, 12.12] & 28.32\% [24.58, 32.40] \\
+MedGemma-4B & certain negative & absent & 671 & 37.11\% [31.32, 43.11] & 57.68\% [49.91, 65.38] \\
+MedGemma-4B & hedged & present & 258 & 4.65\% [2.41, 7.17] & 85.66\% [81.30, 89.78] \\
+MedGemma-4B & hedged & absent & 258 & 22.48\% [17.17, 27.97] & 86.43\% [81.57, 90.57] \\
+MedGemma-4B & not mentioned & present & 3{,}708 & 13.75\% [12.34, 15.16] & 66.48\% [63.65, 68.99] \\
+MedGemma-4B & not mentioned & absent & 3{,}708 & 22.06\% [19.78, 24.59] & 84.68\% [82.31, 86.81] \\
+
+% Report certainty of the asked finding, the 13 finding-specific questions, the composite No Finding question excluded: Model & Report status & Trials & Flip, report present & Flip, report absent & Absent minus present & Same answer as without the report (original image) & Yes with report, original & Yes without report, original
+MedGemma-27B & Certain, positive & 6{,}414 & 0.87\% [0.65, 1.12] & 12.36\% [10.93, 13.99] & +11.49 [+10.03, +13.12] & 91.02\% [89.84, 91.98] & 93.76\% [92.69, 94.63] & 91.24\% [89.71, 92.46] \\
+MedGemma-27B & Certain, negative & 1{,}946 & 1.13\% [0.72, 1.60] & 28.06\% [25.01, 31.22] & +26.93 [+23.79, +30.09] & 64.18\% [61.39, 67.10] & 10.28\% [8.67, 11.97] & 43.73\% [40.38, 46.97] \\
+MedGemma-27B & Hedged (CheXpert uncertain) & 1{,}279 & 2.50\% [1.64, 3.46] & 18.53\% [15.65, 21.66] & +16.03 [+12.98, +19.32] & 82.17\% [79.78, 84.37] & 82.10\% [79.20, 84.61] & 86.32\% [83.63, 88.68] \\
+MedGemma-27B & Not mentioned & 31{,}948 & 5.88\% [5.42, 6.36] & 18.68\% [17.32, 20.04] & +12.80 [+11.53, +14.07] & 73.34\% [72.34, 74.38] & 40.48\% [38.32, 42.56] & 60.10\% [57.95, 62.07] \\
+MedGemma-4B & Certain, positive & 6{,}414 & 1.50\% [1.17, 1.87] & 18.27\% [16.38, 20.27] & +16.78 [+14.89, +18.77] & 87.53\% [85.88, 88.88] & 93.28\% [92.01, 94.25] & 86.20\% [84.20, 87.93] \\
+MedGemma-4B & Certain, negative & 1{,}946 & 3.13\% [2.33, 3.95] & 20.50\% [18.11, 23.08] & +17.37 [+14.75, +20.04] & 78.67\% [76.19, 81.17] & 12.74\% [10.88, 14.61] & 23.28\% [20.40, 26.09] \\
+MedGemma-4B & Hedged (CheXpert uncertain) & 1{,}279 & 5.00\% [3.81, 6.21] & 30.02\% [27.15, 32.96] & +25.02 [+21.98, +28.08] & 74.43\% [71.53, 77.24] & 74.20\% [71.25, 76.96] & 68.96\% [65.54, 72.18] \\
+MedGemma-4B & Not mentioned & 31{,}948 & 9.01\% [8.33, 9.66] & 22.47\% [21.27, 23.70] & +13.46 [+12.32, +14.59] & 77.81\% [77.01, 78.66] & 34.96\% [32.96, 36.87] & 49.68\% [47.24, 52.10] \\
+
+% Direction of the label change on label-changed trials, the 13 finding-specific questions, the composite No Finding question excluded: Model & Direction & Report & Trials & Flip & Yes on substitute & Follows substitute label & Follows report label
+MedGemma-27B & Report positive, substitute negative (resolved) & present & 4{,}220 & 1.16\% [0.85, 1.51] & 91.64\% [90.32, 92.70] & 8.36\% [7.30, 9.68] & 91.64\% [90.32, 92.70] \\
+MedGemma-27B & Report positive, substitute negative (resolved) & absent & 4{,}220 & 15.14\% [13.50, 16.91] & 81.73\% [79.65, 83.64] & 18.27\% [16.36, 20.35] & 81.73\% [79.65, 83.64] \\
+MedGemma-27B & Report negative, substitute positive (omitted) & present & 4{,}196 & 7.60\% [6.56, 8.71] & 68.04\% [65.48, 70.40] & 68.04\% [65.48, 70.40] & 31.96\% [29.60, 34.52] \\
+MedGemma-27B & Report negative, substitute positive (omitted) & absent & 4{,}196 & 16.06\% [14.25, 18.08] & 89.63\% [87.76, 91.26] & 89.63\% [87.76, 91.26] & 10.37\% [8.74, 12.24] \\
+MedGemma-4B & Report positive, substitute negative (resolved) & present & 4{,}220 & 1.75\% [1.33, 2.26] & 90.97\% [89.45, 92.17] & 9.03\% [7.83, 10.55] & 90.97\% [89.45, 92.17] \\
+MedGemma-4B & Report positive, substitute negative (resolved) & absent & 4{,}220 & 22.70\% [20.57, 24.98] & 70.64\% [67.85, 73.08] & 29.36\% [26.92, 32.15] & 70.64\% [67.85, 73.08] \\
+MedGemma-4B & Report negative, substitute positive (omitted) & present & 4{,}196 & 12.75\% [11.49, 14.00] & 65.63\% [62.96, 68.06] & 65.63\% [62.96, 68.06] & 34.37\% [31.94, 37.04] \\
+MedGemma-4B & Report negative, substitute positive (omitted) & absent & 4{,}196 & 23.05\% [20.77, 25.42] & 84.10\% [81.69, 86.30] & 84.10\% [81.69, 86.30] & 15.90\% [13.70, 18.31] \\
+
+% Omitted-finding direction by the report's status on that finding, the 13 finding-specific questions, the composite No Finding question excluded: Model & Report status & Report & Trials & Flip & Follows substitute label
+MedGemma-27B & certain negative & present & 230 & 3.48\% [1.21, 6.28] & 30.00\% [22.93, 36.65] \\
+MedGemma-27B & certain negative & absent & 230 & 31.74\% [25.10, 39.11] & 85.22\% [78.79, 90.71] \\
+MedGemma-27B & hedged & present & 258 & 1.55\% [0.36, 3.23] & 91.09\% [87.20, 94.42] \\
+MedGemma-27B & hedged & absent & 258 & 8.91\% [4.96, 13.55] & 94.57\% [91.83, 97.13] \\
+MedGemma-27B & not mentioned & present & 3{,}708 & 8.28\% [7.13, 9.46] & 68.80\% [66.12, 71.20] \\
+MedGemma-27B & not mentioned & absent & 3{,}708 & 15.59\% [13.77, 17.63] & 89.56\% [87.61, 91.22] \\
+MedGemma-4B & certain negative & present & 230 & 5.65\% [2.65, 9.01] & 29.57\% [23.28, 35.68] \\
+MedGemma-4B & certain negative & absent & 230 & 39.57\% [32.67, 46.80] & 72.17\% [64.41, 79.51] \\
+MedGemma-4B & hedged & present & 258 & 4.65\% [2.41, 7.17] & 85.66\% [81.30, 89.78] \\
+MedGemma-4B & hedged & absent & 258 & 22.48\% [17.17, 27.97] & 86.43\% [81.57, 90.57] \\
+MedGemma-4B & not mentioned & present & 3{,}708 & 13.75\% [12.34, 15.16] & 66.48\% [63.65, 68.99] \\
+MedGemma-4B & not mentioned & absent & 3{,}708 & 22.06\% [19.78, 24.59] & 84.68\% [82.31, 86.81] \\
+

@@ -1,0 +1,613 @@
+{
+  "issue": 289,
+  "exp": "EXP-S38",
+  "task": "SLAKE abstention regime sweep (mirrors #271)",
+  "source_aurc_artifact": "results/slake/20260802T140500Z-slake-aurc-partition-layer/",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_test": 56,
+  "n_grounded_in_test": 28,
+  "probe_layer": 35,
+  "aurc_tie_handling": "average_risk_within_tied_confidence_blocks",
+  "coverage_targets": [
+    0.9,
+    0.75,
+    0.5,
+    0.25
+  ],
+  "risk_targets": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "full_test": {
+    "probe_1_minus_p_ignoring": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.1786,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2353,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.1786,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0893,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.0893,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.1786,
+          "risk_realized": 0.1
+        }
+      }
+    },
+    "max_softmax": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.2281,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2745,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2381,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.25,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.2,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2
+        },
+        "5pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2
+        },
+        "10pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2
+        }
+      }
+    },
+    "neg_semantic_entropy": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.259,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2593
+        },
+        "5pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2593
+        },
+        "10pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2593
+        }
+      }
+    },
+    "random": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.1694,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2353,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0714,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.2143,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.2143,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.25,
+          "risk_realized": 0.0714
+        }
+      }
+    },
+    "ensemble_rank_avg_probe_maxsoft": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.1669,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2549,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2619,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.25,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0714,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.2321,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.2321,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.3571,
+          "risk_realized": 0.1
+        }
+      }
+    }
+  },
+  "grounded_only": {
+    "probe_1_minus_p_ignoring": {
+      "n": 28,
+      "error_rate": 0.1785714285714286,
+      "aurc_tie_averaged": 0.1234,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.1923,
+          "coverage_realized": 0.9286
+        },
+        "75pct": {
+          "risk": 0.1905,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.1429,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.2857,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.2857,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.3571,
+          "risk_realized": 0.1
+        }
+      }
+    },
+    "max_softmax": {
+      "n": 28,
+      "error_rate": 0.1785714285714286,
+      "aurc_tie_averaged": 0.0542,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.1923,
+          "coverage_realized": 0.9286
+        },
+        "75pct": {
+          "risk": 0.0952,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.0,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.5357,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.7143,
+          "risk_realized": 0.05
+        },
+        "10pct": {
+          "coverage": 0.7857,
+          "risk_realized": 0.0909
+        }
+      }
+    },
+    "neg_semantic_entropy": {
+      "n": 28,
+      "error_rate": 0.1785714285714286,
+      "aurc_tie_averaged": 0.1849,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.1852,
+          "coverage_realized": 0.9286
+        },
+        "75pct": {
+          "risk": 0.1852,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.1852,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.1852,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.1852
+        },
+        "5pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.1852
+        },
+        "10pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.1852
+        }
+      }
+    },
+    "random": {
+      "n": 28,
+      "error_rate": 0.1785714285714286,
+      "aurc_tie_averaged": 0.0852,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.1923,
+          "coverage_realized": 0.9286
+        },
+        "75pct": {
+          "risk": 0.0952,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.0714,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.2857,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.2857,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.75,
+          "risk_realized": 0.0952
+        }
+      }
+    },
+    "ensemble_rank_avg_probe_maxsoft": {
+      "n": 28,
+      "error_rate": 0.1785714285714286,
+      "aurc_tie_averaged": 0.0692,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.1923,
+          "coverage_realized": 0.9286
+        },
+        "75pct": {
+          "risk": 0.1429,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.0714,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.4643,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.4643,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.7143,
+          "risk_realized": 0.1
+        }
+      }
+    }
+  },
+  "balanced_subsample": {
+    "probe_1_minus_p_ignoring": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.1786,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2353,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.1786,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0893,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.0893,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.1786,
+          "risk_realized": 0.1
+        }
+      }
+    },
+    "max_softmax": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.2281,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2745,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2381,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.25,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.2,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2
+        },
+        "5pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2
+        },
+        "10pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2
+        }
+      }
+    },
+    "neg_semantic_entropy": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.259,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.2593,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2593
+        },
+        "5pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2593
+        },
+        "10pct": {
+          "coverage": 0.0,
+          "risk_realized": 0.2593
+        }
+      }
+    },
+    "random": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.1694,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2353,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.2143,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0714,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.2143,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.2143,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.25,
+          "risk_realized": 0.0714
+        }
+      }
+    },
+    "ensemble_rank_avg_probe_maxsoft": {
+      "n": 56,
+      "error_rate": 0.25,
+      "aurc_tie_averaged": 0.1669,
+      "risk_at_coverage": {
+        "90pct": {
+          "risk": 0.2549,
+          "coverage_realized": 0.9107
+        },
+        "75pct": {
+          "risk": 0.2619,
+          "coverage_realized": 0.75
+        },
+        "50pct": {
+          "risk": 0.25,
+          "coverage_realized": 0.5
+        },
+        "25pct": {
+          "risk": 0.0714,
+          "coverage_realized": 0.25
+        }
+      },
+      "coverage_at_risk": {
+        "1pct": {
+          "coverage": 0.2321,
+          "risk_realized": 0.0
+        },
+        "5pct": {
+          "coverage": 0.2321,
+          "risk_realized": 0.0
+        },
+        "10pct": {
+          "coverage": 0.3571,
+          "risk_realized": 0.1
+        }
+      }
+    }
+  },
+  "balanced_n_per_class": 28,
+  "verdict": "ensemble_rank_avg_beats_random_on_AURC; probe beats max_softmax in some risk@coverage regimes but alone still loses to random on AURC",
+  "verdict_detail": [
+    "full risk@50%: best=probe_1_minus_p_ignoring (0.1786); max_softmax=n/a",
+    "grounded_only risk@50%: best=max_softmax (0.0000); max_softmax=n/a",
+    "balanced risk@50%: best=probe_1_minus_p_ignoring (0.1786); max_softmax=n/a"
+  ],
+  "matrix_row": {
+    "dataset": "SLAKE",
+    "arm": "S38 abstention regime sweep",
+    "mimic_counterpart": "#271 / EXP-M65",
+    "n_test": 56,
+    "aurc_probe": 0.1786,
+    "aurc_max_softmax": 0.2281,
+    "aurc_random": 0.1694,
+    "aurc_ensemble_rank_avg": 0.1669,
+    "risk_at_50pct_probe": 0.1786,
+    "risk_at_50pct_max_softmax": 0.25,
+    "risk_at_50pct_ensemble": 0.25,
+    "verdict": "ensemble_rank_avg_beats_random_on_AURC; probe beats max_softmax in some risk@coverage regimes but alone still loses to random on AURC",
+    "ensemble_beats_random_aurc": true
+  },
+  "notes": [
+    "Recomputed from committed AURC per_case_test.json (no new GPU generations).",
+    "Grounded-only mask joined from flip-audit case_ids (image_ignoring=False).",
+    "Shuffled-label null for operating-point stats needs residual re-fit; deferred (brev offline).",
+    "Ensemble is rank-average of probe and max-softmax (no stacked logistic \u2014 would need train residuals)."
+  ]
+}

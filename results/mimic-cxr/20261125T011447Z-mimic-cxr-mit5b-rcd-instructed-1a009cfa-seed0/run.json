@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T011447Z-mimic-cxr-mit5b-rcd-instructed-1a009cfa-seed0",
+  "status": "completed",
+  "task": "P1.6b MIT-5b Instructed: Prompt-matched Report-Contrastive Decoding on 41,587 13q trials",
+  "started_at": "2026-11-25T01:14:47.891579+00:00",
+  "finished_at": "2026-11-25T01:15:18.754344+00:00",
+  "git_commit": "1a009cfae2e63795ec39732ae72f96c54e00a4ac",
+  "command": [
+    "python3",
+    "scripts/mit_cpu_mit5b_rcd_instructed.py",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "family_logprob_and_logits",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "all14-instructed-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "ORCD CPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "2de659ac33f75e640613d325d4a0b6d8c2c1cc9c88fc67c3f6deaa7258710279"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261125T011447Z-mimic-cxr-mit5b-rcd-instructed-1a009cfa-seed0/metrics/summary.json",
+      "sha256": "470a07b0e4135e19874d2c1b3dbbdfbbcc1f77d92a1249e9a1af01cf99c98078",
+      "size_bytes": 17253,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261125T011447Z-mimic-cxr-mit5b-rcd-instructed-1a009cfa-seed0/inputs.sha256",
+      "sha256": "33b9d2c12991ae01e2a557df5d5073d98804b0e48c16325184c73058de83b8b3",
+      "size_bytes": 8278,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "alpha0_flip_13q": 0.04460528530550412,
+    "alpha0_conc_bal_acc_13q": 0.7959485056229394,
+    "alpha05_flip_13q": 0.05355038834251088,
+    "alpha05_conc_bal_acc_13q": 0.7843949578958072,
+    "alpha20_flip_13q": 0.07418183566980066,
+    "alpha20_conc_bal_acc_13q": 0.7509972600929269
+  },
+  "limitations": [
+    "Evaluated on report-derived CheXpert labels under the prompt-matched explicit Yes/No 13q setup.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. No record with corrected values exists yet for this one."
+  ]
+}

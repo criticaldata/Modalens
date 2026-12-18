@@ -1,0 +1,148 @@
+{
+  "n_pairs": 427,
+  "n_layers": 62,
+  "model": "google/medgemma-27b-it",
+  "image_ignoring_readout_rate": 0.9227166276346604,
+  "image_ignoring_generation_rate": 0.9320843091334895,
+  "n_grounded_generation": 29,
+  "concordant_accuracy": 0.5761124121779859,
+  "discordant_accuracy": 0.45433255269320844,
+  "blank_accuracy": 0.5292740046838408,
+  "blank_matches_concordant_rate": 0.8782201405152225,
+  "per_modality_commitment": {
+    "CT(Computed Tomography)": {
+      "n": 50,
+      "median": 40.0
+    },
+    "Fundus Photography": {
+      "n": 295,
+      "median": 45.0
+    },
+    "MR (Mag-netic Resonance Imaging)": {
+      "n": 25,
+      "median": 47.0
+    },
+    "X-Ray": {
+      "n": 7,
+      "median": 46.0
+    }
+  },
+  "probe_note": "both classes present",
+  "probe_split": {
+    "train": 298,
+    "test": 129,
+    "test_grounded": 9,
+    "test_ignoring": 120
+  },
+  "probe_best_layer": 37,
+  "probe_best_test_balanced_acc": 0.817,
+  "probe_test_balanced_acc_by_layer": [
+    0.707,
+    0.603,
+    0.654,
+    0.569,
+    0.565,
+    0.642,
+    0.617,
+    0.617,
+    0.646,
+    0.75,
+    0.758,
+    0.724,
+    0.575,
+    0.646,
+    0.735,
+    0.608,
+    0.613,
+    0.699,
+    0.697,
+    0.626,
+    0.743,
+    0.504,
+    0.714,
+    0.71,
+    0.704,
+    0.647,
+    0.66,
+    0.69,
+    0.694,
+    0.531,
+    0.706,
+    0.689,
+    0.461,
+    0.572,
+    0.479,
+    0.769,
+    0.765,
+    0.817,
+    0.817,
+    0.765,
+    0.761,
+    0.817,
+    0.817,
+    0.761,
+    0.761,
+    0.761,
+    0.718,
+    0.769,
+    0.765,
+    0.765,
+    0.761,
+    0.761,
+    0.765,
+    0.56,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.779
+  ],
+  "null_shuffled_label_test_balanced_acc": 0.385,
+  "null_control_passes": true,
+  "probe_learning_curve_test_balanced_acc": {
+    "0.25": 0.733,
+    "0.50": 0.815,
+    "0.75": 0.817,
+    "1.00": 0.817
+  },
+  "probe_stability_test": {
+    "median": 0.744,
+    "low": 0.502,
+    "high": 0.848,
+    "frac_above_chance": 0.867
+  },
+  "commitment_stability": {
+    "median": 45.0,
+    "iqr": 10.0
+  },
+  "abstention": {
+    "n_test": 129,
+    "probe_aurc": 0.383,
+    "confidence_baseline_aurc": 0.3845,
+    "note": "held-out test fold; confidence = probe P(grounded) vs model max readout prob; lower AURC better."
+  },
+  "dose_response": [
+    {
+      "severity_tertile": "low",
+      "mean_severity": 0.0,
+      "flip_rate": 0.0,
+      "median_commitment": 42.0
+    },
+    {
+      "severity_tertile": "mid",
+      "mean_severity": 0.0,
+      "flip_rate": 0.0,
+      "median_commitment": 45.0
+    },
+    {
+      "severity_tertile": "high",
+      "mean_severity": 0.202,
+      "flip_rate": 0.204,
+      "median_commitment": 52.5
+    }
+  ],
+  "n_flips": 29
+}

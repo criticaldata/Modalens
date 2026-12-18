@@ -1,0 +1,64 @@
+{
+  "issue": 89,
+  "task": "Model-scale ablation: does the commitment layer sit at a consistent relative depth across MedGemma-4B (34 layers) and MedGemma-27B (62 layers), on the same 3199-case mimic_test.json pairs used by #165",
+  "n_cases": 3199,
+  "n_layers": {"medgemma_4b": 34, "medgemma_27b": 62},
+  "medgemma_4b_revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+  "medgemma_4b_tuned_lens_checkpoint": "medgemma-4b-wikitext103/steps_4000/checkpoints/best (best_step=3000, best_val_kl=269.0; val KL was still dropping at step 4000, not fully plateaued, see README limitation)",
+  "medgemma_4b_tuned_lens_checkpoint_sha256": {
+    "params.pt": "b58e4a32270ad88e7387c4bb5ee28553c2cf9db6196e149e0ca57860d250f60e",
+    "config.json": "d352b947cdd8d44563c49fe53362add54899417b2ba310aca435a98813a01652"
+  },
+  "medgemma_4b_logit_lens_store_sha256": "2b59fc4d14f8ccf9e63c6883637ec5a06ca7227cf0aad10f12c6888f3b678478",
+  "medgemma_4b_tuned_lens_store_sha256": "b2d4abf3a8911bc51a0681015cbde5f513580b13626c60c5aa5ec7ebe4585f3c",
+  "medgemma_27b_tuned_lens_checkpoint": "steps_16000/checkpoints/best (best_step=15000, best_val_kl=141.73422651417974), from results/mimic-cxr/20260802T160000Z-mimic-test-tunedlens-vs-logitlens-165",
+  "medgemma_27b_tuned_lens_checkpoint_sha256": "343772efdf4e0fb19397ff1c043278551d181e29cbf45ae66c337b4b1acd12c4",
+  "medgemma_27b_logit_lens_store_sha256": "96f0f14c7ef93ff41e8ebf9d5ebe6662277c5575ff9ff56e99e73e558d492bd4",
+  "medgemma_27b_tuned_lens_store_sha256": "0c45d1d5b6df662cf4ade34d8ae8d73b9de528b8aaf80cb1c0a320b9a16b13b9",
+  "comparison": {
+    "median_commitment_layer_all": {
+      "4b_logit_lens":  {"absolute": 27.0, "of_layers": 34, "relative": 0.7941176470588235},
+      "4b_tuned_lens":  {"absolute": 23.0, "of_layers": 34, "relative": 0.6764705882352942},
+      "27b_logit_lens": {"absolute": 59.0, "of_layers": 62, "relative": 0.9516129032258065},
+      "27b_tuned_lens": {"absolute": 61.0, "of_layers": 62, "relative": 0.9838709677419355}
+    },
+    "median_commitment_layer_ignoring": {
+      "4b_logit_lens":  {"absolute": 24.0, "of_layers": 34, "relative": 0.7058823529411765},
+      "4b_tuned_lens":  {"absolute": 23.0, "of_layers": 34, "relative": 0.6764705882352942},
+      "27b_logit_lens": {"absolute": 59.0, "of_layers": 62, "relative": 0.9516129032258065},
+      "27b_tuned_lens": {"absolute": 61.0, "of_layers": 62, "relative": 0.9838709677419355}
+    },
+    "median_commitment_layer_grounded": {
+      "4b_logit_lens":  {"absolute": 34.0, "of_layers": 34, "relative": 1.0},
+      "4b_tuned_lens":  {"absolute": 34.0, "of_layers": 34, "relative": 1.0},
+      "27b_logit_lens": {"absolute": 62.0, "of_layers": 62, "relative": 1.0},
+      "27b_tuned_lens": {"absolute": 62.0, "of_layers": 62, "relative": 1.0}
+    },
+    "final_answer_flip_rate": {
+      "4b_logit_lens": 0.03282275711159737,
+      "4b_tuned_lens": 0.021256642700844014,
+      "27b_logit_lens": 0.013754298218193186,
+      "27b_tuned_lens": 0.008440137542982182
+    },
+    "image_ignoring_rate": {
+      "4b_logit_lens": 0.9671772428884027,
+      "4b_tuned_lens": 0.978743357299156,
+      "27b_logit_lens": 0.9862457017818068,
+      "27b_tuned_lens": 0.9915598624570178
+    },
+    "never_diverged_rate": {
+      "4b_logit_lens": 0.7636761487964989,
+      "4b_tuned_lens": 0.5548608940293842,
+      "27b_logit_lens": 0.7952485151609878,
+      "27b_tuned_lens": 0.6545795561112848
+    },
+    "earlier_commitment_test": {
+      "4b_logit_lens":  {"u": 10395.0, "p_less": 0.0, "n_ignoring": 651,  "n_grounded": 105},
+      "4b_tuned_lens":  {"u": 8466.0,  "p_less": 0.0, "n_ignoring": 1356, "n_grounded": 68},
+      "27b_logit_lens": {"u": 5809.0,  "p_less": 1.1666684285316364e-10, "n_ignoring": 612,  "n_grounded": 43},
+      "27b_tuned_lens": {"u": 1053.0,  "p_less": 0.0, "n_ignoring": 1078, "n_grounded": 27}
+    }
+  },
+  "scale_stability_verdict": "NOT scale-stable. Relative commitment depth drops from about 0.95-0.98 at 27B (near-terminal, last 1-3 of 62 layers) to about 0.68-0.79 at 4B (roughly two-thirds to four-fifths through 34 layers). Under both readouts the 4B model commits at a meaningfully shallower fraction of its depth than the 27B model; the gap (0.16-0.27 of relative depth) is far larger than the tuned-vs-logit spread within a single scale (about 0.03 at each scale), so it is not readout noise.",
+  "note_4b_lens_limitation": "The 4B tuned lens was trained for 4000 steps on WikiText-103 (best checkpoint at step 3000, val KL 269.0) and its validation KL was still decreasing at step 4000, i.e. training had not plateaued. The 27B lens (16000-step escalation, val KL 141.73) is far more converged. This means the 4B tuned-lens numbers may still shift somewhat with more training, but the 4B logit-lens result (no lens training involved) shows the same qualitative shallower-relative-depth pattern (0.79 vs 27B's 0.95), so the scale gap is not solely an artifact of 4B lens under-training."
+}

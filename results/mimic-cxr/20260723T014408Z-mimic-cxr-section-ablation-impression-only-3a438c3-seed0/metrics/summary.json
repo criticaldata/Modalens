@@ -1,0 +1,32 @@
+{
+  "variant": "impression_only",
+  "sections": [
+    "IMPRESSION"
+  ],
+  "cases": 200,
+  "readout_shape": [
+    200,
+    62,
+    2
+  ],
+  "readout_method": "logit_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "prediction_flip_rate": 0.255,
+  "n_flips": 51,
+  "mean_commitment_layer": 48.85436893203884,
+  "median_commitment_layer": 58.0,
+  "n_no_commitment": 97,
+  "on_common_case_intersection_n174": {
+    "n": 174,
+    "flip_rate": 0.25862068965517243,
+    "n_flips": 45,
+    "mean_commitment_layer": 48.5,
+    "median_commitment_layer": 58.0,
+    "n_no_commitment": 88
+  }
+}

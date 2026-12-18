@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T211309Z-vqarad-control-matrix-expanded-9631bd5-seed0",
+  "status": "completed",
+  "task": "VQA-RAD control matrix with mirror-accounted expanded gap rows (#277)",
+  "started_at": "2026-09-04T21:16:45Z",
+  "finished_at": "2026-09-04T21:16:45Z",
+  "git_commit": "9631bd5ebcf177a1076f746f2a976ad20aa55d82",
+  "supersedes": "20260904T204406Z-vqarad-control-matrix-expanded-0e10af0-seed0",
+  "superseded_by": "20260904T212652Z-vqarad-control-matrix-expanded-591859e-seed0",
+  "command": [
+    "python",
+    "scripts/vqarad_control_matrix.py",
+    "--out-dir",
+    "results/vqa-rad/20260904T211309Z-vqarad-control-matrix-expanded-9631bd5-seed0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "control_matrix_assembly",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "VQA-RAD canonical OSF release https://doi.org/10.17605/OSF.IO/89KPS",
+    "manifest_sha256": "c4029820be9ac9104ef1ee1fda6affafa51c591a624a8d4d819542ce48799f3b",
+    "pairs_sha256": "391d796bc2ec43d03e31240759617b7dfb4f5cf005612246ea2d7673de245887",
+    "n_cases": 52,
+    "seed": 0,
+    "split_policy": "base matrix n=52; #270/#273 use the mirror-accounted relaxed 64-case pool with image-sharing-component safeguards",
+    "pairing_tiers": {"same_patient": 64}
+  },
+  "environment": {
+    "hardware": "CPU-only local control-matrix assembly; no model inference and no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "d60bf3e5a40eaf76a93d306cd7a6608d57630cb6268073905aa01e6bc5cdc6a0"
+  },
+  "artifacts": [
+    {"name": "README.md", "path": "README.md", "sha256": "a105dcac7154b1b1a3497dc996c46b53039057662f56924b36ecd3a50b008aff", "size_bytes": 1308, "committed": true},
+    {"name": "environment.txt", "path": "environment.txt", "sha256": "d60bf3e5a40eaf76a93d306cd7a6608d57630cb6268073905aa01e6bc5cdc6a0", "size_bytes": 546, "committed": true},
+    {"name": "table.json", "path": "table.json", "sha256": "30e977d4f8d4c15779565d8b763ec11f5ddbc2745bc11f6d819483ef7fa91b7a", "size_bytes": 25137, "committed": true},
+    {"name": "table.md", "path": "table.md", "sha256": "aec998958f09970e554d91867a9d9c879c031d6fbecbd02f29594a1ae6fe3fe6", "size_bytes": 3385, "committed": true},
+    {"name": "expanded_gap_summary", "path": "../20260904T211309Z-vqarad-expanded-gap-9631bd5-seed0/summary.json", "sha256": "e9b3d4bc22b5f6939e096658dcc52a0d6130d3cd647add504ee5b348a3f11eaa", "size_bytes": 18810, "committed": true}
+  ],
+  "metrics": {
+    "base_n": 52,
+    "expanded_gap_n": 64,
+    "n_matrix_rows": 16,
+    "n_adapted_gap_rows": 2,
+    "n_blocked_rows": 0,
+    "expanded_gap_effective_swap_groups": 32,
+    "expanded_gap_image_sharing_components": 22,
+    "expanded_gap_exact_readout_mirrors": 64,
+    "expanded_gap_clinical_concordant_accuracy": 0.7031,
+    "expanded_gap_clinical_retained_label_discordant_accuracy": 0.2969,
+    "expanded_gap_clinical_paired_accuracy_drop": 0.4062,
+    "expanded_gap_frozen_dev_commitment_median": 62.0,
+    "expanded_gap_frozen_replication_commitment_median": 62.0,
+    "expanded_gap_base_cases_present": 49,
+    "expanded_gap_new_cases": 15,
+    "expanded_gap_base_cases_absent": 3
+  },
+  "limitations": [
+    "The matrix combines the existing 52-case base lane with two explicitly adapted rows on the relaxed 64-case pool; n is shown per row.",
+    "The relaxed pool reuses images across question groups, so its uncertainty and frozen split use image-sharing components.",
+    "The 64 expanded rows are 32 mirrored yes/no swap groups; pooled retained-label discordant accuracy and paired accuracy drop are algebraic identities and have no separate intervals.",
+    "#270 is retained-label model-answer accuracy by question type, not a clinical-outcome or human-reference estimate.",
+    "#273 is an adapted within-pool stability check, not an untouched-cohort replication."
+  ]
+}

@@ -1,0 +1,9 @@
+# Captured from the jobs, 2026-09-04, quoted from slurm/logs and sacct.
+image_first: SLURM 21997023_0 COMPLETED, mit_normal_gpu, NVIDIA H200, node3401-c1,
+             2026-09-04T18:18:15 to 18:59:33 EDT (22:18:15Z to 22:59:33Z)
+text_first : SLURM 21999814_1 COMPLETED, mit_preemptable, NVIDIA H100 80GB, node2640,
+             2026-09-04T19:01:43 to 19:31:05 EDT (23:01:43Z to 23:31:05Z)
+  (text_first was first submitted as 21997023_1 on mit_normal_gpu and cancelled while queued
+   behind other users until 20:24; it was moved to mit_preemptable to meet the deadline.)
+repo HEAD at run time: 6d99c2136e1a259181e681b5c15b86f614efe422
+launcher: slurm/37-modality-order-full-cohort.sh, --no-residuals

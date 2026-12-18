@@ -1,0 +1,339 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "n_layers": 62,
+  "n_flip_cases": 32,
+  "per_layer": [
+    {
+      "layer": 0,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 1,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 2,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 3,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 4,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 5,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 6,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 7,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 8,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 9,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 10,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 11,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 12,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 13,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 14,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 15,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 16,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 17,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 18,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 19,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 20,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 21,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 22,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 23,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 24,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 25,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 26,
+      "patch_success_rate": 0.0,
+      "change_from_concordant": 0.0
+    },
+    {
+      "layer": 27,
+      "patch_success_rate": 0.0312,
+      "change_from_concordant": 0.0192
+    },
+    {
+      "layer": 28,
+      "patch_success_rate": 0.0938,
+      "change_from_concordant": 0.0577
+    },
+    {
+      "layer": 29,
+      "patch_success_rate": 0.125,
+      "change_from_concordant": 0.0769
+    },
+    {
+      "layer": 30,
+      "patch_success_rate": 0.1562,
+      "change_from_concordant": 0.0962
+    },
+    {
+      "layer": 31,
+      "patch_success_rate": 0.5312,
+      "change_from_concordant": 0.3269
+    },
+    {
+      "layer": 32,
+      "patch_success_rate": 0.5938,
+      "change_from_concordant": 0.3654
+    },
+    {
+      "layer": 33,
+      "patch_success_rate": 0.6562,
+      "change_from_concordant": 0.4038
+    },
+    {
+      "layer": 34,
+      "patch_success_rate": 0.7188,
+      "change_from_concordant": 0.4423
+    },
+    {
+      "layer": 35,
+      "patch_success_rate": 0.7812,
+      "change_from_concordant": 0.4808
+    },
+    {
+      "layer": 36,
+      "patch_success_rate": 0.875,
+      "change_from_concordant": 0.5385
+    },
+    {
+      "layer": 37,
+      "patch_success_rate": 0.875,
+      "change_from_concordant": 0.5385
+    },
+    {
+      "layer": 38,
+      "patch_success_rate": 0.875,
+      "change_from_concordant": 0.5385
+    },
+    {
+      "layer": 39,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 40,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 41,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 42,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 43,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 44,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 45,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 46,
+      "patch_success_rate": 0.9062,
+      "change_from_concordant": 0.5577
+    },
+    {
+      "layer": 47,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 48,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 49,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 50,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 51,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 52,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 53,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 54,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 55,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 56,
+      "patch_success_rate": 0.9688,
+      "change_from_concordant": 0.5962
+    },
+    {
+      "layer": 57,
+      "patch_success_rate": 0.9375,
+      "change_from_concordant": 0.5769
+    },
+    {
+      "layer": 58,
+      "patch_success_rate": 1.0,
+      "change_from_concordant": 0.6154
+    },
+    {
+      "layer": 59,
+      "patch_success_rate": 1.0,
+      "change_from_concordant": 0.6154
+    },
+    {
+      "layer": 60,
+      "patch_success_rate": 1.0,
+      "change_from_concordant": 0.6154
+    },
+    {
+      "layer": 61,
+      "patch_success_rate": 1.0,
+      "change_from_concordant": 0.6154
+    }
+  ],
+  "first_layer_patch_success_above_half": 31,
+  "peak_layer": 58,
+  "peak_patch_success_ci": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "peak_change_from_concordant_ci": [
+    0.6154,
+    0.4808,
+    0.75
+  ],
+  "last_layer_patch_success_ci": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trajectory_commitment_layer_median": 62.0,
+  "trajectory_never_diverged_rate": 0.0385,
+  "finding": "per-layer patch-success (concordant run, discordant last-token residual spliced in at layer L) vs the correlational commitment layer; the causal depth is where patch-success crosses half, bounded by its CI at n=52 (#268)."
+}

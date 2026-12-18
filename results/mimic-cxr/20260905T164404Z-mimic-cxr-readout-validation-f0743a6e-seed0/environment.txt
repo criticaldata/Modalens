@@ -1,0 +1,16 @@
+# Captured from the jobs, 2026-09-05. Quoted from $WORK/logs/readout_22041881_{0,1}.out and sacct.
+scheduler: SLURM array 22041881, tasks 0 (job 22041881) and 1 (job 22041896), both COMPLETED
+partition: mit_preemptable   gres: gpu:h100:1 per task   cpus: 8   mem: 100G
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB (one per task)
+nodes: node1702 (task 0), node4109 (task 1)
+window: 2026-09-05T12:44:04 to 2026-09-05T14:48:14 EDT (16:44:04Z to 18:48:14Z); task 1 ended 14:41:36 EDT
+repo HEAD at run time: 26f4dee (driver identical to the recorded commit; the later commits add only the summarizer)
+launcher: slurm/40-readout-validation.sh, eight (arm, side, instruction) units claimed through mkdir locks, 5-case smoke per worker first
+driver: scripts/run_modality_ablation.py --generate 8 [--answer-instruction], model google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, device_map auto
+summarizer: scripts/summarize_readout_validation.py --n-boot 2000 --seed 0, run on the login node
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

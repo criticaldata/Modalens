@@ -1,0 +1,35 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "cache_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "answer_ids": {
+    "context": [
+      4443,
+      1904
+    ],
+    "bare": [
+      4443,
+      1904
+    ]
+  },
+  "provenance_mismatches": 0,
+  "agreement": {
+    "cache_vs_stored": 1.0,
+    "driver_vs_stored": 0.6538,
+    "cache_vs_driver": 0.6538,
+    "tokens_identical": 1.0,
+    "pixels_identical": 1.0
+  },
+  "trajectory_fresh_vs_cached": {
+    "fresh_commitment_layer_median": 62.0,
+    "cached_commitment_layer_median": 62.0,
+    "fresh_never_diverged_rate": 0.0385,
+    "cached_never_diverged_rate": 0.0385,
+    "per_case_commitment_layer_agreement": 1.0,
+    "image_ignoring_agreement": 1.0,
+    "max_abs_logit_delta_over_all_layers": 0.0
+  },
+  "verdict": "CONVENTION DIVERGENCE: builder path reproduces the cache but the driver convention reads a different answer -- reconcile ids/projection",
+  "first_disagreeing_case": null
+}

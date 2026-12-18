@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T142827Z-vqarad-aurc-249-seed0",
+  "status": "completed",
+  "task": "VQA-RAD abstention / AURC (#249; mirrors OmniMedVQA #187 / MIMIC #161) \u2014 re-run with swap-grouped CV + pinned probe layer (#263 review)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "correctness": "concordant yes/no readout vs ground truth",
+    "confidences": "max-prob baseline vs image-ignoring probe OOF P(grounded) at the fixed pre-registered layer 20 (run_mimic_aurc.py's, same MedGemma-27B); the OOF-argmax layer selection was the #263 review bug",
+    "aurc": "modalens.eval.aurc (lower is better)"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_pairs": 52,
+    "note": "full 52-case pool (#254 capped)"
+  },
+  "environment": {
+    "hardware": "CPU on mit-critical-data-1",
+    "driver": "scripts/vqarad_aurc.py"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "concordant_accuracy": 0.7308,
+    "aurc_max_prob_baseline": 0.1336,
+    "aurc_probe_grounded": 0.1989,
+    "probe_layer": 20,
+    "note": "lower AURC is better; probe confidence = OOF P(grounded) at the fixed pre-registered layer (MIMIC #161's, same model), not selected on this data"
+  },
+  "headline": "With swap-grouped CV and the probe layer pinned a priori (20, per MIMIC #161), probe-based abstention AURC 0.199 is clearly WORSE than the max-prob baseline 0.134 \u2014 the earlier 0.131 'tie' was grouping leakage plus in-sample layer selection stacked. Concordant accuracy 73%. Consistent with the corrected lane probe sitting at chance (#258/#257).",
+  "limitations": [
+    "52-case pool; readout-based correctness (not sampled generations). Logit-lens (#252).",
+    "Supersedes 20260802T194932Z (qid grouping + in-sample layer selection, #263 review)."
+  ]
+}

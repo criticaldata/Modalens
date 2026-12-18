@@ -1,0 +1,98 @@
+{
+  "task": "#422 proof: does --seed change the trained lens?",
+  "prior": "#404 found five seeds produced bit-identical checkpoints under the pre-fix code, which is why this check exists",
+  "arms": {
+    "seeded-s0": {
+      "arm": "seeded-s0",
+      "n_checkpoint_files": 4,
+      "checkpoint_sha256": "aa5760d8b4d594ae98232633e6cbc5387832faf0a3ac49f3d98e1e4b4311d87e",
+      "corpus_order_sha256": "e1fc9563b9a05b507545984da361e510eee06e90323150e780082040a4a6f6ad",
+      "ordering": {
+        "data_order": "seeded-shuffle",
+        "seed_affects_order": true,
+        "first_row_indices": [
+          1946,
+          1236,
+          1380,
+          1949,
+          1633,
+          474,
+          1815,
+          935,
+          470,
+          1626,
+          1875,
+          683,
+          336,
+          854,
+          1736,
+          924
+        ],
+        "note": "the seed permutes the training corpus. The first indices are recorded so two runs can be shown to differ without diffing checkpoints, which is what #404 had to do."
+      },
+      "final_val_kl": 1536.1687625992683
+    },
+    "seeded-s1": {
+      "arm": "seeded-s1",
+      "n_checkpoint_files": 4,
+      "checkpoint_sha256": "7a4319c38d37d71f30e0a423fd6ab7a4063c3596284ed0fee570cafe8fa8f092",
+      "corpus_order_sha256": "91149090bddd50a25e348aa6b96e461e58b0086831f007dbf83ebbbca5cabfee",
+      "ordering": {
+        "data_order": "seeded-shuffle",
+        "seed_affects_order": true,
+        "first_row_indices": [
+          1883,
+          109,
+          417,
+          1978,
+          336,
+          232,
+          757,
+          395,
+          21,
+          1594,
+          1732,
+          969,
+          1813,
+          1209,
+          608,
+          1713
+        ],
+        "note": "the seed permutes the training corpus. The first indices are recorded so two runs can be shown to differ without diffing checkpoints, which is what #404 had to do."
+      },
+      "final_val_kl": 1463.9991982906095
+    },
+    "legacy-s0": {
+      "arm": "legacy-s0",
+      "n_checkpoint_files": 4,
+      "checkpoint_sha256": "78c2a76e5e9aff111359f2ac53678210979fac8e7b3255e4f677e878ba76f7e6",
+      "corpus_order_sha256": "e8c555c9d1cf2bce7e498610b291e767a260467830509ec5733dcbf36172cc28",
+      "ordering": {
+        "data_order": "legacy-sequential",
+        "seed_affects_order": false,
+        "note": "pre-#422 behaviour, kept so already-reported lenses stay reproducible. --seed does NOT affect this run; do not use it for a seed sweep."
+      },
+      "final_val_kl": 1506.095564549969
+    },
+    "legacy-s1": {
+      "arm": "legacy-s1",
+      "n_checkpoint_files": 4,
+      "checkpoint_sha256": "78c2a76e5e9aff111359f2ac53678210979fac8e7b3255e4f677e878ba76f7e6",
+      "corpus_order_sha256": "e8c555c9d1cf2bce7e498610b291e767a260467830509ec5733dcbf36172cc28",
+      "ordering": {
+        "data_order": "legacy-sequential",
+        "seed_affects_order": false,
+        "note": "pre-#422 behaviour, kept so already-reported lenses stay reproducible. --seed does NOT affect this run; do not use it for a seed sweep."
+      },
+      "final_val_kl": 1506.095564549969
+    }
+  },
+  "checks": {
+    "seed_changes_the_corpus_order": true,
+    "seed_changes_the_checkpoint": true,
+    "legacy_still_ignores_the_seed": true,
+    "the_two_modes_really_differ": true
+  },
+  "all_passed": true,
+  "verdict": "FIXED, on hardware. Two seeds now produce different corpus orders AND different checkpoints, so a seed sweep on this trainer is no longer vacuous. --legacy-order still produces the same checkpoint at any seed, which is the declared behaviour and is what keeps every already-reported lens regenerable. The two modes differ from each other, so the shuffle is not silently a no-op. #404's negative stands for the code as it was; this is the positive for the code as it is."
+}

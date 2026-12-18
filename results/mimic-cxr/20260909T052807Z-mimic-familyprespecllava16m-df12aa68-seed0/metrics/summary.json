@@ -1,0 +1,57 @@
+{
+ "model": "LLaVA-NeXT-Mistral-7B",
+ "n_trials": 19194,
+ "n_patients": 293,
+ "n_findings": 6,
+ "n_label_changed": 9531,
+ "n_boot": 2000,
+ "seed": 0,
+ "question_only_cell": "not run",
+ "flip_present": 0.04329477961863082,
+ "flip_present_ci95": [
+  0.03856812387676356,
+  0.04750599581686125
+ ],
+ "flip_absent": 0.2523705324580598,
+ "flip_absent_ci95": [
+  0.24067204719328894,
+  0.26262790492271093
+ ],
+ "report_effect": 0.20907575283942897,
+ "report_effect_ci95": [
+  0.19851822347249704,
+  0.21922742793462924
+ ],
+ "image_only_original_balanced": 0.5381384521436293,
+ "image_only_original_sens": 0.4786181139122316,
+ "image_only_original_spec": 0.5976587903750271,
+ "image_only_original_balanced_ci95": [
+  0.5239066336336259,
+  0.5529325740797297
+ ],
+ "image_only_substitute_balanced": 0.49680155561400385,
+ "image_only_substitute_sens": 0.4160094637223975,
+ "image_only_substitute_spec": 0.5775936475056103,
+ "image_only_substitute_balanced_ci95": [
+  0.4887529615605878,
+  0.5051306279937291
+ ],
+ "changed_pairs_follow_substitute_label_no_report": 0.4485363550519358,
+ "changed_pairs_follow_substitute_label_no_report_ci95": [
+  0.4346082234351172,
+  0.4619323554316849
+ ],
+ "changed_pairs_follow_substitute_label_with_report": 0.18518518518518517,
+ "changed_pairs_follow_substitute_label_with_report_ci95": [
+  0.17302332535547763,
+  0.19682705618025384
+ ],
+ "per_finding_report_effect": {
+  "atelectasis": 0.18630822131916222,
+  "cardiomegaly": -0.0012503907471084694,
+  "edema": 0.3544857768052517,
+  "lung_opacity": 0.12535167239762426,
+  "pleural_effusion": 0.38793372929040326,
+  "support_devices": 0.20162550797124099
+ }
+}

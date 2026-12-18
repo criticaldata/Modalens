@@ -1,0 +1,113 @@
+{
+  "task": "base Gemma-3-27B vs MedGemma-27B on omnimedvqa",
+  "models": {
+    "medical": [
+      "google/medgemma-27b-it",
+      "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+    ],
+    "base": [
+      "google/gemma-3-27b-it",
+      "005ad3404e59d6023443cb575daa05336842228a"
+    ]
+  },
+  "lane": "omnimedvqa",
+  "rendering": {
+    "modality_order": "text_first",
+    "system_prompt": "You are answering a multiple-choice question about a medical image. Reply with exactly one letter: A, B, C, or D.",
+    "why": "the lane's own convention; image-first without the system prompt moves 269/427 predictions and the rate by 0.17 (#391)"
+  },
+  "n_pairs": 427,
+  "arms": {
+    "medical": {
+      "image_ignoring": {
+        "metric": "image_ignoring_rate",
+        "rate": 0.9321,
+        "ci95": [
+          0.9063,
+          0.9555
+        ],
+        "n": 427
+      },
+      "accuracy": {
+        "metric": "concordant_accuracy",
+        "rate": 0.5761,
+        "ci95": [
+          0.5293,
+          0.623
+        ],
+        "n": 427
+      },
+      "n": 427
+    },
+    "base": {
+      "image_ignoring": {
+        "metric": "image_ignoring_rate",
+        "rate": 0.8501,
+        "ci95": [
+          0.815,
+          0.8829
+        ],
+        "n": 427
+      },
+      "accuracy": {
+        "metric": "concordant_accuracy",
+        "rate": 0.5082,
+        "ci95": [
+          0.4614,
+          0.555
+        ],
+        "n": 427
+      },
+      "n": 427
+    }
+  },
+  "medical_reproduces_committed_lane": true,
+  "committed_lane_reference": {
+    "image_ignoring": 0.9321,
+    "accuracy": 0.5761,
+    "drift": {
+      "image_ignoring": 0.0,
+      "accuracy": 0.0
+    },
+    "tolerance": 0.02
+  },
+  "paired_prediction_agreement": 0.8009,
+  "paired_image_ignoring_test": {
+    "medical_ignores_base_does_not": 57,
+    "base_ignores_medical_does_not": 22,
+    "discordant_pairs": 79,
+    "mcnemar_exact_p": 0.000103,
+    "paired_diff": 0.082,
+    "ci95": [
+      0.0422,
+      0.1218
+    ],
+    "ci_excludes_zero": true
+  },
+  "chance": {
+    "per_case": 0.4783,
+    "answer_space": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "competence": {
+    "primary_floor": "point accuracy < majority-class baseline (#415)",
+    "majority_baseline": 0.5152,
+    "majority_label": "a",
+    "arms_below_majority": [
+      "base"
+    ],
+    "stricter_floor": "accuracy CI lower bound <= per-case chance",
+    "per_case_chance": 0.4783,
+    "arms_below_chance_ci": [
+      "base"
+    ],
+    "floors_disagree": false
+  },
+  "confounded": true,
+  "image_ignoring_gap_medical_minus_base": 0.082,
+  "verdict": "NOT INTERPRETABLE: base accuracy 0.5082 below the majority-class baseline of 0.5152 ('a'). A model that cannot beat answering the same label every time is not doing the task, so the image-ignoring comparison is confounded and no causal claim about finetuning is reported in either direction. For the record the gap is +0.0820, and it is not the number to quote."
+}

@@ -1,0 +1,1740 @@
+{
+  "task": "EXP-M50 lens causal arbitration (#405)",
+  "cases_skipped_missing_pair_or_gold": 0,
+  "arms_scored": {
+    "A": {
+      "0.0625": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.0803,
+          "ci95": [
+            0.0502,
+            0.1137
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.044,
+          "ci95": [
+            0.02,
+            0.072
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0363,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.125": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.0936,
+          "ci95": [
+            0.0602,
+            0.1271
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.048,
+          "ci95": [
+            0.024,
+            0.076
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0456,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.1003,
+          "ci95": [
+            0.0669,
+            0.1371
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.052,
+          "ci95": [
+            0.028,
+            0.08
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0483,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.1338,
+          "ci95": [
+            0.097,
+            0.1739
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.072,
+          "ci95": [
+            0.04,
+            0.104
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0618,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "1.0": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.1472,
+          "ci95": [
+            0.107,
+            0.1873
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.076,
+          "ci95": [
+            0.044,
+            0.112
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0712,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    },
+    "B": {
+      "0.0625": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.0836,
+          "ci95": [
+            0.0535,
+            0.1171
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.044,
+          "ci95": [
+            0.02,
+            0.072
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0396,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.125": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.107,
+          "ci95": [
+            0.0736,
+            0.1438
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.048,
+          "ci95": [
+            0.024,
+            0.076
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.059,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.1472,
+          "ci95": [
+            0.107,
+            0.1873
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.076,
+          "ci95": [
+            0.044,
+            0.112
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0712,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.1472,
+          "ci95": [
+            0.107,
+            0.1873
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.076,
+          "ci95": [
+            0.044,
+            0.112
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0712,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "1.0": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.1472,
+          "ci95": [
+            0.107,
+            0.1873
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.076,
+          "ci95": [
+            0.044,
+            0.112
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0712,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    },
+    "C": {
+      "0.0625": {
+        "n": 271,
+        "flip_rate": {
+          "point": 0.0775,
+          "ci95": [
+            0.048,
+            0.1107
+          ],
+          "n": 271
+        },
+        "degradation_rate": {
+          "point": 0.0312,
+          "ci95": [
+            0.0089,
+            0.058
+          ],
+          "n": 224
+        },
+        "n_degrade_eligible": 224,
+        "selective_flip": 0.0463,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.125": {
+        "n": 271,
+        "flip_rate": {
+          "point": 0.0923,
+          "ci95": [
+            0.059,
+            0.1292
+          ],
+          "n": 271
+        },
+        "degradation_rate": {
+          "point": 0.0312,
+          "ci95": [
+            0.0089,
+            0.058
+          ],
+          "n": 224
+        },
+        "n_degrade_eligible": 224,
+        "selective_flip": 0.0611,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 271,
+        "flip_rate": {
+          "point": 0.1144,
+          "ci95": [
+            0.0775,
+            0.155
+          ],
+          "n": 271
+        },
+        "degradation_rate": {
+          "point": 0.0402,
+          "ci95": [
+            0.0179,
+            0.067
+          ],
+          "n": 224
+        },
+        "n_degrade_eligible": 224,
+        "selective_flip": 0.0742,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 271,
+        "flip_rate": {
+          "point": 0.1439,
+          "ci95": [
+            0.1033,
+            0.1882
+          ],
+          "n": 271
+        },
+        "degradation_rate": {
+          "point": 0.067,
+          "ci95": [
+            0.0357,
+            0.1027
+          ],
+          "n": 224
+        },
+        "n_degrade_eligible": 224,
+        "selective_flip": 0.0769,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "1.0": {
+        "n": 271,
+        "flip_rate": {
+          "point": 0.1439,
+          "ci95": [
+            0.1033,
+            0.1882
+          ],
+          "n": 271
+        },
+        "degradation_rate": {
+          "point": 0.067,
+          "ci95": [
+            0.0357,
+            0.1027
+          ],
+          "n": 224
+        },
+        "n_degrade_eligible": 224,
+        "selective_flip": 0.0769,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    },
+    "D": {
+      "0.0625": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.0268,
+          "ci95": [
+            0.01,
+            0.0468
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.02,
+          "ci95": [
+            0.004,
+            0.04
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0068,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.125": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.0669,
+          "ci95": [
+            0.0401,
+            0.097
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.056,
+          "ci95": [
+            0.028,
+            0.088
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.0109,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.25": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.107,
+          "ci95": [
+            0.0736,
+            0.1438
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.088,
+          "ci95": [
+            0.056,
+            0.124
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": 0.019,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "0.5": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.2776,
+          "ci95": [
+            0.2274,
+            0.3278
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.284,
+          "ci95": [
+            0.228,
+            0.34
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": -0.0064,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      },
+      "1.0": {
+        "n": 299,
+        "flip_rate": {
+          "point": 0.3846,
+          "ci95": [
+            0.3311,
+            0.4415
+          ],
+          "n": 299
+        },
+        "degradation_rate": {
+          "point": 0.388,
+          "ci95": [
+            0.328,
+            0.448
+          ],
+          "n": 250
+        },
+        "n_degrade_eligible": 250,
+        "selective_flip": -0.0034,
+        "note": "selective_flip = flip minus degradation; the primary endpoint. A raw flip rate cannot separate steering from breaking the model (#392)."
+      }
+    }
+  },
+  "contrasts_A_vs_B_selective": {
+    "0.0625": {
+      "n_paired": 299,
+      "A_selective": 0.0435,
+      "B_selective": 0.0468,
+      "A_minus_B": -0.0033,
+      "ci95": [
+        -0.01,
+        0.0
+      ],
+      "separates": false
+    },
+    "0.125": {
+      "n_paired": 299,
+      "A_selective": 0.0535,
+      "B_selective": 0.0669,
+      "A_minus_B": -0.0134,
+      "ci95": [
+        -0.0301,
+        0.0
+      ],
+      "separates": false
+    },
+    "0.25": {
+      "n_paired": 299,
+      "A_selective": 0.0569,
+      "B_selective": 0.0836,
+      "A_minus_B": -0.0268,
+      "ci95": [
+        -0.0468,
+        -0.01
+      ],
+      "separates": true
+    },
+    "0.5": {
+      "n_paired": 299,
+      "A_selective": 0.0736,
+      "B_selective": 0.0836,
+      "A_minus_B": -0.01,
+      "ci95": [
+        -0.0234,
+        0.0
+      ],
+      "separates": false
+    },
+    "1.0": {
+      "n_paired": 299,
+      "A_selective": 0.0836,
+      "B_selective": 0.0836,
+      "A_minus_B": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "separates": false
+    }
+  },
+  "verdict": "SEPARATES at 0.25x, and this REVERSES the main run. Arm B (tuned-lens layer) leads arm A (logit-lens layer) at every unsaturated scale, with the CI excluding zero at 0.25x. The main run found no separation only because 1x/2x/4x all sit above saturation. Suggestive, not established: see honest_limits. If it holds, the tuned lens identifies the causally load-bearing depth better than the logit lens, which is the opposite of this project's current practice of reporting every number through the uncalibrated logit lens.",
+  "pool_size": 3333,
+  "n_sampled": 299,
+  "sampling": "stratified proportional by finding, seed 0, fixed before any result was inspected",
+  "scales_relative": [
+    0.0625,
+    0.125,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "arms": {
+    "A": "logit-lens commitment layer",
+    "B": "tuned-lens commitment layer",
+    "C": "a layer strictly between the two (depth control)",
+    "D": "magnitude-matched random direction at arm A's layer (null)"
+  },
+  "primary_endpoint": "selective flip = flip minus degradation, paired A vs B. Raw flip cannot separate steering from disruption (#392).",
+  "readout": "out.logits directly; never head(norm(hidden_states[-1])) (#382/#388)",
+  "direction": {
+    "source": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_train_atelectasis_resid_bf16.npz",
+    "layer": 41,
+    "disjoint_from_steered_cases": true
+  },
+  "reading": {
+    "saturation_confirmed": "Yes. Below 1x the real direction's flip rises monotonically (arm A: 0.080, 0.094, 0.100, 0.134, 0.147) and plateaus, which is the shape saturation predicts. The flatness across 1x/2x/4x in the main run is therefore genuine saturation, not a broken injection. The open question on #417 is resolved.",
+    "why_the_main_run_missed_the_effect": "Arm B plateaus by 0.25x while arm A is still climbing at 0.5x. The main run sampled 1x/2x/4x, so it compared two ALREADY-SATURATED arms and could only find them equal. The informative regime is below saturation, and it was not sampled.",
+    "direction_of_effect": "Arm B (tuned-lens layer) exceeds arm A (logit-lens layer) at EVERY unsaturated scale: 0.0625x, 0.125x, 0.25x and 0.5x, four of four in the same direction. Only 0.25x reaches a CI excluding zero (A-B = -0.0268, CI [-0.0468, -0.010]). Treat the consistent sign across four independent scales as the stronger evidence; a single significant cell out of five tested would not be.",
+    "honest_limits": "Effect is modest (0.0836 against 0.0569 at the separating scale, ~2.7 points) on n=299, one significant cell out of five scales tested, and the separating window is narrow. This is SUGGESTIVE that the tuned-lens commitment layer is the more causally load-bearing depth, not established. A confirmatory run should pre-register the 0.125x-0.5x window and a larger n."
+  },
+  "cases_used": [
+    {
+      "finding": "atelectasis",
+      "case_id": "img_003402"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004246"
+    },
+    {
+      "finding": "atelectasis",
+      "case_id": "img_004949"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000047"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000189"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000256"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_000420"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001016"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_001617"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_002356"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003063"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003292"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003407"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003485"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003667"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_003723"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004096"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004324"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_004673"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005009"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005403"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005639"
+    },
+    {
+      "finding": "cardiomegaly",
+      "case_id": "img_005700"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_000082"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_001538"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002404"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_002543"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003151"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_003516"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004196"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004355"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004385"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_004812"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005064"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_005254"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006234"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006264"
+    },
+    {
+      "finding": "consolidation",
+      "case_id": "img_006292"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_001427"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002145"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002247"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002320"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002365"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_002794"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003194"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003416"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003419"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003708"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_003900"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004331"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004355"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004561"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_004998"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005350"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005597"
+    },
+    {
+      "finding": "edema",
+      "case_id": "img_005691"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000093"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000345"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_000732"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001055"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001215"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_001825"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002518"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_002650"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003399"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003593"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_003782"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004073"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004304"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004644"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_004722"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005155"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005461"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005703"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_005930"
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "case_id": "img_006119"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000074"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000240"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000482"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000752"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_000955"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001259"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001477"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_001767"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002035"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002440"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002466"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002496"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002678"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002821"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_002909"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003224"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003623"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_003750"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004301"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004505"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004588"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004598"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004611"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004628"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004782"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_004947"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005524"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005525"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005599"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005701"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005746"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005820"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_005896"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006128"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006133"
+    },
+    {
+      "finding": "fracture",
+      "case_id": "img_006272"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000062"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000090"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000343"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000459"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_000848"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001030"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001427"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_001551"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002656"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002929"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_002933"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_003434"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004154"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_004439"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005135"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005275"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005367"
+    },
+    {
+      "finding": "lung_lesion",
+      "case_id": "img_005701"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_000527"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001145"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_001680"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_003460"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004608"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_004771"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005457"
+    },
+    {
+      "finding": "lung_opacity",
+      "case_id": "img_005912"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000084"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000220"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000294"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000320"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000504"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000723"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000765"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_000807"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001013"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_001632"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002320"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002437"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002477"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002526"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002632"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002693"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_002954"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003310"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003588"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003667"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003685"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_003836"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004204"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004795"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004829"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004861"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_004958"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005130"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005155"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005182"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005475"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005616"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005650"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005739"
+    },
+    {
+      "finding": "no_finding",
+      "case_id": "img_005838"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_000461"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001157"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001648"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001680"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001790"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_001821"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003110"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003558"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003573"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_003868"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004249"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_004493"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005129"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005467"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_005810"
+    },
+    {
+      "finding": "pleural_effusion",
+      "case_id": "img_006204"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000029"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000242"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000498"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000617"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000619"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_000963"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001109"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001145"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001152"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001237"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_001893"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002008"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002054"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002282"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002327"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_002705"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003206"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003232"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003252"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003311"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003402"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003481"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003523"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003527"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003627"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003700"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003704"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003746"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_003908"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004057"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004195"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004254"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004267"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004426"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004493"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004549"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004577"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004650"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004667"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004685"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004740"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_004856"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005134"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005256"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005461"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005657"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005819"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005827"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005880"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005975"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_005990"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006013"
+    },
+    {
+      "finding": "pleural_other",
+      "case_id": "img_006281"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_000217"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001215"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_001585"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002666"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002799"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002842"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002865"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_002989"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_003842"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004201"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004327"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004883"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_004995"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005035"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005175"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005356"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005659"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005676"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005907"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_005990"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006261"
+    },
+    {
+      "finding": "pneumonia",
+      "case_id": "img_006292"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000001"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_000780"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001057"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001270"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001551"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001640"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_001968"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002023"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002049"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002363"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002675"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002734"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002789"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002800"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_002984"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003502"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003648"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_003686"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004331"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004477"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004492"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004684"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004887"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_004949"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005006"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005021"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005466"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005725"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_005756"
+    },
+    {
+      "finding": "pneumothorax",
+      "case_id": "img_006301"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_000526"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_002035"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_003459"
+    },
+    {
+      "finding": "support_devices",
+      "case_id": "img_005738"
+    }
+  ],
+  "cases_used_provenance": "reconstructed, not captured at run time: this summary predates the 'cases_used' field. stratified_sample is deterministic, so re-drawing from pooled_selection.json with --sample 300 --seed 0, the exact arguments this run used, reproduces the drawn set exactly."
+}

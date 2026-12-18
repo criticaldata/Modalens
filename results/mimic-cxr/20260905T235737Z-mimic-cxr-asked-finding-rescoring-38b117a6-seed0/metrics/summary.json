@@ -1,0 +1,3167 @@
+{
+  "config": {
+    "split": "test",
+    "limit": 3199,
+    "n_boot": 2000,
+    "seed": 0,
+    "n_patients": 293,
+    "conditions": {
+      "present": "report in the prompt, headline per-finding stores",
+      "absent": "report removed, all14-no-report stores"
+    },
+    "question_sets": {
+      "all14": "all 14 questions",
+      "real13": "the 13 finding-specific questions, the composite No Finding question excluded"
+    },
+    "readout": "output-layer argmax over the yes/no logits (last cached layer) on each image",
+    "label_policy": "raw CheXpert value of the asked finding by (subject, study): yes iff 1.0; 0.0, -1.0 and blank read no; identical on source and substitute",
+    "composite_target": "No Finding question: yes iff any of the 13 real CheXpert columns is 1.0 for the study (answer_for_finding / _discordant_answer in modalens/datasets/mimic_cxr.py, called by scripts/derive_per_finding_manifest.py); the No Finding column itself never enters; asserted equal to the OR of the 13 finding-specific targets on every source and substitute study",
+    "bootstrap": "percentile, patient-clustered (MIMIC subject id of the source image), one set of sequential draws shared by every statistic; the draws of the cohort-sensitivity and modality-cells records",
+    "swap_source_counts": {
+      "same_patient": 3180,
+      "different_label": 19
+    },
+    "findings": [
+      "atelectasis",
+      "cardiomegaly",
+      "consolidation",
+      "edema",
+      "enlarged_cardiomediastinum",
+      "fracture",
+      "lung_lesion",
+      "lung_opacity",
+      "pleural_effusion",
+      "pleural_other",
+      "pneumonia",
+      "pneumothorax",
+      "support_devices",
+      "no_finding"
+    ],
+    "models": {
+      "27b": {
+        "name": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+      },
+      "4b": {
+        "name": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+      }
+    }
+  },
+  "headline": "Report present, all 14 questions, discordant accuracy against the asked finding's substitute label: 27B 0.589 [0.576, 0.602] (coarse flag 0.472), 4B 0.610 [0.598, 0.624] (coarse flag 0.485); concordant accuracy 0.648 / 0.673, balanced 0.717 / 0.708. 27B transitions over all 44786 trials: label-changed (9347) 297 / 5730 / 3215 / 105, label-unchanged (35439) 22073 / 929 / 774 / 11663 (correct-correct / correct-wrong / wrong-correct / wrong-wrong); concordant and discordant accuracy and the flip count reconstruct from these cells exactly. With the composite No Finding question excluded (41587 trials, 8416 label-changed): 27B concordant 0.649, balanced 0.767, discordant 0.593, flip rate 0.048 with the report and 0.181 without. Cells, balanced accuracy pooled over 14 findings: full 0.717, image only 0.665, text only 0.770, question only 0.500; macro over 14: 0.719, 0.576, 0.770, 0.500; interaction -0.218 [-0.224, -0.212] pooled and -0.128 [-0.141, -0.115] macro (13 findings: -0.226 [-0.232, -0.218] pooled, -0.139 [-0.152, -0.124] macro). Intervals are 95% patient-clustered percentile bootstraps over 293 patients, 2000 draws, seed 0; 121 reproduction checks against the committed records passed.",
+  "verdict": "one label for every label-dependent number: discordant accuracy against the asked finding's substitute label, transitions over all trials, composite-excluded and macro-averaged variants; the report-present flip rate and concordant accuracies are unchanged",
+  "counts": {
+    "all14": {
+      "n_trials": 44786,
+      "n_changed_label": 9347,
+      "n_same_label": 35439,
+      "n_coarse_flag_differs_from_source": 21283,
+      "n_yes_source": 9121,
+      "n_yes_substitute": 9048
+    },
+    "real13": {
+      "n_trials": 41587,
+      "n_changed_label": 8416,
+      "n_same_label": 33171,
+      "n_coarse_flag_differs_from_source": 18962,
+      "n_yes_source": 6414,
+      "n_yes_substitute": 6390
+    },
+    "per_finding_n_changed_label": {
+      "Atelectasis": 1055,
+      "Cardiomegaly": 1178,
+      "Consolidation": 330,
+      "Edema": 856,
+      "Enlarged Cardiomediastinum": 247,
+      "Fracture": 148,
+      "Lung Lesion": 193,
+      "Lung Opacity": 1340,
+      "Pleural Effusion": 1005,
+      "Pleural Other": 112,
+      "Pneumonia": 618,
+      "Pneumothorax": 158,
+      "Support Devices": 1176,
+      "No Finding": 931
+    },
+    "source_status": {
+      "blank": 31948,
+      "pos": 9121,
+      "unc": 1279,
+      "neg": 2438
+    },
+    "substitute_status": {
+      "blank": 31752,
+      "pos": 9048,
+      "unc": 1576,
+      "neg": 2410
+    }
+  },
+  "models": {
+    "27b": {
+      "model": {
+        "name": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+      },
+      "label": "MedGemma-27B",
+      "conditions": {
+        "present": {
+          "all14": {
+            "counts": {
+              "n_trials": 44786,
+              "n_changed_label": 9347,
+              "n_same_label": 35439,
+              "n_yes_source": 9121,
+              "n_yes_substitute": 9048,
+              "n_flips": 2105,
+              "n_flips_changed_label": 402,
+              "n_flips_same_label": 1703,
+              "n_correct_original_changed_label": 6027,
+              "n_pred_yes_concordant": 21852,
+              "n_pred_yes_discordant": 22191
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 297,
+                "correct_to_wrong": 5730,
+                "wrong_to_correct": 3215,
+                "wrong_to_wrong": 105,
+                "total": 9347,
+                "n_flips": 402
+              },
+              "same": {
+                "correct_to_correct": 22073,
+                "correct_to_wrong": 929,
+                "wrong_to_correct": 774,
+                "wrong_to_wrong": 11663,
+                "total": 35439,
+                "n_flips": 1703
+              },
+              "all": {
+                "correct_to_correct": 22370,
+                "correct_to_wrong": 6659,
+                "wrong_to_correct": 3989,
+                "wrong_to_wrong": 11768,
+                "total": 44786,
+                "n_flips": 2105
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 29029,
+                "concordant_correct_observed": 29029,
+                "discordant_correct_from_transitions": 26359,
+                "discordant_correct_observed": 26359,
+                "flips_from_transitions": 2105,
+                "flips_observed": 2105,
+                "n_trials": 44786,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.6481713035323539,
+                "low": 0.634957902692149,
+                "high": 0.6621977805683349
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.7173679585733146,
+                "low": 0.7098976449119897,
+                "high": 0.7249941890659996
+              },
+              "concordant_sensitivity": {
+                "point": 0.8341190658918978,
+                "low": 0.817376511492227,
+                "high": 0.8473308671074065
+              },
+              "concordant_specificity": {
+                "point": 0.6006168512547315,
+                "low": 0.5796296632264856,
+                "high": 0.6225383748806331
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.5885544589827179,
+                "low": 0.5758382390327506,
+                "high": 0.6018763934858633
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6331575241643439,
+                "low": 0.6259457344170665,
+                "high": 0.6400004935947885
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.7080017683465959,
+                "low": 0.6833740893630579,
+                "high": 0.7291833490250449
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.5583132799820919,
+                "low": 0.537528654222162,
+                "high": 0.5805557826837856
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.4721788058768365,
+                "low": 0.4634971006416614,
+                "high": 0.4807999393000727
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.46995342236403326,
+                "low": 0.4604392420105442,
+                "high": 0.4790420329070342
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.459215863001352,
+                "low": 0.4297518663177321,
+                "high": 0.4864689174530059
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.4806909817267145,
+                "low": 0.45890078933104006,
+                "high": 0.5039385412189278
+              },
+              "flip_rate_all": {
+                "point": 0.0470012950475595,
+                "low": 0.04366039651138569,
+                "high": 0.050561512212643676
+              },
+              "flip_rate_changed_label": {
+                "point": 0.04300845190970365,
+                "low": 0.037847557587395754,
+                "high": 0.04847623235940865
+              },
+              "flip_rate_same_label": {
+                "point": 0.04805440334095206,
+                "low": 0.04450335226199938,
+                "high": 0.05191748175582917
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": -0.005045951431248412,
+                "low": -0.01026047503457843,
+                "high": 0.00016413304859929381
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.031774901037766125,
+                "low": 0.02700777312630896,
+                "high": 0.03676942443228621
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.6130309190114476,
+                "low": 0.6020533005028748,
+                "high": 0.6243045153351893
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.34396062907884883,
+                "low": 0.3321204342150223,
+                "high": 0.3551413245270366
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.01123355087193752,
+                "low": 0.00915379950203494,
+                "high": 0.013504799038663425
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.6228448883997856,
+                "low": 0.6076129804640862,
+                "high": 0.6393103113014001
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.026214057958746016,
+                "low": 0.02369735933271426,
+                "high": 0.028905848125864192
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.021840345382206045,
+                "low": 0.0199029093019429,
+                "high": 0.023884295431905678
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.3291007082592624,
+                "low": 0.3131799734437759,
+                "high": 0.3439420053009941
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.9507217521154804,
+                "low": 0.9433784319576873,
+                "high": 0.9578948832578479
+              }
+            }
+          },
+          "real13": {
+            "counts": {
+              "n_trials": 41587,
+              "n_changed_label": 8416,
+              "n_same_label": 33171,
+              "n_yes_source": 6414,
+              "n_yes_substitute": 6390,
+              "n_flips": 1989,
+              "n_flips_changed_label": 368,
+              "n_flips_same_label": 1621,
+              "n_correct_original_changed_label": 5394,
+              "n_pred_yes_concordant": 20197,
+              "n_pred_yes_discordant": 20536
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 277,
+                "correct_to_wrong": 5117,
+                "wrong_to_correct": 2931,
+                "wrong_to_wrong": 91,
+                "total": 8416,
+                "n_flips": 368
+              },
+              "same": {
+                "correct_to_correct": 20719,
+                "correct_to_wrong": 891,
+                "wrong_to_correct": 730,
+                "wrong_to_wrong": 10831,
+                "total": 33171,
+                "n_flips": 1621
+              },
+              "all": {
+                "correct_to_correct": 20996,
+                "correct_to_wrong": 6008,
+                "wrong_to_correct": 3661,
+                "wrong_to_wrong": 10922,
+                "total": 41587,
+                "n_flips": 1989
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 27004,
+                "concordant_correct_observed": 27004,
+                "discordant_correct_from_transitions": 24657,
+                "discordant_correct_observed": 24657,
+                "flips_from_transitions": 1989,
+                "flips_observed": 1989,
+                "n_trials": 41587,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.6493375333637915,
+                "low": 0.6346359643645828,
+                "high": 0.6647811335240994
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.7672004920291933,
+                "low": 0.7581674632492996,
+                "high": 0.7761224804610519
+              },
+              "concordant_sensitivity": {
+                "point": 0.937636420330527,
+                "low": 0.9269095932108212,
+                "high": 0.9462804286135497
+              },
+              "concordant_specificity": {
+                "point": 0.5967645637278595,
+                "low": 0.5759851616262152,
+                "high": 0.6185203730488631
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.5929016279125688,
+                "low": 0.5785356512178367,
+                "high": 0.6081839037408118
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6703507727998052,
+                "low": 0.6616842775254554,
+                "high": 0.678718663577932
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.7821596244131456,
+                "low": 0.7600717174391379,
+                "high": 0.801080913199983
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.5585419211864647,
+                "low": 0.5378396492139007,
+                "high": 0.5809198114189106
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.47507634597350135,
+                "low": 0.4663690688760327,
+                "high": 0.4835474906156648
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.47261687211464787,
+                "low": 0.46352693809634027,
+                "high": 0.4814969115897452
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.4607498180053385,
+                "low": 0.4317722928519727,
+                "high": 0.4873501882860619
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.4844839262239573,
+                "low": 0.46327713044398244,
+                "high": 0.5074755353532332
+              },
+              "flip_rate_all": {
+                "point": 0.04782744607689903,
+                "low": 0.044324788616836544,
+                "high": 0.05156905619039498
+              },
+              "flip_rate_changed_label": {
+                "point": 0.043726235741444866,
+                "low": 0.038036051940625856,
+                "high": 0.04958191605931046
+              },
+              "flip_rate_same_label": {
+                "point": 0.04886798709716318,
+                "low": 0.045133481463333076,
+                "high": 0.05296365490357484
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": -0.005141751355718316,
+                "low": -0.010791836726160383,
+                "high": 0.0004759665031915802
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.032913498098859316,
+                "low": 0.027896099061146644,
+                "high": 0.038262358251344976
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.6080085551330798,
+                "low": 0.596774103743085,
+                "high": 0.6197238713409579
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.34826520912547526,
+                "low": 0.33531532105480666,
+                "high": 0.3602869305944228
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.010812737642585552,
+                "low": 0.008557271717006477,
+                "high": 0.013376452838425812
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.6246118597570167,
+                "low": 0.6077715945399329,
+                "high": 0.6426677429336983
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.026860812155195802,
+                "low": 0.02430694554102186,
+                "high": 0.02968201240003352
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.02200717494196738,
+                "low": 0.01999559227040103,
+                "high": 0.024150585687705273
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.32652015314582017,
+                "low": 0.3087510573108583,
+                "high": 0.34299303382206753
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.9486466444197256,
+                "low": 0.940877195688107,
+                "high": 0.9561945726538716
+              }
+            }
+          }
+        },
+        "absent": {
+          "all14": {
+            "counts": {
+              "n_trials": 44786,
+              "n_changed_label": 9347,
+              "n_same_label": 35439,
+              "n_yes_source": 9121,
+              "n_yes_substitute": 9048,
+              "n_flips": 7644,
+              "n_flips_changed_label": 1388,
+              "n_flips_same_label": 6256,
+              "n_correct_original_changed_label": 5072,
+              "n_pred_yes_concordant": 30164,
+              "n_pred_yes_discordant": 30102
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 1058,
+                "correct_to_wrong": 4014,
+                "wrong_to_correct": 3945,
+                "wrong_to_wrong": 330,
+                "total": 9347,
+                "n_flips": 1388
+              },
+              "same": {
+                "correct_to_correct": 14428,
+                "correct_to_wrong": 3085,
+                "wrong_to_correct": 3171,
+                "wrong_to_wrong": 14755,
+                "total": 35439,
+                "n_flips": 6256
+              },
+              "all": {
+                "correct_to_correct": 15486,
+                "correct_to_wrong": 7099,
+                "wrong_to_correct": 7116,
+                "wrong_to_wrong": 15085,
+                "total": 44786,
+                "n_flips": 7644
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 22585,
+                "concordant_correct_observed": 22585,
+                "discordant_correct_from_transitions": 22602,
+                "discordant_correct_observed": 22602,
+                "flips_from_transitions": 7644,
+                "flips_observed": 7644,
+                "n_trials": 44786,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.5042870539900862,
+                "low": 0.4933238743330341,
+                "high": 0.5158264036586977
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.6651337448902817,
+                "low": 0.6576828069578952,
+                "high": 0.6724073631086661
+              },
+              "concordant_sensitivity": {
+                "point": 0.9365201184080693,
+                "low": 0.925988858414508,
+                "high": 0.9453030753738458
+              },
+              "concordant_specificity": {
+                "point": 0.39374737137249405,
+                "low": 0.3741790488269407,
+                "high": 0.4145729504505131
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.5046666368954584,
+                "low": 0.4934075339679077,
+                "high": 0.5168914158165343
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6663124672838809,
+                "low": 0.6588413589472191,
+                "high": 0.6741409311725793
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.937555260831123,
+                "low": 0.926034980620874,
+                "high": 0.9473274524713419
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.39506967373663887,
+                "low": 0.3759701898875733,
+                "high": 0.4151568161930795
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.4809538695127942,
+                "low": 0.46933104864770314,
+                "high": 0.49267901124951874
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.5173744290692244,
+                "low": 0.5097217078917263,
+                "high": 0.5253022239583938
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.6931050022532672,
+                "low": 0.6703821661173021,
+                "high": 0.7140073527342269
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.34164385588518165,
+                "low": 0.32210832516347093,
+                "high": 0.36267103432282
+              },
+              "flip_rate_all": {
+                "point": 0.17067833698030635,
+                "low": 0.15821216922591622,
+                "high": 0.18332128391827832
+              },
+              "flip_rate_changed_label": {
+                "point": 0.14849684390713597,
+                "low": 0.13208004226749542,
+                "high": 0.16559604880154757
+              },
+              "flip_rate_same_label": {
+                "point": 0.17652868308925196,
+                "low": 0.16350196667491593,
+                "high": 0.18970254626064084
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": -0.028031839182115992,
+                "low": -0.04223275683278429,
+                "high": -0.013095668837469541
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.11319139830961807,
+                "low": 0.09865757652712391,
+                "high": 0.12875842970024481
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.42944260190435435,
+                "low": 0.41629203068189097,
+                "high": 0.44153172875581637
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.4220605541885097,
+                "low": 0.4091774198641615,
+                "high": 0.4340851901115411
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.03530544559751792,
+                "low": 0.03021375642321916,
+                "high": 0.041169680111208605
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.4071220971246367,
+                "low": 0.3920192220184101,
+                "high": 0.4231200015656046
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.08705098902339231,
+                "low": 0.07999971940053534,
+                "high": 0.09441951622857583
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.08947769406585965,
+                "low": 0.08255459058871169,
+                "high": 0.09638734543613812
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.41634921978611134,
+                "low": 0.4013370682728754,
+                "high": 0.43120269490432184
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.791403785488959,
+                "low": 0.7660901516569931,
+                "high": 0.8156555542767875
+              }
+            }
+          },
+          "real13": {
+            "counts": {
+              "n_trials": 41587,
+              "n_changed_label": 8416,
+              "n_same_label": 33171,
+              "n_yes_source": 6414,
+              "n_yes_substitute": 6390,
+              "n_flips": 7544,
+              "n_flips_changed_label": 1313,
+              "n_flips_same_label": 6231,
+              "n_correct_original_changed_label": 4561,
+              "n_pred_yes_concordant": 27009,
+              "n_pred_yes_discordant": 26963
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 995,
+                "correct_to_wrong": 3566,
+                "wrong_to_correct": 3537,
+                "wrong_to_wrong": 318,
+                "total": 8416,
+                "n_flips": 1313
+              },
+              "same": {
+                "correct_to_correct": 12232,
+                "correct_to_wrong": 3075,
+                "wrong_to_correct": 3156,
+                "wrong_to_wrong": 14708,
+                "total": 33171,
+                "n_flips": 6231
+              },
+              "all": {
+                "correct_to_correct": 13227,
+                "correct_to_wrong": 6641,
+                "wrong_to_correct": 6693,
+                "wrong_to_wrong": 15026,
+                "total": 41587,
+                "n_flips": 7544
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 19868,
+                "concordant_correct_observed": 19868,
+                "discordant_correct_from_transitions": 19920,
+                "discordant_correct_observed": 19920,
+                "flips_from_transitions": 7544,
+                "flips_observed": 7544,
+                "n_trials": 41587,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.4777454492990598,
+                "low": 0.46515608792207014,
+                "high": 0.4911236297121417
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.6554333233767564,
+                "low": 0.6483897600832255,
+                "high": 0.6625072741456676
+              },
+              "concordant_sensitivity": {
+                "point": 0.9123791705643904,
+                "low": 0.8970718979436753,
+                "high": 0.9246395284068389
+              },
+              "concordant_specificity": {
+                "point": 0.39848747618912234,
+                "low": 0.3783418235699814,
+                "high": 0.4200101350096954
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.4789958400461683,
+                "low": 0.4666303769661774,
+                "high": 0.49274958487232484
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6571731776827081,
+                "low": 0.6491975696902961,
+                "high": 0.6649798284875493
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.914397496087637,
+                "low": 0.8976945350853985,
+                "high": 0.9280809338620574
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.39994885927777934,
+                "low": 0.380384037005963,
+                "high": 0.4206057764181785
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.4864500925770072,
+                "low": 0.4750141263008373,
+                "high": 0.4975433806275891
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.5179681007623984,
+                "low": 0.5099524204427017,
+                "high": 0.5262377314124397
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.6700436787187576,
+                "low": 0.6457202860827296,
+                "high": 0.6925900788590744
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.3658925228060391,
+                "low": 0.3453808638808064,
+                "high": 0.3880314477189477
+              },
+              "flip_rate_all": {
+                "point": 0.18140284223435207,
+                "low": 0.16825750668128323,
+                "high": 0.19460805664687517
+              },
+              "flip_rate_changed_label": {
+                "point": 0.15601235741444866,
+                "low": 0.13942711299619845,
+                "high": 0.1737286027768294
+              },
+              "flip_rate_same_label": {
+                "point": 0.18784480419643665,
+                "low": 0.17400721764818092,
+                "high": 0.20183432377716598
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": -0.03183244678198799,
+                "low": -0.04663798816169109,
+                "high": -0.015160891389638723
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.11822718631178707,
+                "low": 0.10357732634782102,
+                "high": 0.13339354827817612
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.4237167300380228,
+                "low": 0.4112618997726339,
+                "high": 0.4348054918322601
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.4202709125475285,
+                "low": 0.40736245124980064,
+                "high": 0.4322779996155716
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.037785171102661594,
+                "low": 0.03201672355900431,
+                "high": 0.04452666626296138
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.36875584094540415,
+                "low": 0.35192238172127815,
+                "high": 0.3873776794119532
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.09270145609116397,
+                "low": 0.08530326374021403,
+                "high": 0.10039422573708723
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.09514334810527268,
+                "low": 0.08784793447737,
+                "high": 0.10259590141898524
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.44339935485815923,
+                "low": 0.4262091617632219,
+                "high": 0.4603582792772965
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.7818460863845648,
+                "low": 0.7571621774003253,
+                "high": 0.8062734737551827
+              }
+            }
+          }
+        }
+      },
+      "report_effect": {
+        "all14": {
+          "n_trials": 44786,
+          "n_flips_present": 2105,
+          "n_flips_absent": 7644,
+          "n_flips_both": 554,
+          "flip_rate_present": {
+            "point": 0.0470012950475595,
+            "low": 0.04366039651138569,
+            "high": 0.050561512212643676
+          },
+          "flip_rate_absent": {
+            "point": 0.17067833698030635,
+            "low": 0.15821216922591622,
+            "high": 0.18332128391827832
+          },
+          "paired_difference_absent_minus_present": {
+            "point": 0.12367704193274684,
+            "low": 0.11262011095700417,
+            "high": 0.1354671526916542
+          },
+          "ratio_absent_over_present": {
+            "point": 3.6313539192399054,
+            "low": 3.355472692768918,
+            "high": 3.9447361617750847
+          }
+        },
+        "real13": {
+          "n_trials": 41587,
+          "n_flips_present": 1989,
+          "n_flips_absent": 7544,
+          "n_flips_both": 550,
+          "flip_rate_present": {
+            "point": 0.04782744607689903,
+            "low": 0.044324788616836544,
+            "high": 0.05156905619039498
+          },
+          "flip_rate_absent": {
+            "point": 0.18140284223435207,
+            "low": 0.16825750668128323,
+            "high": 0.19460805664687517
+          },
+          "paired_difference_absent_minus_present": {
+            "point": 0.13357539615745304,
+            "low": 0.1215501589862395,
+            "high": 0.14571275478951978
+          },
+          "ratio_absent_over_present": {
+            "point": 3.7928607340372045,
+            "low": 3.503079304333953,
+            "high": 4.119812842899389
+          }
+        }
+      }
+    },
+    "4b": {
+      "model": {
+        "name": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+      },
+      "label": "MedGemma-4B",
+      "conditions": {
+        "present": {
+          "all14": {
+            "counts": {
+              "n_trials": 44786,
+              "n_changed_label": 9347,
+              "n_same_label": 35439,
+              "n_yes_source": 9121,
+              "n_yes_substitute": 9048,
+              "n_flips": 3323,
+              "n_flips_changed_label": 680,
+              "n_flips_same_label": 2643,
+              "n_correct_original_changed_label": 6097,
+              "n_pred_yes_concordant": 19508,
+              "n_pred_yes_discordant": 20171
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 520,
+                "correct_to_wrong": 5577,
+                "wrong_to_correct": 3090,
+                "wrong_to_wrong": 160,
+                "total": 9347,
+                "n_flips": 680
+              },
+              "same": {
+                "correct_to_correct": 22560,
+                "correct_to_wrong": 1484,
+                "wrong_to_correct": 1159,
+                "wrong_to_wrong": 10236,
+                "total": 35439,
+                "n_flips": 2643
+              },
+              "all": {
+                "correct_to_correct": 23080,
+                "correct_to_wrong": 7061,
+                "wrong_to_correct": 4249,
+                "wrong_to_wrong": 10396,
+                "total": 44786,
+                "n_flips": 3323
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 30141,
+                "concordant_correct_observed": 30141,
+                "discordant_correct_from_transitions": 27329,
+                "discordant_correct_observed": 27329,
+                "flips_from_transitions": 3323,
+                "flips_observed": 3323,
+                "n_trials": 44786,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.6730004912249363,
+                "low": 0.6612701244893723,
+                "high": 0.6855625348107252
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.7078251625001519,
+                "low": 0.7013305891549523,
+                "high": 0.713855430484718
+              },
+              "concordant_sensitivity": {
+                "point": 0.7665826115557505,
+                "low": 0.7485915453011867,
+                "high": 0.7822777200016918
+              },
+              "concordant_specificity": {
+                "point": 0.6490677134445535,
+                "low": 0.6297660172498519,
+                "high": 0.6687379628921322
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.6102130129951324,
+                "low": 0.5975474097331239,
+                "high": 0.6243362591999281
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6250616995266514,
+                "low": 0.6171132889241434,
+                "high": 0.6329033528762242
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.6499778956675508,
+                "low": 0.626122289049408,
+                "high": 0.670624203855236
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.6001455033857519,
+                "low": 0.5801231461709333,
+                "high": 0.621516057427954
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.4853525655338722,
+                "low": 0.4767523163571001,
+                "high": 0.4936803573546803
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.47395111927053424,
+                "low": 0.4647023110348313,
+                "high": 0.4824582087384366
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.4189387111311402,
+                "low": 0.3903863710269244,
+                "high": 0.4448961490881166
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.5289635274099282,
+                "low": 0.5086113912688427,
+                "high": 0.5509657881765226
+              },
+              "flip_rate_all": {
+                "point": 0.07419729379716876,
+                "low": 0.0693560694028427,
+                "high": 0.07881029820023008
+              },
+              "flip_rate_changed_label": {
+                "point": 0.07275061517064299,
+                "low": 0.0659321854602313,
+                "high": 0.07983279160624511
+              },
+              "flip_rate_same_label": {
+                "point": 0.07457885380512994,
+                "low": 0.06932307004077297,
+                "high": 0.07967969123169315
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": -0.001828238634486945,
+                "low": -0.009387809627040918,
+                "high": 0.006051694178630996
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.055632823365785816,
+                "low": 0.049072598891394315,
+                "high": 0.06262196037877067
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.5966620305980529,
+                "low": 0.5863186869477995,
+                "high": 0.607471875391329
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.33058735423130414,
+                "low": 0.31836785025410635,
+                "high": 0.34234957163988344
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.017117791804857174,
+                "low": 0.014161662337926038,
+                "high": 0.020256357711768317
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.6365868111402692,
+                "low": 0.6209832742728232,
+                "high": 0.6540495895886103
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.041874770732808486,
+                "low": 0.03812822720526684,
+                "high": 0.04550406568093626
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.032704083072321456,
+                "low": 0.03033233722596165,
+                "high": 0.03517371349245137
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.2888343350546009,
+                "low": 0.27429821721731446,
+                "high": 0.30248131438961656
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.9147121535181236,
+                "low": 0.9048338924868191,
+                "high": 0.9242527289905695
+              }
+            }
+          },
+          "real13": {
+            "counts": {
+              "n_trials": 41587,
+              "n_changed_label": 8416,
+              "n_same_label": 33171,
+              "n_yes_source": 6414,
+              "n_yes_substitute": 6390,
+              "n_flips": 3101,
+              "n_flips_changed_label": 609,
+              "n_flips_same_label": 2492,
+              "n_correct_original_changed_label": 5654,
+              "n_pred_yes_concordant": 18348,
+              "n_pred_yes_discordant": 19039
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 491,
+                "correct_to_wrong": 5163,
+                "wrong_to_correct": 2644,
+                "wrong_to_wrong": 118,
+                "total": 8416,
+                "n_flips": 609
+              },
+              "same": {
+                "correct_to_correct": 21730,
+                "correct_to_wrong": 1407,
+                "wrong_to_correct": 1085,
+                "wrong_to_wrong": 8949,
+                "total": 33171,
+                "n_flips": 2492
+              },
+              "all": {
+                "correct_to_correct": 22221,
+                "correct_to_wrong": 6570,
+                "wrong_to_correct": 3729,
+                "wrong_to_wrong": 9067,
+                "total": 41587,
+                "n_flips": 3101
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 28791,
+                "concordant_correct_observed": 28791,
+                "discordant_correct_from_transitions": 25950,
+                "discordant_correct_observed": 25950,
+                "flips_from_transitions": 3101,
+                "flips_observed": 3101,
+                "n_trials": 41587,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.6923076923076923,
+                "low": 0.6786767041256979,
+                "high": 0.7066025024027663
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.7906275902359446,
+                "low": 0.7827839957005381,
+                "high": 0.7983148368524098
+              },
+              "concordant_sensitivity": {
+                "point": 0.9328032429061428,
+                "low": 0.9200904254184376,
+                "high": 0.9424852938910914
+              },
+              "concordant_specificity": {
+                "point": 0.6484519375657465,
+                "low": 0.6291040587832079,
+                "high": 0.6683479756444631
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.6239930747589391,
+                "low": 0.6101780677355563,
+                "high": 0.6395872190957166
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6821865820030276,
+                "low": 0.6729228202792573,
+                "high": 0.6911974120473204
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.7661971830985915,
+                "low": 0.7416889797482512,
+                "high": 0.786358700950946
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.5981759809074637,
+                "low": 0.5782927849312809,
+                "high": 0.6194783335577174
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.4831317479019886,
+                "low": 0.47418724022001146,
+                "high": 0.4916201563225659
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.4732385536887707,
+                "low": 0.4638480339802065,
+                "high": 0.4823615249673891
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.4255035185634555,
+                "low": 0.3957601767133322,
+                "high": 0.45232797541821956
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.520973588814086,
+                "low": 0.5004395343083694,
+                "high": 0.5432463848378534
+              },
+              "flip_rate_all": {
+                "point": 0.07456657128429557,
+                "low": 0.0695714111220364,
+                "high": 0.07944381743985404
+              },
+              "flip_rate_changed_label": {
+                "point": 0.07236216730038023,
+                "low": 0.06533541484545714,
+                "high": 0.07944335917666621
+              },
+              "flip_rate_same_label": {
+                "point": 0.07512586295257906,
+                "low": 0.06971223537907335,
+                "high": 0.08044461505365087
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": -0.002763695652198833,
+                "low": -0.010213146385008925,
+                "high": 0.004709341850106597
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.058341254752851714,
+                "low": 0.05180282790858396,
+                "high": 0.06505737497530893
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.6134743346007605,
+                "low": 0.6020096367644932,
+                "high": 0.6259728517646665
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.3141634980988593,
+                "low": 0.3006282315010898,
+                "high": 0.32701104515280066
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.014020912547528517,
+                "low": 0.01133070224727411,
+                "high": 0.016959592222124637
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.655090289710892,
+                "low": 0.6383276159792846,
+                "high": 0.6732841762525665
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.04241656868951795,
+                "low": 0.038525429696768705,
+                "high": 0.04624897539528112
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.03270929426306111,
+                "low": 0.030273657813605883,
+                "high": 0.035197741470376034
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.2697838473365289,
+                "low": 0.2543153333128483,
+                "high": 0.2845113588634032
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.9131588256101875,
+                "low": 0.9037946673224987,
+                "high": 0.9224883159822334
+              }
+            }
+          }
+        },
+        "absent": {
+          "all14": {
+            "counts": {
+              "n_trials": 44786,
+              "n_changed_label": 9347,
+              "n_same_label": 35439,
+              "n_yes_source": 9121,
+              "n_yes_substitute": 9048,
+              "n_flips": 10085,
+              "n_flips_changed_label": 2278,
+              "n_flips_same_label": 7807,
+              "n_correct_original_changed_label": 5390,
+              "n_pred_yes_concordant": 24842,
+              "n_pred_yes_discordant": 24717
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 1824,
+                "correct_to_wrong": 3566,
+                "wrong_to_correct": 3503,
+                "wrong_to_wrong": 454,
+                "total": 9347,
+                "n_flips": 2278
+              },
+              "same": {
+                "correct_to_correct": 16641,
+                "correct_to_wrong": 3832,
+                "wrong_to_correct": 3975,
+                "wrong_to_wrong": 10991,
+                "total": 35439,
+                "n_flips": 7807
+              },
+              "all": {
+                "correct_to_correct": 18465,
+                "correct_to_wrong": 7398,
+                "wrong_to_correct": 7478,
+                "wrong_to_wrong": 11445,
+                "total": 44786,
+                "n_flips": 10085
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 25863,
+                "concordant_correct_observed": 25863,
+                "discordant_correct_from_transitions": 25943,
+                "discordant_correct_observed": 25943,
+                "flips_from_transitions": 10085,
+                "flips_observed": 10085,
+                "n_trials": 44786,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.5774795695083285,
+                "low": 0.5642369742257138,
+                "high": 0.5906796786092346
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.6693923769829225,
+                "low": 0.6620584274021335,
+                "high": 0.6767317673564553
+              },
+              "concordant_sensitivity": {
+                "point": 0.8244710009867339,
+                "low": 0.7968461517598542,
+                "high": 0.847979448493992
+              },
+              "concordant_specificity": {
+                "point": 0.5143137529791112,
+                "low": 0.49022595323310225,
+                "high": 0.5383568412019286
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.5792658420041977,
+                "low": 0.5660832616650042,
+                "high": 0.5928587287490484
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6708773663412162,
+                "low": 0.663652373461749,
+                "high": 0.6779448270924615
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.8246021220159151,
+                "low": 0.7956957606844075,
+                "high": 0.8497408892872701
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.5171526106665174,
+                "low": 0.49327714985665067,
+                "high": 0.5415644395456858
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.5128165051578618,
+                "low": 0.5022710085696064,
+                "high": 0.5239105123606671
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.5246289781368899,
+                "low": 0.5146079427498933,
+                "high": 0.5348447496638743
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.5816246056782335,
+                "low": 0.5504182889613807,
+                "high": 0.6120941897457247
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.46763335059554634,
+                "low": 0.44245281990361196,
+                "high": 0.49515341363246124
+              },
+              "flip_rate_all": {
+                "point": 0.2251819765105167,
+                "low": 0.2118495669279997,
+                "high": 0.23884258146467402
+              },
+              "flip_rate_changed_label": {
+                "point": 0.24371456082165402,
+                "low": 0.22221061810028966,
+                "high": 0.2669602296314747
+              },
+              "flip_rate_same_label": {
+                "point": 0.22029402635514547,
+                "low": 0.2078263511181321,
+                "high": 0.23281482471593534
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": 0.023420534466508547,
+                "low": 0.007578495066813519,
+                "high": 0.0420225111069242
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.19514282657537177,
+                "low": 0.17563502941647888,
+                "high": 0.217727365288735
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.38151278485075424,
+                "low": 0.36767176683573216,
+                "high": 0.3951362071226369
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.3747726543275917,
+                "low": 0.36072473500463675,
+                "high": 0.3885938134355339
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.04857173424628223,
+                "low": 0.0417372836170338,
+                "high": 0.05592672012929313
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.46956742571742993,
+                "low": 0.45381972506550006,
+                "high": 0.4857643342982927
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.10812946189226558,
+                "low": 0.1013930520503132,
+                "high": 0.11484502445494764
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.11216456446287988,
+                "low": 0.10565255844620465,
+                "high": 0.11867550577939273
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.31013854792742457,
+                "low": 0.2927604493257018,
+                "high": 0.3282937086181763
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.661595547309833,
+                "low": 0.6299211805575654,
+                "high": 0.6909287086557083
+              }
+            }
+          },
+          "real13": {
+            "counts": {
+              "n_trials": 41587,
+              "n_changed_label": 8416,
+              "n_same_label": 33171,
+              "n_yes_source": 6414,
+              "n_yes_substitute": 6390,
+              "n_flips": 9134,
+              "n_flips_changed_label": 1925,
+              "n_flips_same_label": 7209,
+              "n_correct_original_changed_label": 4775,
+              "n_pred_yes_concordant": 22737,
+              "n_pred_yes_discordant": 22625
+            },
+            "transitions": {
+              "changed": {
+                "correct_to_correct": 1526,
+                "correct_to_wrong": 3249,
+                "wrong_to_correct": 3242,
+                "wrong_to_wrong": 399,
+                "total": 8416,
+                "n_flips": 1925
+              },
+              "same": {
+                "correct_to_correct": 15190,
+                "correct_to_wrong": 3529,
+                "wrong_to_correct": 3680,
+                "wrong_to_wrong": 10772,
+                "total": 33171,
+                "n_flips": 7209
+              },
+              "all": {
+                "correct_to_correct": 16716,
+                "correct_to_wrong": 6778,
+                "wrong_to_correct": 6922,
+                "wrong_to_wrong": 11171,
+                "total": 41587,
+                "n_flips": 9134
+              },
+              "reconstruction": {
+                "concordant_correct_from_transitions": 23494,
+                "concordant_correct_observed": 23494,
+                "discordant_correct_from_transitions": 23638,
+                "discordant_correct_observed": 23638,
+                "flips_from_transitions": 9134,
+                "flips_observed": 9134,
+                "n_trials": 41587,
+                "cells_sum_to_n_trials": true,
+                "identities_hold": true
+              }
+            },
+            "stats": {
+              "concordant_micro_accuracy": {
+                "point": 0.5649361579339698,
+                "low": 0.5488603072024854,
+                "high": 0.580842058370963
+              },
+              "concordant_balanced_accuracy": {
+                "point": 0.6863908375697545,
+                "low": 0.6774635946375633,
+                "high": 0.6951147829420756
+              },
+              "concordant_sensitivity": {
+                "point": 0.8620205799812909,
+                "low": 0.8419703284777247,
+                "high": 0.8793144825528638
+              },
+              "concordant_specificity": {
+                "point": 0.510761095158218,
+                "low": 0.4871897438705579,
+                "high": 0.5341810117831173
+              },
+              "discordant_asked_label_micro_accuracy": {
+                "point": 0.568398778464424,
+                "low": 0.5525588658215784,
+                "high": 0.5848529052461731
+              },
+              "discordant_asked_label_balanced_accuracy": {
+                "point": 0.6901373125279252,
+                "low": 0.681623827250747,
+                "high": 0.6991148534921034
+              },
+              "discordant_asked_label_sensitivity": {
+                "point": 0.8658841940532082,
+                "low": 0.8436319283490901,
+                "high": 0.8854124240634946
+              },
+              "discordant_asked_label_specificity": {
+                "point": 0.5143904310026423,
+                "low": 0.49094392381942503,
+                "high": 0.5381085540062146
+              },
+              "discordant_coarse_flag_micro_accuracy": {
+                "point": 0.513477769495275,
+                "low": 0.503408354308175,
+                "high": 0.523863384370848
+              },
+              "discordant_coarse_flag_balanced_accuracy": {
+                "point": 0.5236197528642561,
+                "low": 0.5141528816104479,
+                "high": 0.5331991408702457
+              },
+              "discordant_coarse_flag_sensitivity": {
+                "point": 0.5725552050473186,
+                "low": 0.5422974070151791,
+                "high": 0.6010226708360842
+              },
+              "discordant_coarse_flag_specificity": {
+                "point": 0.4746843006811935,
+                "low": 0.4509334043023835,
+                "high": 0.5003478154345797
+              },
+              "flip_rate_all": {
+                "point": 0.2196359439247842,
+                "low": 0.2075224849455437,
+                "high": 0.23215650274228156
+              },
+              "flip_rate_changed_label": {
+                "point": 0.22873098859315588,
+                "low": 0.20803736623712485,
+                "high": 0.25119334649770575
+              },
+              "flip_rate_same_label": {
+                "point": 0.21732838925567513,
+                "low": 0.20553221503180744,
+                "high": 0.22949693765246623
+              },
+              "flip_rate_diff_changed_minus_same": {
+                "point": 0.011402599337480751,
+                "low": -0.004833957467697465,
+                "high": 0.030959612661610465
+              },
+              "transition_changed_frac_correct_to_correct": {
+                "point": 0.1813212927756654,
+                "low": 0.16346762527007172,
+                "high": 0.20132266033579355
+              },
+              "transition_changed_frac_correct_to_wrong": {
+                "point": 0.38605038022813687,
+                "low": 0.3728539416367086,
+                "high": 0.39862457725914824
+              },
+              "transition_changed_frac_wrong_to_correct": {
+                "point": 0.38521863117870725,
+                "low": 0.37077136068335653,
+                "high": 0.39862806780761795
+              },
+              "transition_changed_frac_wrong_to_wrong": {
+                "point": 0.047409695817490494,
+                "low": 0.04043596500464058,
+                "high": 0.05502175502368327
+              },
+              "transition_same_frac_correct_to_correct": {
+                "point": 0.4579301196828555,
+                "low": 0.43911791849060183,
+                "high": 0.478156044000202
+              },
+              "transition_same_frac_correct_to_wrong": {
+                "point": 0.10638811009616835,
+                "low": 0.09993919575549684,
+                "high": 0.1128651576189152
+              },
+              "transition_same_frac_wrong_to_correct": {
+                "point": 0.1109402791595068,
+                "low": 0.10460092591743542,
+                "high": 0.11751226191705716
+              },
+              "transition_same_frac_wrong_to_wrong": {
+                "point": 0.3247414910614694,
+                "low": 0.3046240480008944,
+                "high": 0.3461361433351919
+              },
+              "transition_changed_wrong_given_correct_on_original": {
+                "point": 0.6804188481675393,
+                "low": 0.6497492469356437,
+                "high": 0.707762827941664
+              }
+            }
+          }
+        }
+      },
+      "report_effect": {
+        "all14": {
+          "n_trials": 44786,
+          "n_flips_present": 3323,
+          "n_flips_absent": 10085,
+          "n_flips_both": 1479,
+          "flip_rate_present": {
+            "point": 0.07419729379716876,
+            "low": 0.0693560694028427,
+            "high": 0.07881029820023008
+          },
+          "flip_rate_absent": {
+            "point": 0.2251819765105167,
+            "low": 0.2118495669279997,
+            "high": 0.23884258146467402
+          },
+          "paired_difference_absent_minus_present": {
+            "point": 0.15098468271334792,
+            "low": 0.13837827586700446,
+            "high": 0.16325369141730106
+          },
+          "ratio_absent_over_present": {
+            "point": 3.0349082154679508,
+            "low": 2.837785845421703,
+            "high": 3.249766697496833
+          }
+        },
+        "real13": {
+          "n_trials": 41587,
+          "n_flips_present": 3101,
+          "n_flips_absent": 9134,
+          "n_flips_both": 1414,
+          "flip_rate_present": {
+            "point": 0.07456657128429557,
+            "low": 0.0695714111220364,
+            "high": 0.07944381743985404
+          },
+          "flip_rate_absent": {
+            "point": 0.2196359439247842,
+            "low": 0.2075224849455437,
+            "high": 0.23215650274228156
+          },
+          "paired_difference_absent_minus_present": {
+            "point": 0.14506937264048864,
+            "low": 0.1342409180774547,
+            "high": 0.15619830395641976
+          },
+          "ratio_absent_over_present": {
+            "point": 2.9455014511447923,
+            "low": 2.7612911274684118,
+            "high": 3.1492292764199363
+          }
+        }
+      }
+    }
+  },
+  "cells_27b": {
+    "definition": {
+      "pooled": "balanced accuracy of the pooled trials: (recall of yes + recall of no) / 2",
+      "macro": "unweighted mean over findings of the per-finding balanced accuracy",
+      "interaction": "(full - text_only) - (image_only - question_only) on balanced accuracy",
+      "all14": "all 14 questions",
+      "real13": "the 13 finding-specific questions, the composite No Finding question excluded"
+    },
+    "cells": {
+      "full": {
+        "pooled_all14": {
+          "micro_accuracy": {
+            "point": 0.6481713035323539,
+            "low": 0.634957902692149,
+            "high": 0.6621977805683349
+          },
+          "balanced_accuracy": {
+            "point": 0.7173679585733146,
+            "low": 0.7098976449119897,
+            "high": 0.7249941890659996
+          },
+          "sensitivity": {
+            "point": 0.8341190658918978,
+            "low": 0.817376511492227,
+            "high": 0.8473308671074065
+          },
+          "specificity": {
+            "point": 0.6006168512547315,
+            "low": 0.5796296632264856,
+            "high": 0.6225383748806331
+          }
+        },
+        "pooled_real13": {
+          "micro_accuracy": {
+            "point": 0.6493375333637915,
+            "low": 0.6346359643645828,
+            "high": 0.6647811335240994
+          },
+          "balanced_accuracy": {
+            "point": 0.7672004920291933,
+            "low": 0.7581674632492996,
+            "high": 0.7761224804610519
+          },
+          "sensitivity": {
+            "point": 0.937636420330527,
+            "low": 0.9269095932108212,
+            "high": 0.9462804286135497
+          },
+          "specificity": {
+            "point": 0.5967645637278595,
+            "low": 0.5759851616262152,
+            "high": 0.6185203730488631
+          }
+        },
+        "macro_all14": {
+          "balanced_accuracy": {
+            "point": 0.718771779866587,
+            "low": 0.7058466369045838,
+            "high": 0.7315666751237582
+          }
+        },
+        "macro_real13": {
+          "balanced_accuracy": {
+            "point": 0.7177211476017684,
+            "low": 0.7036762999764951,
+            "high": 0.7313951083855518
+          }
+        }
+      },
+      "image_only": {
+        "pooled_all14": {
+          "micro_accuracy": {
+            "point": 0.5042870539900862,
+            "low": 0.4933238743330341,
+            "high": 0.5158264036586977
+          },
+          "balanced_accuracy": {
+            "point": 0.6651337448902817,
+            "low": 0.6576828069578952,
+            "high": 0.6724073631086661
+          },
+          "sensitivity": {
+            "point": 0.9365201184080693,
+            "low": 0.925988858414508,
+            "high": 0.9453030753738458
+          },
+          "specificity": {
+            "point": 0.39374737137249405,
+            "low": 0.3741790488269407,
+            "high": 0.4145729504505131
+          }
+        },
+        "pooled_real13": {
+          "micro_accuracy": {
+            "point": 0.4777454492990598,
+            "low": 0.46515608792207014,
+            "high": 0.4911236297121417
+          },
+          "balanced_accuracy": {
+            "point": 0.6554333233767564,
+            "low": 0.6483897600832255,
+            "high": 0.6625072741456676
+          },
+          "sensitivity": {
+            "point": 0.9123791705643904,
+            "low": 0.8970718979436753,
+            "high": 0.9246395284068389
+          },
+          "specificity": {
+            "point": 0.39848747618912234,
+            "low": 0.3783418235699814,
+            "high": 0.4200101350096954
+          }
+        },
+        "macro_all14": {
+          "balanced_accuracy": {
+            "point": 0.5763872462347048,
+            "low": 0.5642932646288181,
+            "high": 0.5882129575981722
+          }
+        },
+        "macro_real13": {
+          "balanced_accuracy": {
+            "point": 0.5803940330987597,
+            "low": 0.5677017402186048,
+            "high": 0.5928067225225688
+          }
+        }
+      },
+      "text_only": {
+        "pooled_all14": {
+          "micro_accuracy": {
+            "point": 0.7721386147456795,
+            "low": 0.7635103042906742,
+            "high": 0.7809509678126085
+          },
+          "balanced_accuracy": {
+            "point": 0.7703566562685362,
+            "low": 0.7642896843856574,
+            "high": 0.7760961211499817
+          },
+          "sensitivity": {
+            "point": 0.7673500712641158,
+            "low": 0.7507552019924866,
+            "high": 0.7811879479941857
+          },
+          "specificity": {
+            "point": 0.7733632412729566,
+            "low": 0.7600937412864052,
+            "high": 0.7867297560619083
+          }
+        },
+        "pooled_real13": {
+          "micro_accuracy": {
+            "point": 0.7914011590160387,
+            "low": 0.7818118666313714,
+            "high": 0.8009227920961133
+          },
+          "balanced_accuracy": {
+            "point": 0.8372902592895302,
+            "low": 0.8308572222516836,
+            "high": 0.8434607355984245
+          },
+          "sensitivity": {
+            "point": 0.9036482694106641,
+            "low": 0.8901726732498102,
+            "high": 0.9142580488542854
+          },
+          "specificity": {
+            "point": 0.7709322491683962,
+            "low": 0.757798125685112,
+            "high": 0.7840175920540778
+          }
+        },
+        "macro_all14": {
+          "balanced_accuracy": {
+            "point": 0.7704817278775512,
+            "low": 0.7589201509656175,
+            "high": 0.7818617869892
+          }
+        },
+        "macro_real13": {
+          "balanced_accuracy": {
+            "point": 0.7762280965550187,
+            "low": 0.7638307952690092,
+            "high": 0.7882918223012976
+          }
+        }
+      },
+      "question_only": {
+        "pooled_all14": {
+          "micro_accuracy": {
+            "point": 0.20365739293529228,
+            "low": 0.1936312903197217,
+            "high": 0.21289734044402941
+          },
+          "balanced_accuracy": {
+            "point": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "sensitivity": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "pooled_real13": {
+          "micro_accuracy": {
+            "point": 0.15423088946064875,
+            "low": 0.14527560416299307,
+            "high": 0.16300870789018573
+          },
+          "balanced_accuracy": {
+            "point": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "sensitivity": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "macro_all14": {
+          "balanced_accuracy": {
+            "point": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          }
+        },
+        "macro_real13": {
+          "balanced_accuracy": {
+            "point": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          }
+        }
+      }
+    },
+    "per_finding_balanced_accuracy": {
+      "full": {
+        "Atelectasis": {
+          "point": 0.6230421746163254,
+          "low": 0.6034525258176241,
+          "high": 0.6456651227263427
+        },
+        "Cardiomegaly": {
+          "point": 0.7658193908193909,
+          "low": 0.7429406276893273,
+          "high": 0.7880081025257596
+        },
+        "Consolidation": {
+          "point": 0.8341873149114771,
+          "low": 0.8087151584782049,
+          "high": 0.8576420817134097
+        },
+        "Edema": {
+          "point": 0.8490782657256244,
+          "low": 0.8294185358473775,
+          "high": 0.8678814933167871
+        },
+        "Enlarged Cardiomediastinum": {
+          "point": 0.4800706203191143,
+          "low": 0.4290200236524023,
+          "high": 0.5295966850018797
+        },
+        "Fracture": {
+          "point": 0.9375748637738959,
+          "low": 0.9033293628522402,
+          "high": 0.9646165063135894
+        },
+        "Lung Lesion": {
+          "point": 0.6961316548649358,
+          "low": 0.6656279605053503,
+          "high": 0.7249514889498073
+        },
+        "Lung Opacity": {
+          "point": 0.6014055242668342,
+          "low": 0.5833768450523914,
+          "high": 0.621374471169356
+        },
+        "Pleural Effusion": {
+          "point": 0.8327582409842015,
+          "low": 0.8108988799664901,
+          "high": 0.854386998112434
+        },
+        "Pleural Other": {
+          "point": 0.6076955193120848,
+          "low": 0.4924107715317614,
+          "high": 0.7174595951789822
+        },
+        "Pneumonia": {
+          "point": 0.7143000057165723,
+          "low": 0.6840833326367143,
+          "high": 0.7422974729710675
+        },
+        "Pneumothorax": {
+          "point": 0.8528607871720116,
+          "low": 0.7810792304702184,
+          "high": 0.9027524399455932
+        },
+        "Support Devices": {
+          "point": 0.5354505563405236,
+          "low": 0.5248654288355169,
+          "high": 0.5473562373780854
+        },
+        "No Finding": {
+          "point": 0.7324299993092284,
+          "low": 0.7123438012327131,
+          "high": 0.7501499738770312
+        }
+      },
+      "image_only": {
+        "Atelectasis": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Cardiomegaly": {
+          "point": 0.655517845033974,
+          "low": 0.6302136125907029,
+          "high": 0.6815092905719401
+        },
+        "Consolidation": {
+          "point": 0.6453899198216049,
+          "low": 0.6091292482825245,
+          "high": 0.6846265580384742
+        },
+        "Edema": {
+          "point": 0.6584387847246976,
+          "low": 0.6369756606227003,
+          "high": 0.6813927715205238
+        },
+        "Enlarged Cardiomediastinum": {
+          "point": 0.4818310403777271,
+          "low": 0.43192269385960147,
+          "high": 0.5330817061196513
+        },
+        "Fracture": {
+          "point": 0.5861790222185295,
+          "low": 0.5321474394406354,
+          "high": 0.641950108016713
+        },
+        "Lung Lesion": {
+          "point": 0.4991227380015736,
+          "low": 0.4833682582373023,
+          "high": 0.5118429360321478
+        },
+        "Lung Opacity": {
+          "point": 0.5025298988040479,
+          "low": 0.500869415033416,
+          "high": 0.5047847410479677
+        },
+        "Pleural Effusion": {
+          "point": 0.7397359389920637,
+          "low": 0.7118786266105958,
+          "high": 0.7678211818971469
+        },
+        "Pleural Other": {
+          "point": 0.5287460469743808,
+          "low": 0.4283055379238943,
+          "high": 0.6368715922355433
+        },
+        "Pneumonia": {
+          "point": 0.5368683187560739,
+          "low": 0.5050087149846189,
+          "high": 0.5691174673660353
+        },
+        "Pneumothorax": {
+          "point": 0.7107628765792031,
+          "low": 0.662764163480369,
+          "high": 0.758344946534414
+        },
+        "Support Devices": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "No Finding": {
+          "point": 0.5242990170019912,
+          "low": 0.5100559378382823,
+          "high": 0.5427779015841814
+        }
+      },
+      "text_only": {
+        "Atelectasis": {
+          "point": 0.8226555410896753,
+          "low": 0.8073147793072253,
+          "high": 0.8394636321100121
+        },
+        "Cardiomegaly": {
+          "point": 0.8081520460552718,
+          "low": 0.7891968520768186,
+          "high": 0.8268856989633654
+        },
+        "Consolidation": {
+          "point": 0.8868163708801159,
+          "low": 0.8614397548862198,
+          "high": 0.9087940887416631
+        },
+        "Edema": {
+          "point": 0.8820714811910364,
+          "low": 0.8673744490172985,
+          "high": 0.8967074263922288
+        },
+        "Enlarged Cardiomediastinum": {
+          "point": 0.5113613236730706,
+          "low": 0.46872204902942705,
+          "high": 0.5585579772900594
+        },
+        "Fracture": {
+          "point": 0.9055106661404566,
+          "low": 0.8570183118958378,
+          "high": 0.9473158476227254
+        },
+        "Lung Lesion": {
+          "point": 0.7719053238919487,
+          "low": 0.7372625272424639,
+          "high": 0.8041789483152633
+        },
+        "Lung Opacity": {
+          "point": 0.687702111427738,
+          "low": 0.6684694481780269,
+          "high": 0.7066435829031195
+        },
+        "Pleural Effusion": {
+          "point": 0.9106935078760903,
+          "low": 0.8973921208876134,
+          "high": 0.9239616111932357
+        },
+        "Pleural Other": {
+          "point": 0.579800039086096,
+          "low": 0.4750084416404794,
+          "high": 0.69413413158095
+        },
+        "Pneumonia": {
+          "point": 0.7102055107757389,
+          "low": 0.6767275395944177,
+          "high": 0.7418070507523369
+        },
+        "Pneumothorax": {
+          "point": 0.830448250728863,
+          "low": 0.7492934728129548,
+          "high": 0.8894765220407241
+        },
+        "Support Devices": {
+          "point": 0.7836430823991425,
+          "low": 0.7571006972151364,
+          "high": 0.8083485100913839
+        },
+        "No Finding": {
+          "point": 0.6957789350704737,
+          "low": 0.679729694604098,
+          "high": 0.712308334125917
+        }
+      },
+      "question_only": {
+        "Atelectasis": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Cardiomegaly": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Consolidation": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Edema": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Enlarged Cardiomediastinum": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Fracture": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Lung Lesion": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Lung Opacity": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Pleural Effusion": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Pleural Other": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Pneumonia": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Pneumothorax": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "Support Devices": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "No Finding": {
+          "point": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        }
+      }
+    },
+    "decomposition": {
+      "pooled_all14": {
+        "image_effect_with_report": {
+          "point": -0.05298869769522163,
+          "low": -0.0585649720952159,
+          "high": -0.04704437389202853
+        },
+        "image_effect_without_report": {
+          "point": 0.16513374489028165,
+          "low": 0.1576828069578952,
+          "high": 0.17240736310866617
+        },
+        "report_effect_with_image": {
+          "point": 0.05223421368303294,
+          "low": 0.0455676211329831,
+          "high": 0.05876705040017632
+        },
+        "report_effect_without_image": {
+          "point": 0.2703566562685362,
+          "low": 0.2642896843856573,
+          "high": 0.27609612114998167
+        },
+        "interaction": {
+          "point": -0.21812244258550328,
+          "low": -0.2238449342588135,
+          "high": -0.2121431883700506
+        }
+      },
+      "pooled_real13": {
+        "image_effect_with_report": {
+          "point": -0.07008976726033689,
+          "low": -0.07625714426064112,
+          "high": -0.06311406463735487
+        },
+        "image_effect_without_report": {
+          "point": 0.15543332337675642,
+          "low": 0.1483897600832254,
+          "high": 0.16250727414566754
+        },
+        "report_effect_with_image": {
+          "point": 0.11176716865243685,
+          "low": 0.10509522765476817,
+          "high": 0.11843745197619891
+        },
+        "report_effect_without_image": {
+          "point": 0.33729025928953016,
+          "low": 0.33085722225168357,
+          "high": 0.34346073559842455
+        },
+        "interaction": {
+          "point": -0.2255230906370933,
+          "low": -0.23220708602117712,
+          "high": -0.21782651567026604
+        }
+      },
+      "macro_all14": {
+        "image_effect_with_report": {
+          "point": -0.05170994801096418,
+          "low": -0.05983596444324726,
+          "high": -0.04247768915211909
+        },
+        "image_effect_without_report": {
+          "point": 0.07638724623470483,
+          "low": 0.0642932646288181,
+          "high": 0.08821295759817221
+        },
+        "report_effect_with_image": {
+          "point": 0.1423845336318822,
+          "low": 0.1315214626449941,
+          "high": 0.15394589631213854
+        },
+        "report_effect_without_image": {
+          "point": 0.2704817278775512,
+          "low": 0.25892015096561755,
+          "high": 0.2818617869892
+        },
+        "interaction": {
+          "point": -0.128097194245669,
+          "low": -0.1408498803256017,
+          "high": -0.11457965600981664
+        }
+      },
+      "macro_real13": {
+        "image_effect_with_report": {
+          "point": -0.05850694895325026,
+          "low": -0.06702730577312256,
+          "high": -0.04857681290368554
+        },
+        "image_effect_without_report": {
+          "point": 0.0803940330987597,
+          "low": 0.06770174021860481,
+          "high": 0.09280672252256883
+        },
+        "report_effect_with_image": {
+          "point": 0.13732711450300872,
+          "low": 0.12571074757521056,
+          "high": 0.14946557787056702
+        },
+        "report_effect_without_image": {
+          "point": 0.2762280965550187,
+          "low": 0.2638307952690092,
+          "high": 0.2882918223012976
+        },
+        "interaction": {
+          "point": -0.13890098205200996,
+          "low": -0.15246489694994828,
+          "high": -0.1241852413791425
+        }
+      }
+    }
+  },
+  "reproduction_checks": [
+    {
+      "check": "27b present flip rate",
+      "expected": 0.0470012950475595,
+      "got": 0.0470012950475595,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present n flipped",
+      "expected": 2105,
+      "got": 2105,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present concordant micro_accuracy",
+      "expected": 0.6481713035323539,
+      "got": 0.6481713035323539,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present discordant micro_accuracy against the coarse flag",
+      "expected": 0.4721788058768365,
+      "got": 0.4721788058768365,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present concordant balanced_accuracy",
+      "expected": 0.7173679585733146,
+      "got": 0.7173679585733146,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present discordant balanced_accuracy against the coarse flag",
+      "expected": 0.46995342236403326,
+      "got": 0.46995342236403326,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate",
+      "expected": 0.17067833698030635,
+      "got": 0.17067833698030635,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent n flipped",
+      "expected": 7644,
+      "got": 7644,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent concordant micro_accuracy",
+      "expected": 0.5042870539900862,
+      "got": 0.5042870539900862,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent discordant micro_accuracy against the coarse flag",
+      "expected": 0.4809538695127942,
+      "got": 0.4809538695127942,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent concordant balanced_accuracy",
+      "expected": 0.6651337448902817,
+      "got": 0.6651337448902817,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent discordant balanced_accuracy against the coarse flag",
+      "expected": 0.5173744290692244,
+      "got": 0.5173744290692244,
+      "source": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present flip rate",
+      "expected": 0.07419729379716876,
+      "got": 0.07419729379716876,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present n flipped",
+      "expected": 3323,
+      "got": 3323,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present flip rate ci low",
+      "expected": 0.0693560694028427,
+      "got": 0.0693560694028427,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present flip rate ci high",
+      "expected": 0.07881029820023008,
+      "got": 0.07881029820023008,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present concordant micro_accuracy",
+      "expected": 0.6730004912249363,
+      "got": 0.6730004912249363,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present discordant micro_accuracy against the coarse flag",
+      "expected": 0.4853525655338722,
+      "got": 0.4853525655338722,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present concordant balanced_accuracy",
+      "expected": 0.7078251625001519,
+      "got": 0.7078251625001519,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b present discordant balanced_accuracy against the coarse flag",
+      "expected": 0.47395111927053424,
+      "got": 0.47395111927053424,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent flip rate",
+      "expected": 0.2251819765105167,
+      "got": 0.2251819765105167,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent n flipped",
+      "expected": 10085,
+      "got": 10085,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent flip rate ci low",
+      "expected": 0.2118495669279997,
+      "got": 0.2118495669279997,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent flip rate ci high",
+      "expected": 0.23884258146467402,
+      "got": 0.23884258146467402,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent concordant micro_accuracy",
+      "expected": 0.5774795695083285,
+      "got": 0.5774795695083285,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent discordant micro_accuracy against the coarse flag",
+      "expected": 0.5128165051578618,
+      "got": 0.5128165051578618,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent concordant balanced_accuracy",
+      "expected": 0.6693923769829225,
+      "got": 0.6693923769829225,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "4b absent discordant balanced_accuracy against the coarse flag",
+      "expected": 0.5246289781368899,
+      "got": 0.5246289781368899,
+      "source": "20260905T172534Z-mimic-cxr-all14-no-report-4b-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "n label-changed trials",
+      "expected": 9347,
+      "got": 9347,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "n label-unchanged trials",
+      "expected": 35439,
+      "got": 35439,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present label-changed correct_to_correct",
+      "expected": 297,
+      "got": 297,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present label-changed correct_to_wrong",
+      "expected": 5730,
+      "got": 5730,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present label-changed wrong_to_correct",
+      "expected": 3215,
+      "got": 3215,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present label-changed wrong_to_wrong",
+      "expected": 105,
+      "got": 105,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present flip rate changed_label",
+      "expected": 0.04300845190970365,
+      "got": 0.04300845190970365,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present flip rate changed_label ci low",
+      "expected": 0.037847557587395754,
+      "got": 0.037847557587395754,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present flip rate changed_label ci high",
+      "expected": 0.04847623235940865,
+      "got": 0.04847623235940865,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present flip rate same_label",
+      "expected": 0.04805440334095206,
+      "got": 0.04805440334095206,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present flip rate same_label ci low",
+      "expected": 0.04450335226199938,
+      "got": 0.04450335226199938,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b present flip rate same_label ci high",
+      "expected": 0.05191748175582917,
+      "got": 0.05191748175582917,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent label-changed correct_to_correct",
+      "expected": 1058,
+      "got": 1058,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent label-changed correct_to_wrong",
+      "expected": 4014,
+      "got": 4014,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent label-changed wrong_to_correct",
+      "expected": 3945,
+      "got": 3945,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent label-changed wrong_to_wrong",
+      "expected": 330,
+      "got": 330,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate changed_label",
+      "expected": 0.14849684390713597,
+      "got": 0.14849684390713597,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate changed_label ci low",
+      "expected": 0.13208004226749542,
+      "got": 0.13208004226749542,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate changed_label ci high",
+      "expected": 0.16559604880154757,
+      "got": 0.16559604880154757,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate same_label",
+      "expected": 0.17652868308925196,
+      "got": 0.17652868308925196,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate same_label ci low",
+      "expected": 0.16350196667491593,
+      "got": 0.16350196667491593,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "27b absent flip rate same_label ci high",
+      "expected": 0.18970254626064084,
+      "got": 0.18970254626064084,
+      "source": "20260905T170538Z-mimic-cxr-cohort-sensitivity-5bbc8df2-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full pooled balanced accuracy",
+      "expected": 0.7173679585733146,
+      "got": 0.7173679585733146,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full pooled balanced ci low",
+      "expected": 0.7098976449119897,
+      "got": 0.7098976449119897,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full pooled balanced ci high",
+      "expected": 0.7249941890659996,
+      "got": 0.7249941890659996,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Atelectasis balanced accuracy",
+      "expected": 0.6230421746163254,
+      "got": 0.6230421746163254,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Cardiomegaly balanced accuracy",
+      "expected": 0.7658193908193909,
+      "got": 0.7658193908193909,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Consolidation balanced accuracy",
+      "expected": 0.8341873149114771,
+      "got": 0.8341873149114771,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Edema balanced accuracy",
+      "expected": 0.8490782657256244,
+      "got": 0.8490782657256244,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Enlarged Cardiomediastinum balanced accuracy",
+      "expected": 0.4800706203191143,
+      "got": 0.4800706203191143,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Fracture balanced accuracy",
+      "expected": 0.9375748637738959,
+      "got": 0.9375748637738959,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Lung Lesion balanced accuracy",
+      "expected": 0.6961316548649358,
+      "got": 0.6961316548649358,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Lung Opacity balanced accuracy",
+      "expected": 0.6014055242668342,
+      "got": 0.6014055242668342,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Pleural Effusion balanced accuracy",
+      "expected": 0.8327582409842015,
+      "got": 0.8327582409842015,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Pleural Other balanced accuracy",
+      "expected": 0.6076955193120848,
+      "got": 0.6076955193120848,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Pneumonia balanced accuracy",
+      "expected": 0.7143000057165723,
+      "got": 0.7143000057165723,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Pneumothorax balanced accuracy",
+      "expected": 0.8528607871720116,
+      "got": 0.8528607871720116,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full Support Devices balanced accuracy",
+      "expected": 0.5354505563405236,
+      "got": 0.5354505563405236,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells full No Finding balanced accuracy",
+      "expected": 0.7324299993092284,
+      "got": 0.7324299993092284,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only pooled balanced accuracy",
+      "expected": 0.6651337448902817,
+      "got": 0.6651337448902817,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only pooled balanced ci low",
+      "expected": 0.6576828069578952,
+      "got": 0.6576828069578952,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only pooled balanced ci high",
+      "expected": 0.6724073631086661,
+      "got": 0.6724073631086661,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Atelectasis balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Cardiomegaly balanced accuracy",
+      "expected": 0.655517845033974,
+      "got": 0.655517845033974,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Consolidation balanced accuracy",
+      "expected": 0.6453899198216049,
+      "got": 0.6453899198216049,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Edema balanced accuracy",
+      "expected": 0.6584387847246976,
+      "got": 0.6584387847246976,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Enlarged Cardiomediastinum balanced accuracy",
+      "expected": 0.4818310403777271,
+      "got": 0.4818310403777271,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Fracture balanced accuracy",
+      "expected": 0.5861790222185295,
+      "got": 0.5861790222185295,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Lung Lesion balanced accuracy",
+      "expected": 0.4991227380015736,
+      "got": 0.4991227380015736,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Lung Opacity balanced accuracy",
+      "expected": 0.5025298988040479,
+      "got": 0.5025298988040479,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Pleural Effusion balanced accuracy",
+      "expected": 0.7397359389920637,
+      "got": 0.7397359389920637,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Pleural Other balanced accuracy",
+      "expected": 0.5287460469743808,
+      "got": 0.5287460469743808,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Pneumonia balanced accuracy",
+      "expected": 0.5368683187560739,
+      "got": 0.5368683187560739,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Pneumothorax balanced accuracy",
+      "expected": 0.7107628765792031,
+      "got": 0.7107628765792031,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only Support Devices balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells image_only No Finding balanced accuracy",
+      "expected": 0.5242990170019912,
+      "got": 0.5242990170019912,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only pooled balanced accuracy",
+      "expected": 0.7703566562685362,
+      "got": 0.7703566562685362,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only pooled balanced ci low",
+      "expected": 0.7642896843856574,
+      "got": 0.7642896843856574,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only pooled balanced ci high",
+      "expected": 0.7760961211499817,
+      "got": 0.7760961211499817,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Atelectasis balanced accuracy",
+      "expected": 0.8226555410896753,
+      "got": 0.8226555410896753,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Cardiomegaly balanced accuracy",
+      "expected": 0.8081520460552718,
+      "got": 0.8081520460552718,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Consolidation balanced accuracy",
+      "expected": 0.8868163708801159,
+      "got": 0.8868163708801159,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Edema balanced accuracy",
+      "expected": 0.8820714811910364,
+      "got": 0.8820714811910364,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Enlarged Cardiomediastinum balanced accuracy",
+      "expected": 0.5113613236730706,
+      "got": 0.5113613236730706,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Fracture balanced accuracy",
+      "expected": 0.9055106661404566,
+      "got": 0.9055106661404566,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Lung Lesion balanced accuracy",
+      "expected": 0.7719053238919487,
+      "got": 0.7719053238919487,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Lung Opacity balanced accuracy",
+      "expected": 0.687702111427738,
+      "got": 0.687702111427738,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Pleural Effusion balanced accuracy",
+      "expected": 0.9106935078760903,
+      "got": 0.9106935078760903,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Pleural Other balanced accuracy",
+      "expected": 0.579800039086096,
+      "got": 0.579800039086096,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Pneumonia balanced accuracy",
+      "expected": 0.7102055107757389,
+      "got": 0.7102055107757389,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Pneumothorax balanced accuracy",
+      "expected": 0.830448250728863,
+      "got": 0.830448250728863,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only Support Devices balanced accuracy",
+      "expected": 0.7836430823991425,
+      "got": 0.7836430823991425,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells text_only No Finding balanced accuracy",
+      "expected": 0.6957789350704737,
+      "got": 0.6957789350704737,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only pooled balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only pooled balanced ci low",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only pooled balanced ci high",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Atelectasis balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Cardiomegaly balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Consolidation balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Edema balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Enlarged Cardiomediastinum balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Fracture balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Lung Lesion balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Lung Opacity balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Pleural Effusion balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Pleural Other balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Pneumonia balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Pneumothorax balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only Support Devices balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells question_only No Finding balanced accuracy",
+      "expected": 0.5,
+      "got": 0.5,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells pooled interaction",
+      "expected": -0.21812244258550328,
+      "got": -0.21812244258550328,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells pooled interaction ci low",
+      "expected": -0.2238449342588135,
+      "got": -0.2238449342588135,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    },
+    {
+      "check": "cells pooled interaction ci high",
+      "expected": -0.2121431883700506,
+      "got": -0.2121431883700506,
+      "source": "20260905T172430Z-mimic-cxr-all14-modality-cells-543640cc-seed0",
+      "ok": true
+    }
+  ]
+}

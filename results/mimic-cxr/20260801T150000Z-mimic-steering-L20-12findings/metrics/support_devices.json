@@ -1,0 +1,130 @@
+{
+  "n_cases": 150,
+  "layer": 20,
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_support_devices_test_n3199_27b_resid.npz",
+  "n_image_ignoring": 144,
+  "n_concordant_correct": 57,
+  "direction_norm": 235.6146549877046,
+  "scales": [
+    0.0,
+    500.0,
+    1500.0,
+    3000.0,
+    6000.0
+  ],
+  "results": {
+    "targeted": [
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 0.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 500.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 1500.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 3000.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 6000.0
+      }
+    ],
+    "global": [
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 0.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 500.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.08771929824561403,
+        "n_degrade_eligible": 57,
+        "scale": 1500.0
+      },
+      {
+        "flip_rate": 0.4097222222222222,
+        "n_eligible": 144,
+        "degradation_rate": 0.12280701754385964,
+        "n_degrade_eligible": 57,
+        "scale": 3000.0
+      },
+      {
+        "flip_rate": 0.4652777777777778,
+        "n_eligible": 144,
+        "degradation_rate": 0.2982456140350877,
+        "n_degrade_eligible": 57,
+        "scale": 6000.0
+      }
+    ],
+    "random_null": [
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 0.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 500.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 1500.0
+      },
+      {
+        "flip_rate": 0.4305555555555556,
+        "n_eligible": 144,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 57,
+        "scale": 3000.0
+      },
+      {
+        "flip_rate": 0.4236111111111111,
+        "n_eligible": 144,
+        "degradation_rate": 0.03508771929824561,
+        "n_degrade_eligible": 57,
+        "scale": 6000.0
+      }
+    ]
+  }
+}

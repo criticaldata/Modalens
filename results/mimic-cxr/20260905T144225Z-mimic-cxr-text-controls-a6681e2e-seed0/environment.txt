@@ -1,0 +1,8 @@
+# Captured from the jobs, 2026-09-05. Quoted from sacct and $WORK/logs/textctl_<job>_<task>.out.
+scheduler: SLURM jobs 22036547, array tasks 0-1, states ['COMPLETED']
+partition: mit_preemptable   gres: gpu:h100:1 per task
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB; NVIDIA H100 NVL, 95830 MiB
+nodes: node1709, node2501
+window: 2026-09-05T10:42:25 to 2026-09-05T13:25:04 local (2026-09-05T14:42:25Z to 2026-09-05T17:25:04Z)
+repo HEAD at run time: a6681e2e7ce69c28a525e16c910f6bdad0ab4484
+launcher: slurm/39-text-controls.sh from the exp/mimic-text-controls worktree

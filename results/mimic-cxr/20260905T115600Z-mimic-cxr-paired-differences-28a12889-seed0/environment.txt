@@ -1,0 +1,9 @@
+# Captured on the login node, 2026-09-05. CPU only, no GPU, no model load.
+host: login008
+kernel: 5.14.0-687.39.1.el9_8.x86_64
+python: 3.11.15 (/home/sebasmos/.conda/envs/modalens/bin/python)
+numpy: 2.4.6
+window: 2026-09-05T11:56:00Z to 2026-09-05T11:56:02Z
+repo HEAD at run time: 28a12889d48fc2a611afa3c133863b7cbe8f6262
+driver: scripts/summarize_paired_differences.py
+inputs: results/mimic-cxr/20260904T211933Z-mimic-cxr-modality-ablation-cell-d-78ed7fbf-seed0, results/mimic-cxr/20260904T221815Z-mimic-cxr-modality-order-full-6d99c213-seed0, /orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_test.json (sha256 35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8)

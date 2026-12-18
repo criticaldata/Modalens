@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T141931Z-omnimedvqa-activation-patching-328-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA activation patching across conditions (#328; mirrors VQA-RAD #343 / EXP-M35 #90)",
+  "started_at": "2026-08-26T19:56:59Z",
+  "finished_at": "2026-08-26T20:45:07Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_activation_patching.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_activation_patching.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "924577e2574309196558563c8c6583b16c423f65d11a9cdd0821a4388132fbc8"
+  },
+  "artifacts": [],
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "n_layers": 62,
+    "n_flip_cases": 29,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "per_layer": "[{\"layer\": 0, \"patch_success_rate\": 0.0, \"change_from_concordant\": 0.0023}, {\"layer\": 1, \"patch_success_rate\": 0.0, \"change_from_concordant\": 0.0023}, {\"layer\": 2, \"patch_success_rate\": 0.0, \"change_from_concordant\": 0.0}, {\"layer\": 3, \"patch_success_rate\": 0.0, \"change_from_concordant\": 0.0023}, {\"layer\": 4, \"patch_success_rate\": 0.0, \"change_from_concordant\": 0.0047}, {\"layer\": 5, \"patch_success",
+    "first_layer_patch_success_above_half": 44,
+    "peak_layer": 60,
+    "peak_patch_success_ci[0]": 1.0,
+    "peak_patch_success_ci[1]": 1.0,
+    "peak_patch_success_ci[2]": 1.0,
+    "ceiling_layer_success_ci[0]": 1.0,
+    "ceiling_layer_success_ci[1]": 1.0,
+    "ceiling_layer_success_ci[2]": 1.0,
+    "trajectory_commitment_median": 45.0,
+    "trajectory_never_diverged_rate": 0.0468,
+    "verdict": "29 of 427 cases have disagreeing baselines and carry the causal signal. First layer where patch success clears 0.5: 44; peak at layer 60; the trajectory commitment median (correlational) is 45.0. Judge the causal depth against the layer-61 ceiling cell, which is what fully-effective looks like on this lane."
+  },
+  "limitations": [
+    "Only 29 of 427 cases have disagreeing baselines, so the success curve is CI-width-first.",
+    "Chance framing caveat (#432): per-case chance is 1/k; pooled ~0.478.",
+    "runtime 13:31:27Z-14:19:31Z (48m) on GPU 7",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T141931Z-omnimedvqa-activation-patching-328-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name."
+  ],
+  "superseded_by": "20260813T013554Z-omnimedvqa-activation-patching-328-noop-guarded-b826c70d-seed0"
+}

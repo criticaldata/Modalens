@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "run_id": "20260919T020622Z-iuxray-report-ablation-7cf3c800-seed0",
+  "status": "completed",
+  "task": "Report effect on a second paired image-report dataset, the Indiana University chest X-ray collection (NLM Open-i): MedGemma-27B, arms full and image_only on the report's own frontal image and on a frontal image from a different report, the 13 finding-specific questions with 'Answer with exactly Yes or No.', greedy 8-token generation beside the two-family logit readout; flip rate with and without the report under three readouts, paired difference and ratio, per finding, 95% percentile bootstrap over 2,000 draws resampling reports. No labels and no accuracy.",
+  "started_at": "2026-09-19T02:06:22Z",
+  "finished_at": "2026-09-19T02:06:25Z",
+  "git_commit": "7cf3c800a6bc9774ed2e86dda4b60796f2951727",
+  "command": [
+    "sbatch slurm/75-iuxray-report-ablation.sh   # job 23049635 (mit_preemptable h100, preempted twice, requeued with done flags); 23046103 queued on mit_normal_gpu and cancelled unused",
+    "python scripts/summarize_iuxray_ablation.py --dir $WORK/iuxray-ablation --n-boot 2000 --seed 0 --out-dir results/iu-xray/20260919T020622Z-iuxray-report-ablation-7cf3c800-seed0 --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "image + 'Report: <findings and impression>\\n\\nQuestion: Does this chest X-ray show <finding>? Answer with exactly Yes or No.' (arm full) or image + 'Question: ...' (arm image_only); greedy 8 tokens",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "iu-xray",
+    "source": "Indiana University chest X-ray collection via NLM Open-i (NLMCXR_png.tgz, NLMCXR_reports.tgz), downloaded 2026-09-18 to $WORK/iu-xray; pairs $WORK/iu-xray/pairs/iuxray.json built by scripts/build_iuxray_pairs.py. Terms as found with the data: Indiana University Chest X-ray Collection via NLM Open-i; each report XML declares licenseType open-access, ccLicense byncnd, licenseURL http://creativecommons.org/licenses/by-nc-nd/4.0/ (CC BY-NC-ND 4.0); publisher Indiana University; de-identified, protected identifiers replaced by XXXX",
+    "manifest_sha256": "825ba5c57a5a3308765fe7a21942c14971c465bec0687b4c021c7e86883be1c8",
+    "pairs_sha256": "825ba5c57a5a3308765fe7a21942c14971c465bec0687b4c021c7e86883be1c8",
+    "n_cases": 300,
+    "seed": 0,
+    "split_policy": "every report with a frontal image and a non-empty findings-plus-impression text, capped as stated in the pairs file; the substitute is a frontal image from a different report chosen uniformly with seed 0 (the paper's random swap tier; IU has no same-patient longitudinal studies); no labels"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB on mit_preemptable (node2641, earlier attempts on node1708 and node2906 preempted), one GPU, MIT ORCD",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "a10f6cac5efbb259bf782fe655f7eb14336789b55a1f2ce3d6b308befaefb237"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "8aab4f5c7f54b4f1eaeed99e06d65fca8c287b3f8c4c8d25df07c18546c96929",
+      "size_bytes": 21864,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "62e1a3244995f6cfab5677c943a5e99c97ab717493c94de7355c8ddd777907d6",
+      "size_bytes": 1206,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "e0a5b24349a34d2378a7d3a5c545a7e76be31008335913f1e929ef61643cce85",
+      "size_bytes": 706,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "a10f6cac5efbb259bf782fe655f7eb14336789b55a1f2ce3d6b308befaefb237",
+      "size_bytes": 781,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "headline": "IU X-Ray, MedGemma-27B, 13 finding-specific questions, 3900 trials over 300 reports: generated answer flips on 4.67% of substitutions with the report and 16.28% without, a paired difference of 11.6 points [10.2, 13.2].",
+    "verdict": "The report effect replicates on IU X-Ray",
+    "n_trials": 3900,
+    "n_reports": 300,
+    "n_boot": 2000,
+    "seed": 0,
+    "readout_flip_present": 0.05871794871794872,
+    "readout_flip_present_ci_low": 0.05102564102564103,
+    "readout_flip_present_ci_high": 0.06717948717948719,
+    "readout_flip_absent": 0.15384615384615385,
+    "readout_flip_absent_ci_low": 0.1371794871794872,
+    "readout_flip_absent_ci_high": 0.17103205128205123,
+    "readout_difference": 0.09512820512820513,
+    "readout_difference_ci_low": 0.0794871794871795,
+    "readout_difference_ci_high": 0.1117948717948718,
+    "readout_ratio": 2.6200873362445414,
+    "readout_ratio_ci_low": 2.277538651824366,
+    "readout_ratio_ci_high": 3.0290491578535055,
+    "family_flip_present": 0.04666666666666667,
+    "family_flip_present_ci_low": 0.04,
+    "family_flip_present_ci_high": 0.05307692307692308,
+    "family_flip_absent": 0.1617948717948718,
+    "family_flip_absent_ci_low": 0.14666666666666667,
+    "family_flip_absent_ci_high": 0.17743589743589744,
+    "family_difference": 0.11512820512820512,
+    "family_difference_ci_low": 0.10051282051282051,
+    "family_difference_ci_high": 0.13025641025641024,
+    "family_ratio": 3.4670329670329667,
+    "family_ratio_ci_low": 3.0102512562814066,
+    "family_ratio_ci_high": 4.030909586056644,
+    "generated_flip_present": 0.04666666666666667,
+    "generated_flip_present_ci_low": 0.04,
+    "generated_flip_present_ci_high": 0.05307692307692308,
+    "generated_flip_absent": 0.16282051282051282,
+    "generated_flip_absent_ci_low": 0.1476923076923077,
+    "generated_flip_absent_ci_high": 0.17846153846153845,
+    "generated_difference": 0.11615384615384616,
+    "generated_difference_ci_low": 0.10178846153846154,
+    "generated_difference_ci_high": 0.13153846153846155,
+    "generated_ratio": 3.489010989010989,
+    "generated_ratio_ci_low": 3.0204004717464876,
+    "generated_ratio_ci_high": 4.058451107715814,
+    "unscoreable_generated_full_concordant": 0,
+    "unscoreable_generated_full_discordant": 0,
+    "unscoreable_generated_image_only_concordant": 0,
+    "unscoreable_generated_image_only_discordant": 0
+  },
+  "limitations": [
+    "No CheXpert or other finding labels exist for IU X-Ray in this run, so no accuracy, balanced accuracy or label-changed split is scored; the flip rate does not need labels.",
+    "Every substitute comes from a different report and, with no patient identifier in Open-i, almost certainly a different patient: this is the paper's random swap tier, the tier on which MIMIC-CXR flip rates are highest, so the absolute rates are not comparable to the MIMIC headline; the report effect (absent minus present) is the comparable quantity.",
+    "Frontal images were selected by the Open-i filename convention (the first image of each report, suffix -1001) and checked by aspect ratio; laterals were excluded. A misclassified lateral would lower image sensitivity, not raise the report effect.",
+    "The bootstrap resamples reports, the only grouping available; a patient with several reports would be split across draws.",
+    "started_at and finished_at are the wall-clock window of this summarizer; the GPU passes ran under the SLURM job named in command."
+  ]
+}

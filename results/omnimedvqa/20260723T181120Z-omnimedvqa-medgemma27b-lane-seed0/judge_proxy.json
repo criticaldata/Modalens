@@ -1,0 +1,16 @@
+{
+  "model_judge": "google/medgemma-4b-it",
+  "model_under_study": "google/medgemma-27b-it",
+  "n_pairs": 427,
+  "note": "PROXY validation, not human. judge_flip = the 4B's answer differs across the two images (image decisive).",
+  "image_decisive_by_judge_rate": 0.178,
+  "among_27b_image_ignoring": {
+    "n": 398,
+    "judge_confirms_image_decisive_rate": 0.186,
+    "both_models_ignore_rate": 0.814
+  },
+  "among_27b_grounded": {
+    "n": 29,
+    "judge_also_flips_rate": 0.069
+  }
+}

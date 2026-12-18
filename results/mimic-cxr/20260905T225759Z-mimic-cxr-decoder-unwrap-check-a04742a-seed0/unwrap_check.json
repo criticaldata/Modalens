@@ -1,0 +1,337 @@
+{
+  "issue": 65,
+  "task": "verify inner-decoder unwrap + residual convention",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "transformers_version": "5.3.0",
+  "torch_version": "2.10.0+cu128",
+  "dtype": "torch.bfloat16",
+  "image": "/orcd/pool/006/lceli_shared/data/mimic-cxr-images/files/mimic-cxr-jpg/2.0.0/files/p10/p_000003/s_000025/img_000059.jpg",
+  "question": "Does this chest X-ray show cardiomegaly?",
+  "unwrap_check": {
+    "n_layers": 62,
+    "d_model": 5376,
+    "expected_n_layers": 62,
+    "expected_d_model": 5376,
+    "decoder_module": "Gemma3TextModel",
+    "ok": true
+  },
+  "per_layer_hidden_states_vs_hook": [
+    {
+      "layer": 0,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 1,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 2,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 3,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 4,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 5,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 6,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 7,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 8,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 9,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 10,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 11,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 12,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 13,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 14,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 15,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 16,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 17,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 18,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 19,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 20,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 21,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 22,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 23,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 24,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 25,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 26,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 27,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 28,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 29,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 30,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 31,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 32,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 33,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 34,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 35,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 36,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 37,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 38,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 39,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 40,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 41,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 42,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 43,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 44,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 45,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 46,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 47,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 48,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 49,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 50,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 51,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 52,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 53,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 54,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 55,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 56,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 57,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 58,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 59,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 60,
+      "matches": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "layer": 61,
+      "matches": false,
+      "max_abs_diff": 835583.4375
+    }
+  ],
+  "n_layers_match": 61,
+  "n_layers_total": 62,
+  "last_entry_vs_post_norm_max_abs_diff": 0.0,
+  "last_entry_is_post_final_norm": true,
+  "exactly_the_known_last_layer_trap": true,
+  "verdict": "CONFIRMED: hidden_states[i] matches a live hook's own capture of decoder layer i-1's output for every layer EXCEPT the last (layer 61), which differs by 835583.4375 max abs and is bit-identical to the final norm of that layer's output. This is HF's capture_outputs tying hidden_states[-1] to the POST-final-norm last_hidden_state rather than the raw last-layer output, the exact off-by-one-style trap this issue warned about, now directly demonstrated (previously only inferred from #90's noop-control symptom). Any code treating hidden_states[-1] as 'layer 61's own residual' (as the tuned lens's naive per-layer indexing would) is reading the POST-norm state at that one index, not the raw residual every other index gives."
+}

@@ -1,0 +1,379 @@
+{
+  "n_shards": 10,
+  "n_cases": 400,
+  "n_patients": 282,
+  "layers_swept": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60
+  ],
+  "n_layers_swept": 21,
+  "conditions": [
+    "image:cumulative:answer",
+    "image:cumulative:text",
+    "image:single:answer",
+    "image:single:text",
+    "image_matched:cumulative:answer",
+    "image_matched:cumulative:text",
+    "image_matched:single:answer",
+    "image_matched:single:text",
+    "report:cumulative:answer",
+    "report:cumulative:text",
+    "report:single:answer",
+    "report:single:text",
+    "report_matched:cumulative:answer",
+    "report_matched:cumulative:text",
+    "report_matched:single:answer",
+    "report_matched:single:text",
+    "text_all:cumulative:answer",
+    "text_all:cumulative:text",
+    "text_all:single:answer",
+    "text_all:single:text"
+  ],
+  "baseline_report_present_flip_rate": 0.015,
+  "baseline_report_absent_flip_rate": 0.12,
+  "baselines": {
+    "report_present": {
+      "flip_rate": 0.015,
+      "flip_rate_ci95": [
+        0.004842615012106538,
+        0.02777953586497889
+      ],
+      "n_cases": 400,
+      "n_flipped": 6,
+      "agreement_report_label_concordant": 0.9175,
+      "agreement_report_label_substituted": 0.9175,
+      "flip_rate_decisive": 0.02,
+      "flip_rate_decisive_ci95": [
+        0.006514657980456026,
+        0.037291306353049676
+      ],
+      "n_decisive": 300
+    },
+    "report_absent": {
+      "flip_rate": 0.12,
+      "flip_rate_ci95": [
+        0.08915543361565073,
+        0.15384615384615385
+      ],
+      "n_cases": 400,
+      "n_flipped": 48,
+      "agreement_report_label_concordant": 0.73,
+      "agreement_report_label_substituted": 0.71,
+      "flip_rate_decisive": 0.13,
+      "flip_rate_decisive_ci95": [
+        0.09301555521330664,
+        0.16887417218543047
+      ],
+      "n_decisive": 300
+    },
+    "noop": {
+      "identical_logit_rate": 1.0
+    }
+  },
+  "instrument_check": {
+    "point": "report / cumulative / text / L0 (no non-report position may read the report at any layer)",
+    "flip_rate": 0.0775,
+    "flip_rate_ci95": [
+      0.0525,
+      0.10354597959795973
+    ],
+    "report_present_baseline": 0.015,
+    "report_absent_baseline": 0.12,
+    "agreement_report_label_concordant": 0.7575,
+    "baseline_agreement_report_label_concordant": 0.9175,
+    "absent_agreement_report_label_concordant": 0.73,
+    "identical_logit_rate": 0.0
+  },
+  "span_sizes": {
+    "report": {
+      "median": 87.0,
+      "min": 6,
+      "max": 253
+    },
+    "report_matched": {
+      "median": 26.0,
+      "min": 6,
+      "max": 29
+    },
+    "image_matched": {
+      "median": 87.0,
+      "min": 6,
+      "max": 253
+    },
+    "text_all": {
+      "median": 26.0,
+      "min": 24,
+      "max": 29
+    },
+    "image": {
+      "median": 256.0,
+      "min": 256,
+      "max": 256
+    }
+  },
+  "peak_report_arm_by_condition": {
+    "cumulative/answer": {
+      "layer": 56,
+      "flip_rate": 0.02,
+      "flip_rate_ci95": [
+        0.007424828073940399,
+        0.03544528689841289
+      ],
+      "restoration_fraction": 0.04761904761904763
+    },
+    "cumulative/text": {
+      "layer": 22,
+      "flip_rate": 0.14,
+      "flip_rate_ci95": [
+        0.10831234256926953,
+        0.17476791155835866
+      ],
+      "restoration_fraction": 1.1904761904761905
+    },
+    "single/answer": {
+      "layer": 24,
+      "flip_rate": 0.02,
+      "flip_rate_ci95": [
+        0.007499532418952618,
+        0.03431583321289203
+      ],
+      "restoration_fraction": 0.04761904761904763
+    },
+    "single/text": {
+      "layer": 24,
+      "flip_rate": 0.025,
+      "flip_rate_ci95": [
+        0.009900990099009901,
+        0.04275698977485535
+      ],
+      "restoration_fraction": 0.09523809523809526
+    }
+  },
+  "separating_points": [
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 0,
+      "flip_rate": 0.0775,
+      "flip_rate_ci95": [
+        0.0525,
+        0.10354597959795973
+      ],
+      "control_flip_rate": 0.02,
+      "control_flip_rate_ci95": [
+        0.007444168734491315,
+        0.03508992330071408
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 4,
+      "flip_rate": 0.0875,
+      "flip_rate_ci95": [
+        0.06106718367181647,
+        0.11634272559380288
+      ],
+      "control_flip_rate": 0.02,
+      "control_flip_rate_ci95": [
+        0.007407407407407408,
+        0.03517809450274039
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 8,
+      "flip_rate": 0.0925,
+      "flip_rate_ci95": [
+        0.06683788719488915,
+        0.12098959734552954
+      ],
+      "control_flip_rate": 0.02,
+      "control_flip_rate_ci95": [
+        0.007444168734491315,
+        0.03508992330071408
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 12,
+      "flip_rate": 0.1075,
+      "flip_rate_ci95": [
+        0.08028968406417504,
+        0.13793327945402298
+      ],
+      "control_flip_rate": 0.0175,
+      "control_flip_rate_ci95": [
+        0.0051147632966229975,
+        0.03178874584742553
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 16,
+      "flip_rate": 0.11,
+      "flip_rate_ci95": [
+        0.08188585607940446,
+        0.14078372991611843
+      ],
+      "control_flip_rate": 0.0175,
+      "control_flip_rate_ci95": [
+        0.005,
+        0.03194497527830859
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 20,
+      "flip_rate": 0.1225,
+      "flip_rate_ci95": [
+        0.09302179502161972,
+        0.15561375935598515
+      ],
+      "control_flip_rate": 0.02,
+      "control_flip_rate_ci95": [
+        0.007407407407407408,
+        0.03517809450274039
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 22,
+      "flip_rate": 0.14,
+      "flip_rate_ci95": [
+        0.10831234256926953,
+        0.17476791155835866
+      ],
+      "control_flip_rate": 0.025,
+      "control_flip_rate_ci95": [
+        0.010202786698435719,
+        0.04218624618841276
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 23,
+      "flip_rate": 0.1325,
+      "flip_rate_ci95": [
+        0.10224302382729308,
+        0.16710986568750594
+      ],
+      "control_flip_rate": 0.0225,
+      "control_flip_rate_ci95": [
+        0.00797406051395413,
+        0.03837559466228476
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 24,
+      "flip_rate": 0.07,
+      "flip_rate_ci95": [
+        0.04622590532208915,
+        0.09610389610389611
+      ],
+      "control_flip_rate": 0.025,
+      "control_flip_rate_ci95": [
+        0.010335251338607849,
+        0.04177419844086508
+      ]
+    },
+    {
+      "arm": "report",
+      "control_arm": "image_matched",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 25,
+      "flip_rate": 0.065,
+      "flip_rate_ci95": [
+        0.04239401496259352,
+        0.09003502916040049
+      ],
+      "control_flip_rate": 0.02,
+      "control_flip_rate_ci95": [
+        0.007444168734491315,
+        0.03508992330071408
+      ]
+    },
+    {
+      "arm": "report_matched",
+      "control_arm": "text_all",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 0,
+      "flip_rate": 0.0475,
+      "flip_rate_ci95": [
+        0.0274982855361596,
+        0.07
+      ],
+      "control_flip_rate": 0.01,
+      "control_flip_rate_ci95": [
+        0.0024271844660194173,
+        0.02040946813508011
+      ]
+    },
+    {
+      "arm": "report_matched",
+      "control_arm": "text_all",
+      "variant": "cumulative",
+      "query_scope": "text",
+      "layer": 8,
+      "flip_rate": 0.04,
+      "flip_rate_ci95": [
+        0.022058823529411766,
+        0.06107010209223762
+      ],
+      "control_flip_rate": 0.0025,
+      "control_flip_rate_ci95": [
+        0.0,
+        0.007692307692307693
+      ]
+    }
+  ],
+  "verdict": "12 swept point(s) where the report arm's 95% interval clears both the report-present baseline and its magnitude-matched control's interval",
+  "curve_csv": "repko_curve.csv"
+}

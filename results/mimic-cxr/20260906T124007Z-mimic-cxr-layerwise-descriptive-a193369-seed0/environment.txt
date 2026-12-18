@@ -1,0 +1,52 @@
+# Captured on the ORCD login node, 2026-09-06. CPU only: this run reads cached readouts and
+# runs no forward pass, loads no model and requests no GPU.
+host: login007, 448 logical cores visible, no SLURM allocation, no GPU used or requested
+driver: scripts/mimic_layerwise_descriptive.py --pairs $WORK/pairs/mimic_test.json --out-dir <this record> --n-boot 2000 --seed 0
+repo HEAD at run time: a193369dffc08e82bef25afb484b5b193b9fe79f on exp/mimic-layerwise-descriptive (branched from origin/main 6e8937c)
+wall clock: 2026-09-06T12:40:07Z to 2026-09-06T12:40:27Z
+Python 3.11.15
+numpy==2.4.6
+
+# Inputs. The report-present readouts are the per-finding headline stores; the report-absent
+# readouts are the all-14 no-report stores, which were produced from the same per-finding pair
+# files with the report dropped from the prompt and nothing else changed.
+pairs sha256: 35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8  $WORK/pairs/mimic_test.json
+report-present store sha256: 3c138bc1d10c2652717828dfd4c9b50b27169c9634d8a8097eb1f7d7b41cc096  $WORK/stores/perfinding_atelectasis_test_n3199_27b.npz
+report-present store sha256: 0099eedd91b5a8982570d1b0124da45520b549339365d34c259e2fc45718a251  $WORK/stores/perfinding_cardiomegaly_test_n3199_27b.npz
+report-present store sha256: c99daaadf42b0e452950ce5e63f907bae4857424d9cf643501a39946ba4c80fc  $WORK/stores/perfinding_consolidation_test_n3199_27b.npz
+report-present store sha256: 5285125dc4a54150fc66436094410c49ccf51f77d2b965d8cafcafe560a255f6  $WORK/stores/perfinding_edema_test_n3199_27b.npz
+report-present store sha256: d85794838da7f62cca88d560d565b5d52c63cb6c1810d5e2850b613192540f2f  $WORK/stores/perfinding_enlarged_cardiomediastinum_test_n3199_27b.npz
+report-present store sha256: d18a172774119a0dd2cc2aa473ee42f7ab7717e965b34a5b1ceefbfe4cf959f6  $WORK/stores/perfinding_fracture_test_n3199_27b.npz
+report-present store sha256: cff669fcb695a87b33875f0d6e8b11c5417f5cbb3f9d35b30bbc4a4100db675b  $WORK/stores/perfinding_lung_lesion_test_n3199_27b.npz
+report-present store sha256: 96ade6343adad9184caf23be90de844901dff0d1c228b24b02164310796afd2e  $WORK/stores/perfinding_lung_opacity_test_n3199_27b.npz
+report-present store sha256: ae3cf00c257dd38a82c7a905ba21328b01c971b687fcda27b81c93dd131f8f06  $WORK/stores/perfinding_no_finding_test_n3199_27b.npz
+report-present store sha256: 82be9e9ea3a1e26a434b93133c4ea1fe672bbeacb83bdf71335430ecf49f2c4c  $WORK/stores/perfinding_pleural_effusion_test_n3199_27b.npz
+report-present store sha256: ba241ceddf4b45ee0967d6d24facdbdaac721ea630253685700b587d18762273  $WORK/stores/perfinding_pleural_other_test_n3199_27b.npz
+report-present store sha256: 3af7a3ef44a51a00ebd3d20fd8155359f554e8a8f1d93dbe0512c7a57b9fed5a  $WORK/stores/perfinding_pneumonia_test_n3199_27b.npz
+report-present store sha256: 6221f4a96a5e951d4a5350b877020214167fab3c291d6ba447e0c3c1211f9fc2  $WORK/stores/perfinding_pneumothorax_test_n3199_27b.npz
+report-present store sha256: 173e8983c85831b16557e942af9b1e4c10e5a3e7a0db9e21034d478e6bfdf0ab  $WORK/stores/perfinding_support_devices_test_n3199_27b.npz
+report-absent store sha256: 1b25fc60fbfcc8659e99d830c5f6128a98893c70d6fa266b1376410f6403760b  $WORK/all14-no-report/atelectasis.npz
+report-absent store sha256: b7acd210d70735c0d74594a4118d95af68e5714d85cabb71e5ef25abdcd6442a  $WORK/all14-no-report/cardiomegaly.npz
+report-absent store sha256: 75c734c63bc7f39c03c16ed1b089e3384cb8af0a90f694c38eafffb535f90fb4  $WORK/all14-no-report/consolidation.npz
+report-absent store sha256: 1776e8087be23d2fc538773def2ebd0f41f250dea884b42be67fdd2d9ea78ded  $WORK/all14-no-report/edema.npz
+report-absent store sha256: ed64bf95a53bc6c6d33585d6ce5d7cadfc883368ddac2811e6247bf2f014b84d  $WORK/all14-no-report/enlarged_cardiomediastinum.npz
+report-absent store sha256: 79d3ea03bfe5de837809c809f09b904ee4fa4b7881fb8623124e49ae1dfc5ec4  $WORK/all14-no-report/fracture.npz
+report-absent store sha256: 992045d7ffd12b8a3fc94cfa32e501cbf96f07d9aa99dcbec7c2aa6e4d4a0277  $WORK/all14-no-report/lung_lesion.npz
+report-absent store sha256: b8b3d7ed17eb88f4a7122d8e40ad1caa7afb5fcc7eb2bb94a50ab31b49c41c82  $WORK/all14-no-report/lung_opacity.npz
+report-absent store sha256: 9f586dfb7f39053f44ee78142a105210b6d59ba03b7dbcac15d4042c02ab53fa  $WORK/all14-no-report/no_finding.npz
+report-absent store sha256: 1e4f3152ef4c2196b68565bce9b3fbf6dd37b183f778eb1f766647985e9408e8  $WORK/all14-no-report/pleural_effusion.npz
+report-absent store sha256: 043a00f012c0a136a6ae8fcd0c78fafa8eb0c95d1cffabf2dbaeb9e3f66ea3ff  $WORK/all14-no-report/pleural_other.npz
+report-absent store sha256: 24451cdcbc65a81b683e9a83ca385dc6fced26649f624556099e6b8fd36042ab  $WORK/all14-no-report/pneumonia.npz
+report-absent store sha256: 5eee87dfe4bd5648f1b0ec92a3964591ab41d42f8f8cc4c0485781726d6a370f  $WORK/all14-no-report/pneumothorax.npz
+report-absent store sha256: 6811c7f26bb16c1f53547cf3e15121c102a8dd3f840165e273fc92aaa596b5b3  $WORK/all14-no-report/support_devices.npz
+
+# Assembly checks run before any statistic, all four exact to 1e-9 or the run stops.
+one-question report-present output flip rate 0.013754298218193186 against $WORK/stores/mimic_logitcmp_test.npz, the direct one-question store (also identical case by case on both image sides)
+one-question report-absent output flip rate 0.10284463894967177 against results/mimic-cxr/20260905T221856Z-mimic-cxr-historical-report-0fa6612-seed0 metric historical_report_removed_reference_flip_rate (cell D)
+all-14 report-present output flip rate 0.0470012950475595 against results/mimic-cxr/20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0 metric report_present/flip/rate, the endpoint of the published curve
+all-14 report-absent output flip rate 0.17067833698030635 against the same record's report_absent/flip/rate
+
+# Store metadata, read from the npz files themselves.
+model: google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, both conditions
+readout_method: logit_lens, both conditions; answer_labels ['yes' 'no'], both conditions; read_layer 41 (a store field the analysis does not use, every layer is read here)
+render_config: report-absent stores record modality_order=image_first;preprocessing=native;system_prompt=no;report=dropped; the per-finding report-present stores predate that field and record none, so the prompt match rests on the no-report run having been built from the same per-finding pair files to reproduce those trials with the report removed

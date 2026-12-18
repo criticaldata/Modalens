@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T105311Z-omnimedvqa-label-audit-335-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA answer-key and distractor-quality audit, label-noise sensitivity of the accuracy headline (#335)",
+  "started_at": "2026-08-26T19:29:22Z",
+  "finished_at": "2026-08-26T19:29:28Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_label_audit.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_label_audit.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "cpu on mit-critical-data-1",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "24c011e3f7e88f6472bc7bbce1d93a89871652e98699d7e6aca51a995e2752a7"
+  },
+  "artifacts": [],
+  "metrics": {
+    "n": 427,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "concordant_accuracy": 0.5761,
+    "n_suspect": 104,
+    "suspect_rate": 0.2436,
+    "flags.gt_in_question": 104,
+    "accuracy_on_clean_subset": 0.6068,
+    "n_clean": 323,
+    "accuracy_band_under_full_relabeling_of_suspects[0]": 0.459,
+    "accuracy_band_under_full_relabeling_of_suspects[1]": 0.7026,
+    "note_scope": "image_ignoring never reads the answer key, so the lane's ignoring/flip headlines are out of scope; accuracy is the exposed number.",
+    "verdict": "104/427 cases (24.4%) carry at least one mechanical answer-key flag ({'gt_in_question': 104}). Accuracy is 0.5761 pooled and 0.6068 on the 323-case clean subset; full adversarial relabeling of every flagged case bounds it to [0.4590, 0.7026]. The ignoring-rate headline is untouched by construction."
+  },
+  "limitations": [
+    "gt_in_question flags a text giveaway, not necessarily a wrong key: the answer can be both leaked and correct. The clean-subset accuracy (0.6068) and the adversarial band bound the exposure without judging individual keys.",
+    "Chance framing caveat (#432): per-case chance is 1/k (390 two-option cases), so read accuracies against ~0.478 pooled, not 0.25.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T105311Z-omnimedvqa-label-audit-335-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

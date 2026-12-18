@@ -1,0 +1,10 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "concordant_accuracy": 0.7308,
+  "aurc_max_prob_baseline": 0.1336,
+  "aurc_probe_grounded": 0.1989,
+  "probe_layer": 20,
+  "note": "lower AURC is better; probe confidence = OOF P(grounded) at the fixed pre-registered layer (MIMIC #161's, same model), not selected on this data"
+}

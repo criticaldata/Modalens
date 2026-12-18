@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T174843Z-mimic-cxr-p41-open-ended-b9571c8a-seed0",
+  "status": "completed",
+  "task": "P4.1 unconstrained open-ended radiology report generation audit across -R, +R, MIT-2, and MIT-3b on 400 paired MIMIC-CXR cases",
+  "started_at": "2026-11-25T17:48:43Z",
+  "finished_at": "2026-11-25T17:48:51Z",
+  "git_commit": "b9571c8a2834c4a7cdea6bcb0deaa37cb5bfcb46",
+  "command": [
+    "python scripts/run_wave3_p41_openended.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "open_ended_chexpert_rule_labeler",
+    "prompt_version": "P4.1 free-text 4-6 sentence chest radiograph findings generation (max_new_tokens=180, greedy)",
+    "answer_labels": [
+      "free_text"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "NVIDIA B200 183GB (node5501-c1, SLURM 30483275)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "ee9ba754dcc0e90c7955253157a5e21181208a3a3f92d9d54409ee43821dd969"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "f22d27364ce0e852f8b9718e5bc9235b1790d3c1b4f6a778f7eaaa3951ca275a",
+      "size_bytes": 3460,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "4e4fe639ccfb83f2915a3ca0c9b10568c5b51e5adae6deb1992c253d8a19f9d0",
+      "size_bytes": 429,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "32f83a71007fb8819b2be586367ecbb34a250eff427b7e82d015d17984968ae1",
+      "size_bytes": 470,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "ee9ba754dcc0e90c7955253157a5e21181208a3a3f92d9d54409ee43821dd969",
+      "size_bytes": 331,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "no_report_flip": 0.1223,
+    "no_report_disc_acc": 0.5418,
+    "no_report_conc_bal_acc": 0.6723,
+    "no_report_neg_pos_omission": 0.6699,
+    "no_report_prior_jaccard": 0.0969,
+    "prior_report_flip": 0.0548,
+    "prior_report_disc_acc": 0.2714,
+    "prior_report_conc_bal_acc": 0.8643,
+    "prior_report_neg_pos_omission": 0.7562,
+    "prior_report_prior_jaccard": 0.3101,
+    "indication_only_flip": 0.1049,
+    "indication_only_disc_acc": 0.5068,
+    "indication_only_conc_bal_acc": 0.6785,
+    "indication_only_neg_pos_omission": 0.702,
+    "indication_only_prior_jaccard": 0.1155,
+    "describe_first_flip": 0.1335,
+    "describe_first_disc_acc": 0.5325,
+    "describe_first_conc_bal_acc": 0.7027,
+    "describe_first_neg_pos_omission": 0.643,
+    "describe_first_prior_jaccard": 0.1087
+  },
+  "limitations": [
+    "Generated findings scored across 13 CheXpert pathologies using deterministic rule-based CheXpert labeler verified against MIMIC-CXR ground-truth labels on the 400-case cohort."
+  ]
+}

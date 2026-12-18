@@ -1,0 +1,8 @@
+# backfilled provenance note, not a live capture (written 2026-09-05, PR #213)
+# SLAKE difference-of-means steering intervention on MedGemma-27B (#173): forward-hook DOM direction at the naive median commitment layer L35 among image-ignoring cases, absolute scale grid 0.25 to 4 times the raw DOM vector, magnitude-matched random null; exploratory run, invalidated readout and layer selection
+# author's GPU box (/data/PROJECTS/modalens), one NVIDIA GPU, CUDA_VISIBLE_DEVICES=3; GPU model not recorded at run time
+# run 20260728T142300Z-slake-steering-a7bf6aca-seed0 started 2026-07-28T14:23:00Z; no environment capture was taken at run time
+# package versions unknown; the driver at that commit imported torch, transformers, numpy, PIL
+driver=scripts/run_slake_steering.py@a7bf6aca8e31c9877b354035923509f3cbea9113
+model=google/medgemma-27b-it@2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+CUDA_VISIBLE_DEVICES=3

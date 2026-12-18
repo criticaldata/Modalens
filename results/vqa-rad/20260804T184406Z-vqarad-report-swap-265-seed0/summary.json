@@ -1,0 +1,9 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "answer_change_rate": 0.1731,
+  "image_swap_flip_rate": 0.3077,
+  "baseline_yes_fraction": 0.1538,
+  "finding": "question-swap answer_change_rate vs image-swap flip_rate on the same cases; a text perturbation moving answers comparably is the symmetry result, a near-zero change means the model is image-anchored."
+}

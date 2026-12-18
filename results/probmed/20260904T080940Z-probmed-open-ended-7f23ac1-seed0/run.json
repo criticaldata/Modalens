@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T080940Z-probmed-open-ended-7f23ac1-seed0",
+  "status": "completed",
+  "task": "ProbMed #307 open-ended generation on the full paired test split",
+  "started_at": "2026-09-04T07:25:48Z",
+  "finished_at": "2026-09-04T08:09:53Z",
+  "git_commit": "7f23ac1f8370bf222a0ebe9ceffbdac18d58d264",
+  "command": [
+    "python",
+    "scripts/summarize_probmed_open_ended.py",
+    "--slice",
+    "slice-0of2.json",
+    "slice-1of2.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "open_ended_greedy_generation",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "manifest_sha256": "f60fcb532717a8934d6c4a43178cc9d6ff5237597225a8a217bcacec347c6f45",
+    "pairs_sha256": "a1551b410e0a8a99cff36a97eb5b790fc424c84231b92168765a4975533069f3",
+    "n_cases": 6158,
+    "seed": 0,
+    "split_policy": "full test split; gt/adversarial question pairs grouped by image and split deterministically"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      3,
+      4
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "48922c3a07eca5ae7385a9305bca9c4382c982334ff6b86170de760071ce8831"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "db0894109ebd78fc30563abc3326c573270868cda7af6b4281cbbf70c7535236",
+      "size_bytes": 5659,
+      "committed": true
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "211a7db0cb83eed20ff79f529f31c0ac730770e1a7abaa8e3ad32953dd721054",
+      "size_bytes": 2636285,
+      "committed": true
+    },
+    {
+      "name": "pairing.json",
+      "path": "pairing.json",
+      "sha256": "a74c197d0e6fd2e59e6a817b6e7ceb7b75d1bf4b3ebb527e5875c2c201549865",
+      "size_bytes": 449,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_pairs": 6158,
+    "n_image_groups": 1718,
+    "n_pair_polarity_parsed": 5735,
+    "unscorable_pair_rate": 0.06869113348489775,
+    "gt_accuracy": 0.930065250125481,
+    "false_premise_acceptance": 0.2672842683136044,
+    "pair_polarity_flip": 0.7133391455972101,
+    "identical_string_rate": 0.23611562195518027,
+    "mean_jaccard": 0.2719776928500846
+  },
+  "limitations": [
+    "ProbMed's intervention is a question swap on a fixed image, not an image swap; this is an adapted control-matrix arm.",
+    "Polarity metrics score only responses beginning with an explicit yes/no; other responses remain unscorable.",
+    "Exact-string equality is a rules-independent surface-level stability measure, not a semantic grounding judgement.",
+    "Raw generations are retained outside the repository and are not part of the committed aggregate."
+  ],
+  "superseded_by": "20260904T094000Z-probmed-open-ended-e6925fd-seed0"
+}

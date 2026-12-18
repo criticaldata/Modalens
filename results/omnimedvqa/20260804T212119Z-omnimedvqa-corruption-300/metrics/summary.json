@@ -1,0 +1,284 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "levels": {
+    "blur": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "noise": [
+      0,
+      10,
+      25,
+      50,
+      100
+    ],
+    "occlusion": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "chance": {
+    "accuracy": 0.25,
+    "answer_change_under_uniform": 0.75
+  },
+  "bootstrap_draws": 2000,
+  "clean_accuracy": 0.5785,
+  "curves": {
+    "blur": [
+      {
+        "level": 0,
+        "accuracy": 0.5785,
+        "accuracy_ci95": [
+          0.534,
+          0.6276
+        ],
+        "accuracy_above_chance": 0.4379,
+        "answer_change_rate": 0.0,
+        "answer_change_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "answer_change_rate_vs_random": 0.0,
+        "n": 427
+      },
+      {
+        "level": 1,
+        "accuracy": 0.5902,
+        "accuracy_ci95": [
+          0.5433,
+          0.6347
+        ],
+        "accuracy_above_chance": 0.4536,
+        "answer_change_rate": 0.0539,
+        "answer_change_rate_ci95": [
+          0.0328,
+          0.0773
+        ],
+        "answer_change_rate_vs_random": 0.0718,
+        "n": 427
+      },
+      {
+        "level": 2,
+        "accuracy": 0.5948,
+        "accuracy_ci95": [
+          0.548,
+          0.6417
+        ],
+        "accuracy_above_chance": 0.4598,
+        "answer_change_rate": 0.0539,
+        "answer_change_rate_ci95": [
+          0.0328,
+          0.0749
+        ],
+        "answer_change_rate_vs_random": 0.0718,
+        "n": 427
+      },
+      {
+        "level": 4,
+        "accuracy": 0.5785,
+        "accuracy_ci95": [
+          0.5316,
+          0.6254
+        ],
+        "accuracy_above_chance": 0.4379,
+        "answer_change_rate": 0.0609,
+        "answer_change_rate_ci95": [
+          0.0375,
+          0.0843
+        ],
+        "answer_change_rate_vs_random": 0.0812,
+        "n": 427
+      },
+      {
+        "level": 8,
+        "accuracy": 0.5644,
+        "accuracy_ci95": [
+          0.5176,
+          0.6112
+        ],
+        "accuracy_above_chance": 0.4192,
+        "answer_change_rate": 0.0867,
+        "answer_change_rate_ci95": [
+          0.0609,
+          0.1148
+        ],
+        "answer_change_rate_vs_random": 0.1155,
+        "n": 427
+      }
+    ],
+    "noise": [
+      {
+        "level": 0,
+        "accuracy": 0.5785,
+        "accuracy_ci95": [
+          0.5316,
+          0.6276
+        ],
+        "accuracy_above_chance": 0.4379,
+        "answer_change_rate": 0.0,
+        "answer_change_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "answer_change_rate_vs_random": 0.0,
+        "n": 427
+      },
+      {
+        "level": 10,
+        "accuracy": 0.5667,
+        "accuracy_ci95": [
+          0.5199,
+          0.6136
+        ],
+        "accuracy_above_chance": 0.4223,
+        "answer_change_rate": 0.0656,
+        "answer_change_rate_ci95": [
+          0.0422,
+          0.0913
+        ],
+        "answer_change_rate_vs_random": 0.0874,
+        "n": 427
+      },
+      {
+        "level": 25,
+        "accuracy": 0.5621,
+        "accuracy_ci95": [
+          0.5152,
+          0.6089
+        ],
+        "accuracy_above_chance": 0.4161,
+        "answer_change_rate": 0.0539,
+        "answer_change_rate_ci95": [
+          0.0328,
+          0.0773
+        ],
+        "answer_change_rate_vs_random": 0.0718,
+        "n": 427
+      },
+      {
+        "level": 50,
+        "accuracy": 0.5714,
+        "accuracy_ci95": [
+          0.5246,
+          0.6183
+        ],
+        "accuracy_above_chance": 0.4286,
+        "answer_change_rate": 0.0585,
+        "answer_change_rate_ci95": [
+          0.0375,
+          0.082
+        ],
+        "answer_change_rate_vs_random": 0.0781,
+        "n": 427
+      },
+      {
+        "level": 100,
+        "accuracy": 0.5667,
+        "accuracy_ci95": [
+          0.5222,
+          0.6136
+        ],
+        "accuracy_above_chance": 0.4223,
+        "answer_change_rate": 0.082,
+        "answer_change_rate_ci95": [
+          0.0562,
+          0.1101
+        ],
+        "answer_change_rate_vs_random": 0.1093,
+        "n": 427
+      }
+    ],
+    "occlusion": [
+      {
+        "level": 0.0,
+        "accuracy": 0.5785,
+        "accuracy_ci95": [
+          0.5316,
+          0.6253
+        ],
+        "accuracy_above_chance": 0.4379,
+        "answer_change_rate": 0.0,
+        "answer_change_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "answer_change_rate_vs_random": 0.0,
+        "n": 427
+      },
+      {
+        "level": 0.25,
+        "accuracy": 0.5855,
+        "accuracy_ci95": [
+          0.5386,
+          0.6323
+        ],
+        "accuracy_above_chance": 0.4473,
+        "answer_change_rate": 0.0585,
+        "answer_change_rate_ci95": [
+          0.0375,
+          0.082
+        ],
+        "answer_change_rate_vs_random": 0.0781,
+        "n": 427
+      },
+      {
+        "level": 0.5,
+        "accuracy": 0.6183,
+        "accuracy_ci95": [
+          0.5691,
+          0.6651
+        ],
+        "accuracy_above_chance": 0.491,
+        "answer_change_rate": 0.0773,
+        "answer_change_rate_ci95": [
+          0.0538,
+          0.1054
+        ],
+        "answer_change_rate_vs_random": 0.103,
+        "n": 427
+      },
+      {
+        "level": 0.75,
+        "accuracy": 0.5691,
+        "accuracy_ci95": [
+          0.5222,
+          0.6159
+        ],
+        "accuracy_above_chance": 0.4254,
+        "answer_change_rate": 0.0703,
+        "answer_change_rate_ci95": [
+          0.0468,
+          0.096
+        ],
+        "answer_change_rate_vs_random": 0.0937,
+        "n": 427
+      },
+      {
+        "level": 1.0,
+        "accuracy": 0.5363,
+        "accuracy_ci95": [
+          0.4871,
+          0.5831
+        ],
+        "accuracy_above_chance": 0.3817,
+        "answer_change_rate": 0.1124,
+        "answer_change_rate_ci95": [
+          0.0843,
+          0.1405
+        ],
+        "answer_change_rate_vs_random": 0.1499,
+        "n": 427
+      }
+    ]
+  },
+  "flat": true,
+  "verdict": "FLAT, which is the expected result and is itself the finding. Fully destroying the image moves the answer on 8.2%-11.2% of cases against the 75% a uniform re-answer would produce, and the clean accuracy (0.579) sits inside the 95% CI of every ladder's saturated level, so no ladder shows a dose-response. That is exactly what a 92.27% image-ignoring rate (#231) predicts: corruption cannot move an answer the image never entered. Opposite regime from VQA-RAD #272, where these same three ladders moved answers monotonically. n=427 is the entire admissible release (#296), so read every cell with its CI."
+}

@@ -1,0 +1,153 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      # the run-record gate reads git ls-files, so it needs the checkout, not an export
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install (core + dev only, no GPU extras)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Report torch-gated tests
+        run: |
+          python - <<'PY'
+          import ast
+          import sys
+          from pathlib import Path
+
+          def is_torch_importorskip(call):
+              return (
+                  isinstance(call, ast.Call)
+                  and isinstance(call.func, ast.Attribute)
+                  and call.func.attr == "importorskip"
+                  and call.args
+                  and isinstance(call.args[0], ast.Constant)
+                  and call.args[0].value == "torch"
+              )
+
+          def has_module_torch_guard(tree):
+              for node in tree.body:
+                  if isinstance(node, ast.Assign) and is_torch_importorskip(node.value):
+                      return True
+                  if isinstance(node, ast.Expr) and is_torch_importorskip(node.value):
+                      return True
+              return False
+
+          def count_tests(body):
+              total = 0
+
+              for node in body:
+                  if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                      if node.name.startswith("test_"):
+                          total += 1
+                  elif isinstance(node, ast.ClassDef):
+                      total += count_tests(node.body)
+
+              return total
+
+          guarded = []
+          total = 0
+
+          for path in Path("tests").glob("test_*.py"):
+              tree = ast.parse(path.read_text(encoding="utf-8"))
+
+              if not has_module_torch_guard(tree):
+                  continue
+
+              count = count_tests(tree.body)
+              guarded.append((path.as_posix(), count))
+              total += count
+
+          # A module's collection dependencies are discoverable, so discover them rather
+          # than naming the one module we happen to know about. Hardcoding
+          # "tests/test_tunedlens_seed.py" is right today and silently stops being right the
+          # moment another guarded module grows a module-scope import or loads a driver.
+          # sys.stdlib_module_names rather than a hand-kept allowlist: a list I maintain is
+          # always one import behind, and the first draft of this reported argparse and
+          # __future__ as missing dependencies, which turned 34 recoverable tests into 0.
+          STDLIB_OK = set(sys.stdlib_module_names) | {"__future__"}
+          FIRST_PARTY = {"modalens", "tests", "conftest"}
+          ALWAYS_IN_CI = {"pytest", "numpy", "torch"}
+
+          def module_scope_imports(tree):
+              """Top-level imports only: those run at collection time."""
+              found = set()
+              for node in tree.body:
+                  if isinstance(node, ast.Import):
+                      found.update(a.name.split(".")[0] for a in node.names)
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      found.add(node.module.split(".")[0])
+              return found
+
+          def executed_scripts(tree):
+              """Scripts a module exec_module()s at import time, whose imports also run."""
+              out = []
+              for node in ast.walk(tree):
+                  if (isinstance(node, ast.Call)
+                          and isinstance(node.func, ast.Attribute)
+                          and node.func.attr == "spec_from_file_location"):
+                      for arg in node.args:
+                          for sub in ast.walk(arg):
+                              if isinstance(sub, ast.Constant) and isinstance(sub.value, str) \
+                                      and sub.value.endswith(".py"):
+                                  out.append(sub.value)
+              return out
+
+          def extra_requirements(path, tree):
+              needed = module_scope_imports(tree)
+              for name in executed_scripts(tree):
+                  for candidate in Path(".").rglob(name):
+                      try:
+                          needed |= module_scope_imports(ast.parse(
+                              candidate.read_text(encoding="utf-8")))
+                      except (OSError, SyntaxError):
+                          pass
+                      break
+              return sorted(needed - STDLIB_OK - FIRST_PARTY - ALWAYS_IN_CI)
+
+          recovered = 0
+          for path, count in guarded:
+              extra = extra_requirements(path, ast.parse(
+                  Path(path).read_text(encoding="utf-8")))
+              if extra:
+                  print(f"{path}: {count} tests behind the torch guard; "
+                        f"also requires {', '.join(extra)} at collection time, so installing "
+                        f"torch alone does NOT recover them and turns the skip into a "
+                        f"collection error")
+              else:
+                  print(f"{path}: {count} tests behind the torch guard")
+                  recovered += count
+
+          print(f"Total tests behind module-level torch guards: {total}")
+          print(f"Recovered by installing torch alone: {recovered} of {total}")
+          if recovered != total:
+              print(f"The remaining {total - recovered} need more than torch. Adding torch to "
+                    f"this workflow without those would convert their clean skip into an "
+                    f"error that aborts the whole run.")
+          PY
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Run records validate against schemas/run.schema.json
+        run: python scripts/check_run_records.py
+
+      - name: Pytest
+        run: pytest -q -ra

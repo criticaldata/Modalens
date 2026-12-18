@@ -1,0 +1,176 @@
+{
+ "qwen35-9b": {
+  "model": "Qwen3.5-9B",
+  "n_trials": 19194,
+  "n_patients": 293,
+  "n_findings": 6,
+  "n_label_changed": 6610,
+  "n_boot": 2000,
+  "seed": 0,
+  "question_only_cell": "not run",
+  "flip_present": 0.060383453162446594,
+  "flip_present_ci95": [
+   0.05527091986433046,
+   0.0658430552075926
+  ],
+  "flip_absent": 0.19094508700635615,
+  "flip_absent_ci95": [
+   0.17099608640629183,
+   0.2137142854720291
+  ],
+  "report_effect": 0.13056163384390956,
+  "report_effect_ci95": [
+   0.11218951198174808,
+   0.15117232184430798
+  ],
+  "image_only_original_balanced": 0.6351242368469897,
+  "image_only_original_sens": 0.9622782446311858,
+  "image_only_original_spec": 0.30797022906279353,
+  "image_only_original_balanced_ci95": [
+   0.6197882287066682,
+   0.6513845455520488
+  ],
+  "image_only_substitute_balanced": 0.6351491900786874,
+  "image_only_substitute_sens": 0.9582631480441699,
+  "image_only_substitute_spec": 0.31203523211320483,
+  "image_only_substitute_balanced_ci95": [
+   0.6195522294892547,
+   0.6510044293902308
+  ],
+  "changed_pairs_follow_substitute_label_no_report": 0.5623298033282905,
+  "changed_pairs_follow_substitute_label_no_report_ci95": [
+   0.5460729065245441,
+   0.5799165935147272
+  ],
+  "changed_pairs_follow_substitute_label_with_report": 0.3381240544629349,
+  "changed_pairs_follow_substitute_label_with_report_ci95": [
+   0.3240582332361468,
+   0.3509996183556925
+  ],
+  "per_finding_report_effect": {
+   "atelectasis": 0.03376055017192872,
+   "cardiomegaly": 0.1613004063769928,
+   "edema": 0.2650828383869959,
+   "lung_opacity": 0.044388871522350735,
+   "pleural_effusion": 0.2160050015629884,
+   "support_devices": 0.0628321350422007
+  },
+  "label_definition": "asked finding's own CheXpert value on the source and the substitute study, yes iff 1.0"
+ },
+ "qwen35-27b": {
+  "model": "Qwen3.5-27B",
+  "n_trials": 19194,
+  "n_patients": 293,
+  "n_findings": 6,
+  "n_label_changed": 6610,
+  "n_boot": 2000,
+  "seed": 0,
+  "question_only_cell": "not run",
+  "flip_present": 0.06387412733145775,
+  "flip_present_ci95": [
+   0.05855379344299207,
+   0.06938916322788878
+  ],
+  "flip_absent": 0.23898093154110658,
+  "flip_absent_ci95": [
+   0.22021474251649079,
+   0.2585462877431201
+  ],
+  "report_effect": 0.17510680420964883,
+  "report_effect_ci95": [
+   0.15809411063339954,
+   0.19259429911838302
+  ],
+  "image_only_original_balanced": 0.6639334135272723,
+  "image_only_original_sens": 0.907749766573296,
+  "image_only_original_spec": 0.42011706048124864,
+  "image_only_original_balanced_ci95": [
+   0.649690526180807,
+   0.6779114906757124
+  ],
+  "image_only_substitute_balanced": 0.6636452991655678,
+  "image_only_substitute_sens": 0.9043608459666854,
+  "image_only_substitute_spec": 0.42292975236445024,
+  "image_only_substitute_balanced_ci95": [
+   0.6488391550015752,
+   0.6785232458580276
+  ],
+  "changed_pairs_follow_substitute_label_no_report": 0.5770045385779122,
+  "changed_pairs_follow_substitute_label_no_report_ci95": [
+   0.5618749709856583,
+   0.5938647653387952
+  ],
+  "changed_pairs_follow_substitute_label_with_report": 0.3399394856278366,
+  "changed_pairs_follow_substitute_label_with_report_ci95": [
+   0.3258820915518699,
+   0.353355088561429
+  ],
+  "per_finding_report_effect": {
+   "atelectasis": 0.10065645514223194,
+   "cardiomegaly": 0.16755236011253516,
+   "edema": 0.2850890903407315,
+   "lung_opacity": 0.1834948421381682,
+   "pleural_effusion": 0.24601437949359173,
+   "support_devices": 0.06783369803063458
+  },
+  "label_definition": "asked finding's own CheXpert value on the source and the substitute study, yes iff 1.0"
+ },
+ "llava16-mistral7b": {
+  "model": "LLaVA-NeXT-Mistral-7B",
+  "n_trials": 19194,
+  "n_patients": 293,
+  "n_findings": 6,
+  "n_label_changed": 6610,
+  "n_boot": 2000,
+  "seed": 0,
+  "question_only_cell": "not run",
+  "flip_present": 0.04329477961863082,
+  "flip_present_ci95": [
+   0.03856812387676356,
+   0.04750599581686125
+  ],
+  "flip_absent": 0.2523705324580598,
+  "flip_absent_ci95": [
+   0.24067204719328894,
+   0.26262790492271093
+  ],
+  "report_effect": 0.20907575283942897,
+  "report_effect_ci95": [
+   0.19851822347249704,
+   0.21922742793462924
+  ],
+  "image_only_original_balanced": 0.5381384521436293,
+  "image_only_original_sens": 0.4786181139122316,
+  "image_only_original_spec": 0.5976587903750271,
+  "image_only_original_balanced_ci95": [
+   0.5239066336336259,
+   0.5529325740797297
+  ],
+  "image_only_substitute_balanced": 0.5376886135270336,
+  "image_only_substitute_sens": 0.47426539397342315,
+  "image_only_substitute_spec": 0.601111833080644,
+  "image_only_substitute_balanced_ci95": [
+   0.5244015107835278,
+   0.551168656444111
+  ],
+  "changed_pairs_follow_substitute_label_no_report": 0.5016641452344932,
+  "changed_pairs_follow_substitute_label_no_report_ci95": [
+   0.489232253394079,
+   0.5144945617541009
+  ],
+  "changed_pairs_follow_substitute_label_with_report": 0.23993948562783662,
+  "changed_pairs_follow_substitute_label_with_report_ci95": [
+   0.22812698146573124,
+   0.2519436218875804
+  ],
+  "per_finding_report_effect": {
+   "atelectasis": 0.18630822131916222,
+   "cardiomegaly": -0.0012503907471084694,
+   "edema": 0.3544857768052517,
+   "lung_opacity": 0.12535167239762426,
+   "pleural_effusion": 0.38793372929040326,
+   "support_devices": 0.20162550797124099
+  },
+  "label_definition": "asked finding's own CheXpert value on the source and the substitute study, yes iff 1.0"
+ }
+}

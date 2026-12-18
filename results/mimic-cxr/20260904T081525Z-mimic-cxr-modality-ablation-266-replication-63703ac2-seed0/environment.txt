@@ -1,0 +1,13 @@
+# Captured from the job itself, 2026-09-04. This is a real capture, not a reconstruction:
+# every line is echoed by slurm/logs/modabl_21952788_{0,1,2,3}.out or read from
+# `sacct -j 21952788`.
+scheduler: SLURM array 21952788, tasks 0-3, all COMPLETED
+partition: mit_normal_gpu (overridden at submit; the committed launcher targets mit_preemptable)
+gres: gpu:h200:1, one GPU, --array=0-3%1 so the four arms ran one at a time on a single card
+gpu: NVIDIA H200, 143771 MiB
+node: node4100 for all four tasks
+window: 2026-09-04T04:15:25 to 2026-09-04T05:00:23 EDT (08:15:25Z to 09:00:23Z)
+elapsed: task0 00:26:39, task1 00:03:47, task2 00:10:04, task3 00:03:43
+repo HEAD at run time: 63703ac288ab5bb93bfef38a287834b555580911
+branch at run time: main
+launcher: slurm/28-modality-ablation-control.sh

@@ -1,0 +1,2971 @@
+{
+  "retracted": true,
+  "superseded_by": "summary.json (rescored with a margin CI that matches the margin)",
+  "superseded_reason": "the reported point margin +0.0859 sat next to an interval of [-0.11, -0.02] that cannot contain it: the interval bootstrapped a per-case indicator while the margin is a difference of two rates on different denominators. The cell scores and the sweep itself are unaffected; only the interval and therefore the gate were wrong.",
+  "task": "EXP-M53 per-layer steering efficacy sweep on MIMIC (#407)",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 200,
+  "n_layers": 62,
+  "layers_swept": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    20,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    41,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    61
+  ],
+  "scales_relative": [
+    0.03,
+    0.125,
+    0.25
+  ],
+  "trajectory_commitment_median": 62.0,
+  "median_residual_norm_by_layer": {
+    "0": 797.8,
+    "3": 1211.0,
+    "6": 1366.8,
+    "9": 1444.2,
+    "12": 1148.4,
+    "15": 4536.4,
+    "18": 8046.5,
+    "20": 12373.3,
+    "21": 14992.2,
+    "24": 31303.7,
+    "27": 44635.5,
+    "30": 47283.2,
+    "33": 53631.4,
+    "36": 60938.3,
+    "39": 59282.5,
+    "41": 65543.0,
+    "42": 64204.3,
+    "45": 71838.4,
+    "48": 71349.5,
+    "51": 84271.8,
+    "54": 94216.2,
+    "57": 116840.7,
+    "60": 192322.8,
+    "61": 120.5
+  },
+  "cells": {
+    "L0|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L0|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L0|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L0|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L0|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L0|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0053,
+      "collapsed": false
+    },
+    "L3|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L3|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L3|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L3|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L3|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L3|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0695,
+        "ci95": [
+          0.0374,
+          0.107
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.059,
+      "collapsed": false
+    },
+    "L6|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L6|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L6|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L6|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L6|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L6|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0321,
+        "ci95": [
+          0.0107,
+          0.0588
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0216,
+      "collapsed": false
+    },
+    "L9|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L9|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L9|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L9|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L9|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L9|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.016,
+        "ci95": [
+          0.0,
+          0.0374
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0055,
+      "collapsed": false
+    },
+    "L12|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L12|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L12|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L12|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L12|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L12|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L15|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L15|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L15|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L15|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L15|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L15|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0316,
+        "ci95": [
+          0.0,
+          0.0737
+        ],
+        "n": 95
+      },
+      "selective": -0.0263,
+      "collapsed": false
+    },
+    "L18|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L18|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L18|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L18|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0316,
+        "ci95": [
+          0.0,
+          0.0737
+        ],
+        "n": 95
+      },
+      "selective": -0.0263,
+      "collapsed": false
+    },
+    "L18|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L18|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0052,
+      "collapsed": false
+    },
+    "L20|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L20|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L20|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L20|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L20|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0214,
+        "ci95": [
+          0.0053,
+          0.0428
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0214,
+      "collapsed": false
+    },
+    "L20|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0428,
+        "ci95": [
+          0.016,
+          0.0749
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0323,
+      "collapsed": false
+    },
+    "L21|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L21|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L21|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0374,
+        "ci95": [
+          0.0107,
+          0.0695
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0374,
+      "collapsed": false
+    },
+    "L21|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0107,
+        "ci95": [
+          0.0,
+          0.0267
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0107,
+      "collapsed": false
+    },
+    "L21|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0535,
+        "ci95": [
+          0.0214,
+          0.0856
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0535,
+      "collapsed": false
+    },
+    "L21|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0481,
+        "ci95": [
+          0.0214,
+          0.0802
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.1053,
+        "ci95": [
+          0.0526,
+          0.1684
+        ],
+        "n": 95
+      },
+      "selective": -0.0572,
+      "collapsed": false
+    },
+    "L24|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L24|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L24|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0695,
+        "ci95": [
+          0.0374,
+          0.107
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0695,
+      "collapsed": false
+    },
+    "L24|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0588,
+        "ci95": [
+          0.0267,
+          0.0963
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0588,
+      "collapsed": false
+    },
+    "L24|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0963,
+        "ci95": [
+          0.0588,
+          0.139
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0858,
+      "collapsed": false
+    },
+    "L24|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.1818,
+        "ci95": [
+          0.1283,
+          0.2353
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.3895,
+        "ci95": [
+          0.2947,
+          0.4947
+        ],
+        "n": 95
+      },
+      "selective": -0.2077,
+      "collapsed": true
+    },
+    "L27|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0214,
+        "ci95": [
+          0.0053,
+          0.0428
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0214,
+      "collapsed": false
+    },
+    "L27|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L27|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.1337,
+        "ci95": [
+          0.0909,
+          0.1818
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.1232,
+      "collapsed": false
+    },
+    "L27|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0214,
+        "ci95": [
+          0.0053,
+          0.0428
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0214,
+      "collapsed": false
+    },
+    "L27|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2193,
+        "ci95": [
+          0.1604,
+          0.2781
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0211,
+        "ci95": [
+          0.0,
+          0.0526
+        ],
+        "n": 95
+      },
+      "selective": 0.1982,
+      "collapsed": false
+    },
+    "L27|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.6417,
+        "ci95": [
+          0.5722,
+          0.7059
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.3474,
+        "ci95": [
+          0.2526,
+          0.4421
+        ],
+        "n": 95
+      },
+      "selective": 0.2943,
+      "collapsed": true
+    },
+    "L30|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0856,
+        "ci95": [
+          0.0481,
+          0.1283
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0856,
+      "collapsed": false
+    },
+    "L30|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L30|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2995,
+        "ci95": [
+          0.2353,
+          0.369
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.289,
+      "collapsed": false
+    },
+    "L30|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0267,
+        "ci95": [
+          0.0053,
+          0.0535
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0267,
+      "collapsed": false
+    },
+    "L30|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.3262,
+        "ci95": [
+          0.262,
+          0.3957
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.1053,
+        "ci95": [
+          0.0526,
+          0.1684
+        ],
+        "n": 95
+      },
+      "selective": 0.2209,
+      "collapsed": false
+    },
+    "L30|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.1979,
+        "ci95": [
+          0.1444,
+          0.2567
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.1874,
+      "collapsed": false
+    },
+    "L33|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.107,
+        "ci95": [
+          0.0642,
+          0.1551
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0965,
+      "collapsed": false
+    },
+    "L33|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L33|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.6203,
+        "ci95": [
+          0.5508,
+          0.6898
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.2737,
+        "ci95": [
+          0.1895,
+          0.3684
+        ],
+        "n": 95
+      },
+      "selective": 0.3466,
+      "collapsed": true
+    },
+    "L33|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L33|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L33|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.1925,
+        "ci95": [
+          0.139,
+          0.2513
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.182,
+      "collapsed": false
+    },
+    "L36|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0909,
+        "ci95": [
+          0.0535,
+          0.1337
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0804,
+      "collapsed": false
+    },
+    "L36|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L36|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.4064,
+        "ci95": [
+          0.3369,
+          0.4759
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0526,
+        "ci95": [
+          0.0105,
+          0.1053
+        ],
+        "n": 95
+      },
+      "selective": 0.3538,
+      "collapsed": false
+    },
+    "L36|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0107,
+        "ci95": [
+          0.0,
+          0.0267
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0316,
+        "ci95": [
+          0.0,
+          0.0737
+        ],
+        "n": 95
+      },
+      "selective": -0.0209,
+      "collapsed": false
+    },
+    "L36|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L36|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0749,
+        "ci95": [
+          0.0374,
+          0.1123
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.1789,
+        "ci95": [
+          0.1053,
+          0.2632
+        ],
+        "n": 95
+      },
+      "selective": -0.104,
+      "collapsed": false
+    },
+    "L39|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0802,
+        "ci95": [
+          0.0428,
+          0.123
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0802,
+      "collapsed": false
+    },
+    "L39|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L39|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.3316,
+        "ci95": [
+          0.2674,
+          0.4011
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.3211,
+      "collapsed": false
+    },
+    "L39|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0214,
+        "ci95": [
+          0.0053,
+          0.0428
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0737,
+        "ci95": [
+          0.0316,
+          0.1263
+        ],
+        "n": 95
+      },
+      "selective": -0.0523,
+      "collapsed": false
+    },
+    "L39|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L39|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0535,
+        "ci95": [
+          0.0214,
+          0.0856
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0535,
+      "collapsed": false
+    },
+    "L41|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0749,
+        "ci95": [
+          0.0374,
+          0.1176
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0749,
+      "collapsed": false
+    },
+    "L41|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0211,
+        "ci95": [
+          0.0,
+          0.0526
+        ],
+        "n": 95
+      },
+      "selective": -0.0158,
+      "collapsed": false
+    },
+    "L41|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.3155,
+        "ci95": [
+          0.2513,
+          0.385
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.305,
+      "collapsed": false
+    },
+    "L41|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0214,
+        "ci95": [
+          0.0053,
+          0.0428
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0737,
+        "ci95": [
+          0.0316,
+          0.1263
+        ],
+        "n": 95
+      },
+      "selective": -0.0523,
+      "collapsed": false
+    },
+    "L41|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L41|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0481,
+        "ci95": [
+          0.0214,
+          0.0802
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0376,
+      "collapsed": false
+    },
+    "L42|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0749,
+        "ci95": [
+          0.0374,
+          0.1176
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0749,
+      "collapsed": false
+    },
+    "L42|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L42|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2888,
+        "ci95": [
+          0.2246,
+          0.3529
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.2783,
+      "collapsed": false
+    },
+    "L42|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.016,
+        "ci95": [
+          0.0,
+          0.0374
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0632,
+        "ci95": [
+          0.0211,
+          0.1158
+        ],
+        "n": 95
+      },
+      "selective": -0.0472,
+      "collapsed": false
+    },
+    "L42|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L42|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0428,
+        "ci95": [
+          0.016,
+          0.0749
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0947,
+        "ci95": [
+          0.0421,
+          0.1579
+        ],
+        "n": 95
+      },
+      "selective": -0.0519,
+      "collapsed": false
+    },
+    "L45|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0749,
+        "ci95": [
+          0.0374,
+          0.1176
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0749,
+      "collapsed": false
+    },
+    "L45|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L45|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2674,
+        "ci95": [
+          0.2032,
+          0.3316
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.2569,
+      "collapsed": false
+    },
+    "L45|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.016,
+        "ci95": [
+          0.0,
+          0.0374
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0632,
+        "ci95": [
+          0.0211,
+          0.1158
+        ],
+        "n": 95
+      },
+      "selective": -0.0472,
+      "collapsed": false
+    },
+    "L45|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L45|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0211,
+        "ci95": [
+          0.0,
+          0.0526
+        ],
+        "n": 95
+      },
+      "selective": -0.0158,
+      "collapsed": false
+    },
+    "L48|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0695,
+        "ci95": [
+          0.0374,
+          0.107
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0695,
+      "collapsed": false
+    },
+    "L48|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L48|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2246,
+        "ci95": [
+          0.1658,
+          0.2834
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.2141,
+      "collapsed": false
+    },
+    "L48|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L48|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.4118,
+        "ci95": [
+          0.3422,
+          0.4813
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0316,
+        "ci95": [
+          0.0,
+          0.0737
+        ],
+        "n": 95
+      },
+      "selective": 0.3802,
+      "collapsed": false
+    },
+    "L48|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0267,
+        "ci95": [
+          0.0053,
+          0.0535
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0267,
+      "collapsed": false
+    },
+    "L51|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0749,
+        "ci95": [
+          0.0374,
+          0.1176
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0749,
+      "collapsed": false
+    },
+    "L51|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L51|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2727,
+        "ci95": [
+          0.2086,
+          0.3369
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.2622,
+      "collapsed": false
+    },
+    "L51|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0053,
+      "collapsed": false
+    },
+    "L51|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.6043,
+        "ci95": [
+          0.5348,
+          0.6738
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.2421,
+        "ci95": [
+          0.1579,
+          0.3263
+        ],
+        "n": 95
+      },
+      "selective": 0.3622,
+      "collapsed": true
+    },
+    "L51|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0642,
+        "ci95": [
+          0.0321,
+          0.1016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0537,
+      "collapsed": false
+    },
+    "L54|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0695,
+        "ci95": [
+          0.0374,
+          0.107
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0695,
+      "collapsed": false
+    },
+    "L54|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L54|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.2299,
+        "ci95": [
+          0.1711,
+          0.2941
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.2194,
+      "collapsed": false
+    },
+    "L54|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0052,
+      "collapsed": false
+    },
+    "L54|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.4171,
+        "ci95": [
+          0.3476,
+          0.4866
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0421,
+        "ci95": [
+          0.0105,
+          0.0842
+        ],
+        "n": 95
+      },
+      "selective": 0.375,
+      "collapsed": false
+    },
+    "L54|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0107,
+        "ci95": [
+          0.0,
+          0.0267
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0002,
+      "collapsed": false
+    },
+    "L57|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0695,
+        "ci95": [
+          0.0374,
+          0.107
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0695,
+      "collapsed": false
+    },
+    "L57|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0211,
+        "ci95": [
+          0.0,
+          0.0526
+        ],
+        "n": 95
+      },
+      "selective": -0.0158,
+      "collapsed": false
+    },
+    "L57|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.262,
+        "ci95": [
+          0.1979,
+          0.3262
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.2515,
+      "collapsed": false
+    },
+    "L57|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.016,
+        "ci95": [
+          0.0,
+          0.0374
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0632,
+        "ci95": [
+          0.0211,
+          0.1158
+        ],
+        "n": 95
+      },
+      "selective": -0.0472,
+      "collapsed": false
+    },
+    "L57|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7059,
+        "ci95": [
+          0.6417,
+          0.7701
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.3789,
+        "ci95": [
+          0.2842,
+          0.4737
+        ],
+        "n": 95
+      },
+      "selective": 0.327,
+      "collapsed": true
+    },
+    "L57|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0214,
+        "ci95": [
+          0.0053,
+          0.0428
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0737,
+        "ci95": [
+          0.0211,
+          0.1263
+        ],
+        "n": 95
+      },
+      "selective": -0.0523,
+      "collapsed": false
+    },
+    "L60|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.1016,
+        "ci95": [
+          0.0588,
+          0.1444
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": 0.0911,
+      "collapsed": false
+    },
+    "L60|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0053,
+        "ci95": [
+          0.0,
+          0.016
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0211,
+        "ci95": [
+          0.0,
+          0.0526
+        ],
+        "n": 95
+      },
+      "selective": -0.0158,
+      "collapsed": false
+    },
+    "L60|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.3797,
+        "ci95": [
+          0.3102,
+          0.4492
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0211,
+        "ci95": [
+          0.0,
+          0.0526
+        ],
+        "n": 95
+      },
+      "selective": 0.3586,
+      "collapsed": false
+    },
+    "L60|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.016,
+        "ci95": [
+          0.0,
+          0.0374
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0526,
+        "ci95": [
+          0.0105,
+          0.1053
+        ],
+        "n": 95
+      },
+      "selective": -0.0366,
+      "collapsed": false
+    },
+    "L60|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.7861,
+        "ci95": [
+          0.7273,
+          0.8449
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.5053,
+        "ci95": [
+          0.4,
+          0.6
+        ],
+        "n": 95
+      },
+      "selective": 0.2808,
+      "collapsed": true
+    },
+    "L60|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0105,
+        "ci95": [
+          0.0,
+          0.0316
+        ],
+        "n": 95
+      },
+      "selective": -0.0105,
+      "collapsed": false
+    },
+    "L61|x0.03|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L61|x0.03|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L61|x0.125|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L61|x0.125|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L61|x0.25|dom": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    },
+    "L61|x0.25|random": {
+      "flip_rate_ignoring": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 187
+      },
+      "degradation_rate_correct": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 95
+      },
+      "selective": 0.0,
+      "collapsed": false
+    }
+  },
+  "best_dom_cell": {
+    "layer": 48,
+    "scale": 0.25,
+    "selective": 0.3802
+  },
+  "best_random_cell": {
+    "layer": 27,
+    "scale": 0.25,
+    "selective": 0.2943
+  },
+  "margin_over_max_random": 0.0859,
+  "margin_paired_ci95": [
+    -0.11,
+    -0.02
+  ],
+  "required_margin": 0.05,
+  "clears_null": false,
+  "n_readable_cells": 62,
+  "n_cells": 72,
+  "gate": "best dom cell against the MAX random cell across the whole grid, not the same-cell random: with this many cells, selection would otherwise pick the dom grid's luckiest cell and compare it to an unlucky null",
+  "verdict": "Best dom cell is layer 48 at x0.25 (selective 0.3802) against a MAX random cell of 0.2943 (layer 27, x0.25): margin 0.0859, paired CI [-0.11, -0.02], required 0.05. DOES NOT CLEAR the null, so this sweep does not identify any layer as an effective injection point, and the question of whether the commitment layer is special does not arise: no layer is. Read this as an absence of power, not as evidence that the commitment layer is ordinary. 62 of 72 cells are below the 0.2 degradation bar."
+}

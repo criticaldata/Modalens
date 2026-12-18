@@ -1,0 +1,34 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "floor": 0.5,
+  "chance": 0.25,
+  "max_new_tokens": 16,
+  "n_mapped": 427,
+  "n_answered": 426,
+  "accuracy_answered": [
+    0.5751,
+    0.5282,
+    0.6221
+  ],
+  "accuracy_answered_above_chance": 0.3251,
+  "agreement_with_greedy": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "agreement_with_greedy_above_chance": 0.75,
+  "abstention_rate": [
+    0.0023,
+    0.0,
+    0.007
+  ],
+  "unmapped_rate": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ci_format": "percentile bootstrap 95% CI as [point, low, high], seed 0",
+  "power_note": "n is the entire admissible OmniMedVQA pool (#296), not a sample; read every rate at its CI width and do not treat a subgroup split as powered"
+}

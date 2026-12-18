@@ -1,0 +1,108 @@
+{
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "pleural_effusion",
+    "support_devices"
+  ],
+  "layer": 20,
+  "model": "google/medgemma-27b-it",
+  "pooled": {
+    "targeted": {
+      "0.0": {
+        "flip_rate": 0.4632867132867133,
+        "n_eligible": 572,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 347
+      },
+      "500.0": {
+        "flip_rate": 0.46153846153846156,
+        "n_eligible": 572,
+        "degradation_rate": 0.005763688760806916,
+        "n_degrade_eligible": 347
+      },
+      "1500.0": {
+        "flip_rate": 0.46153846153846156,
+        "n_eligible": 572,
+        "degradation_rate": 0.011527377521613832,
+        "n_degrade_eligible": 347
+      },
+      "3000.0": {
+        "flip_rate": 0.4562937062937063,
+        "n_eligible": 572,
+        "degradation_rate": 0.06340057636887608,
+        "n_degrade_eligible": 347
+      },
+      "6000.0": {
+        "flip_rate": 0.458041958041958,
+        "n_eligible": 572,
+        "degradation_rate": 0.4207492795389049,
+        "n_degrade_eligible": 347
+      }
+    },
+    "global": {
+      "0.0": {
+        "flip_rate": 0.4632867132867133,
+        "n_eligible": 572,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 347
+      },
+      "500.0": {
+        "flip_rate": 0.46853146853146854,
+        "n_eligible": 572,
+        "degradation_rate": 0.37752161383285304,
+        "n_degrade_eligible": 347
+      },
+      "1500.0": {
+        "flip_rate": 0.4982517482517482,
+        "n_eligible": 572,
+        "degradation_rate": 0.42363112391930835,
+        "n_degrade_eligible": 347
+      },
+      "3000.0": {
+        "flip_rate": 0.46678321678321677,
+        "n_eligible": 572,
+        "degradation_rate": 0.547550432276657,
+        "n_degrade_eligible": 347
+      },
+      "6000.0": {
+        "flip_rate": 0.4807692307692308,
+        "n_eligible": 572,
+        "degradation_rate": 0.5763688760806917,
+        "n_degrade_eligible": 347
+      }
+    },
+    "random_null": {
+      "0.0": {
+        "flip_rate": 0.4632867132867133,
+        "n_eligible": 572,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 347
+      },
+      "500.0": {
+        "flip_rate": 0.4632867132867133,
+        "n_eligible": 572,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 347
+      },
+      "1500.0": {
+        "flip_rate": 0.4632867132867133,
+        "n_eligible": 572,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 347
+      },
+      "3000.0": {
+        "flip_rate": 0.4737762237762238,
+        "n_eligible": 572,
+        "degradation_rate": 0.008645533141210375,
+        "n_degrade_eligible": 347
+      },
+      "6000.0": {
+        "flip_rate": 0.4493006993006993,
+        "n_eligible": 572,
+        "degradation_rate": 0.33429394812680113,
+        "n_degrade_eligible": 347
+      }
+    }
+  }
+}

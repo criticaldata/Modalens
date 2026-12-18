@@ -1,0 +1,1490 @@
+[
+  {
+    "case_id": "slake-153-c8c6ae6584a2",
+    "report": "Are there abnormalities in this image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab120/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab0/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-9838-515de0c0a6a3",
+    "report": "Are there abnormalities in this image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab0/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab120/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3916-3dd61e143077",
+    "report": "Are there organs in the picture that can absorb nutrients?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab539/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab593/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-4344-bd884b1e8a24",
+    "report": "Are there organs in the picture that can absorb nutrients?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab593/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab539/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3934-8c68f99b4286",
+    "report": "Are there organs in the picture that can adjust water and osmotic pressure balance?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab541/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab397/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2883-e6effa7a13e3",
+    "report": "Are there organs in the picture that can adjust water and osmotic pressure balance?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab397/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab541/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10502-522d46e71a12",
+    "report": "Are there organs in the picture that can deliver food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab420/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab558/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-4049-db84a85b4b5c",
+    "report": "Are there organs in the picture that can deliver food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab558/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab420/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4092-e11d9341a791",
+    "report": "Are there organs in the picture that can detoxicate?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab562/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab414/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3071-83d749cab399",
+    "report": "Are there organs in the picture that can detoxicate?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab414/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab562/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3960-0b1822e36fdd",
+    "report": "Are there organs in the picture that can digest food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab545/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab407/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12576-28114c44b43b",
+    "report": "Are there organs in the picture that can digest food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab407/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab545/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3904-b09194fde89d",
+    "report": "Are there organs in the picture that can discharge waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab537/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab424/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10515-59f30eb8a9ca",
+    "report": "Are there organs in the picture that can discharge waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab424/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab537/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2898-51a75386b1d5",
+    "report": "Are there organs in the picture that can perceive things?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab398/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab415/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3085-e7091ba89f5d",
+    "report": "Are there organs in the picture that can perceive things?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab415/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab398/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4315-36ce072108b5",
+    "report": "Are there organs in the picture that can promote blood flow?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab589/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab418/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10479-1e9061a281d9",
+    "report": "Are there organs in the picture that can promote blood flow?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab418/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab589/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4179-23e738fbe8ba",
+    "report": "Are there organs in the picture that can secrete enzymes?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab572/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab544/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10726-78c9159ee822",
+    "report": "Are there organs in the picture that can secrete enzymes?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab544/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab572/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12547-3dc1e91bcba4",
+    "report": "Are there some organs controlling heartbeat and breathing in this image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab401/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab413/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3061-51ad3a32c4d0",
+    "report": "Are there some organs controlling heartbeat and breathing in this image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab413/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab401/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10698-5e7bdf296c47",
+    "report": "Are/Is there kidneys in the picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab536/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab423/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3151-5938fbba3562",
+    "report": "Are/Is there kidneys in the picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab423/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab536/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12318-467ba3882b0a",
+    "report": "Can atelectasis be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab312/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab307/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10165-6edc64a1baab",
+    "report": "Can atelectasis be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab307/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab312/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1891-6e36fce004db",
+    "report": "Can atelectasis be observed on the lower right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab301/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab315/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2007-f940a25ef683",
+    "report": "Can atelectasis be observed on the lower right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab315/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab301/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12513-b2b968244ff4",
+    "report": "Can effusion be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab385/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab388/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2763-212c104a2106",
+    "report": "Can effusion be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab388/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab385/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12303-4580a99e8ef1",
+    "report": "Can mass be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab311/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab346/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2388-103d63524df9",
+    "report": "Can mass be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab346/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab311/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10225-11a03efa0ffa",
+    "report": "Can mass be observed on the lower right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab330/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab296/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1816-8242173f9090",
+    "report": "Can mass be observed on the lower right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab296/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab330/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12378-b3239bf4b21b",
+    "report": "Can nodule be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab338/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab295/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1801-78084f0c769b",
+    "report": "Can nodule be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab295/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab338/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1846-84e3d0bd9fc1",
+    "report": "Can nodule be observed on the upper right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab298/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab316/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2022-46e2acca96a1",
+    "report": "Can nodule be observed on the upper right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab316/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab298/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2547-9edcdf4e36e6",
+    "report": "Can pneumonia be observed on the left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab365/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab353/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10307-c7d5cb32667f",
+    "report": "Can pneumonia be observed on the left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab353/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab365/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2373-e51c143a9d19",
+    "report": "Can pneumonia be observed on the lower right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab345/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab305/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1921-320c62deaf25",
+    "report": "Can pneumonia be observed on the lower right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab305/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab345/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12468-af821f698eda",
+    "report": "Can pneumonia be observed on the upper right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab374/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab323/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2108-9c8d1943a203",
+    "report": "Can pneumonia be observed on the upper right lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab323/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab374/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12423-4a1d1a5a3f7c",
+    "report": "Can pneumothorax be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab357/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab299/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12273-b1664f9d0e8c",
+    "report": "Can pneumothorax be observed on the lower left lung in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab299/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab357/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10818-fcef6b7632a8",
+    "report": "Do any of the organs in the picture belong to the circulatory system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab597/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab394/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10432-c09f44f65732",
+    "report": "Do any of the organs in the picture belong to the circulatory system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab394/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab597/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3018-1b27f50e1c3e",
+    "report": "Do any of the organs in the picture belong to the digestive system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab410/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab405/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12562-ee9468b56990",
+    "report": "Do any of the organs in the picture belong to the digestive system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab405/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab410/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3116-048bd4370d81",
+    "report": "Do any of the organs in the picture belong to the respiratory system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab419/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab402/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2953-4eb534bb2957",
+    "report": "Do any of the organs in the picture belong to the respiratory system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab402/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab419/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10715-121897220127",
+    "report": "Do any of the organs in the picture belong to the urinary system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab540/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab433/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3226-cad1df4a61d5",
+    "report": "Do any of the organs in the picture belong to the urinary system?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab433/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab540/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10751-93855a242556",
+    "report": "Do the organs in the image exist in the abdomen?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab555/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab320/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12341-8a2b1d369267",
+    "report": "Do the organs in the image exist in the abdomen?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab320/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab555/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1824-a88945f5f92d",
+    "report": "Do the organs in the image exist in the chest?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab297/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab432/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3206-850afef46257",
+    "report": "Do the organs in the image exist in the chest?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab432/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab297/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2854-34415cb0333d",
+    "report": "Do the organs in the image exist in the head?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab396/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab327/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2146-fe5d966f04b9",
+    "report": "Do the organs in the image exist in the head?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab327/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab396/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3119-ea375bc8391d",
+    "report": "Do the organs in the image exist in the neck?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab421/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab369/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2570-d1ed99512337",
+    "report": "Do the organs in the image exist in the neck?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab369/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab421/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4408-5c26879a447b",
+    "report": "Do the organs in the image exist in the pelvic cavity?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab602/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab300/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1869-f331cbbae4fc",
+    "report": "Do the organs in the image exist in the pelvic cavity?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab300/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab602/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3003-551486914493",
+    "report": "Does the brain look abnormal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab41/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab51/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3723-f14f8cdb933f",
+    "report": "Does the brain look abnormal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab51/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab41/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1601-ff9c82656a94",
+    "report": "Does the kidneys look abnormal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab28/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab26/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1340-a015da664431",
+    "report": "Does the kidneys look abnormal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab26/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab28/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12806-1ba353aa7f2d",
+    "report": "Does the lung exist in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab548/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab404/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10446-1b67651d2fd3",
+    "report": "Does the lung exist in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab404/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab548/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-30-f0cc8a8e49b5",
+    "report": "Does the lung look abnormal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab104/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab391/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10410-2ec9641cb127",
+    "report": "Does the lung look abnormal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab391/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab104/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12978-5e73e22b4f40",
+    "report": "Does the lung look healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab85/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab119/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-9880-50983d4201a1",
+    "report": "Does the lung look healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab119/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab85/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1667-1ad43d3df9be",
+    "report": "Does the patient have liver cancer?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab284/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab288/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1714-c3510149fadd",
+    "report": "Does the patient have liver cancer?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab288/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab284/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12902-eaf7f7fe0884",
+    "report": "Does the picture contain bladder?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab604/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab543/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12797-c88d93e8461e",
+    "report": "Does the picture contain bladder?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab543/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab604/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10732-ea2d69a18602",
+    "report": "Does the picture contain colon?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab546/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab552/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10743-4ffd50232bea",
+    "report": "Does the picture contain colon?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab552/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab546/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-13-40162e153251",
+    "report": "Does the picture contain heart?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab100/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab101/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-21-4881edc7504b",
+    "report": "Does the picture contain heart?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab101/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab100/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-9851-e233875fc78c",
+    "report": "Does the picture contain kidney?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab10/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab1/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-4-9c3aee18afe7",
+    "report": "Does the picture contain kidney?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab1/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab10/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-68-259c1fcd2526",
+    "report": "Does the picture contain liver?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab11/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab102/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-11938-e5d29d2091b9",
+    "report": "Does the picture contain liver?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab102/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab11/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-11950-c51224133f81",
+    "report": "Does the picture contain lung?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab103/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab118/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-142-0d7f799f00b1",
+    "report": "Does the picture contain lung?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab118/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab103/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2974-346ed75f7ae3",
+    "report": "Does the picture contain mandible?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab406/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab542/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3939-e651f97f3211",
+    "report": "Does the picture contain mandible?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab542/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab406/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12606-24c97c8111a6",
+    "report": "Does the picture contain spinal cord?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab429/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab395/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2842-f1ba17a89e19",
+    "report": "Does the picture contain spinal cord?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab395/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab429/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-11979-d4d35587d4d1",
+    "report": "Does the picture contain spleen?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab13/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab12/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-149-6c15017b64c0",
+    "report": "Does the picture contain spleen?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab12/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab13/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1610-4e675e9e62de",
+    "report": "Does the picture contain stomach?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab280/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab580/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12881-bf201c05a3a8",
+    "report": "Does the picture contain stomach?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab580/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab280/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4135-92df10e7945f",
+    "report": "Does the picture contain the organ that could be used for absorbing nutrients?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab568/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab408/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10469-07b5f236a33f",
+    "report": "Does the picture contain the organ that could be used for absorbing nutrients?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab408/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab568/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4190-4796a4b04725",
+    "report": "Does the picture contain the organ that could be used for detoxicating?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab574/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab428/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12600-e9cf0541d3e0",
+    "report": "Does the picture contain the organ that could be used for detoxicating?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab428/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab574/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10869-1dde78a72ece",
+    "report": "Does the picture contain the organ that could be used for digesting food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab639/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab409/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2994-1bb8dfc0c28d",
+    "report": "Does the picture contain the organ that could be used for digesting food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab409/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab639/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4113-e9f5bd043b08",
+    "report": "Does the picture contain the organ that could be used for discharging waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab565/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab425/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3169-7a466cfacb04",
+    "report": "Does the picture contain the organ that could be used for discharging waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab425/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab565/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4213-a03ae8ddbe11",
+    "report": "Does the picture contain the organ that could be used for excreting body waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab576/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab411/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3033-b68287ab1734",
+    "report": "Does the picture contain the organ that could be used for excreting body waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab411/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab576/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3047-166ad3c13730",
+    "report": "Does the picture contain the organ that could be used for secreting enzymes?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab412/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab584/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-4281-e98dab157256",
+    "report": "Does the picture contain the organ that could be used for secreting enzymes?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab584/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab412/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4303-b41730372a7a",
+    "report": "Does the picture contain the organ that could promote blood flow?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab588/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab430/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3191-9a3361bb6b0a",
+    "report": "Does the picture contain the organ that could promote blood flow?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab430/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab588/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10794-35ca8ce86582",
+    "report": "Does the picture contain the organ which has the effect of detoxicating?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab569/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab598/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-4371-25d2e6111c28",
+    "report": "Does the picture contain the organ which has the effect of detoxicating?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab598/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab569/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4017-06e6e538506c",
+    "report": "Does the picture contain the organ which has the effect of digesting food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab551/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab592/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10811-bdc5b611bf5a",
+    "report": "Does the picture contain the organ which has the effect of digesting food?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab592/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab551/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12791-d16daa8c2b7a",
+    "report": "Does the picture contain the organ which has the effect of discharging waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab538/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab403/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2967-2fc2aecec0ef",
+    "report": "Does the picture contain the organ which has the effect of discharging waste?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab403/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab538/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12919-c861672eccaa",
+    "report": "Does the picture contain the organ which has the effect of excreting feces?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab605/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab550/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-4008-dc4da966d019",
+    "report": "Does the picture contain the organ which has the effect of excreting feces?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab550/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab605/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12587-597cf910d03e",
+    "report": "Does the picture contain the organ which has the effect of gas delivery?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab427/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab549/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3986-2244560f9a65",
+    "report": "Does the picture contain the organ which has the effect of gas delivery?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab549/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab427/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4514-2fc502442b4d",
+    "report": "Does the picture contain the organ which has the effect of storing urine?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab616/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab399/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2912-96646fd2d03a",
+    "report": "Does the picture contain the organ which has the effect of storing urine?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab399/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab616/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4517-a1688791528d",
+    "report": "Does the rectum exist in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab617/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab628/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12928-e94cdd7eabc7",
+    "report": "Does the rectum exist in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab628/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab617/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4159-16af80bec754",
+    "report": "Does the stomach appear in the image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab571/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab578/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12862-cd9865e5270a",
+    "report": "Does the stomach appear in the image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab578/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab571/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-752-ccd10e1ed6b2",
+    "report": "Does this image look normal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab205/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab159/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12025-b0a7064c4214",
+    "report": "Does this image look normal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab159/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab205/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3354-6f75164007f2",
+    "report": "Is the brain healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab45/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab44/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3283-92890c09c599",
+    "report": "Is the brain healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab44/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab45/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-694-67b45b2b9b1f",
+    "report": "Is the liver healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab200/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab201/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-707-1025af9d3b2c",
+    "report": "Is the liver healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab201/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab200/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-40-6e366a49eb59",
+    "report": "Is the lung healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab107/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab105/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-11963-07c4b5384a0d",
+    "report": "Is the lung healthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab105/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab107/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-474-43c192dd6e0f",
+    "report": "Is the lung unhealthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab175/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab154/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-337-76a60ce6430c",
+    "report": "Is the lung unhealthy?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab154/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab175/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3309-61bc33e8c99a",
+    "report": "Is the tumor enhancing?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab443/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab472/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3489-e9e8367fd3fd",
+    "report": "Is the tumor enhancing?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab472/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab443/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3963-893787666398",
+    "report": "Is there a liver in the image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab547/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab417/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3104-d02728b35d1d",
+    "report": "Is there a liver in the image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab417/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab547/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10840-859360532255",
+    "report": "Is there femoral head in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab613/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab434/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3233-fb89e41502ec",
+    "report": "Is there femoral head in this picture?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab434/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab613/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4444-03514e6112e4",
+    "report": "Is there small bowel in this image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab607/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab431/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3198-8aef437b0522",
+    "report": "Is there small bowel in this image?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab431/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab607/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12400-fc3550b78f59",
+    "report": "Is this a coronal plane?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab350/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab460/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10574-8c38bf7d1e9d",
+    "report": "Is this a coronal plane?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab460/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab350/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2130-ee889dca740e",
+    "report": "Is this a coronal section?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab326/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab442/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12624-c927ec018148",
+    "report": "Is this a coronal section?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab442/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab326/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3131-f898e6cb0c20",
+    "report": "Is this a CT?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab422/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab377/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2667-99821cb920f6",
+    "report": "Is this a CT?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab377/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab422/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10516-d5759ad11d9e",
+    "report": "Is this a CT scan?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab426/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab317/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2028-5bcab1c30221",
+    "report": "Is this a CT scan?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab317/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab426/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12835-31d3ca1f8f80",
+    "report": "Is this a study of the abdomen?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab561/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab313/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1989-f08a90f93d50",
+    "report": "Is this a study of the abdomen?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab313/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab561/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-1903-dadd7d48216f",
+    "report": "Is this a study of the chest?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab302/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab448/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10534-f3700d541cf5",
+    "report": "Is this a study of the chest?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab448/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab302/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3264-091104fcdafa",
+    "report": "Is this a study of the head?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab438/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab309/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10176-f9d1e2e30109",
+    "report": "Is this a study of the head?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab309/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab438/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4537-5735377bf994",
+    "report": "Is this a study of the pelvic cavity?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab619/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab368/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2559-9791f7765011",
+    "report": "Is this a study of the pelvic cavity?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab368/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab619/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3087-82338a929c85",
+    "report": "Is this a transverse plane?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab416/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab304/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12280-9ab3e1e9809a",
+    "report": "Is this a transverse plane?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab304/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab416/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12670-7755e969a7a1",
+    "report": "Is this a transverse section?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab473/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab310/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1969-ce8dbaeb0ee0",
+    "report": "Is this a transverse section?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab310/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab473/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2084-9c595780f0d1",
+    "report": "Is this a X-Ray?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab321/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab495/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-12702-ac94d3815b7e",
+    "report": "Is this a X-Ray?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab495/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab321/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3311-e64b5e758f77",
+    "report": "Is this an MRI?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab444/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab381/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2694-08b76e51b2e3",
+    "report": "Is this an MRI?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab381/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab444/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-10601-4adabdf110d9",
+    "report": "Is this an MRI image with T1 weighted?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab476/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab445/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3321-1a8e99162592",
+    "report": "Is this an MRI image with T1 weighted?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab445/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab476/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3269-8fb6521ea63f",
+    "report": "Is this an MRI image with T2 weighted?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab439/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab481/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3535-278d80f70acc",
+    "report": "Is this an MRI image with T2 weighted?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab481/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab439/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3526-ce1a1d830e86",
+    "report": "Is this an MRI scan?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab480/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab333/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2214-2bc649260f37",
+    "report": "Is this an MRI scan?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab333/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab480/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3637-f8f9c5e1ec3b",
+    "report": "Is this image normal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab496/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab248/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1225-a0dac27abe8b",
+    "report": "Is this image normal?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab248/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab496/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-4114-b9c70f0cefd2",
+    "report": "Is this image taken via CT?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab567/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab306/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1927-209c9aa6c403",
+    "report": "Is this image taken via CT?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab306/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab567/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12685-12e5e394ac14",
+    "report": "Is this image taken via MRI?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab483/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab382/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-2709-dd9b228299c4",
+    "report": "Is this image taken via MRI?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab382/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab483/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-12324-52a6eca8f4e4",
+    "report": "Is this image taken via X-Ray?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab314/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab465/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-10591-4fba9adcdec7",
+    "report": "Is this image taken via X-Ray?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab465/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab314/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-3574-bf0dec11eaa5",
+    "report": "Is/Are there abnormalities in the patient's right brain lobe?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab487/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab464/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-3443-109e4ce3dd0a",
+    "report": "Is/Are there abnormalities in the patient's right brain lobe?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab464/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab487/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  },
+  {
+    "case_id": "slake-2207-4121a9093673",
+    "report": "Is/Are there abnormalities in the patient's right lung?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab332/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab308/source.jpg",
+    "swap_source": "same_patient",
+    "label": "yes"
+  },
+  {
+    "case_id": "slake-1949-16a5389712c1",
+    "report": "Is/Are there abnormalities in the patient's right lung?",
+    "concordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab308/source.jpg",
+    "discordant_image_id": "/data/PROJECTS/modalens/data/slake/imgs/xmlab332/source.jpg",
+    "swap_source": "same_patient",
+    "label": "no"
+  }
+]

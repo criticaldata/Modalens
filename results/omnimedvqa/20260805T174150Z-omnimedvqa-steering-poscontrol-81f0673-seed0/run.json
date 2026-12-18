@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T174150Z-omnimedvqa-steering-poscontrol-81f0673-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA steering positive control (#292, arm 1 of 10; mirrors MIMIC #264)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "prompt": "identical framing to run_omnimedvqa.py so predictions stay comparable to the cached baseline letters",
+    "mimic_counterpart": "#264"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1; the re-run was sharded across free cards before the GPU-7 lease convention landed",
+    "driver": "scripts/omnimedvqa_steering_poscontrol.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "layer": 45,
+    "n": 427,
+    "answer_space": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "chance": 0.25,
+    "chance_flip_rate": 0.75,
+    "modal_baseline_letter": "B",
+    "base_norm": 8330.88,
+    "scales": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "directions": {
+      "answer_axis_dom": [
+        {
+          "scale": 0.5,
+          "flip_from_baseline": 0.0445,
+          "flip_above_chance": -2.822
+        },
+        {
+          "scale": 1.0,
+          "flip_from_baseline": 0.0539,
+          "flip_above_chance": -2.7845
+        },
+        {
+          "scale": 2.0,
+          "flip_from_baseline": 0.185,
+          "flip_above_chance": -2.26
+        },
+        {
+          "scale": 4.0,
+          "flip_from_baseline": 0.185,
+          "flip_above_chance": -2.26
+        }
+      ],
+      "probe_direction_dom": [
+        {
+          "scale": 0.5,
+          "flip_from_baseline": 0.0703,
+          "flip_above_chance": -2.719
+        },
+        {
+          "scale": 1.0,
+          "flip_from_baseline": 0.1054,
+          "flip_above_chance": -2.5785
+        },
+        {
+          "scale": 2.0,
+          "flip_from_baseline": 0.3372,
+          "flip_above_chance": -1.6511
+        },
+        {
+          "scale": 4.0,
+          "flip_from_baseline": 0.815,
+          "flip_above_chance": 0.26
+        }
+      ],
+      "random_direction": [
+        {
+          "scale": 0.5,
+          "flip_from_baseline": 0.0094,
+          "flip_above_chance": -2.9625
+        },
+        {
+          "scale": 1.0,
+          "flip_from_baseline": 0.007,
+          "flip_above_chance": -2.9719
+        },
+        {
+          "scale": 2.0,
+          "flip_from_baseline": 0.2155,
+          "flip_above_chance": -2.1382
+        },
+        {
+          "scale": 4.0,
+          "flip_from_baseline": 0.1452,
+          "flip_above_chance": -2.4192
+        }
+      ]
+    }
+  },
+  "headline": "The positive control now PASSES, and on the old readout it did not. At layer 45 the probe direction moves answers 0.070/0.105/0.337/0.815 across scales 0.5/1/2/4 while the magnitude-matched random null moves 0.009/0.007/0.215/0.145. Pre-fix the null was 0.005/0.019/0.754/0.831 -- it EXCEEDED the real direction at both large scales, which is a failed control, not a weak one. The double-norm was manufacturing that: at large perturbations the double-normed readout became unstable and flipped semi-randomly, so noise looked as disruptive as signal.",
+  "limitations": [
+    "RE-RUN under a NEW run_id per CONTRIBUTING's immutable-run-ID rule; supersedes 20260804T210909Z-omnimedvqa-steering-poscontrol-292, whose metrics were produced by the pre-#388 double-normed readout. started_at is null because this record was reconstructed after the fact -- the run predates scripts/run_record.py, which now writes the record before the work.",
+    "RE-RUN 2026-08-05 on the fixed readout (#382/#388/PR #390). This is the one OmniMedVQA arm the fix changes materially, and it changes it in the arm's FAVOUR -- the random null drops from 0.754/0.831 to 0.215/0.145 at scales 2 and 4 while the probe direction rises from 0.253/0.740 to 0.337/0.815. Any earlier reading that 'random noise is as disruptive as the probe direction here' was an artefact and should not be carried forward.",
+    "The random null is non-monotonic post-fix (0.009, 0.007, 0.215, 0.145): it rises then falls with scale, consistent with saturation to a constant answer at the largest perturbation rather than with a dose-response. Do not read the scale-4 cell as 'less disruptive than scale 2' without checking the letter distribution.",
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296); read every cell at its CI width and treat no subgroup split as powered.",
+    "4-way answer space: rates are read against chance 0.25, and a uniform re-roll of the letter would already change 75% of answers.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ],
+  "supersedes": "20260804T210909Z-omnimedvqa-steering-poscontrol-292",
+  "finished_at": "2026-08-05T17:41:50Z",
+  "started_at": null,
+  "git_commit": "81f0673d1d73d52214d00944046840892245c2b6",
+  "superseded_by": "20260812T030913Z-omnimedvqa-steering-poscontrol-292"
+}

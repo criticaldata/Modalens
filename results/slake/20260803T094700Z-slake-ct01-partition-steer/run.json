@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T094700Z-slake-ct01-partition-steer-2b2c7f84-seed0",
+  "status": "completed",
+  "task": "SLAKE CT-01 nulls with partition_commitment steer layer (#176)",
+  "started_at": "2026-08-03T09:47:00Z",
+  "finished_at": null,
+  "git_commit": "2b2c7f84f32f2ae2f5d7826de5d7424d7765444a",
+  "command": [
+    "python",
+    "scripts/run_slake_ct01_nulls.py",
+    "--store",
+    "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+    "--pairs",
+    "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+    "--seed",
+    "0",
+    "--test-fraction",
+    "0.3",
+    "--threshold",
+    "0.05",
+    "--probe-epochs",
+    "200",
+    "--out",
+    "/data/PROJECTS/modalens/runs/20260803T094700Z-slake-ct01-partition-steer/metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "cpu logistic probes on all_layer_residual from the logit_lens store: per-layer image-ignoring probe (probe null) and a train-only residual-to-final-answer decoder at L61 (steering null proxy)",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE full English yes/no image-decisive pool via /data/PROJECTS/modalens/data/slake/pairs_full.json; residuals read from the 20260724T094047Z-slake-full-logit-seed0 store",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "study-grouped holdout: modalens.probe.patient_grouped_split on the concordant xmlab study id, test_fraction 0.3, seed 0 (130 train / 56 test); probes and the answer decoder fit on train only; flips scored on the image-ignoring subset"
+  },
+  "environment": {
+    "hardware": "CPU on mit-critical-data-1 (brev); no GPU; host inferred, not captured at run time",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "57e8a4d9140d204146907a5b6310201ea3dc88db5ace938e7bef659abd636c75"
+  },
+  "artifacts": [
+    {
+      "name": "source_readouts",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "size_bytes": 97129880,
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "sha256": "d5ac332eb160bc53fadcb4b21430378fafae6ea6376643bda835d33c64849139",
+      "size_bytes": 8604,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "overall_pass": true,
+    "overall_pass_scope": "probe_null_and_cpu_linear_decode_proxy_only",
+    "probe_pass": true,
+    "proxy_pass": true,
+    "steer_pass": true,
+    "on_model_control_status": "not_tested_in_this_run",
+    "on_model_control": "none citable: the #213 record 20260803T095200Z-slake-steering-L61-relative-hi was invalidated (double-norm readout, #388) and its corrected-readout rerun is pending",
+    "probe_null": "shuffled_label_folded_auroc",
+    "probe_best_layer": 14,
+    "probe_real_auroc_at_best": 0.9056122448979592,
+    "probe_real_balanced_acc_at_best": 0.8928571428571428,
+    "probe_null_auroc_at_best_folded": 0.5382653061224489,
+    "probe_null_auroc_at_best_raw": 0.461734693877551,
+    "probe_null_best_auroc_any_layer_folded": 0.6632653061224489,
+    "probe_real_minus_null_same_layer": 0.3673469387755103,
+    "probe_late_plateau_layers": "50-60",
+    "probe_late_plateau_auroc": 0.5127551020408163,
+    "steering_null": "dom_vs_random_cpu_linear_decode",
+    "decode_scope": "cpu_linear_decode_proxy_not_model_forward",
+    "steer_layer": 61,
+    "steer_layer_selection": "partition_commitment.median_clamped",
+    "steer_median_commitment_layer_raw": 62.0,
+    "n_image_ignoring": 96,
+    "n_grounded": 90,
+    "n_never_diverged": 22,
+    "n_still_apart": 38,
+    "n_reconverged": 36,
+    "n_ignoring_with_commitment": 74,
+    "residual_rms": 1.6636627474276788,
+    "dom_raw_norm": 16.274594873119202,
+    "scale_grid_max": 26.61860395884286,
+    "dom_best_scale": 26.61860395884286,
+    "dom_best_flip": 0.19148936170212766,
+    "random_best_scale": 26.61860395884286,
+    "random_best_flip": 0.0851063829787234,
+    "dom_minus_random_best_flip": 0.10638297872340426,
+    "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+    "source_store_sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+    "verdict": "Scoped PASS: probe null real 0.906 vs folded null 0.538 at L14; CPU linear-decode proxy DOM 0.191 vs random 0.085 at L61; on-model steering untested, no citable on-model record"
+  },
+  "limitations": [
+    "Scoped result. The steering arm is a CPU linear-decode proxy (train-only logistic residual-to-answer decoder shared by the DOM and random directions), not a model forward pass; proxy_pass says nothing about whether the model's own forward pass responds to the direction. overall_pass covers the probe null and this proxy only.",
+    "Scale mismatch. The proxy grid tops out at 26.62 residual-RMS units at L61 (residual_rms 1.664, about 122 in L2 norm), roughly two orders of magnitude below the absolute injected norms (608 to 9735) at which the #213 on-model grid first moved anything.",
+    "On-model control not tested here, and no on-model steering number is currently citable: the #213 record 20260803T095200Z-slake-steering-L61-relative-hi was invalidated at 38c8a1d (double-norm readout, #388) and its corrected-readout rerun is pending. The nearest corrected-readout on-model record on main, 20260807T120500Z-slake-exp-s31-steering-positive-logits (#282), failed its selective ceiling (best excess over degradation 0.062) and is not a positive control for this hook.",
+    "The L50 to L60 probe plateau (real and folded null both 0.5128, balanced accuracy 0.5) matches the #400 float16 overflow in the 20260724T094047Z residual store, measured in this store from layer 50 (#213 discussion, 2026-09-04); it is a property of the store, not of the model. The headline layer L14 and the L61 steering layer (finite, residual_rms 1.664, real probe AUROC 0.7985) are outside the affected band. Noted 2026-09-05, after the reviews.",
+    "Record rewritten to schemas/run.schema.json on 2026-09-05 without a rerun (the residual store is not on ORCD). Every number is unchanged from the artifact committed at 2b2c7f84; the only change to metrics/summary.json is the two on-model reference strings. run_id was '20260803T094700Z-slake-ct01-partition-steer' before the rewrite; the results/ directory keeps that name.",
+    "started_at is the run_id timestamp; finished_at was not recorded. git_commit 2b2c7f84 is the commit that added the driver and this record, authored 2026-08-03T09:51:57Z, about five minutes after the run_id timestamp; the working tree the run used was not captured. command is reconstructed from the driver defaults and the arguments the summary records (seed 0, test fraction 0.3); the shell line was not captured.",
+    "environment.txt was written on 2026-09-05 from what the record states; Python and numpy versions at run time are unknown and the host is inferred from the /data/PROJECTS/modalens store path. manifest_sha256 and pairs_sha256 are inherited from the source-store record 20260724T094047Z-slake-full-logit-seed0 (same pairs file path), not recomputed at run time; the store's size_bytes is taken from sibling records that list the same sha256.",
+    "The scope fields in metrics/summary.json (decode_scope, on_model_reference, proxy_pass, overall_pass_scope, on_model_control) were added by hand at 4ce45db and the two reference strings corrected by hand on 2026-09-05; the numeric fields are the driver output at 2b2c7f84, which wrote neither.",
+    "supersedes names 20260728T121500Z-slake-ct01-nulls-seed0, the L35 / n=58 run whose hand-rolled commitment filter dropped still-apart cases. That record was force-pushed out of this branch on 2026-08-03 and is not committed anywhere, so no superseded_by can be written on it; it survives at commit 42d80a96."
+  ],
+  "supersedes": "20260728T121500Z-slake-ct01-nulls-seed0"
+}

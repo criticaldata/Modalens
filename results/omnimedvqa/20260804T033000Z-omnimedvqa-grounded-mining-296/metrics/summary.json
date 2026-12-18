@@ -1,0 +1,22 @@
+{
+  "raw_qa_rows": 127995,
+  "unusable_rows": 5,
+  "rows_without_image_on_disk": 38994,
+  "usable_cases": 88996,
+  "swap_groups": 66408,
+  "swap_groups_with_more_than_one_row": 8288,
+  "swap_groups_yielding_a_counterfactual": 40,
+  "admissible_counterfactual_cases": 427,
+  "admissible_per_modality": {
+    "Fundus Photography": 336,
+    "CT(Computed Tomography)": 54,
+    "MR (Mag-netic Resonance Imaging)": 27,
+    "X-Ray": 10
+  },
+  "currently_cached": 427,
+  "headroom_multiple": 1.0,
+  "expected_grounded_at_full_pool": 33,
+  "expected_grounded_currently": 33,
+  "dataset_capped": true,
+  "verdict": "HARD CEILING, same shape as VQA-RAD #268. Only 427 admissible counterfactual cases exist in the entire release against 427 already cached (1.0x headroom), so the lane is NOT under-sampled -- the cache already is the whole admissible pool, and the ~9-grounded-test-case ceiling is a property of OmniMedVQA, not of how much we ran. The collapse is structural: 88996 usable rows fall into 66408 swap groups (mean 1.34 rows/group), only 8288 groups hold more than one row, and just 40 contain the needed different-answer + different-image partner. At the measured 7.73% grounded rate that is about 33 grounded cases in total, which is the hard ceiling on every grounded statistic in this lane. Mining more GPU at it cannot help; report n as a ceiling with a CI in every cell, exactly as VQA-RAD does."
+}

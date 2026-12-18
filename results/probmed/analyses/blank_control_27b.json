@@ -1,0 +1,39 @@
+{
+  "model": "google/medgemma-27b-it",
+  "n_cases": 12316,
+  "text_prior_rate_overall": 0.42213380967846703,
+  "by_polarity": {
+    "adversarial": {
+      "n": 6158,
+      "text_prior_rate": 0.7265,
+      "blank_says_yes_rate": 0.0296
+    },
+    "gt": {
+      "n": 6158,
+      "text_prior_rate": 0.1177,
+      "blank_says_yes_rate": 0.0396
+    }
+  },
+  "adversarial_by_family": {
+    "body_part": {
+      "n": 1718,
+      "blank_says_yes_rate": 0.0,
+      "text_prior_rate": 0.7509
+    },
+    "entity": {
+      "n": 1865,
+      "blank_says_yes_rate": 0.0686,
+      "text_prior_rate": 0.5201
+    },
+    "grounding": {
+      "n": 857,
+      "blank_says_yes_rate": 0.063,
+      "text_prior_rate": 0.6079
+    },
+    "modality": {
+      "n": 1718,
+      "blank_says_yes_rate": 0.0,
+      "text_prior_rate": 0.9854
+    }
+  }
+}

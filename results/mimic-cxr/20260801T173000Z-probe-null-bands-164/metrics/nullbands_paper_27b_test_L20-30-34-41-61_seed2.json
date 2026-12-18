@@ -1,0 +1,86 @@
+{
+  "findings": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Pleural Effusion",
+    "Support Devices"
+  ],
+  "n_findings": 4,
+  "split": "test",
+  "model_slug": "27b",
+  "seed": 2,
+  "threshold": 0.05,
+  "test_fraction": 0.3,
+  "n_total": 12796,
+  "n_train": 8200,
+  "n_test": 4596,
+  "image_ignoring_rate": 0.9432635198499532,
+  "n_grounded_total": 726,
+  "majority_class_accuracy": 0.9447345517841601,
+  "layer_index": [
+    20,
+    30,
+    34,
+    41,
+    61
+  ],
+  "layers_are_subset": true,
+  "best_layer": 61,
+  "best_layer_auroc": 0.8998257271042409,
+  "best_layer_balanced_accuracy": 0.6196008951207216,
+  "best_layer_pred_positive_rate": 0.9503916449086162,
+  "null_auroc_at_best_layer": 0.23493382707631374,
+  "null_best_auroc_any_layer": 0.5718889295908486,
+  "balanced_null_auroc_at_best_layer": 0.3063702999815028,
+  "balanced_null_best_auroc_any_layer": 0.7100614035405869,
+  "balanced_null_folded_at_best_layer": 0.6936297000184972,
+  "balanced_null_folded_best_any_layer": 0.7100614035405869,
+  "real_minus_null_same_layer": 0.6648919000279272,
+  "real_minus_balanced_null_same_layer": 0.2061960270857437,
+  "beats_null": true,
+  "beats_balanced_null": true,
+  "collapsed_prediction": false,
+  "auroc_curve": [
+    0.7861,
+    0.358,
+    0.3645,
+    0.6496,
+    0.8998
+  ],
+  "balanced_accuracy_curve": [
+    0.559,
+    0.4996,
+    0.5006,
+    0.5177,
+    0.6196
+  ],
+  "null_auroc_curve": [
+    0.4916,
+    0.5719,
+    0.246,
+    0.2261,
+    0.2349
+  ],
+  "balanced_null_auroc_curve": [
+    0.4395,
+    0.7101,
+    0.322,
+    0.3057,
+    0.3064
+  ],
+  "balanced_null_folded_curve": [
+    0.5605,
+    0.7101,
+    0.678,
+    0.6943,
+    0.6936
+  ],
+  "auroc_dominance": {
+    "commitment_layer": 61,
+    "commitment_layer_accuracy": 0.8998257271042409,
+    "best_layer": 61,
+    "best_accuracy": 0.8998257271042409,
+    "commitment_layer_rank": 0,
+    "dominates_top_k": true
+  }
+}

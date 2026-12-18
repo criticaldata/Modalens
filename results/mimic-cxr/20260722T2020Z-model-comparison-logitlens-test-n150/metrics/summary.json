@@ -1,0 +1,43 @@
+{
+  "task": "EXP-M33 #88 (finetuning) + EXP-M34 #89 (scale) model comparison, MIMIC test n150, logit lens",
+  "readout": "logit_lens",
+  "split": "test",
+  "per_model": {
+    "MedGemma-27B": {
+      "n": 150,
+      "n_layers": 62,
+      "flip_rate": 0.02666666666666667,
+      "image_ignoring_rate": 0.9733333333333334,
+      "peak_divergence_median": 0.07882561966116039,
+      "median_commitment_layer": 58.0,
+      "median_commitment_relative_depth": 0.9354838709677419
+    },
+    "MedGemma-4B": {
+      "n": 150,
+      "n_layers": 34,
+      "flip_rate": 0.10666666666666667,
+      "image_ignoring_rate": 0.8933333333333333,
+      "peak_divergence_median": 0.09430290606926942,
+      "median_commitment_layer": 3.0,
+      "median_commitment_relative_depth": 0.08823529411764706
+    },
+    "base-Gemma-3-27B": {
+      "n": 150,
+      "n_layers": 62,
+      "flip_rate": 0.05333333333333334,
+      "image_ignoring_rate": 0.9466666666666667,
+      "peak_divergence_median": 0.12387597332782599,
+      "median_commitment_layer": 47.0,
+      "median_commitment_relative_depth": 0.7580645161290323
+    }
+  },
+  "findings": {
+    "M89_scale": "MedGemma-4B flip 10.7% vs 27B 2.7%: larger = more text-dominant; 4B commits far earlier (rel depth 0.09 vs 0.94)",
+    "M88_finetuning": "base Gemma-3-27B flip 5.3% vs MedGemma-27B 2.7%: medical finetuning increases text-dominance"
+  },
+  "limitations": [
+    "logit lens not tuned lens",
+    "n=150 test only",
+    "directional; needs tuned lens + larger n + significance test"
+  ]
+}

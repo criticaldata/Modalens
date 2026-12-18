@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "run_id": "20260806T085448Z-mimic-base-vs-medgemma-9f9bda0f-seed0",
+  "status": "completed",
+  "task": "EXP-M57 #411: base Gemma-3-27B against MedGemma-27B on MIMIC, does medical finetuning induce image-ignoring",
+  "started_at": "2026-08-06T04:54:48-04:00",
+  "finished_at": "2026-08-06T05:15:17-04:00",
+  "git_commit": "9f9bda0fe617da50e11abd8abdfaaaa1549df8b6",
+  "command": [
+    "python3",
+    "scripts/compare_base_vs_medgemma.py",
+    "--base",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_basegemma27b_test_merged.npz",
+    "--medical",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+    "--labels",
+    "/orcd/pool/005/sebasmos/modalens-runs/manifests/mimic_test_atelectasis.csv",
+    "--out",
+    "results/mimic-cxr/411-base-vs-medgemma/summary.json"
+  ],
+  "model": {
+    "name": "google/gemma-3-27b-it and google/medgemma-27b-it",
+    "revision": "005ad3404e59d6023443cb575daa05336842228a"
+  },
+  "method": {
+    "readout": "uncalibrated logit lens at read_layer 41, identical prompt_version vqa-image-question-v1 in both stores, now checked rather than assumed",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "official MIMIC-CXR test split, atelectasis cohort, 3199 cases present in both stores with zero on either side only"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=4,cpu=4,mem=32G,node=1; billing=8,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "4b6e5944a0a3530b32fa063b2decceae714cae9623f2e5cda80d7434e4448eaa"
+  },
+  "artifacts": [
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/411-base-vs-medgemma/inputs.sha256",
+      "sha256": "888f720d1b9b29035379d2e55fb7498435f78a284cfae983d9ca48d3bdf4071a",
+      "size_bytes": 876,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/411-base-vs-medgemma/summary.json",
+      "sha256": "a2bc3fcbeddec15579efa72508c459bd53818a3af2dfd3d76f839a61d39fd267",
+      "size_bytes": 3171,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_shared_cases": 3199,
+    "accuracy_base": 0.4326,
+    "accuracy_medical": 0.4151,
+    "majority_baseline": 0.7768,
+    "accuracy_confounded": true,
+    "n_scored": 3199,
+    "n_unlabeled_rows_outside_denominator": 147,
+    "verdict_class": "NOT INTERPRETABLE"
+  },
+  "limitations": [
+    "Both arms sit far below this cohort's own majority baseline of 0.7768, so the comparison is confounded and no finetuning claim is reported in either direction. The gate is now the cohort's majority-class rate rather than a fixed 0.55 constant, and it applies to BOTH arms; gating the base alone let a perfect-base, collapsed-medical pair through.",
+    "The 147 manifest rows with no ground-truth answer are outside the 3199-case scored denominator, not subtracted from it. All 3199 cases shared by the two stores carry a label.",
+    "Store comparability (prompt_version, read_layer) is now checked before anything is compared and recorded in the summary. Both stores read vqa-image-question-v1 at layer 41, so they are comparable here; a mismatch now refuses the run rather than producing a number.",
+    "The base-Gemma cache was built as a 2-shard array (19759125_0 and _1) and merged. Both shard stores and the merged store are hashed in inputs.sha256 beside this record, along with the medical store, the manifest and the pairs file."
+  ]
+}

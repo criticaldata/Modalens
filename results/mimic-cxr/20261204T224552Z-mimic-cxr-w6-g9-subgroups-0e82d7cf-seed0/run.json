@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_id": "20261204T224552Z-mimic-cxr-w6-g9-subgroups-0e82d7cf-seed0",
+  "status": "completed",
+  "task": "Wave 6 G9: Clinical subgroup (ViewPosition AP/PA, sex, age) and acute neg->pos sensitivity stratification",
+  "started_at": "2026-12-04T22:45:52.303560+00:00",
+  "finished_at": "2026-12-04T22:46:15.562392+00:00",
+  "git_commit": "0e82d7cf46408f40b591e9fe0187da37f3a995d6",
+  "command": [
+    "python3",
+    "scripts/run_wave6_cpu_subgroups.py",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "wave6-g9-subgroups-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "ORCD CPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5c41ca0fe6ef25eef816be86bd5440fa665e9617e8e6ffece231fc6dae9bc43b"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261204T224552Z-mimic-cxr-w6-g9-subgroups-0e82d7cf-seed0/metrics/summary.json",
+      "sha256": "56e47c43e38fabb1af620cd22e23e5762fa85772fe14a3fa3ea650148004d5c1",
+      "size_bytes": 398848,
+      "committed": true
+    },
+    {
+      "name": "metrics/tables.tex",
+      "path": "results/mimic-cxr/20261204T224552Z-mimic-cxr-w6-g9-subgroups-0e82d7cf-seed0/metrics/tables.tex",
+      "sha256": "f87234b9f4074c3e63353d0a324bc01a57d24537cb5db4cff4111bb7087d662b",
+      "size_bytes": 805,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261204T224552Z-mimic-cxr-w6-g9-subgroups-0e82d7cf-seed0/inputs.sha256",
+      "sha256": "2b27695cb7376ab08bb26d8c82eaec13b0a7380f20291a5774339879931a3063",
+      "size_bytes": 10805,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "p13_ap_full_flip": 0.046007,
+    "p13_pa_full_flip": 0.042653,
+    "p13_ap_to_ap_full_flip": 0.045527,
+    "p13_pa_to_pa_full_flip": 0.035389,
+    "h6_pooled_n2p_full": 0.443674,
+    "h6_pooled_n2p_mit3b": 0.597054,
+    "h6_pooled_n2p_mit6_4b": 0.512132,
+    "h6_pooled_n2p_mit6_27b": 0.639515
+  },
+  "limitations": [
+    "MIMIC-IV v3.1 demographic linkage covers 3,036 of 3,199 test pairs (94.9%); the remaining 163 pairs are aggregated in the unknown stratum.",
+    "Strictly aggregate statistics are reported; zero patient, study, or DICOM identifiers are written to disk.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123223Z-mimic-cxr-rv5-asked-label-strata-b379b469-seed0 (strata)."
+  ]
+}

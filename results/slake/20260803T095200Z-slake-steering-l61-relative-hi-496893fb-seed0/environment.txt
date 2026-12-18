@@ -1,0 +1,8 @@
+# backfilled provenance note, not a live capture (written 2026-09-05, PR #213)
+# SLAKE difference-of-means steering intervention on MedGemma-27B (#173): DOM direction at residual index 61 (partition median 62 right-censored, layer pinned on the command line), norm-relative scale grid 5 to 80 times the mean residual norm along unit(DOM), magnitude-matched random null; invalidated readout, corrected-driver rerun pending
+# author's GPU box (/data/PROJECTS/modalens), one NVIDIA GPU, CUDA_VISIBLE_DEVICES=4; GPU model not recorded at run time
+# run 20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0 started 2026-08-03T09:52:00Z; no environment capture was taken at run time
+# package versions unknown; the driver at that commit imported torch, transformers, numpy, PIL
+driver=scripts/run_slake_steering.py@496893fb76e3921059c9a6814cdca8dfab41a464
+model=google/medgemma-27b-it@2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+CUDA_VISIBLE_DEVICES=4

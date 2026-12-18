@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "run_id": "20261124T211540Z-mimic-cxr-mit5a-soft-attn-rl-3a198ec3-seed0",
+  "status": "completed",
+  "task": "MIT-5a soft report-attention scaling, MIT-4 per-case confusion Pareto sweep, and P1.7 Step 2 query-to-report vs query-to-image attention-mass ratio R_L (L=0..61, stratified by report certainty) on the 400-case stratified MIMIC-CXR subsample (282 patients, 300 decisive; R11 pre-spec 3a198ec3, repo HEAD 22da935a, NO_RESIDUALS=1).",
+  "started_at": "2026-11-24T21:15:40Z",
+  "finished_at": "2026-11-24T22:41:56Z",
+  "git_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "command": [
+    "python scripts/run_mit5a_soft_attn.py --out-dir results/mimic-cxr/20261124T211540Z-mimic-cxr-mit5a-soft-attn-rl-3a198ec3-seed0 --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax over the exact yes/no answer tokens on the intervened forward pass's OWN final logits; no lens and no projection anywhere in this run",
+    "prompt_version": "One-question MIMIC-CXR report-knockout subsample (400 cases, eager attention): additive log(beta) bias on report key columns across early-layer windows [0..22], [0..27], all-layer [0..61], and cumulative [L_start..61] plus unhooked L=0..61 attention-mass capture",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split via $WORK/pairs/mimic_test.json, 400-case stratified subsample over 282 patients, both image sides",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Held-out test split. 400 of 3,199 pairs, stratified 300/100 between cases whose asked-finding label changes between the two images and cases where it does not, each stratum subsampled by round-robin across patients; 282 of 293 patients represented. Sharded by layer, so every shard measures the identical 400 cases and recomputes the same baselines, which the pooling step uses as a consistency gate.",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B300 SXM6 AC, 275040 MiB (mit_preemptable), attn_implementation=eager, bfloat16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "64534eb5cdda763f9749cfa6885c1d820f25b7521c275ca530ea6d7ae397c37c"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "4d059f9e87ebada4266b836a3e4cab7c09947957a257bbbe819e452baf2ccfdb",
+      "size_bytes": 291832,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "de22ec1242b1a627297c7522c70d8b10e5fd1697429fba0ceb0dc5c79b98aadc",
+      "size_bytes": 4022,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "8ca2a48de7bd892f6dc6804000533ba6bee116bc6e6f88640ceb0928a784d0d7",
+      "size_bytes": 107,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "64534eb5cdda763f9749cfa6885c1d820f25b7521c275ca530ea6d7ae397c37c",
+      "size_bytes": 570,
+      "committed": true
+    },
+    {
+      "name": "mit5a_rl_n400.json",
+      "path": "work/modalens-runs/mitigation-gpu/mit5a/mit5a_rl_n400.json",
+      "sha256": "ee3c893cf4e9699c809d7535cc98c1daf9f1c543f5888276a3dbaee8c95a887f",
+      "size_bytes": 3475684,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "n_decisive": 300,
+    "baseline_present_flip": 0.015,
+    "baseline_present_bal_acc_c": 0.9042646350540742,
+    "baseline_absent_flip": 0.115,
+    "baseline_absent_bal_acc_c": 0.45829502167345326,
+    "prefix_L0_22_report_beta0.5_flip": 0.0125,
+    "prefix_L0_22_report_beta0.5_bal_acc_c": 0.8985288322606069,
+    "prefix_L0_22_report_beta0.5_dec_acc_d": 0.09666666666666666,
+    "prefix_L0_22_report_beta0.25_flip": 0.015,
+    "prefix_L0_22_report_beta0.25_bal_acc_c": 0.8767897018258243,
+    "prefix_L0_22_report_beta0.25_dec_acc_d": 0.09666666666666666,
+    "prefix_L0_22_report_beta0.1_flip": 0.0175,
+    "prefix_L0_22_report_beta0.1_bal_acc_c": 0.8783002758439511,
+    "prefix_L0_22_report_beta0.1_dec_acc_d": 0.09666666666666666,
+    "prefix_L0_22_report_beta0.0_flip": 0.025,
+    "prefix_L0_22_report_beta0.0_bal_acc_c": 0.7523972152896361,
+    "prefix_L0_22_report_beta0.0_dec_acc_d": 0.15333333333333332,
+    "prefix_L0_27_report_beta0.25_flip": 0.0275,
+    "prefix_L0_27_report_beta0.25_bal_acc_c": 0.8695433250142302,
+    "prefix_L0_27_report_beta0.25_dec_acc_d": 0.09333333333333334,
+    "prefix_L0_27_report_beta0.1_flip": 0.04,
+    "prefix_L0_27_report_beta0.1_bal_acc_c": 0.831800866938132,
+    "prefix_L0_27_report_beta0.1_dec_acc_d": 0.12,
+    "all_L0_61_report_beta0.25_flip": 0.02,
+    "all_L0_61_report_beta0.25_bal_acc_c": 0.8740750470686107,
+    "all_L0_61_report_beta0.25_dec_acc_d": 0.1,
+    "all_L0_61_report_beta0.1_flip": 0.0475,
+    "all_L0_61_report_beta0.1_bal_acc_c": 0.807347081746136,
+    "all_L0_61_report_beta0.1_dec_acc_d": 0.14,
+    "cum_L22_61_report_beta0.0_flip": 0.1425,
+    "cum_L22_61_report_beta0.0_bal_acc_c": 0.5766452121371339,
+    "cum_L22_61_report_beta0.0_dec_acc_d": 0.3233333333333333,
+    "cum_L22_61_report_beta0.25_flip": 0.02,
+    "cum_L22_61_report_beta0.25_bal_acc_c": 0.8927930294671396,
+    "cum_L22_61_report_beta0.25_dec_acc_d": 0.09666666666666666,
+    "L0_22_report_mass_certain": 0.11439300899062681,
+    "L0_22_R_L_ratio_certain": 3.104251635690041,
+    "L0_22_report_mass_hedged": 0.11678782936869983,
+    "L0_22_R_L_ratio_hedged": 3.314703217423512
+  },
+  "limitations": [
+    "Evaluated on the 400-case stratified one-question subsample (282 patients, 300 decisive) matching 20260906T125323Z because eager attention over 62 layers is required to modify and inspect explicit attention masks.",
+    "Report certainty combines official CheXpert -1 uncertain labels with sentence-level clinical hedging grades 1 to 4 from configs/hedging_lexicon.csv."
+  ]
+}

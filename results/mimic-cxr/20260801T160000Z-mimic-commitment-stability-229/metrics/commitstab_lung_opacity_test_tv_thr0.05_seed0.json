@@ -1,0 +1,43 @@
+{
+  "issue": 229,
+  "task": "MIMIC commitment-layer seed + subsample stability",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_lung_opacity_test_n3199_27b.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout_method": "logit_lens",
+  "n_cases": 3199,
+  "n_layers": 62,
+  "n_diverged": 766,
+  "threshold": 0.05,
+  "metric": "tv",
+  "n_resamples": 200,
+  "seed": 0,
+  "observed": {
+    "median_commitment_layer_diverged_only": 62.0,
+    "never_diverged_rate": 0.7605501719287278,
+    "image_ignoring_rate": 0.960300093779306
+  },
+  "bands": {
+    "median_commitment_layer_diverged_only": {
+      "point": 62.0,
+      "ci_low": 62.0,
+      "ci_high": 62.0,
+      "sign_stable": true,
+      "ci_width": 0.0
+    },
+    "never_diverged_rate": {
+      "point": 0.7618005626758362,
+      "ci_low": 0.748976242575805,
+      "ci_high": 0.7774304470146921,
+      "sign_stable": true,
+      "ci_width": 0.028454204438887132
+    },
+    "image_ignoring_rate": {
+      "point": 0.9606126914660832,
+      "ci_low": 0.9531025320412629,
+      "ci_high": 0.9678024382619569,
+      "sign_stable": true,
+      "ci_width": 0.014699906220693948
+    }
+  }
+}

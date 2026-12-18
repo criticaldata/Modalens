@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "run_id": "20260801T210000Z-slake-steering-l61-partition-fix-7c9d6d29-seed0",
+  "supersedes": "20260728T142300Z-slake-steering-a7bf6aca-seed0",
+  "superseded_by": "20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0",
+  "status": "completed",
+  "task": "SLAKE difference-of-means steering intervention on MedGemma-27B (#173): DOM direction at the partitioned commitment median among image-ignoring cases (raw 62, clamped to residual index 61), absolute scale grid 0.25 to 4 times the raw DOM vector, magnitude-matched random null; grid below the flip threshold, invalidated readout",
+  "started_at": "2026-08-01T21:00:00Z",
+  "finished_at": null,
+  "git_commit": "7c9d6d29c75cce24b36b10709daed4582a620233",
+  "command": [
+    "python",
+    "scripts/run_slake_steering.py",
+    "--store",
+    "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+    "--pairs",
+    "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+    "--device",
+    "cuda:0",
+    "--threshold",
+    "0.05",
+    "--seed",
+    "0",
+    "--layer",
+    "-1",
+    "--scales",
+    "0.25,0.5,1,2,4",
+    "--out",
+    "metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forward_hook_lm_head_over_norm_of_hidden_states_last_double_norm_388",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE (BoKelvin/SLAKE, CC-BY-4.0) English image-decisive yes/no cross-image pairs, 186 cases, pairs file /data/PROJECTS/modalens/data/slake/pairs_full.json on the author's GPU box; steering direction estimated from the cached all-layer residuals of /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, not committed), the store of record 20260724T094047Z-slake-full-logit-seed0; manifest and pairs hashes inherited from that record",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "no split: the full 186-case English image-decisive yield; the 96 cases steered are those analyze_case marks image-ignoring at threshold 0.05 on the cached concordant/discordant trajectories"
+  },
+  "environment": {
+    "hardware": "author's GPU box (/data/PROJECTS/modalens), one NVIDIA GPU, CUDA_VISIBLE_DEVICES=1; GPU model not recorded at run time",
+    "gpu_ids": [
+      1
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "3250ad72d2660cebcd773f94598c24a33050b88f9145ede9df4cb9ae155d9ba1"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "8809b4d0e45ab46ca0bfeb5301ca071d6321d43eefa69208799b2c66dee6c599",
+      "size_bytes": 3657,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "headline": "INVALIDATED and superseded: absolute grid at L61 (max perturbation norm 65) sat below the flip threshold, 0% flips in both arms, under the legacy double-norm readout; not a clean negative, not citable",
+    "verdict": "invalidated_legacy_readout_grid_below_threshold",
+    "valid_for_claims": false,
+    "invalidation_reason": "the answer readout at commit 7c9d6d29 applied inner.norm to hidden_states[-1], which Gemma3 returns post-final-norm (#388); independently, the absolute grid probed perturbations of 4.1 to 65.1 where 420.7 had already been measured to move nothing at L35, so a 0% flip was guaranteed (review of 2026-08-02)",
+    "steer_layer": 61,
+    "steer_layer_selection": "partition_commitment median among image-ignoring cases, 22 never-diverged excluded, raw median 62 clamped to n_layers-1",
+    "n_cases": 186,
+    "n_image_ignoring": 96,
+    "n_grounded": 90,
+    "n_steered": 96,
+    "n_never_diverged": 22,
+    "n_with_commitment_depth": 74,
+    "never_diverged_rate": 0.22916666666666666,
+    "median_commitment_layer_raw": 62.0,
+    "dom_raw_norm": 16.274595260620117,
+    "scale_mode": "multiplier_of_dom_raw",
+    "scales": "0.25,0.5,1,2,4",
+    "max_absolute_perturbation_norm": 65.1,
+    "unsteered_agrees_with_cache": 0.7604166666666666,
+    "max_observed_flip_rate": 0.0,
+    "dom_flip_rate_at_scale_4": 0.0,
+    "random_flip_rate_at_scale_4": 0.0,
+    "selection_rule_as_run": "best cell by raw flip_rate; beats_random_null if dom flip exceeds random flip by 0.05",
+    "beats_random_null_as_run": false
+  },
+  "limitations": [
+    "invalidated: the readout at commit 7c9d6d29 decoded answers through a double final norm (#388); the corrected driver at 38c8a1d9db1a198bc63253befb1304b219ac3663 reads out.logits directly; these numbers must not be cited",
+    "the absolute scale grid carried over from L35 while ||DOM|| shrank 103x (1682.6 to 16.3), so the largest perturbation (65.1) is 15% of a magnitude already measured to do nothing; 0% flips in both arms is a below-threshold grid, not a clean negative; the norm-relative grid is 20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0",
+    "git_commit 7c9d6d29 was authored 2026-08-01T21:03:07Z, three minutes after started_at; the run was launched from the working tree that became that commit, which is the first commit carrying the partition_commitment layer selection that produced it",
+    "provenance backfilled on 2026-09-05 (PR #213) to schemas/run.schema.json from the committed metrics/summary.json and the PR history; the run was launched from the author's working tree on the GPU box, not from a SLURM job, so started_at is the run-id timestamp, finished_at was not recorded, and command is reconstructed from the arguments the summary records plus the driver defaults at that commit; the --out path used on the GPU box was not recorded and the committed metrics/summary.json is that output",
+    "environment.txt is a backfilled note, not a live capture: package versions and the GPU model were not recorded at run time",
+    "manifest_sha256 and pairs_sha256 are inherited from the parent store record 20260724T094047Z-slake-full-logit-seed0, whose all_layer_residual the direction was estimated from and whose pairs_full.json the driver reads; they were not rehashed for this run",
+    "the readout store slake_full.npz is not committed (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, byte size not recorded), so it is cited in dataset.source rather than listed under artifacts, which require a size"
+  ]
+}

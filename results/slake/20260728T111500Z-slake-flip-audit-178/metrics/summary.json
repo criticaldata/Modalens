@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "issue": 178,
+  "source_run": "20260724T094047Z-slake-full-logit-seed0",
+  "readout": "logit_lens",
+  "n_pool": 186,
+  "n_flip": 90,
+  "flip_rate": 0.4838709677419355,
+  "n_swap_groups_flip": 45,
+  "n_swap_groups_no_flip": 48,
+  "reciprocal_flips": true,
+  "tracks_gold": 84,
+  "inverted_polarity": 6,
+  "swap_source": {
+    "same_patient": 90
+  },
+  "gold_balance_among_flips": {
+    "yes": 45,
+    "no": 45
+  },
+  "flip_rate_by_category": {
+    "organ_presence": {
+      "n_flip": 26,
+      "n_pool": 34,
+      "flip_rate": 0.7647058823529411,
+      "flip_rate_pct": 76.5
+    },
+    "modality_plane": {
+      "n_flip": 20,
+      "n_pool": 28,
+      "flip_rate": 0.7142857142857143,
+      "flip_rate_pct": 71.4
+    },
+    "body_region": {
+      "n_flip": 12,
+      "n_pool": 18,
+      "flip_rate": 0.6666666666666666,
+      "flip_rate_pct": 66.7
+    },
+    "health_normality": {
+      "n_flip": 8,
+      "n_pool": 14,
+      "flip_rate": 0.5714285714285714,
+      "flip_rate_pct": 57.1
+    },
+    "organ_function_paraphrase": {
+      "n_flip": 12,
+      "n_pool": 46,
+      "flip_rate": 0.2608695652173913,
+      "flip_rate_pct": 26.1
+    },
+    "pathology_finding": {
+      "n_flip": 10,
+      "n_pool": 38,
+      "flip_rate": 0.2631578947368421,
+      "flip_rate_pct": 26.3
+    },
+    "system_membership": {
+      "n_flip": 2,
+      "n_pool": 8,
+      "flip_rate": 0.25,
+      "flip_rate_pct": 25.0
+    }
+  },
+  "flip_count_by_category": {
+    "organ_function_paraphrase": 12,
+    "organ_presence": 26,
+    "pathology_finding": 10,
+    "system_membership": 2,
+    "body_region": 12,
+    "health_normality": 8,
+    "modality_plane": 20
+  },
+  "inverted_case_ids": [
+    "slake-2898-51a75386b1d5",
+    "slake-3085-e7091ba89f5d",
+    "slake-2373-e51c143a9d19",
+    "slake-1921-320c62deaf25",
+    "slake-10732-ea2d69a18602",
+    "slake-10743-4ffd50232bea"
+  ],
+  "candidate_hypotheses": [
+    {
+      "id": "H1_coarse_visual",
+      "statement": "SLAKE image-swap flips concentrate on questions whose correct answer is a coarse visual property of the image (organ presence, modality/plane, body region), not on fine pathology findings.",
+      "support": "organ_presence 76.5%, modality_plane 71.4%, body_region 66.7% vs pathology_finding 26.3%, system_membership 25.0%, organ_function_paraphrase 26.1%."
+    },
+    {
+      "id": "H2_when_image_used_usually_correct",
+      "statement": "When MedGemma changes its yes/no answer under an image swap on this pool, the new answers usually track gold polarity (image-sensitive and accurate), not random image-driven noise.",
+      "support": "84/90 flips track gold; only 6/90 (3 reciprocal pairs) invert polarity."
+    },
+    {
+      "id": "H3_swap_group_symmetry",
+      "statement": "Flip behavior is swap-group symmetric: if one member of a same-question opposite-image pair flips, the other does too (no one-sided flips in this pool).",
+      "support": "45/45 flip swap-groups are both-flip; 0 one-sided."
+    }
+  ]
+}

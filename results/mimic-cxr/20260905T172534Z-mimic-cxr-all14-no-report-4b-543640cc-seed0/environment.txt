@@ -1,0 +1,8 @@
+python 3.11.15
+torch 2.10.0+cu128
+transformers 5.3.0
+numpy 2.4.6
+model google/medgemma-4b-it rev 290cda5eeccbee130f987c4ad74a59ae6f196408
+hardware three SLURM workers: 22041991_0 on mit_preemptable NVIDIA H100 80GB (node2501, 17:25 to 20:20 UTC), 22041870_0 and 22041870_1 on mit_normal_gpu NVIDIA L40S 46068 MiB (node3002, 17:36 to 20:16 UTC); findings claimed through per-finding locks
+launcher slurm/38-all14-no-report.sh at 543640cc7a92cf794ce03f705c81cdd8562c5ee2
+slurm jobs 22041991_0 22041870_0 22041870_1 states COMPLETED COMPLETED COMPLETED

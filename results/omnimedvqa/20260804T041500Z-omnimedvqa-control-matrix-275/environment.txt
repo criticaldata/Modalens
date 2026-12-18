@@ -1,0 +1,3 @@
+# OmniMedVQA control-matrix table assembler (local, CPU-only; synthesizes committed lane results)
+Python 3.12.3
+numpy==2.5.1

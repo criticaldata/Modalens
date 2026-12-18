@@ -1,0 +1,282 @@
+{
+  "experiment": "RV5 (d): VQA retention of the 20% replay LoRA against the base model, image-clustered paired differences",
+  "n_boot": 2000,
+  "seed": 0,
+  "dataset": "slake",
+  "cluster_unit": "image",
+  "models": {
+    "medgemma-27b": {
+      "n_items": 1061,
+      "n_images": 96,
+      "closed_accuracy": {
+        "base": {
+          "point": 0.8125,
+          "low": 0.7724133756366369,
+          "high": 0.8512236591509491,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "lora_zero_replay": {
+          "point": 0.6826923076923077,
+          "low": 0.6334027441619791,
+          "high": 0.7274828158007071,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "lora_replay_20pct": {
+          "point": 0.8197115384615384,
+          "low": 0.7817704457123956,
+          "high": 0.8564359446893595,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "replay_minus_base": {
+          "point": 0.007211538461538462,
+          "low": -0.017241379310344827,
+          "high": 0.03153153153153153,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "zero_replay_minus_base": {
+          "point": -0.12980769230769232,
+          "low": -0.17424242424242425,
+          "high": -0.09046454767726161,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "replay_minus_zero_replay": {
+          "point": 0.13701923076923078,
+          "low": 0.0943285499158473,
+          "high": 0.1840843535133322,
+          "n": 416,
+          "n_clusters": 96
+        }
+      },
+      "open_token_f1": {
+        "base": {
+          "point": 0.37150785786211066,
+          "low": 0.34503549158469227,
+          "high": 0.39518100836377645,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_zero_replay": {
+          "point": 0.30401561725575155,
+          "low": 0.2801650400886498,
+          "high": 0.3264393421048726,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_replay_20pct": {
+          "point": 0.657460417679296,
+          "low": 0.6281403733542121,
+          "high": 0.6865556800929279,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_base": {
+          "point": 0.28595255981718526,
+          "low": 0.26018657911282533,
+          "high": 0.3148488297908469,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "zero_replay_minus_base": {
+          "point": -0.06749224060635912,
+          "low": -0.08720144799417397,
+          "high": -0.04785916819405497,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_zero_replay": {
+          "point": 0.35344480042354437,
+          "low": 0.3253240151227351,
+          "high": 0.38298351928468055,
+          "n": 645,
+          "n_clusters": 96
+        }
+      },
+      "open_token_recall": {
+        "base": {
+          "point": 0.523431994362227,
+          "low": 0.4941064185597934,
+          "high": 0.5519506574609446,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_zero_replay": {
+          "point": 0.46564247122386654,
+          "low": 0.43431459777557235,
+          "high": 0.49557216067782445,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_replay_20pct": {
+          "point": 0.6486526393503138,
+          "low": 0.6189378259104814,
+          "high": 0.6774112271313633,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_base": {
+          "point": 0.12522064498808685,
+          "low": 0.096504361973849,
+          "high": 0.15674555691756245,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "zero_replay_minus_base": {
+          "point": -0.057789523138360346,
+          "low": -0.0830167400362695,
+          "high": -0.033953964297667345,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_zero_replay": {
+          "point": 0.1830101681264472,
+          "low": 0.15247160797775883,
+          "high": 0.2165514356731586,
+          "n": 645,
+          "n_clusters": 96
+        }
+      }
+    },
+    "medgemma-4b": {
+      "n_items": 1061,
+      "n_images": 96,
+      "closed_accuracy": {
+        "base": {
+          "point": 0.8509615384615384,
+          "low": 0.8171230756358768,
+          "high": 0.8832157541069714,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "lora_zero_replay": {
+          "point": 0.6754807692307693,
+          "low": 0.631578947368421,
+          "high": 0.7199041769041769,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "lora_replay_20pct": {
+          "point": 0.8341346153846154,
+          "low": 0.7955651204501062,
+          "high": 0.8699022503432928,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "replay_minus_base": {
+          "point": -0.016826923076923076,
+          "low": -0.05314654565920923,
+          "high": 0.020510652241700924,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "zero_replay_minus_base": {
+          "point": -0.17548076923076922,
+          "low": -0.22015078680307326,
+          "high": -0.12689997855151214,
+          "n": 416,
+          "n_clusters": 96
+        },
+        "replay_minus_zero_replay": {
+          "point": 0.15865384615384615,
+          "low": 0.10996478996601619,
+          "high": 0.20733045119134785,
+          "n": 416,
+          "n_clusters": 96
+        }
+      },
+      "open_token_f1": {
+        "base": {
+          "point": 0.3947452516724501,
+          "low": 0.3599645602184301,
+          "high": 0.4279076713099685,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_zero_replay": {
+          "point": 0.3579685000615233,
+          "low": 0.32491319150591075,
+          "high": 0.3871713215891722,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_replay_20pct": {
+          "point": 0.668061826201361,
+          "low": 0.63546715937501,
+          "high": 0.6975874086073695,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_base": {
+          "point": 0.27331657452891095,
+          "low": 0.24025024472931727,
+          "high": 0.30920245889914766,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "zero_replay_minus_base": {
+          "point": -0.03677675161092679,
+          "low": -0.06061917572291246,
+          "high": -0.014321619492987414,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_zero_replay": {
+          "point": 0.3100933261398378,
+          "low": 0.2755593971578575,
+          "high": 0.3439726460828125,
+          "n": 645,
+          "n_clusters": 96
+        }
+      },
+      "open_token_recall": {
+        "base": {
+          "point": 0.4905144467935166,
+          "low": 0.4519500781753917,
+          "high": 0.5272253993968117,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_zero_replay": {
+          "point": 0.4166925064599483,
+          "low": 0.38095510726370513,
+          "high": 0.4499538295762784,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "lora_replay_20pct": {
+          "point": 0.6563861203396086,
+          "low": 0.6222982554099163,
+          "high": 0.6876926183452731,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_base": {
+          "point": 0.16587167354609217,
+          "low": 0.12983059569257194,
+          "high": 0.20501562347317084,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "zero_replay_minus_base": {
+          "point": -0.07382194033356823,
+          "low": -0.09873132158032005,
+          "high": -0.04960848860656364,
+          "n": 645,
+          "n_clusters": 96
+        },
+        "replay_minus_zero_replay": {
+          "point": 0.23969361387966037,
+          "low": 0.20545566155909112,
+          "high": 0.2738707282579411,
+          "n": 645,
+          "n_clusters": 96
+        }
+      }
+    }
+  },
+  "note": "the replay adapter was trained on 250 training items of this dataset (image-disjoint from the test items), so a gain over the base model on this dataset is partly in-distribution training, not retention"
+}

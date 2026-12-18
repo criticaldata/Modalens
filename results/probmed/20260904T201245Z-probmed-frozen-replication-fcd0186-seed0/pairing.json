@@ -1,0 +1,55 @@
+{
+  "schema": "probmed-frozen-replication-v1",
+  "pairs_sha256": "d2bb4e339f1f80a1455ed0c6530687d0e972b52360e47c38b2d42f3daa9a4ce8",
+  "n_pairs": 20502,
+  "n_image_groups": 4531,
+  "pairing_report": {
+    "n_cases": 41004,
+    "n_groups": 20502,
+    "n_pairs": 20502,
+    "n_gate_cases": 0,
+    "n_unpaired_cases": 0,
+    "n_surplus_cases": 0
+  },
+  "slice_metadata": [
+    {
+      "manifest": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-0of2.csv",
+      "manifest_sha256": "fe07340331b747ff6067b01666c3955ff8f0d4511584dd52ea42e3aaa84efcf1",
+      "result_dir": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-0of2",
+      "store": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-0of2.npz",
+      "store_sha256": "6476225dde9607b980a571f1bec8fe57a738248d7178a37aa45c325a35769ac9",
+      "n_pairs": 10251
+    },
+    {
+      "manifest": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-1of2.csv",
+      "manifest_sha256": "488fb986ba3f8a0f78c648df99eb896e5e49996f03e5d05c44b6b235a5bf672c",
+      "result_dir": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-1of2",
+      "store": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-1of2.npz",
+      "store_sha256": "ebbdc21b1d9819d4cbc72efaab3546b753b53794f2e5f2db056c90ead7842db0",
+      "n_pairs": 10251
+    }
+  ],
+  "cohort_selection": {
+    "rule": "paired image-field group whose raw id is absent from every cached store's case ids",
+    "strict_image_disjoint": false,
+    "strict_raw_id_disjoint": true,
+    "disjoint_unit": "raw_id (conservative over image field; image-path disjointness is not asserted)",
+    "raw_paired_group_key_count": 26853,
+    "unpaired_group_key_count": 1138,
+    "unpaired_row_count": 1174,
+    "cached_group_key_count": 6158,
+    "cached_raw_id_count": 1718,
+    "untouched_group_key_count_before_raw_id_filter": 26853,
+    "excluded_due_cached_raw_id_overlap_count": 6351,
+    "selected_group_key_count": 20502,
+    "selected_image_group_count": 4531,
+    "family_counts": {
+      "body_part": 4531,
+      "entity": 6292,
+      "grounding": 5148,
+      "modality": 4531
+    }
+  },
+  "split_policy": "prepared image-field pairs sorted by group_key and split into contiguous balanced slices; each pair stays together",
+  "provenance_note": "cohort_selection was amended after the fcd0186 aggregate wrote this file, in step with cohort_summary.json (pre-filter count 26853; raw-id, not image-path, disjointness), and the file was re-hashed in run.json and checksums.sha256 after the amendment."
+}

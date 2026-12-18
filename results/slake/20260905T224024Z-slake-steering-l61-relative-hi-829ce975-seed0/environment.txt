@@ -1,0 +1,17 @@
+# SLAKE difference-of-means steering intervention on MedGemma-27B (#173), corrected-readout rerun on ORCD: DOM direction at residual index 61 (partition median 62 right-censored, layer pinned on the command line), norm-relative scale grid 5 to 80 times the mean residual norm along unit(DOM), magnitude-matched random null, answers read from out.logits directly; second arm at the reconverged-only median (index 59)
+# MIT ORCD SLURM job 22062418, partition mit_preemptable, node2802, one NVIDIA H100 80GB HBM3; AllocTRES billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1
+# captured at bundling time on the ORCD login node from the conda environment the job ran in (/home/sebasmos/.conda/envs/modalens); the GPU line is the job's own nvidia-smi output from logs/slake_steer_22062418.out, the allocation is sacct's
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0
+huggingface_hub==1.7.1
+pillow==12.3.0
+driver=scripts/run_slake_steering.py@829ce9752f011ac0d7da62e87b90991b04d8a54c
+model=google/medgemma-27b-it@2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+store=/orcd/pool/005/sebasmos/modalens-runs/stores/slake_full_27b.npz sha256=b873ef7f47318b31836874497f3cf81e6a3035a5985ac0be186891e44b1a9f3b bytes=37786723 residual_storage=bfloat16-as-uint16
+slake_dataset_revision=BoKelvin/SLAKE@a9083ce6c34ac3ffb17671a605962924d8a8f9e9
+sacct: 22062418 mdl-slake-steer COMPLETED 2026-09-05T18:40:24 to 2026-09-05T18:51:46 EDT (00:11:22)
+sacct: 22062417 mdl-slake-fetch COMPLETED 2026-09-05T18:38:30 to 2026-09-05T18:39:49 EDT (00:01:19), mit_normal, node1607, CPU only

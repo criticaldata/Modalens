@@ -1,0 +1,8 @@
+# Transcribed from the environment block of the original run.json at commit f6cbc7cb; no live capture exists for this run
+# host: mit-critical-data-1 (access: brev exec)
+# physical GPU: 7 (CUDA_VISIBLE_DEVICES=7); the GPU model and package versions were not recorded
+# model: google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+# hf_home: /data/.cache/huggingface (HF_HUB_OFFLINE=1)
+# driver: scripts/run_slake_exp_s36_open_ended.py at f6cbc7cbe73eafe3ba5665c84542a6065f1fc3ba
+# generation: greedy, max_new_tokens=12 (hard-coded in the driver at that commit), frozen keyword map
+# source cache: /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz

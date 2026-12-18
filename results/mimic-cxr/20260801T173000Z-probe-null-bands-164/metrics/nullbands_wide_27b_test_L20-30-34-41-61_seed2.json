@@ -1,0 +1,85 @@
+{
+  "findings": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Enlarged Cardiomediastinum",
+    "Fracture",
+    "Lung Lesion",
+    "Lung Opacity",
+    "Pleural Effusion",
+    "Pneumonia",
+    "Pneumothorax",
+    "Support Devices"
+  ],
+  "n_findings": 12,
+  "split": "test",
+  "model_slug": "27b",
+  "seed": 2,
+  "threshold": 0.05,
+  "test_fraction": 0.3,
+  "n_total": 38388,
+  "n_train": 24600,
+  "n_test": 13788,
+  "image_ignoring_rate": 0.9519641554652496,
+  "n_grounded_total": 1844,
+  "majority_class_accuracy": 0.955323469683783,
+  "layer_index": [
+    20,
+    30,
+    34,
+    41,
+    61
+  ],
+  "layers_are_subset": true,
+  "best_layer": 61,
+  "best_layer_auroc": 0.9020068149281633,
+  "best_layer_balanced_accuracy": 0.7295828222794515,
+  "best_layer_pred_positive_rate": 0.9126776907455758,
+  "null_auroc_at_best_layer": 0.44043451329265937,
+  "null_best_auroc_any_layer": 0.6470825807202212,
+  "balanced_null_auroc_at_best_layer": 0.29992487014958924,
+  "balanced_null_best_auroc_any_layer": 0.5082348281084236,
+  "real_minus_null_same_layer": 0.4615723016355039,
+  "real_minus_balanced_null_same_layer": 0.602081944778574,
+  "beats_null": true,
+  "beats_balanced_null": true,
+  "collapsed_prediction": false,
+  "auroc_curve": [
+    0.7415,
+    0.8769,
+    0.8982,
+    0.7677,
+    0.902
+  ],
+  "balanced_accuracy_curve": [
+    0.5102,
+    0.5232,
+    0.6574,
+    0.5069,
+    0.7296
+  ],
+  "null_auroc_curve": [
+    0.4936,
+    0.6471,
+    0.4529,
+    0.4355,
+    0.4404
+  ],
+  "balanced_null_auroc_curve": [
+    0.5082,
+    0.3179,
+    0.2992,
+    0.2611,
+    0.2999
+  ],
+  "auroc_dominance": {
+    "commitment_layer": 61,
+    "commitment_layer_accuracy": 0.9020068149281633,
+    "best_layer": 61,
+    "best_accuracy": 0.9020068149281633,
+    "commitment_layer_rank": 0,
+    "dominates_top_k": true
+  }
+}

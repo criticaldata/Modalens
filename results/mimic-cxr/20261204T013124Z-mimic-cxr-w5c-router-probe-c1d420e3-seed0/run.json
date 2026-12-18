@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "run_id": "20261204T013124Z-mimic-cxr-w5c-router-probe-c1d420e3-seed0",
+  "status": "completed",
+  "task": "Wave 5C positive mechanistic-to-mitigation bridge: sparse L <= 22 report-router head selective rebalancing (k in {8, 16, 32, 64}) and internal L <= 22 conflict-probe-gated selective mitigation routing on held-out MIMIC-CXR test cases.",
+  "started_at": "2026-12-04T01:31:24Z",
+  "finished_at": "2026-12-04T01:31:24Z",
+  "git_commit": "c1d420e3de4e6b6b41c4226502214903e58bac86",
+  "command": [
+    "python scripts/run_wave5c_router_heads_and_probe_gate.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_family_sum_argmax",
+    "prompt_version": "Sparse L <= 22 report-router head damping + image-head boosting and L2 logistic conflict-probe-gated selective routing (+R vs MIT-2/MIT-3b)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "Patient-disjoint dev localization/probe fit -> held-out 400-case test eval",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Hard-asserted zero patient overlap between dev and test cohorts, 2,000-rep patient-clustered CIs"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B300 SXM6 AC, 275040 MiB (mit_preemptable), MedGemma-27B eager bf16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "4c654c0dc4e46dfc763b0e7f033c2a5fa6b3d046419b878662bce511971bfe67"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "e701d42cf0e5980af09fab41bb463b194210da2fe702af9f1e5eecd670e1daa7",
+      "size_bytes": 50616,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "fd09147ccfc39993c4f41acebab2023bba0dede8ce664ebfadfcd2d52efb82b3",
+      "size_bytes": 515,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "8322419dde1f0c6eb4b3ac1c5c0e9cf1df7abc4c9e148e66daf2dd7f078109e7",
+      "size_bytes": 128,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "4c654c0dc4e46dfc763b0e7f033c2a5fa6b3d046419b878662bce511971bfe67",
+      "size_bytes": 216,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "probe_test_auroc": 0.5151125,
+    "probe_test_auprc": 0.5244551037782577,
+    "probe_gated_best_tau": 0.1,
+    "probe_gated_best_disc_acc": 0.2733333333333333,
+    "probe_gated_best_conc_bal_acc": 0.8296335216077761,
+    "n_strict_tradeoff_gain_points": 4,
+    "router_full_flip": 0.005,
+    "router_full_chg_disc_acc": 0.1,
+    "router_full_conc_bal_acc": 0.9356583037786244,
+    "router_no_report_flip": 0.18,
+    "router_no_report_chg_disc_acc": 0.2733333333333333,
+    "router_no_report_conc_bal_acc": 0.8281229475896492,
+    "router_k8_flip": 0.005,
+    "router_k8_chg_disc_acc": 0.1,
+    "router_k8_conc_bal_acc": 0.9356583037786244,
+    "router_k16_flip": 0.005,
+    "router_k16_chg_disc_acc": 0.1,
+    "router_k16_conc_bal_acc": 0.9356583037786244,
+    "router_k32_flip": 0.005,
+    "router_k32_chg_disc_acc": 0.1,
+    "router_k32_conc_bal_acc": 0.9356583037786244,
+    "router_k64_flip": 0.005,
+    "router_k64_chg_disc_acc": 0.1,
+    "router_k64_conc_bal_acc": 0.9356583037786244
+  },
+  "limitations": [
+    "Router-head selection and conflict-probe fitting use strictly patient-disjoint dev cases; held-out test cases are never used for head ranking or probe fitting."
+  ]
+}

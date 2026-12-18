@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T135316Z-mimic-cxr-prompt-sensitivity-clinical-yesno-016e5f0-seed0",
+  "supersedes": "20260723T155259Z-mimic-cxr-prompt-sensitivity-clinical-yesno-9575436-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR prompt-template/answer-order sensitivity (clinical_yesno) -- EXP-M42 #97",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "variant": "clinical_yesno",
+    "commitment_stat": "median commitment layer via modalens.trajectory.partition_commitment -- never-diverged cases excluded and reported separately as never_diverged_rate, per issue #241",
+    "flip_rate_ci": "Wilson score 95% CI via modalens.stats.wilson_ci",
+    "summarizer_script": "scripts/summarize_mimic_prompt_sensitivity.py"
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 185,
+    "label_source": "official PhysioNet CheXpert/split/metadata CSVs (#170/#171)",
+    "manifest_sha256": "957f594e6955d2a23f98fae9e0efcad2989d02f33c1a36327d0be026a20b61ef",
+    "pairs_sha256": "936295f5b549ba72d4aa500a2c2c6660fe861d819d365765ed4e63a55d69ab86",
+    "note": "200-case capped pool (limit=200), DA-09 pairing (seed=0), rebuilt from the official label source after #171 merged; 185/200 cases cacheable."
+  },
+  "environment": "see environment.txt",
+  "metrics": "see metrics/summary.json",
+  "artifacts": {
+    "readouts_sha256": "6254a82dee9269d78ab27044964431da2667ae78d82e6636b04d15e6915b56f4",
+    "committed": false
+  },
+  "limitations": [
+    "185/200 cases are cacheable per variant (15 dropped: no usable CheXpert label under issue #131's well-posed-question requirement). Same pool size across all 4 variants.",
+    "This is the FIRST MIMIC-CXR result in this repo built from the official PhysioNet CheXpert/split/metadata CSVs (#171, merged) rather than the deprecated all-'No Finding' gemma subset (#170) -- superseding the original gemma-label version of this same experiment. Flip rates moved substantially versus that earlier version (see below)."
+  ]
+}

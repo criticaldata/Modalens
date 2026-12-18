@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "run_id": "20260806T084914Z-mimic-tunedlens-seedstability-dd984c18-seed0",
+  "status": "completed",
+  "task": "EXP-M51 #404: does the tuned lens agree with itself across five independently seeded trainings on MIMIC-CXR",
+  "started_at": "2026-08-06T04:49:14-04:00",
+  "finished_at": "2026-08-06T06:01:55-04:00",
+  "git_commit": "dd984c189963d108022abeea4610a958b5875352",
+  "command": [
+    "python3",
+    "scripts/summarize_tuned_lens_seed_stability.py",
+    "--stores",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed0.npz",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed1.npz",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed2.npz",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed3.npz",
+    "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed4.npz",
+    "--seeds",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--out",
+    "results/mimic-cxr/404-tuned-lens-seed-stability/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "tuned lens, five independently seeded trainings, scored against the logit-lens baseline",
+    "lens_checkpoint": "/orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed{0,1,2,3,4}/checkpoints/best/params.pt",
+    "lens_checkpoint_sha256": "2d697b1fd158d964b9ff7566b4066b5633df3cfac836791029ebaf70a5931169",
+    "prompt_version": "mimic-perfinding-v1: Report {FINDINGS+IMPRESSION} then Question: Does this chest X-ray show {finding}?",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, atelectasis per-finding cohort, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "official MIMIC-CXR test split, atelectasis per-finding cohort. n_cases is the 3199-case cohort the hashed manifest and pairs files describe; 1531 of those carry a commitment depth under every seed and are the denominator for the depth statistics, reported as n_cases_with_depth_every_seed in metrics. Both are recorded because summary.json reports against both."
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=4,cpu=4,mem=32G,node=1; billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1. SLURM jobs 19759078 (trained the five seed lenses) and 19759273 (scored them).",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "1587e30347373aa1e646665350b61648f40a8990fec6163e58091b83100e6e6d"
+  },
+  "artifacts": [
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/404-tuned-lens-seed-stability/inputs.sha256",
+      "sha256": "8d8a11e71f81ac90095737ecaf6d2615fed5d643b3434d9bbdd28b4e9d40f716",
+      "size_bytes": 2300,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/404-tuned-lens-seed-stability/summary.json",
+      "sha256": "a5e5c1423f42c53a2c2cc1af6334c836aff8891f9213952706083947cfc9049d",
+      "size_bytes": 4539,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_seeds": 5,
+    "n_distinct_seed_stores": 1,
+    "mean_pairwise_commitment_depth_r": 1.0,
+    "median_per_case_mad_layers": 0.0,
+    "seed_sweep_is_vacuous": true,
+    "n_cases_with_depth_every_seed": 1531,
+    "n_distinct_checkpoint_params": 1
+  },
+  "limitations": [
+    "Record corrected 2026-09-03, five provenance defects, none of which changed a measurement. The command was abbreviated with a literal '...' in place of three store paths and was not runnable. The two SLURM job ids (19759078 train, 19759273 score) existed only in a commit message. dataset.n_cases_with_depth_every_seed made the record fail the committed schema, whose dataset object sets additionalProperties false, so 1531 moved to metrics and stays in split_policy prose. artifacts.summary.json carried sha 86e35fb5 while the file and checksums.sha256 both said a5e5c142. And the cohort hashes were wrong: c8faf48d is manifests/mimic_test.csv and 35a7fd76 is pairs/mimic_test.json, the WHOLE test split, while this run used the 3199-case atelectasis cohort, whose files hash to 073590c2 and e5b6b6c4. All four hashes were recomputed from the files rather than copied from another record; 073590c2/e5b6b6c4 is also what #403 carries for the same cohort in this stack. Raised by @maximinl.",
+    "The five seeds produced BIT-IDENTICAL artifacts, and that is now checkable rather than asserted: all five test stores share one sha256, and so do all five trained params.pt checkpoints. Every hash is in inputs.sha256 beside this record. r = 1.0 is therefore a tautology, not a stability measurement.",
+    "Scope: this record describes the trainer as of this commit. #422 was filed off this finding and fixed by PR #434 (merged 2026-08-21), after which --seed permutes the training data order and does change the checkpoint. The zero-training-variance property holds only under --legacy-order now, and the downstream inference about #91's r = -0.09 is scoped to the lens that was actually trained on the pre-fix path rather than to the instrument in general.",
+    "The real finding, zero training variance, was established by reading the trainer (translators initialize to zero, fixed modular batch order, no stochastic ops) and is confirmed by the identical checkpoints. It was not established by the seed sweep, which cannot measure what it was built to measure.",
+    "summary.json was regenerated at this commit with the corrected vacuity guard, which hashes concordant, discordant and case ids rather than concordant alone. The previous committed summary carried hashes from the old concordant-only algorithm."
+  ]
+}

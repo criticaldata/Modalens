@@ -1,0 +1,21 @@
+{
+  "n": 427,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "n_swap_groups": 40,
+  "audit_A_abstention": {
+    "split": "omnimedvqa_abstention oof_p_grounded (swap-group k-fold, seed 0, K=5)",
+    "n_group_straddlers": 0,
+    "n_test_cases_whose_concordant_image_appears_in_train": 0,
+    "note": "group straddlers must be 0 by construction; the image exposure is expected and benign for this probe: a case's discordant image is its group partner's concordant image, but the probe reads only concordant residuals and every concordant image belongs to exactly one case in exactly one group."
+  },
+  "audit_B_per_modality_pooled_probe": {
+    "split": "summarize_omnimedvqa_per_modality pooled probe (stratified per-case, seed 0, 30% test)",
+    "n_test": 128,
+    "n_train": 299,
+    "n_swap_groups_straddling": 29,
+    "n_test_cases_in_a_straddling_group": 128,
+    "fraction_of_test_set_group_compromised": 1.0,
+    "n_test_cases_whose_concordant_image_appears_in_train": 54
+  },
+  "verdict": "Split A is clean at the question-group level by construction (0 straddlers). Split B is not grouped: 29 swap groups straddle train/test and 128 of 128 test cases (100.0%) share a question+option set with a train case, with 54 test cases whose concordant image also appears on the train side. The per-modality probe's balanced accuracy is exposed to group leakage in proportion to that fraction. Routing it through the shared grouped splitter (the enforcement half, landed alongside this audit) does not recover a smaller number so much as remove it: the leakage-free held-out fold carries too few grounded cases to score a probe at all."
+}

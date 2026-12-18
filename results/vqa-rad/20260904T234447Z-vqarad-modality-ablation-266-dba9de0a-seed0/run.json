@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T234447Z-vqarad-modality-ablation-266-dba9de0a-seed0",
+  "status": "completed",
+  "task": "VQA-RAD modality ablation (#266, corrected readout): concordant / question-only / image-only / both-dropped accuracy and answer bias",
+  "started_at": "2026-09-04T23:44:47Z",
+  "finished_at": "2026-09-04T23:45:22Z",
+  "git_commit": "dba9de0af64c88a237459ecf46bdf6f62d3e409e",
+  "command": [
+    "/data/PROJECTS/modalens/checkouts/MODALENS-gl01-6d38d8e/.venv/bin/python",
+    "scripts/vqarad_modality_ablation.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logits",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "/data/DATASETS/VQA-RAD (OSF release)",
+    "manifest_sha256": "a64422ebf49e21ff2bc4d3592aca29eddfb14a9124d4e530a2f4df1691634096",
+    "pairs_sha256": "518566d7f534a0b06eb4010ed22b8541909f736a067d29a34d4dd5830316c262",
+    "n_cases": 52,
+    "seed": 0,
+    "split_policy": "none (full 52-pair pool; ceiling declared, #268)"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3 (GPU 5), mit-critical-data-1",
+    "gpu_ids": [
+      5
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "ad315df9f5a498437e2a7d16fec96b874f5bb5b8f22d1c4ea155eecc241cc304"
+  },
+  "artifacts": [
+    {
+      "name": "per_case.json",
+      "path": "results/vqa-rad/20260904T234447Z-vqarad-modality-ablation-266-dba9de0a-seed0/per_case.json",
+      "sha256": "3536afc60f5a75a5686aa867ef60889602fac2bf2e85c93ab39d7460a8b44b60",
+      "size_bytes": 7328,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/vqa-rad/20260904T234447Z-vqarad-modality-ablation-266-dba9de0a-seed0/summary.json",
+      "sha256": "069aa213f7d1bac97fc126b9195be3284bc8134a6ce36edbebee57ae4439698a",
+      "size_bytes": 482,
+      "committed": true
+    },
+    {
+      "name": "README.md",
+      "path": "results/vqa-rad/20260904T234447Z-vqarad-modality-ablation-266-dba9de0a-seed0/README.md",
+      "sha256": "224ca39e80d177a2596ae30c93cab3232a1f1f6fcfff3ce7d693b60fb6d8737b",
+      "size_bytes": 1196,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "concordant_accuracy": 0.7308,
+    "concordant_accuracy_ci95_low": 0.6154,
+    "concordant_accuracy_ci95_high": 0.8462,
+    "question_only_accuracy": 0.5385,
+    "question_only_accuracy_ci95_low": 0.4038,
+    "question_only_accuracy_ci95_high": 0.6731,
+    "image_only_accuracy": 0.5,
+    "both_dropped_accuracy": 0.5,
+    "image_adds_accuracy": 0.1923,
+    "image_adds_accuracy_ci95_low": 0.0385,
+    "image_adds_accuracy_ci95_high": 0.3462,
+    "image_only_yes_fraction": 1.0,
+    "concordant_yes_fraction": 0.5
+  },
+  "supersedes": "20260804T184334Z-vqarad-modality-ablation-266-seed0",
+  "limitations": [
+    "Supersedes the 2026-08-04 run of this arm, which used the double-normed final readout head(norm(hidden_states[-1])) (#382/#388); this re-run reads out.logits directly.",
+    "Record bundled after the run: git_commit dba9de0a was authored 2026-09-05T00:01:46Z, minutes after finished_at. The driver files at that commit are byte-identical (sha256-verified) to the copies that executed on the box.",
+    "n=52 is the full committed counterfactual pool; the leakage-safe ceiling is 66 (#268) and is a hard cap on every conclusion here."
+  ]
+}

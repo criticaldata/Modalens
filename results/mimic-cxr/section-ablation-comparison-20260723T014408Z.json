@@ -1,0 +1,41 @@
+{
+  "run_ids": {
+    "findings_only": "20260723T014408Z-mimic-cxr-section-ablation-findings-only-3a438c3-seed0",
+    "impression_only": "20260723T014408Z-mimic-cxr-section-ablation-impression-only-3a438c3-seed0",
+    "both_sections": "20260723T014408Z-mimic-cxr-section-ablation-both-sections-3a438c3-seed0"
+  },
+  "n_intersection": 174,
+  "comparison_on_intersection": {
+    "findings_only": {
+      "n": 174,
+      "flip_rate": 0.017241379310344827,
+      "n_flips": 3,
+      "mean_commitment_layer": 38.78294573643411,
+      "median_commitment_layer": 59.0,
+      "n_no_commitment": 45
+    },
+    "impression_only": {
+      "n": 174,
+      "flip_rate": 0.25862068965517243,
+      "n_flips": 45,
+      "mean_commitment_layer": 48.5,
+      "median_commitment_layer": 58.0,
+      "n_no_commitment": 88
+    },
+    "both_sections": {
+      "n": 174,
+      "flip_rate": 0.011494252873563218,
+      "n_flips": 2,
+      "mean_commitment_layer": 36.49264705882353,
+      "median_commitment_layer": 57.5,
+      "n_no_commitment": 38
+    }
+  },
+  "findings_only_reproduces_both_sections": true,
+  "impression_only_reproduces_both_sections": false,
+  "reproduces_threshold_abs_flip_rate_diff": 0.05,
+  "conclusion": "IMPRESSION-only does not reproduce the full-report (both-sections) pattern -- its flip rate on the 174-case intersection (0.259) is roughly 15-20x higher than both-sections (0.011) and findings-only (0.017), with a later mean commitment layer (48.5 vs ~37). The model's text anchor localizes to the descriptive FINDINGS section specifically, not the terse IMPRESSION verdict; without FINDINGS the model behaves far more like a grounded, image-sensitive model.",
+  "limitations": [
+    "Commitment statistics here are contaminated by the #241 sentinels and are NOT corrected by the fix that lands alongside this record. They were produced by the pre-#241 summarizer, whose mean_commitment_layer/median_commitment_layer kept never-diverged cases at layer 0, and whose n_no_commitment field is not the never-diverged count the corrected convention reports. The correction cannot be derived from what is committed: no per-case commitment layers are in this bundle, and the never-diverged count is not recorded separately, so the bias cannot even be bounded from the aggregates. Re-summarizing needs the three .expm24_readouts_*.npz stores, which live only on ORCD (/orcd/pool/006/felipeos/MODALENS/). Until that re-run lands, read the flip rates -- which are unaffected -- and treat every commitment number here as superseded in principle. Tracked on #241."
+  ]
+}

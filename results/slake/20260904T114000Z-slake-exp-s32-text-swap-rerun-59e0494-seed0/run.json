@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T114000Z-slake-exp-s32-text-swap-rerun-59e0494-seed0",
+  "status": "completed",
+  "task": "EXP-S32 SLAKE text-side perturbation / question-swap rerun (#283)",
+  "started_at": "2026-09-04T11:40:00Z",
+  "finished_at": "2026-09-04T11:44:18Z",
+  "git_commit": "59e0494e4c5ab8618c7fe876e98689d399444603",
+  "supersedes": "20260810T070500Z-slake-exp-s32-text-swap-aba3413e-seed0",
+  "command": [
+    "CUDA_VISIBLE_DEVICES=3",
+    "python",
+    "scripts/run_slake_exp_s32_text_swap.py",
+    "--device",
+    "cuda:0",
+    "--out",
+    "results/slake/20260904T114000Z-slake-exp-s32-text-swap-rerun-59e0494-seed0/metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "out.logits",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE full English image-decisive adapter pool; manifest and pairs are committed with this record",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "full 186-case pool; roll-by-1 question donor, skipping same-question swap partners",
+    "pairing_tiers": {
+      "same_patient": 186
+    }
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3 on mit-critical-data-1 via Brev",
+    "gpu_ids": [
+      3
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "7665aafc40bca649d7f07630c35fde579309a219ae32d04b6ea647c2db2ec1aa"
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha256": "72d2f8f3652129282de0e3866840ae1caff49125e1eb2f2f70d04e5fd96bed5e",
+      "size_bytes": 1954,
+      "committed": true
+    },
+    {
+      "name": "manifest_full.csv",
+      "path": "manifest_full.csv",
+      "sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+      "size_bytes": 31236,
+      "committed": true
+    },
+    {
+      "name": "pairs_full.json",
+      "path": "pairs_full.json",
+      "sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+      "size_bytes": 64847,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "6ba3d5e05c362cd50a60fe6acb74a6542eb511f794b905c3a7588f5e9b3aea85",
+      "size_bytes": 3484,
+      "committed": true
+    },
+    {
+      "name": "per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "b928366db1e3c153a7552a6ebdb575342ba1b5369f6471efc8fd3b12026e9037",
+      "size_bytes": 87848,
+      "committed": true
+    },
+    {
+      "name": "source_readout_cache",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "size_bytes": 97129880,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 186,
+    "question_swap_answer_change_rate": 0.4193548387,
+    "image_swap_answer_change_rate": 0.483871,
+    "paired_text_minus_image": -0.064516129,
+    "baseline_accuracy": 0.7096774194,
+    "independent_reroll_reference": 0.4942189849
+  },
+  "limitations": [
+    "This is an adapted question-swap counterpart because SLAKE has no report field; it is not a literal report-swap replication.",
+    "The paired 95% interval includes zero; the result does not establish equivalence between question and image swaps.",
+    "The source logit-lens cache is external; its path and hash are recorded in this bundle.",
+    "The image-swap comparison comes from the committed source cache, while the question-swap arm uses fresh out.logits forwards.",
+    "Supersedes 20260810T070500Z-slake-exp-s32-text-swap-aba3413e-seed0, the first pass of the same driver, committed without manifest, pairs or a schema-valid record. metrics/per_case.json is byte-identical to that record's (sha256 b928366db1e3c153a7552a6ebdb575342ba1b5369f6471efc8fd3b12026e9037, 87848 bytes): a greedy forced-choice readout over a fixed cache and a fixed roll-by-1 donor rule is deterministic, so identical per-case bytes are the expected outcome, and only summary.json differs.",
+    "environment.txt was written by hand on the Brev host and restates fields already in run.json; no Python, package or driver versions were captured, and there is no SLURM accounting record, so the execution window rests on this record's own timestamps."
+  ]
+}

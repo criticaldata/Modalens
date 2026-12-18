@@ -1,0 +1,10 @@
+# OmniMedVQA MedGemma-27B lane environment (mit-critical-data-1, brev 8xH100)
+Python 3.12.3
+NVIDIA H100 80GB HBM3, 595.71.05
+# key packages:
+accelerate==1.14.0
+huggingface_hub==1.24.0
+numpy==2.5.1
+pillow==12.3.0
+torch==2.13.0
+transformers==5.14.1

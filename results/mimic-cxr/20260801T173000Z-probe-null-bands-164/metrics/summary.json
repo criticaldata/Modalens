@@ -1,0 +1,257 @@
+{
+  "issue": 164,
+  "task": "MIMIC shuffled-label probe null (control 1), seed bands per finding set",
+  "margin_threshold": 0.05,
+  "n_runs": 10,
+  "sets": {
+    "paper/L20-30-34-41-61": {
+      "n_findings": 4,
+      "findings": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Pleural Effusion",
+        "Support Devices"
+      ],
+      "n_seeds": 5,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_total": 12796,
+      "image_ignoring_rate": 0.9432635198499532,
+      "layer_index": [
+        20,
+        30,
+        34,
+        41,
+        61
+      ],
+      "layers_are_subset": true,
+      "best_layers": [
+        41,
+        61,
+        61,
+        61,
+        41
+      ],
+      "best_layer_stable": false,
+      "real_auroc": {
+        "median": 0.8998644500469414,
+        "min": 0.8919802470690977,
+        "max": 0.9029359575027848,
+        "spread": 0.010955710433687038,
+        "values": [
+          0.9029,
+          0.892,
+          0.8998,
+          0.9003,
+          0.8999
+        ]
+      },
+      "naive_null_auroc": {
+        "median": 0.25686743806617984,
+        "min": 0.2137996800586232,
+        "max": 0.8079363213488052,
+        "spread": 0.5941366412901821,
+        "values": [
+          0.8079,
+          0.2569,
+          0.2349,
+          0.2138,
+          0.7939
+        ]
+      },
+      "balanced_null_auroc_at_best_layer": {
+        "median": 0.3063702999815028,
+        "min": 0.25714733524772315,
+        "max": 0.7213308155654258,
+        "spread": 0.4641834803177026,
+        "values": [
+          0.2571,
+          0.7213,
+          0.3064,
+          0.7017,
+          0.2885
+        ]
+      },
+      "balanced_null_auroc_max_any_layer": {
+        "median": 0.7100614035405869,
+        "min": 0.4118557826327898,
+        "max": 0.7657640089195844,
+        "spread": 0.3539082262867946,
+        "values": [
+          0.4119,
+          0.7658,
+          0.7101,
+          0.7136,
+          0.5702
+        ]
+      },
+      "balanced_null_folded_at_best_layer": {
+        "median": 0.7115124280495223,
+        "min": 0.6936297000184972,
+        "max": 0.7428526647522768,
+        "spread": 0.04922296473377963,
+        "values": [
+          0.7429,
+          0.7213,
+          0.6936,
+          0.7017,
+          0.7115
+        ]
+      },
+      "any_seed_null_below_chance": true,
+      "margin_over_balanced_null": {
+        "median": 0.18835202199741907,
+        "min": 0.16008329275050792,
+        "max": 0.2061960270857437,
+        "spread": 0.04611273433523577,
+        "values": [
+          0.1601,
+          0.1706,
+          0.2062,
+          0.1985,
+          0.1884
+        ]
+      },
+      "passes_at_every_seed": true,
+      "n_seeds_passing": 5,
+      "worst_seed_margin": 0.16008329275050792,
+      "collapsed_any_seed": false
+    },
+    "wide/L20-30-34-41-61": {
+      "n_findings": 12,
+      "findings": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Consolidation",
+        "Edema",
+        "Enlarged Cardiomediastinum",
+        "Fracture",
+        "Lung Lesion",
+        "Lung Opacity",
+        "Pleural Effusion",
+        "Pneumonia",
+        "Pneumothorax",
+        "Support Devices"
+      ],
+      "n_seeds": 5,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_total": 38388,
+      "image_ignoring_rate": 0.9519641554652496,
+      "layer_index": [
+        20,
+        30,
+        34,
+        41,
+        61
+      ],
+      "layers_are_subset": true,
+      "best_layers": [
+        61,
+        41,
+        61,
+        41,
+        61
+      ],
+      "best_layer_stable": false,
+      "real_auroc": {
+        "median": 0.9021162574110829,
+        "min": 0.9019321823717991,
+        "max": 0.9093231708578046,
+        "spread": 0.007390988486005501,
+        "values": [
+          0.9053,
+          0.9019,
+          0.902,
+          0.9021,
+          0.9093
+        ]
+      },
+      "naive_null_auroc": {
+        "median": 0.43539503887831915,
+        "min": 0.43298233611109666,
+        "max": 0.6816495539943995,
+        "spread": 0.24866721788330287,
+        "values": [
+          0.6816,
+          0.4342,
+          0.4404,
+          0.433,
+          0.4354
+        ]
+      },
+      "balanced_null_auroc_at_best_layer": {
+        "median": 0.576881682211101,
+        "min": 0.2869279302673226,
+        "max": 0.7558808241720396,
+        "spread": 0.468952893904717,
+        "values": [
+          0.2869,
+          0.7184,
+          0.2999,
+          0.7559,
+          0.5769
+        ]
+      },
+      "balanced_null_auroc_max_any_layer": {
+        "median": 0.7184477354452878,
+        "min": 0.5082348281084236,
+        "max": 0.7558808241720396,
+        "spread": 0.24764599606361604,
+        "values": [
+          0.5207,
+          0.7184,
+          0.5082,
+          0.7559,
+          0.724
+        ]
+      },
+      "balanced_null_folded_at_best_layer": {
+        "median": 0.7130720697326773,
+        "min": 0.576881682211101,
+        "max": 0.7558808241720396,
+        "spread": 0.17899914196093858,
+        "values": [
+          0.7131,
+          0.7184,
+          0.7001,
+          0.7559,
+          0.5769
+        ]
+      },
+      "any_seed_null_below_chance": true,
+      "margin_over_balanced_null": {
+        "median": 0.19218899501942865,
+        "min": 0.1462354332390433,
+        "max": 0.33244148864670353,
+        "spread": 0.18620605540766022,
+        "values": [
+          0.1922,
+          0.1835,
+          0.2019,
+          0.1462,
+          0.3324
+        ]
+      },
+      "passes_at_every_seed": true,
+      "n_seeds_passing": 5,
+      "worst_seed_margin": 0.1462354332390433,
+      "collapsed_any_seed": false
+    }
+  },
+  "widening_vs_reseeding": {
+    "balanced_null_shift_from_widening": 0.001559641683155033,
+    "worst_across_seed_spread": 0.17899914196093858,
+    "widening_dominated_by_seed_noise": true
+  }
+}

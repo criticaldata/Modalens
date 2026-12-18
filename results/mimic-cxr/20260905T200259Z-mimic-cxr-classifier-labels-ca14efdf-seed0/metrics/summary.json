@@ -1,0 +1,1771 @@
+{
+  "config": {
+    "surrogate": "classifier, not a human reading",
+    "classifier": {
+      "weights": "densenet121-res224-chex",
+      "weights_file": "/orcd/pool/005/sebasmos/modalens-runs/clf-weights/chex-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt",
+      "weights_sha256": "1a914ae802170187a4852e594708206c12468eeeefd66aa4e8e26141649d61a4",
+      "training_data": "CheXpert (Stanford) only; no MIMIC-CXR images or reports",
+      "library": "torchxrayvision 1.5.4",
+      "preprocessing": "PIL grayscale read, xrv.utils.normalize(img, 255) to [-1024, 1024], XRayCenterCrop, XRayResizer(224) skimage; the library's native recipe",
+      "score_columns": "<pathology>: sigmoid re-scaled by op_norm so the weights' operating point is 0.5; raw_<pathology>: un-scaled sigmoid",
+      "pathologies": [
+        "Atelectasis",
+        "Consolidation",
+        "Pneumothorax",
+        "Edema",
+        "Effusion",
+        "Pneumonia",
+        "Cardiomegaly",
+        "Lung Lesion",
+        "Fracture",
+        "Lung Opacity",
+        "Enlarged Cardiomediastinum"
+      ],
+      "op_threshs": {
+        "Atelectasis": 0.19889689981937408,
+        "Consolidation": 0.05710573121905327,
+        "Pneumothorax": 0.053129300475120544,
+        "Edema": 0.14352169632911682,
+        "Effusion": 0.2721267640590668,
+        "Pneumonia": 0.07749716937541962,
+        "Cardiomegaly": 0.1971236914396286,
+        "Lung Lesion": 0.09932401776313782,
+        "Fracture": 0.09273401647806168,
+        "Lung Opacity": 0.32709670066833496,
+        "Enlarged Cardiomediastinum": 0.10888247191905975
+      }
+    },
+    "mapping": {
+      "atelectasis": "Atelectasis",
+      "cardiomegaly": "Cardiomegaly",
+      "consolidation": "Consolidation",
+      "edema": "Edema",
+      "enlarged_cardiomediastinum": "Enlarged Cardiomediastinum",
+      "fracture": "Fracture",
+      "lung_lesion": "Lung Lesion",
+      "lung_opacity": "Lung Opacity",
+      "pleural_effusion": "Effusion",
+      "pneumonia": "Pneumonia",
+      "pneumothorax": "Pneumothorax",
+      "pleural_other": null,
+      "support_devices": null,
+      "no_finding": "derived"
+    },
+    "confident_rule": "present if score >= 0.5, absent if < 0.5, uncertain and excluded if 0.4 <= score <= 0.6 (within 0.1 of the operating point); fixed before any flip was examined",
+    "no_finding_rule": "the no_finding question asks for any acute cardiopulmonary finding (yes = at least one), so score = max of the 11 direct outputs, then the same rule",
+    "report_label_convention": "uncertain and absent CheXpert values are negative",
+    "readout_layer": "last cached layer (output), logits[:, -1, :], argmax over yes/no",
+    "bootstrap": "percentile, clustered by source patient, all statistics of one population on the same draws",
+    "split": "test",
+    "model": "27b",
+    "limit": 3199,
+    "n_boot": 2000,
+    "seed": 0,
+    "findings": [
+      "atelectasis",
+      "cardiomegaly",
+      "consolidation",
+      "edema",
+      "enlarged_cardiomediastinum",
+      "fracture",
+      "lung_lesion",
+      "lung_opacity",
+      "pleural_effusion",
+      "pleural_other",
+      "pneumonia",
+      "pneumothorax",
+      "support_devices",
+      "no_finding"
+    ]
+  },
+  "headline": "Classifier surrogate (densenet121-res224-chex, CheXpert (Stanford) only; no MIMIC-CXR images or reports), not a human reading. Of 38388 trials on the 12 labelled findings, 24718 have confident classifier labels on both images: 2249 classifier-confirmed changed, 22469 unchanged. Flip rate, report present: changed 7.20% [6.03, 8.57] vs unchanged 4.44% [3.99, 4.87]; report absent: changed 37.35% [32.63, 41.87] vs unchanged 12.06% [10.98, 13.17]. Substitute readout agrees with the substitute's classifier label on changed trials: present 42.24% [39.52, 45.11], absent 65.90% [62.40, 68.94]. Paired report-presence flip difference on changed trials 30.15% [25.27, 34.58]. Doubly confirmed (396 changed, 6772 unchanged): flip present 6.06% [3.52, 8.37] vs 1.62% [1.30, 1.97], absent 51.01% [41.35, 58.41] vs 8.00% [6.90, 9.18]. Intervals: 95% patient-clustered percentile bootstrap, 293 patients, 2000 draws, seed 0.",
+  "verdict": "classifier surrogate: label-changed trials flip more than unchanged in both conditions",
+  "counts": {
+    "n_trials": 44786,
+    "n_pairs": 3199,
+    "n_patients": 293,
+    "n_findings": 14,
+    "n_findings_labelled": 12,
+    "n_findings_unlabelled": 2,
+    "unlabelled_findings": "pleural_other,support_devices",
+    "n_images_scored": 3300,
+    "n_trials_labelled_findings": 38388,
+    "n_trials_unlabelled_findings": 6398,
+    "n_trials_both_confident": 24718,
+    "n_trials_uncertain_either": 13670,
+    "n_classifier_changed": 2249,
+    "n_classifier_unchanged": 22469,
+    "n_doubly_confirmed": 7168,
+    "n_doubly_changed": 396,
+    "n_doubly_unchanged": 6772,
+    "n_report_changed_all_findings": 9347,
+    "n_blank_substitute_labels": 2394,
+    "operating_point": 0.5,
+    "uncertain_half_width": 0.1,
+    "swap_source": {
+      "same_patient": 3180,
+      "different_label": 19
+    }
+  },
+  "surrogate_check": {
+    "atelectasis": {
+      "finding": "atelectasis",
+      "classifier_output": "Atelectasis",
+      "n_images": 3199,
+      "n_report_positive": 714,
+      "n_report_negative": 2485,
+      "auroc": {
+        "point": 0.6214849320009694,
+        "low": 0.5904753949711673,
+        "high": 0.6535613910407945
+      },
+      "sensitivity_confident": {
+        "point": 0.9825581395348837,
+        "low": 0.9710313479623824,
+        "high": 0.9919576421843415
+      },
+      "specificity_confident": {
+        "point": 0.08815551537070525,
+        "low": 0.06192886042373822,
+        "high": 0.11836487511378833
+      },
+      "frac_confident": {
+        "point": 0.9065332916536417,
+        "low": 0.8854902527637494,
+        "high": 0.9250115478149847
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.9184120037511723,
+        "low": 0.8931723537238299,
+        "high": 0.9403859723198174
+      },
+      "prevalence_report": {
+        "point": 0.22319474835886213,
+        "low": 0.19736179780520452,
+        "high": 0.2480847573161621
+      },
+      "accuracy_confident": {
+        "point": 0.3003448275862069,
+        "low": 0.2719859222271473,
+        "high": 0.3298912247785079
+      },
+      "labelled": true
+    },
+    "cardiomegaly": {
+      "finding": "cardiomegaly",
+      "classifier_output": "Cardiomegaly",
+      "n_images": 3199,
+      "n_report_positive": 868,
+      "n_report_negative": 2331,
+      "auroc": {
+        "point": 0.6933904773766525,
+        "low": 0.6620220511735578,
+        "high": 0.7248133897583054
+      },
+      "sensitivity_confident": {
+        "point": 0.9659781287970839,
+        "low": 0.950580088148582,
+        "high": 0.9784538466844278
+      },
+      "specificity_confident": {
+        "point": 0.21115537848605578,
+        "low": 0.16389908629461986,
+        "high": 0.26408808033937103
+      },
+      "frac_confident": {
+        "point": 0.8849640512660206,
+        "low": 0.8655967913531013,
+        "high": 0.9031643714795062
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8371366051891216,
+        "low": 0.799112071577034,
+        "high": 0.8696693759939108
+      },
+      "prevalence_report": {
+        "point": 0.2713347921225383,
+        "low": 0.2375064993767845,
+        "high": 0.30356336096617664
+      },
+      "accuracy_confident": {
+        "point": 0.4305898975626987,
+        "low": 0.39755507407452223,
+        "high": 0.46521540879459367
+      },
+      "labelled": true
+    },
+    "consolidation": {
+      "finding": "consolidation",
+      "classifier_output": "Consolidation",
+      "n_images": 3199,
+      "n_report_positive": 187,
+      "n_report_negative": 3012,
+      "auroc": {
+        "point": 0.5779014068503171,
+        "low": 0.5315885915957229,
+        "high": 0.6256366140838775
+      },
+      "sensitivity_confident": {
+        "point": 0.9084967320261438,
+        "low": 0.839149560117302,
+        "high": 0.9615445859872611
+      },
+      "specificity_confident": {
+        "point": 0.18910540301151463,
+        "low": 0.14527136485155054,
+        "high": 0.24092654647628628
+      },
+      "frac_confident": {
+        "point": 0.7536730228196311,
+        "low": 0.7219045300037942,
+        "high": 0.7817117637544607
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8393247889965614,
+        "low": 0.8014298600901939,
+        "high": 0.8731258805447746
+      },
+      "prevalence_report": {
+        "point": 0.05845576742732104,
+        "low": 0.047555828642129344,
+        "high": 0.0699349597994956
+      },
+      "accuracy_confident": {
+        "point": 0.23475736209041892,
+        "low": 0.1942932790856575,
+        "high": 0.28103534674756164
+      },
+      "labelled": true
+    },
+    "edema": {
+      "finding": "edema",
+      "classifier_output": "Edema",
+      "n_images": 3199,
+      "n_report_positive": 664,
+      "n_report_negative": 2535,
+      "auroc": {
+        "point": 0.7354601839309902,
+        "low": 0.7048498836702615,
+        "high": 0.7637985677477027
+      },
+      "sensitivity_confident": {
+        "point": 0.985981308411215,
+        "low": 0.9769227994227994,
+        "high": 0.9937270624215809
+      },
+      "specificity_confident": {
+        "point": 0.1377450980392157,
+        "low": 0.10337815936780659,
+        "high": 0.17784293918196992
+      },
+      "frac_confident": {
+        "point": 0.8383869959362301,
+        "low": 0.8082816721666226,
+        "high": 0.8642698700222023
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8849640512660206,
+        "low": 0.8567122037663987,
+        "high": 0.91006715894332
+      },
+      "prevalence_report": {
+        "point": 0.20756486402000626,
+        "low": 0.17258686376944896,
+        "high": 0.24393197482768955
+      },
+      "accuracy_confident": {
+        "point": 0.3407904548844146,
+        "low": 0.3029922124332082,
+        "high": 0.3793827466706902
+      },
+      "labelled": true
+    },
+    "enlarged_cardiomediastinum": {
+      "finding": "enlarged_cardiomediastinum",
+      "classifier_output": "Enlarged Cardiomediastinum",
+      "n_images": 3199,
+      "n_report_positive": 128,
+      "n_report_negative": 3071,
+      "auroc": {
+        "point": 0.5581116696515793,
+        "low": 0.5064101579012199,
+        "high": 0.6127676751867744
+      },
+      "sensitivity_confident": {
+        "point": 0.8686868686868687,
+        "low": 0.7908982683982684,
+        "high": 0.9351926523297491
+      },
+      "specificity_confident": {
+        "point": 0.16414488766620816,
+        "low": 0.12416379850672414,
+        "high": 0.21208967914023127
+      },
+      "frac_confident": {
+        "point": 0.7127227258518287,
+        "low": 0.6762652046130806,
+        "high": 0.7483230426080619
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8437011566114411,
+        "low": 0.8085064005422627,
+        "high": 0.8750954813633833
+      },
+      "prevalence_report": {
+        "point": 0.04001250390747108,
+        "low": 0.03195265563016504,
+        "high": 0.049701591370198216
+      },
+      "accuracy_confident": {
+        "point": 0.19473684210526315,
+        "low": 0.15662310027082552,
+        "high": 0.24041911588690587
+      },
+      "labelled": true
+    },
+    "fracture": {
+      "finding": "fracture",
+      "classifier_output": "Fracture",
+      "n_images": 3199,
+      "n_report_positive": 93,
+      "n_report_negative": 3106,
+      "auroc": {
+        "point": 0.5433932935906224,
+        "low": 0.4695993080204559,
+        "high": 0.6179637997273072
+      },
+      "sensitivity_confident": {
+        "point": 0.847457627118644,
+        "low": 0.7358201771274547,
+        "high": 0.9347826086956522
+      },
+      "specificity_confident": {
+        "point": 0.16009557945041816,
+        "low": 0.12261712855219274,
+        "high": 0.2014315455585507
+      },
+      "frac_confident": {
+        "point": 0.5417317911847452,
+        "low": 0.5039786935509356,
+        "high": 0.5795583754140765
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8668333854329477,
+        "low": 0.8412096939205373,
+        "high": 0.8915131030787097
+      },
+      "prevalence_report": {
+        "point": 0.02907158487027196,
+        "low": 0.020571052867347537,
+        "high": 0.039092224425783355
+      },
+      "accuracy_confident": {
+        "point": 0.18349682631275246,
+        "low": 0.1457673513840921,
+        "high": 0.22421342306524622
+      },
+      "labelled": true
+    },
+    "lung_lesion": {
+      "finding": "lung_lesion",
+      "classifier_output": "Lung Lesion",
+      "n_images": 3199,
+      "n_report_positive": 124,
+      "n_report_negative": 3075,
+      "auroc": {
+        "point": 0.5530159979019145,
+        "low": 0.46746419074136675,
+        "high": 0.6258399849098494
+      },
+      "sensitivity_confident": {
+        "point": 0.6666666666666666,
+        "low": 0.5084492790285858,
+        "high": 0.8
+      },
+      "specificity_confident": {
+        "point": 0.3625853914871256,
+        "low": 0.3042215833701902,
+        "high": 0.4246744497976886
+      },
+      "frac_confident": {
+        "point": 0.6201938105658018,
+        "low": 0.5924726715945923,
+        "high": 0.6482912272668815
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.7208502657080338,
+        "low": 0.6795518193941703,
+        "high": 0.7609878322789179
+      },
+      "prevalence_report": {
+        "point": 0.03876211316036261,
+        "low": 0.026886484542677922,
+        "high": 0.05164803530380124
+      },
+      "accuracy_confident": {
+        "point": 0.375,
+        "low": 0.3206159562593626,
+        "high": 0.43344106921821807
+      },
+      "labelled": true
+    },
+    "lung_opacity": {
+      "finding": "lung_opacity",
+      "classifier_output": "Lung Opacity",
+      "n_images": 3199,
+      "n_report_positive": 1025,
+      "n_report_negative": 2174,
+      "auroc": {
+        "point": 0.5672600803284942,
+        "low": 0.5342643997404335,
+        "high": 0.6001849583566992
+      },
+      "sensitivity_confident": {
+        "point": 0.9516298633017876,
+        "low": 0.9241236274988579,
+        "high": 0.9734049619011012
+      },
+      "specificity_confident": {
+        "point": 0.08286731062531774,
+        "low": 0.059500796548871776,
+        "high": 0.11040026977429925
+      },
+      "frac_confident": {
+        "point": 0.9121600500156298,
+        "low": 0.8922660311876407,
+        "high": 0.9291036836708452
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.909659268521413,
+        "low": 0.8837337668522791,
+        "high": 0.932692384370016
+      },
+      "prevalence_report": {
+        "point": 0.3204126289465458,
+        "low": 0.29090170498486684,
+        "high": 0.35011108054110623
+      },
+      "accuracy_confident": {
+        "point": 0.36600411240575736,
+        "low": 0.3392418467405892,
+        "high": 0.3949857640772448
+      },
+      "labelled": true
+    },
+    "pleural_effusion": {
+      "finding": "pleural_effusion",
+      "classifier_output": "Effusion",
+      "n_images": 3199,
+      "n_report_positive": 1038,
+      "n_report_negative": 2161,
+      "auroc": {
+        "point": 0.7397562232570912,
+        "low": 0.7027080896088698,
+        "high": 0.7730673564989877
+      },
+      "sensitivity_confident": {
+        "point": 0.9676767676767677,
+        "low": 0.954360201474489,
+        "high": 0.9792599766845719
+      },
+      "specificity_confident": {
+        "point": 0.2554585152838428,
+        "low": 0.20277980874050103,
+        "high": 0.31222585202733477
+      },
+      "frac_confident": {
+        "point": 0.8821506720850266,
+        "low": 0.8617694329967083,
+        "high": 0.9001203897405898
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8111909971866208,
+        "low": 0.7712552165557665,
+        "high": 0.8474325702388201
+      },
+      "prevalence_report": {
+        "point": 0.32447639887464835,
+        "low": 0.28025730756562406,
+        "high": 0.3662547625819335
+      },
+      "accuracy_confident": {
+        "point": 0.5053153791637137,
+        "low": 0.4640628125095472,
+        "high": 0.5494710803987941
+      },
+      "labelled": true
+    },
+    "pleural_other": {
+      "finding": "pleural_other",
+      "classifier_output": null,
+      "n_images": 3199,
+      "n_report_positive": 72,
+      "n_report_negative": 3127,
+      "auroc": null,
+      "labelled": false
+    },
+    "pneumonia": {
+      "finding": "pneumonia",
+      "classifier_output": "Pneumonia",
+      "n_images": 3199,
+      "n_report_positive": 343,
+      "n_report_negative": 2856,
+      "auroc": {
+        "point": 0.5326431593045381,
+        "low": 0.4937262859987915,
+        "high": 0.5752101779075772
+      },
+      "sensitivity_confident": {
+        "point": 0.7723214285714286,
+        "low": 0.6899554855962899,
+        "high": 0.8488512188288034
+      },
+      "specificity_confident": {
+        "point": 0.2562674094707521,
+        "low": 0.20550508617605784,
+        "high": 0.31411483253588507
+      },
+      "frac_confident": {
+        "point": 0.631134729603001,
+        "low": 0.6028253375943072,
+        "high": 0.6588280948092635
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.8018130665833073,
+        "low": 0.7621966714810536,
+        "high": 0.8376502623830365
+      },
+      "prevalence_report": {
+        "point": 0.10722100656455143,
+        "low": 0.09112176329563129,
+        "high": 0.12650922362253708
+      },
+      "accuracy_confident": {
+        "point": 0.3135215453194651,
+        "low": 0.2696087389828397,
+        "high": 0.3634191190435042
+      },
+      "labelled": true
+    },
+    "pneumothorax": {
+      "finding": "pneumothorax",
+      "classifier_output": "Pneumothorax",
+      "n_images": 3199,
+      "n_report_positive": 112,
+      "n_report_negative": 3087,
+      "auroc": {
+        "point": 0.651651221713175,
+        "low": 0.568093726091368,
+        "high": 0.7366188327767333
+      },
+      "sensitivity_confident": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "specificity_confident": {
+        "point": 0.9965412883700822,
+        "low": 0.9929787936492833,
+        "high": 0.9991301225654504
+      },
+      "frac_confident": {
+        "point": 0.7430447014692091,
+        "low": 0.6995871175477956,
+        "high": 0.7865048080273483
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.18255704907783682,
+        "low": 0.1475503948432922,
+        "high": 0.22097784661992081
+      },
+      "prevalence_report": {
+        "point": 0.0350109409190372,
+        "low": 0.02199578758920601,
+        "high": 0.052033302545155986
+      },
+      "accuracy_confident": {
+        "point": 0.9697097181320993,
+        "low": 0.9537571641231015,
+        "high": 0.9817476606638418
+      },
+      "labelled": true
+    },
+    "support_devices": {
+      "finding": "support_devices",
+      "classifier_output": null,
+      "n_images": 3199,
+      "n_report_positive": 1046,
+      "n_report_negative": 2153,
+      "auroc": null,
+      "labelled": false
+    },
+    "no_finding": {
+      "finding": "no_finding",
+      "classifier_output": "derived",
+      "n_images": 3199,
+      "n_report_positive": 2707,
+      "n_report_negative": 492,
+      "auroc": {
+        "point": 0.7615047257786948,
+        "low": 0.7288886868007385,
+        "high": 0.7916294761973308
+      },
+      "sensitivity_confident": {
+        "point": 0.9873015873015873,
+        "low": 0.9796983744324868,
+        "high": 0.9930924621242266
+      },
+      "specificity_confident": {
+        "point": 0.11488250652741515,
+        "low": 0.0648094315245478,
+        "high": 0.1712862267568562
+      },
+      "frac_confident": {
+        "point": 0.9074710847139731,
+        "low": 0.8808314365407993,
+        "high": 0.9290166547635479
+      },
+      "prevalence_classifier_at_0p5": {
+        "point": 0.962800875273523,
+        "low": 0.9484059249016467,
+        "high": 0.9749930264954083
+      },
+      "prevalence_report": {
+        "point": 0.846201938105658,
+        "low": 0.822269628674176,
+        "high": 0.8677941123874756
+      },
+      "accuracy_confident": {
+        "point": 0.8722011712022046,
+        "low": 0.8522832749722876,
+        "high": 0.8900975276711907
+      },
+      "labelled": true
+    }
+  },
+  "confirmed": {
+    "counts": {
+      "n_trials": 24718,
+      "n_pairs": 3197,
+      "n_patients": 293,
+      "n_findings": 12,
+      "n_changed": 2249,
+      "n_unchanged": 22469,
+      "n_changed_absent_to_present": 1123,
+      "n_changed_present_to_absent": 1126,
+      "n_unchanged_both_present": 18878,
+      "n_unchanged_both_absent": 3591,
+      "n_changed_and_report_changed": 521,
+      "n_changed_and_report_same": 1728,
+      "n_unchanged_and_report_changed": 5662,
+      "n_unchanged_and_report_same": 16807,
+      "n_flips_changed_present": 162,
+      "n_flips_unchanged_present": 998,
+      "n_flips_changed_absent": 840,
+      "n_flips_unchanged_absent": 2710
+    },
+    "stats": {
+      "flip_rate_changed_present": {
+        "point": 0.07203201422854602,
+        "low": 0.06026624794485735,
+        "high": 0.08573835602940948
+      },
+      "flip_rate_unchanged_present": {
+        "point": 0.04441675196938003,
+        "low": 0.03994658456206289,
+        "high": 0.04871305967653988
+      },
+      "flip_diff_changed_minus_unchanged_present": {
+        "point": 0.02761526225916599,
+        "low": 0.015801780683936156,
+        "high": 0.04148383014627724
+      },
+      "agree_substitute_clf_changed_present": {
+        "point": 0.4224099599822143,
+        "low": 0.39523884586528735,
+        "high": 0.4511380530497198
+      },
+      "agree_substitute_clf_unchanged_present": {
+        "point": 0.6966487160087231,
+        "low": 0.6782252275705937,
+        "high": 0.7145366108998804
+      },
+      "agree_source_clf_changed_present": {
+        "point": 0.6309470875944865,
+        "low": 0.6019217273978524,
+        "high": 0.6576515411817356
+      },
+      "agree_source_clf_unchanged_present": {
+        "point": 0.6886376785793761,
+        "low": 0.670763210009824,
+        "high": 0.7058119204278883
+      },
+      "changed_orig_agrees_sub_agrees_present": {
+        "point": 0.06269453090262339,
+        "low": 0.050693047394262405,
+        "high": 0.07540706246237386
+      },
+      "changed_orig_agrees_sub_disagrees_present": {
+        "point": 0.568252556691863,
+        "low": 0.5384553406998158,
+        "high": 0.5956103202770476
+      },
+      "changed_orig_disagrees_sub_agrees_present": {
+        "point": 0.3597154290795909,
+        "low": 0.33346723818338814,
+        "high": 0.387284497051466
+      },
+      "changed_orig_disagrees_sub_disagrees_present": {
+        "point": 0.009337483325922631,
+        "low": 0.0049438940839156825,
+        "high": 0.014971383930672185
+      },
+      "flip_rate_changed_absent": {
+        "point": 0.3734993330369053,
+        "low": 0.3262884348819165,
+        "high": 0.4186791946543623
+      },
+      "flip_rate_unchanged_absent": {
+        "point": 0.12061061907517023,
+        "low": 0.10980538155920083,
+        "high": 0.1317364795214115
+      },
+      "flip_diff_changed_minus_unchanged_absent": {
+        "point": 0.25288871396173507,
+        "low": 0.2033447892487197,
+        "high": 0.2992052584926392
+      },
+      "agree_substitute_clf_changed_absent": {
+        "point": 0.6589595375722543,
+        "low": 0.6240091969916173,
+        "high": 0.6893992352770408
+      },
+      "agree_substitute_clf_unchanged_absent": {
+        "point": 0.8464996217010102,
+        "low": 0.8308989835557311,
+        "high": 0.8610598084244777
+      },
+      "agree_source_clf_changed_absent": {
+        "point": 0.6594041796353936,
+        "low": 0.6285839227192587,
+        "high": 0.6889666840423241
+      },
+      "agree_source_clf_unchanged_absent": {
+        "point": 0.8486358983488361,
+        "low": 0.8331043283767641,
+        "high": 0.8627339957473534
+      },
+      "changed_orig_agrees_sub_agrees_absent": {
+        "point": 0.34593152512227654,
+        "low": 0.2941964544819567,
+        "high": 0.3943550446494387
+      },
+      "changed_orig_agrees_sub_disagrees_absent": {
+        "point": 0.31347265451311696,
+        "low": 0.2866635311143271,
+        "high": 0.3437041847041847
+      },
+      "changed_orig_disagrees_sub_agrees_absent": {
+        "point": 0.31302801244997774,
+        "low": 0.2871097756118849,
+        "high": 0.339045547319798
+      },
+      "changed_orig_disagrees_sub_disagrees_absent": {
+        "point": 0.027567807914628723,
+        "low": 0.019648223030123164,
+        "high": 0.03818262300682622
+      },
+      "paired_flip_diff_absent_minus_present_changed": {
+        "point": 0.30146731880835925,
+        "low": 0.2527038896215385,
+        "high": 0.34581335891283543
+      },
+      "paired_flip_diff_absent_minus_present_unchanged": {
+        "point": 0.0761938671057902,
+        "low": 0.06613815098445752,
+        "high": 0.08714125401344935
+      },
+      "paired_agree_substitute_diff_absent_minus_present_changed": {
+        "point": 0.23654957759004003,
+        "low": 0.1846025807364924,
+        "high": 0.28098907904921117
+      },
+      "paired_agree_substitute_diff_absent_minus_present_unchanged": {
+        "point": 0.14985090569228715,
+        "low": 0.1337325443669779,
+        "high": 0.16512147187261972
+      }
+    },
+    "n_patients_bootstrapped": 293
+  },
+  "doubly_confirmed": {
+    "counts": {
+      "n_trials": 7168,
+      "n_pairs": 2942,
+      "n_patients": 286,
+      "n_findings": 12,
+      "n_changed": 396,
+      "n_unchanged": 6772,
+      "n_changed_absent_to_present": 203,
+      "n_changed_present_to_absent": 193,
+      "n_unchanged_both_present": 3430,
+      "n_unchanged_both_absent": 3342,
+      "n_changed_and_report_changed": 396,
+      "n_changed_and_report_same": 0,
+      "n_unchanged_and_report_changed": 0,
+      "n_unchanged_and_report_same": 6772,
+      "n_flips_changed_present": 24,
+      "n_flips_unchanged_present": 110,
+      "n_flips_changed_absent": 202,
+      "n_flips_unchanged_absent": 542
+    },
+    "stats": {
+      "flip_rate_changed_present": {
+        "point": 0.06060606060606061,
+        "low": 0.03518944468908398,
+        "high": 0.0837122416534181
+      },
+      "flip_rate_unchanged_present": {
+        "point": 0.016243354991139988,
+        "low": 0.012954120081346224,
+        "high": 0.019724216892959813
+      },
+      "flip_diff_changed_minus_unchanged_present": {
+        "point": 0.04436270561492062,
+        "low": 0.01972393130926744,
+        "high": 0.06710418335843435
+      },
+      "agree_substitute_clf_changed_present": {
+        "point": 0.2297979797979798,
+        "low": 0.18793218085106383,
+        "high": 0.267332527567138
+      },
+      "agree_substitute_clf_unchanged_present": {
+        "point": 0.8631128174837567,
+        "low": 0.8486117937191049,
+        "high": 0.8769430458379873
+      },
+      "agree_source_clf_changed_present": {
+        "point": 0.8308080808080808,
+        "low": 0.802497224399164,
+        "high": 0.8603254162300618
+      },
+      "agree_source_clf_unchanged_present": {
+        "point": 0.862817483756645,
+        "low": 0.8485555894814041,
+        "high": 0.8761869726301472
+      },
+      "changed_orig_agrees_sub_agrees_present": {
+        "point": 0.06060606060606061,
+        "low": 0.03518944468908398,
+        "high": 0.0837122416534181
+      },
+      "changed_orig_agrees_sub_disagrees_present": {
+        "point": 0.7702020202020202,
+        "low": 0.732667472432862,
+        "high": 0.8120678191489361
+      },
+      "changed_orig_disagrees_sub_agrees_present": {
+        "point": 0.1691919191919192,
+        "low": 0.1396745837699383,
+        "high": 0.1975027756008359
+      },
+      "changed_orig_disagrees_sub_disagrees_present": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "flip_rate_changed_absent": {
+        "point": 0.51010101010101,
+        "low": 0.41345286885245897,
+        "high": 0.5840718302869904
+      },
+      "flip_rate_unchanged_absent": {
+        "point": 0.0800354400472534,
+        "low": 0.06903749847512167,
+        "high": 0.09181158830295534
+      },
+      "flip_diff_changed_minus_unchanged_absent": {
+        "point": 0.4300655700537567,
+        "low": 0.33197204500721755,
+        "high": 0.5054543002385854
+      },
+      "agree_substitute_clf_changed_absent": {
+        "point": 0.7449494949494949,
+        "low": 0.6857781782437746,
+        "high": 0.7901518927367152
+      },
+      "agree_substitute_clf_unchanged_absent": {
+        "point": 0.8935321913762552,
+        "low": 0.8748567390677054,
+        "high": 0.9109743726831958
+      },
+      "agree_source_clf_changed_absent": {
+        "point": 0.7348484848484849,
+        "low": 0.6798808604049398,
+        "high": 0.7827135689408934
+      },
+      "agree_source_clf_unchanged_absent": {
+        "point": 0.8932368576491435,
+        "low": 0.8759704025040721,
+        "high": 0.9098803221490958
+      },
+      "changed_orig_agrees_sub_agrees_absent": {
+        "point": 0.494949494949495,
+        "low": 0.3982833550630161,
+        "high": 0.5700762000849617
+      },
+      "changed_orig_agrees_sub_disagrees_absent": {
+        "point": 0.2398989898989899,
+        "low": 0.19541978433098592,
+        "high": 0.30000798722044725
+      },
+      "changed_orig_disagrees_sub_agrees_absent": {
+        "point": 0.25,
+        "low": 0.20559687935245555,
+        "high": 0.3034336128910667
+      },
+      "changed_orig_disagrees_sub_disagrees_absent": {
+        "point": 0.015151515151515152,
+        "low": 0.0,
+        "high": 0.03160339534142899
+      },
+      "paired_flip_diff_absent_minus_present_changed": {
+        "point": 0.4494949494949495,
+        "low": 0.3611641791044776,
+        "high": 0.5215177419354838
+      },
+      "paired_flip_diff_absent_minus_present_unchanged": {
+        "point": 0.0637920850561134,
+        "low": 0.052935493348681174,
+        "high": 0.07576047879159466
+      },
+      "paired_agree_substitute_diff_absent_minus_present_changed": {
+        "point": 0.5151515151515151,
+        "low": 0.45503533206395064,
+        "high": 0.5695564466980326
+      },
+      "paired_agree_substitute_diff_absent_minus_present_unchanged": {
+        "point": 0.030419373892498523,
+        "low": 0.006343928492848971,
+        "high": 0.05245002488223055
+      }
+    },
+    "n_patients_bootstrapped": 286
+  },
+  "report_split_reference": {
+    "report_changed_flip_rate_present": {
+      "point": 0.045539148777763994,
+      "low": 0.04006493824181154,
+      "high": 0.05109273018252735
+    },
+    "report_same_flip_rate_present": {
+      "point": 0.046918790596458836,
+      "low": 0.04283405883290352,
+      "high": 0.051147136996337474
+    },
+    "all_labelled_flip_rate_present": {
+      "point": 0.04662915494425341,
+      "low": 0.04287420356919476,
+      "high": 0.050530702370196724
+    },
+    "report_changed_flip_rate_absent": {
+      "point": 0.1691276833354014,
+      "low": 0.15073663157592476,
+      "high": 0.18786198949722072
+    },
+    "report_same_flip_rate_absent": {
+      "point": 0.17679448712453427,
+      "low": 0.16215226491701173,
+      "high": 0.19065682102466755
+    },
+    "all_labelled_flip_rate_absent": {
+      "point": 0.17518495363134312,
+      "low": 0.16120449655516572,
+      "high": 0.18889097950674746
+    },
+    "n_trials_labelled_findings": 38388,
+    "n_report_changed_labelled_findings": 8059
+  },
+  "raw_sigmoid_rule": {
+    "rule": "present if raw sigmoid >= 0.5, absent if < 0.5, uncertain if 0.4 <= raw <= 0.6; added after the primary rule's score distribution was seen and before any flip rate under it was computed; AUROC is unchanged by construction",
+    "counts": {
+      "n_trials_both_confident": 29147,
+      "n_trials_uncertain_either": 9241,
+      "n_classifier_changed": 4706,
+      "n_classifier_unchanged": 24441,
+      "n_doubly_confirmed": 15791,
+      "n_doubly_changed": 844,
+      "n_doubly_unchanged": 14947
+    },
+    "operating_characteristics": {
+      "atelectasis": {
+        "sensitivity_confident": {
+          "point": 0.9294670846394985,
+          "low": 0.9029844609190888,
+          "high": 0.9511411493167319
+        },
+        "specificity_confident": {
+          "point": 0.24295112781954886,
+          "low": 0.1943651303259509,
+          "high": 0.2967993854227897
+        },
+        "frac_confident": {
+          "point": 0.864645201625508,
+          "low": 0.842345564053958,
+          "high": 0.8844605169884684
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.7630509534229447,
+          "low": 0.7184174031703664,
+          "high": 0.8024124664453327
+        },
+        "accuracy_confident": {
+          "point": 0.40130151843817785,
+          "low": 0.36748087283978353,
+          "high": 0.43762143922730573
+        },
+        "labelled": true
+      },
+      "cardiomegaly": {
+        "sensitivity_confident": {
+          "point": 0.8848101265822785,
+          "low": 0.8476026786851016,
+          "high": 0.9138554697146083
+        },
+        "specificity_confident": {
+          "point": 0.3983218163869694,
+          "low": 0.33965050506432265,
+          "high": 0.4619592613143231
+        },
+        "frac_confident": {
+          "point": 0.8802750859643639,
+          "low": 0.8623980602720914,
+          "high": 0.8978517622827319
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.6598937167864958,
+          "low": 0.6075317626016145,
+          "high": 0.7076152353711338
+        },
+        "accuracy_confident": {
+          "point": 0.5348011363636364,
+          "low": 0.5008893673392734,
+          "high": 0.5715969385791438
+        },
+        "labelled": true
+      },
+      "consolidation": {
+        "sensitivity_confident": {
+          "point": 0.4827586206896552,
+          "low": 0.36772560228664763,
+          "high": 0.5958938129365872
+        },
+        "specificity_confident": {
+          "point": 0.6402906742026645,
+          "low": 0.5867979694546722,
+          "high": 0.6961808429080482
+        },
+        "frac_confident": {
+          "point": 0.819631134729603,
+          "low": 0.7969558769489211,
+          "high": 0.8423994255697621
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.3982494529540481,
+          "low": 0.34758978990148504,
+          "high": 0.4447844928992598
+        },
+        "accuracy_confident": {
+          "point": 0.631578947368421,
+          "low": 0.5838401890633976,
+          "high": 0.6823781133182433
+        },
+        "labelled": true
+      },
+      "edema": {
+        "sensitivity_confident": {
+          "point": 0.9106830122591943,
+          "low": 0.8693734913320167,
+          "high": 0.943238976245471
+        },
+        "specificity_confident": {
+          "point": 0.4921992954202315,
+          "low": 0.43094932406309605,
+          "high": 0.5547983522135106
+        },
+        "frac_confident": {
+          "point": 0.7996248827758674,
+          "low": 0.7774895559225967,
+          "high": 0.8209744793209283
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.5886214442013129,
+          "low": 0.5367792459208897,
+          "high": 0.6376350900692712
+        },
+        "accuracy_confident": {
+          "point": 0.5856137607505864,
+          "low": 0.5446783782376096,
+          "high": 0.6267527560268975
+        },
+        "labelled": true
+      },
+      "enlarged_cardiomediastinum": {
+        "sensitivity_confident": {
+          "point": 0.41,
+          "low": 0.2990563175142614,
+          "high": 0.5229576234163389
+        },
+        "specificity_confident": {
+          "point": 0.6885446392172849,
+          "low": 0.6322716626791149,
+          "high": 0.7454785145784167
+        },
+        "frac_confident": {
+          "point": 0.7980618943419818,
+          "low": 0.7755045578632618,
+          "high": 0.8202917358041732
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.35073460456392624,
+          "low": 0.29775276982260096,
+          "high": 0.39976216106055495
+        },
+        "accuracy_confident": {
+          "point": 0.6776341558950255,
+          "low": 0.625906596603457,
+          "high": 0.7297206673189067
+        },
+        "labelled": true
+      },
+      "fracture": {
+        "sensitivity_confident": {
+          "point": 0.16,
+          "low": 0.05678661616161616,
+          "high": 0.28788520801232664
+        },
+        "specificity_confident": {
+          "point": 0.8688271604938271,
+          "low": 0.8308994810432694,
+          "high": 0.9013271242502912
+        },
+        "frac_confident": {
+          "point": 0.8336980306345733,
+          "low": 0.8092299255379315,
+          "high": 0.85674959782889
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.1766176930290716,
+          "low": 0.14338451487559772,
+          "high": 0.21429218036037584
+        },
+        "accuracy_confident": {
+          "point": 0.8488938882639671,
+          "low": 0.8116486537279124,
+          "high": 0.8808891101456271
+        },
+        "labelled": true
+      },
+      "lung_lesion": {
+        "sensitivity_confident": {
+          "point": 0.2545454545454545,
+          "low": 0.14285714285714285,
+          "high": 0.3592270934466019
+        },
+        "specificity_confident": {
+          "point": 0.8510558069381599,
+          "low": 0.8165280906873548,
+          "high": 0.8813888525247064
+        },
+        "frac_confident": {
+          "point": 0.8633948108783995,
+          "low": 0.8454707328159663,
+          "high": 0.881103558732763
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.19318537042825884,
+          "low": 0.16070756954216267,
+          "high": 0.22758642814009658
+        },
+        "accuracy_confident": {
+          "point": 0.8272990586531499,
+          "low": 0.7931991651242993,
+          "high": 0.8587556293001841
+        },
+        "labelled": true
+      },
+      "lung_opacity": {
+        "sensitivity_confident": {
+          "point": 0.897136797454931,
+          "low": 0.8492324365224911,
+          "high": 0.936220898530109
+        },
+        "specificity_confident": {
+          "point": 0.15513626834381553,
+          "low": 0.11936279801067311,
+          "high": 0.19468899565086067
+        },
+        "frac_confident": {
+          "point": 0.891216005001563,
+          "low": 0.8682898163501437,
+          "high": 0.9111832147074539
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.8236949046577056,
+          "low": 0.7842507109097365,
+          "high": 0.8581815073828901
+        },
+        "accuracy_confident": {
+          "point": 0.4005612065941775,
+          "low": 0.372879319438006,
+          "high": 0.4294825261675787
+        },
+        "labelled": true
+      },
+      "pleural_effusion": {
+        "sensitivity_confident": {
+          "point": 0.9229188078108942,
+          "low": 0.895557765359665,
+          "high": 0.9460539953407479
+        },
+        "specificity_confident": {
+          "point": 0.41680216802168024,
+          "low": 0.35352737102064974,
+          "high": 0.48249704296638607
+        },
+        "frac_confident": {
+          "point": 0.8809002813379181,
+          "low": 0.863335307913806,
+          "high": 0.896162841354192
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.6874023132228821,
+          "low": 0.6360070770825068,
+          "high": 0.7319403445427205
+        },
+        "accuracy_confident": {
+          "point": 0.5915542938254081,
+          "low": 0.5488725841645683,
+          "high": 0.6342042323137834
+        },
+        "labelled": true
+      },
+      "pleural_other": {
+        "labelled": false
+      },
+      "pneumonia": {
+        "sensitivity_confident": {
+          "point": 0.09961685823754789,
+          "low": 0.06249459342560554,
+          "high": 0.14130434782608695
+        },
+        "specificity_confident": {
+          "point": 0.897907949790795,
+          "low": 0.8686714010653819,
+          "high": 0.9230481172737017
+        },
+        "frac_confident": {
+          "point": 0.8286964676461395,
+          "low": 0.806532758502897,
+          "high": 0.8520843927331359
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.1559862457017818,
+          "low": 0.1297035154968059,
+          "high": 0.18443233182519997
+        },
+        "accuracy_confident": {
+          "point": 0.8193134666163712,
+          "low": 0.7896358646119956,
+          "high": 0.8462765955889542
+        },
+        "labelled": true
+      },
+      "pneumothorax": {
+        "sensitivity_confident": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "specificity_confident": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "frac_confident": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "accuracy_confident": {
+          "point": 0.9649890590809628,
+          "low": 0.947966697454844,
+          "high": 0.9780042124107939
+        },
+        "labelled": true
+      },
+      "support_devices": {
+        "labelled": false
+      },
+      "no_finding": {
+        "sensitivity_confident": {
+          "point": 0.9168997203355973,
+          "low": 0.8868914643171972,
+          "high": 0.9409894786915715
+        },
+        "specificity_confident": {
+          "point": 0.39646464646464646,
+          "low": 0.3107997671209246,
+          "high": 0.4796805627630744
+        },
+        "frac_confident": {
+          "point": 0.9062206939668647,
+          "low": 0.888916674615359,
+          "high": 0.9224552510363888
+        },
+        "prevalence_classifier_at_0p5": {
+          "point": 0.8418255704907783,
+          "low": 0.8046648380481669,
+          "high": 0.8744300518652303
+        },
+        "accuracy_confident": {
+          "point": 0.8458088996205588,
+          "low": 0.8189074925433383,
+          "high": 0.8690491981610057
+        },
+        "labelled": true
+      }
+    },
+    "confirmed": {
+      "counts": {
+        "n_trials": 29147,
+        "n_pairs": 3199,
+        "n_patients": 293,
+        "n_findings": 12,
+        "n_changed": 4706,
+        "n_unchanged": 24441,
+        "n_changed_absent_to_present": 2348,
+        "n_changed_present_to_absent": 2358,
+        "n_unchanged_both_present": 11135,
+        "n_unchanged_both_absent": 13306,
+        "n_changed_and_report_changed": 1117,
+        "n_changed_and_report_same": 3589,
+        "n_unchanged_and_report_changed": 5037,
+        "n_unchanged_and_report_same": 19404,
+        "n_flips_changed_present": 350,
+        "n_flips_unchanged_present": 889,
+        "n_flips_changed_absent": 1470,
+        "n_flips_unchanged_absent": 3377
+      },
+      "stats": {
+        "flip_rate_changed_present": {
+          "point": 0.0743731406714832,
+          "low": 0.06508301717676207,
+          "high": 0.08368363023089813
+        },
+        "flip_rate_unchanged_present": {
+          "point": 0.03637330714782538,
+          "low": 0.03324974700598474,
+          "high": 0.03960415433873514
+        },
+        "flip_diff_changed_minus_unchanged_present": {
+          "point": 0.03799983352365783,
+          "low": 0.029132332232071696,
+          "high": 0.04666441229798886
+        },
+        "agree_substitute_clf_changed_present": {
+          "point": 0.44135146621334465,
+          "low": 0.4225989182753694,
+          "high": 0.45992525595236816
+        },
+        "agree_substitute_clf_unchanged_present": {
+          "point": 0.7901067877746409,
+          "low": 0.778594169884777,
+          "high": 0.8003493523503
+        },
+        "agree_source_clf_changed_present": {
+          "point": 0.6002974925626859,
+          "low": 0.5781603286758263,
+          "high": 0.6213892773953934
+        },
+        "agree_source_clf_unchanged_present": {
+          "point": 0.7882656192463483,
+          "low": 0.7770422669072145,
+          "high": 0.7984228554199977
+        },
+        "changed_orig_agrees_sub_agrees_present": {
+          "point": 0.058011049723756904,
+          "low": 0.04871364002959342,
+          "high": 0.06712629569719655
+        },
+        "changed_orig_agrees_sub_disagrees_present": {
+          "point": 0.542286442838929,
+          "low": 0.52209119657032,
+          "high": 0.5620822729688467
+        },
+        "changed_orig_disagrees_sub_agrees_present": {
+          "point": 0.3833404164895878,
+          "low": 0.3632165771759796,
+          "high": 0.4038300837806452
+        },
+        "changed_orig_disagrees_sub_disagrees_present": {
+          "point": 0.016362090947726306,
+          "low": 0.012631547292449247,
+          "high": 0.02070691048333765
+        },
+        "flip_rate_changed_absent": {
+          "point": 0.3123671908202295,
+          "low": 0.28221988442940377,
+          "high": 0.3409062567079964
+        },
+        "flip_rate_unchanged_absent": {
+          "point": 0.1381694693343153,
+          "low": 0.12594561913730323,
+          "high": 0.15116949268784768
+        },
+        "flip_diff_changed_minus_unchanged_absent": {
+          "point": 0.17419772148591423,
+          "low": 0.14545612282516754,
+          "high": 0.20329970161010358
+        },
+        "agree_substitute_clf_changed_absent": {
+          "point": 0.6285592860178496,
+          "low": 0.6059379730994203,
+          "high": 0.6500528522912824
+        },
+        "agree_substitute_clf_unchanged_absent": {
+          "point": 0.7538153103391841,
+          "low": 0.7366720434153832,
+          "high": 0.7696381410208463
+        },
+        "agree_source_clf_changed_absent": {
+          "point": 0.6115597110072248,
+          "low": 0.590210352070416,
+          "high": 0.6330949964174827
+        },
+        "agree_source_clf_unchanged_absent": {
+          "point": 0.7504193772758889,
+          "low": 0.7333670167182765,
+          "high": 0.7655516829568338
+        },
+        "changed_orig_agrees_sub_agrees_absent": {
+          "point": 0.27624309392265195,
+          "low": 0.24514674951921822,
+          "high": 0.3072828456932535
+        },
+        "changed_orig_agrees_sub_disagrees_absent": {
+          "point": 0.3353166170845729,
+          "low": 0.31671893949830504,
+          "high": 0.35479042893517004
+        },
+        "changed_orig_disagrees_sub_agrees_absent": {
+          "point": 0.3523161920951976,
+          "low": 0.3336831712084944,
+          "high": 0.3718067854769303
+        },
+        "changed_orig_disagrees_sub_disagrees_absent": {
+          "point": 0.03612409689757756,
+          "low": 0.02768027720546919,
+          "high": 0.046206355826400626
+        },
+        "paired_flip_diff_absent_minus_present_changed": {
+          "point": 0.23799405014874628,
+          "low": 0.2097658325322749,
+          "high": 0.26571977648749484
+        },
+        "paired_flip_diff_absent_minus_present_unchanged": {
+          "point": 0.10179616218648992,
+          "low": 0.08979812576673808,
+          "high": 0.11427306701315637
+        },
+        "paired_agree_substitute_diff_absent_minus_present_changed": {
+          "point": 0.18720781980450488,
+          "low": 0.15167212440154737,
+          "high": 0.2203134704434283
+        },
+        "paired_agree_substitute_diff_absent_minus_present_unchanged": {
+          "point": -0.03629147743545681,
+          "low": -0.05388003131599021,
+          "high": -0.020379167045661565
+        }
+      },
+      "n_patients_bootstrapped": 293
+    },
+    "doubly_confirmed": {
+      "counts": {
+        "n_trials": 15791,
+        "n_pairs": 3192,
+        "n_patients": 293,
+        "n_findings": 12,
+        "n_changed": 844,
+        "n_unchanged": 14947,
+        "n_changed_absent_to_present": 418,
+        "n_changed_present_to_absent": 426,
+        "n_unchanged_both_present": 3005,
+        "n_unchanged_both_absent": 11942,
+        "n_changed_and_report_changed": 844,
+        "n_changed_and_report_same": 0,
+        "n_unchanged_and_report_changed": 0,
+        "n_unchanged_and_report_same": 14947,
+        "n_flips_changed_present": 61,
+        "n_flips_unchanged_present": 426,
+        "n_flips_changed_absent": 335,
+        "n_flips_unchanged_absent": 2291
+      },
+      "stats": {
+        "flip_rate_changed_present": {
+          "point": 0.07227488151658767,
+          "low": 0.053905474486476444,
+          "high": 0.09287316031110954
+        },
+        "flip_rate_unchanged_present": {
+          "point": 0.028500702482103433,
+          "low": 0.025390906269413423,
+          "high": 0.03181638295022336
+        },
+        "flip_diff_changed_minus_unchanged_present": {
+          "point": 0.043774179034484245,
+          "low": 0.02539950586165697,
+          "high": 0.06324460624312944
+        },
+        "agree_substitute_clf_changed_present": {
+          "point": 0.26421800947867297,
+          "low": 0.23827109896782028,
+          "high": 0.2919079632355581
+        },
+        "agree_substitute_clf_unchanged_present": {
+          "point": 0.8304007493142437,
+          "low": 0.8189325602296688,
+          "high": 0.8416190259110249
+        },
+        "agree_source_clf_changed_present": {
+          "point": 0.7890995260663507,
+          "low": 0.761232667224193,
+          "high": 0.8141255075566872
+        },
+        "agree_source_clf_unchanged_present": {
+          "point": 0.8324078410383354,
+          "low": 0.8211288459733945,
+          "high": 0.8431425203969529
+        },
+        "changed_orig_agrees_sub_agrees_present": {
+          "point": 0.06279620853080568,
+          "low": 0.046412819357393525,
+          "high": 0.08060841875188422
+        },
+        "changed_orig_agrees_sub_disagrees_present": {
+          "point": 0.726303317535545,
+          "low": 0.6970379432966558,
+          "high": 0.7534774999071612
+        },
+        "changed_orig_disagrees_sub_agrees_present": {
+          "point": 0.2014218009478673,
+          "low": 0.17702472281008466,
+          "high": 0.228248746163635
+        },
+        "changed_orig_disagrees_sub_disagrees_present": {
+          "point": 0.009478672985781991,
+          "low": 0.0029305981456007545,
+          "high": 0.01790660601741738
+        },
+        "flip_rate_changed_absent": {
+          "point": 0.39691943127962087,
+          "low": 0.3376768739445443,
+          "high": 0.4519136820959323
+        },
+        "flip_rate_unchanged_absent": {
+          "point": 0.1532749046631431,
+          "low": 0.1378776878081115,
+          "high": 0.16843882417860012
+        },
+        "flip_diff_changed_minus_unchanged_absent": {
+          "point": 0.24364452661647776,
+          "low": 0.18455803000419463,
+          "high": 0.29953718276905994
+        },
+        "agree_substitute_clf_changed_absent": {
+          "point": 0.6966824644549763,
+          "low": 0.6542162844928099,
+          "high": 0.7352226978495134
+        },
+        "agree_substitute_clf_unchanged_absent": {
+          "point": 0.6961263129725028,
+          "low": 0.6824626367858382,
+          "high": 0.7100979499182605
+        },
+        "agree_source_clf_changed_absent": {
+          "point": 0.6860189573459715,
+          "low": 0.6482624243535668,
+          "high": 0.7196396292450289
+        },
+        "agree_source_clf_unchanged_absent": {
+          "point": 0.6928480631564863,
+          "low": 0.679523296743125,
+          "high": 0.7055181292921311
+        },
+        "changed_orig_agrees_sub_agrees_absent": {
+          "point": 0.38981042654028436,
+          "low": 0.3303065334658244,
+          "high": 0.44584009145277265
+        },
+        "changed_orig_agrees_sub_disagrees_absent": {
+          "point": 0.2962085308056872,
+          "low": 0.2588884829505915,
+          "high": 0.33807236268526586
+        },
+        "changed_orig_disagrees_sub_agrees_absent": {
+          "point": 0.3068720379146919,
+          "low": 0.27341274066322513,
+          "high": 0.34536320103216406
+        },
+        "changed_orig_disagrees_sub_disagrees_absent": {
+          "point": 0.0071090047393364926,
+          "low": 0.002224203543567335,
+          "high": 0.013393156357717347
+        },
+        "paired_flip_diff_absent_minus_present_changed": {
+          "point": 0.3246445497630332,
+          "low": 0.26553743001138685,
+          "high": 0.38127705495178327
+        },
+        "paired_flip_diff_absent_minus_present_unchanged": {
+          "point": 0.12477420218103967,
+          "low": 0.1092458441859539,
+          "high": 0.13979099861379793
+        },
+        "paired_agree_substitute_diff_absent_minus_present_changed": {
+          "point": 0.4324644549763033,
+          "low": 0.38100644585647336,
+          "high": 0.48024224806201543
+        },
+        "paired_agree_substitute_diff_absent_minus_present_unchanged": {
+          "point": -0.13427443634174083,
+          "low": -0.15201762223158347,
+          "high": -0.11668125591928419
+        }
+      },
+      "n_patients_bootstrapped": 293
+    },
+    "per_finding_counts": [
+      {
+        "finding": "atelectasis",
+        "n_both_confident": 2417,
+        "n_changed": 410,
+        "n_unchanged": 2007,
+        "n_doubly": 457,
+        "n_doubly_changed": 98
+      },
+      {
+        "finding": "cardiomegaly",
+        "n_both_confident": 2490,
+        "n_changed": 539,
+        "n_unchanged": 1951,
+        "n_doubly": 799,
+        "n_doubly_changed": 143
+      },
+      {
+        "finding": "consolidation",
+        "n_both_confident": 2202,
+        "n_changed": 623,
+        "n_unchanged": 1579,
+        "n_doubly": 1077,
+        "n_doubly_changed": 47
+      },
+      {
+        "finding": "edema",
+        "n_both_confident": 2096,
+        "n_changed": 503,
+        "n_unchanged": 1593,
+        "n_doubly": 844,
+        "n_doubly_changed": 141
+      },
+      {
+        "finding": "enlarged_cardiomediastinum",
+        "n_both_confident": 2092,
+        "n_changed": 507,
+        "n_unchanged": 1585,
+        "n_doubly": 1145,
+        "n_doubly_changed": 26
+      },
+      {
+        "finding": "fracture",
+        "n_both_confident": 2260,
+        "n_changed": 283,
+        "n_unchanged": 1977,
+        "n_doubly": 1796,
+        "n_doubly_changed": 2
+      },
+      {
+        "finding": "lung_lesion",
+        "n_both_confident": 2416,
+        "n_changed": 397,
+        "n_unchanged": 2019,
+        "n_doubly": 1791,
+        "n_doubly_changed": 18
+      },
+      {
+        "finding": "lung_opacity",
+        "n_both_confident": 2576,
+        "n_changed": 311,
+        "n_unchanged": 2265,
+        "n_doubly": 420,
+        "n_doubly_changed": 65
+      },
+      {
+        "finding": "pleural_effusion",
+        "n_both_confident": 2501,
+        "n_changed": 567,
+        "n_unchanged": 1934,
+        "n_doubly": 980,
+        "n_doubly_changed": 162
+      },
+      {
+        "finding": "pleural_other",
+        "n_both_confident": 0,
+        "n_changed": 0,
+        "n_unchanged": 0,
+        "n_doubly": 0,
+        "n_doubly_changed": 0
+      },
+      {
+        "finding": "pneumonia",
+        "n_both_confident": 2228,
+        "n_changed": 268,
+        "n_unchanged": 1960,
+        "n_doubly": 1574,
+        "n_doubly_changed": 27
+      },
+      {
+        "finding": "pneumothorax",
+        "n_both_confident": 3199,
+        "n_changed": 0,
+        "n_unchanged": 3199,
+        "n_doubly": 3008,
+        "n_doubly_changed": 0
+      },
+      {
+        "finding": "support_devices",
+        "n_both_confident": 0,
+        "n_changed": 0,
+        "n_unchanged": 0,
+        "n_doubly": 0,
+        "n_doubly_changed": 0
+      },
+      {
+        "finding": "no_finding",
+        "n_both_confident": 2670,
+        "n_changed": 298,
+        "n_unchanged": 2372,
+        "n_doubly": 1900,
+        "n_doubly_changed": 115
+      }
+    ]
+  }
+}

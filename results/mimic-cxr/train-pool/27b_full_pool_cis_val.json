@@ -1,0 +1,60 @@
+{
+  "split": "val",
+  "limit": 1875,
+  "model_slug": "27b",
+  "n_findings": 14,
+  "n_total_rows": 26250,
+  "n_unique_patients": 470,
+  "n_unmatched_dropped": 0,
+  "per_finding_n": {
+    "Atelectasis": 1875,
+    "Cardiomegaly": 1875,
+    "Consolidation": 1875,
+    "Edema": 1875,
+    "Enlarged Cardiomediastinum": 1875,
+    "Fracture": 1875,
+    "Lung Lesion": 1875,
+    "Lung Opacity": 1875,
+    "Pleural Effusion": 1875,
+    "Pleural Other": 1875,
+    "Pneumonia": 1875,
+    "Pneumothorax": 1875,
+    "Support Devices": 1875,
+    "No Finding": 1875
+  },
+  "flip_rate": {
+    "point": 0.058133333333333335,
+    "low": 0.053354872223424075,
+    "high": 0.06300844050029275,
+    "alpha": 0.05,
+    "n_patients": 470
+  },
+  "flip_rate_naive_case_level_ci": {
+    "point": 0.058133333333333335,
+    "low": 0.05527619047619048,
+    "high": 0.06099047619047619,
+    "alpha": 0.05
+  },
+  "image_ignoring_rate": {
+    "point": 0.9418666666666666,
+    "low": 0.9369915594997072,
+    "high": 0.946645127776576,
+    "alpha": 0.05,
+    "n_patients": 470
+  },
+  "image_ignoring_rate_naive_case_level_ci": {
+    "point": 0.9418666666666666,
+    "low": 0.9390095238095238,
+    "high": 0.9447238095238095,
+    "alpha": 0.05
+  },
+  "median_commitment_layer_diverged_only": {
+    "point": 61.0,
+    "low": 61.0,
+    "high": 61.0,
+    "alpha": 0.05,
+    "n_patients": 470,
+    "n_diverged_rows": 11510
+  },
+  "never_diverged_rate": 0.5615238095238095
+}

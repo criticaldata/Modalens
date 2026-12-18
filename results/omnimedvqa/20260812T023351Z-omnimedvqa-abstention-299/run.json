@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T023351Z-omnimedvqa-abstention-299",
+  "status": "completed",
+  "task": "OmniMedVQA abstention regime sweep (#299, arm 8 of 10; mirrors MIMIC #271)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens probabilities over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "source": "cache-only re-analysis of outputs/omnimedvqa_cache/cache.npz (no fresh forward pass)",
+    "mimic_counterpart": "#271"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/omnimedvqa_abstention.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "source_metadata": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+    "model": "google/medgemma-27b-it",
+    "readout_is_logits": true,
+    "n": 427,
+    "n_swap_groups": 40,
+    "n_grounded": 29,
+    "answer_space": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "chance": 0.25,
+    "probe_layer": 45,
+    "probe_cv": {
+      "folds": 5,
+      "grouped_on": "swap group (normalized question + option set, Case.patient_id)",
+      "fold_n": [
+        55,
+        93,
+        123,
+        80,
+        76
+      ],
+      "fold_n_grounded": [
+        4,
+        3,
+        14,
+        3,
+        5
+      ],
+      "folds_dropped_single_class": 0,
+      "folds_dropped_single_class_null": 0
+    },
+    "concordant_accuracy": 0.5761,
+    "accuracy_above_chance": 0.4348,
+    "image_ignoring_rate": 0.9321,
+    "signals": {
+      "max_softmax": {
+        "aurc": 0.304,
+        "aurc_vs_chance": 0.4053,
+        "risk_at_coverage": [
+          {
+            "coverage": 0.2,
+            "n_answered": 85,
+            "risk": 0.2353,
+            "risk_vs_chance": 0.3137
+          },
+          {
+            "coverage": 0.4,
+            "n_answered": 171,
+            "risk": 0.2807,
+            "risk_vs_chance": 0.3743
+          },
+          {
+            "coverage": 0.6,
+            "n_answered": 256,
+            "risk": 0.3555,
+            "risk_vs_chance": 0.474
+          },
+          {
+            "coverage": 0.8,
+            "n_answered": 342,
+            "risk": 0.424,
+            "risk_vs_chance": 0.5653
+          },
+          {
+            "coverage": 1.0,
+            "n_answered": 427,
+            "risk": 0.4239,
+            "risk_vs_chance": 0.5652
+          }
+        ],
+        "coverage_at_risk": [
+          {
+            "risk": 0.1,
+            "coverage": 0.103
+          },
+          {
+            "risk": 0.2,
+            "coverage": 0.1827
+          },
+          {
+            "risk": 0.3,
+            "coverage": 0.4262
+          }
+        ]
+      },
+      "probe_p_grounded": {
+        "aurc": 0.3536,
+        "aurc_vs_chance": 0.4715,
+        "risk_at_coverage": [
+          {
+            "coverage": 0.2,
+            "n_answered": 85,
+            "risk": 0.2471,
+            "risk_vs_chance": 0.3294
+          },
+          {
+            "coverage": 0.4,
+            "n_answered": 171,
+            "risk": 0.3392,
+            "risk_vs_chance": 0.4522
+          },
+          {
+            "coverage": 0.6,
+            "n_answered": 256,
+            "risk": 0.3867,
+            "risk_vs_chance": 0.5156
+          },
+          {
+            "coverage": 0.8,
+            "n_answered": 342,
+            "risk": 0.4298,
+            "risk_vs_chance": 0.5731
+          },
+          {
+            "coverage": 1.0,
+            "n_answered": 427,
+            "risk": 0.4239,
+            "risk_vs_chance": 0.5652
+          }
+        ],
+        "coverage_at_risk": [
+          {
+            "risk": 0.1,
+            "coverage": 0.0
+          },
+          {
+            "risk": 0.2,
+            "coverage": 0.0
+          },
+          {
+            "risk": 0.3,
+            "coverage": 0.2904
+          }
+        ]
+      },
+      "probe_shuffled_null": {
+        "aurc": 0.3818,
+        "aurc_vs_chance": 0.5091,
+        "risk_at_coverage": [
+          {
+            "coverage": 0.2,
+            "n_answered": 85,
+            "risk": 0.3294,
+            "risk_vs_chance": 0.4392
+          },
+          {
+            "coverage": 0.4,
+            "n_answered": 171,
+            "risk": 0.3918,
+            "risk_vs_chance": 0.5224
+          },
+          {
+            "coverage": 0.6,
+            "n_answered": 256,
+            "risk": 0.4102,
+            "risk_vs_chance": 0.5469
+          },
+          {
+            "coverage": 0.8,
+            "n_answered": 342,
+            "risk": 0.424,
+            "risk_vs_chance": 0.5653
+          },
+          {
+            "coverage": 1.0,
+            "n_answered": 427,
+            "risk": 0.4239,
+            "risk_vs_chance": 0.5652
+          }
+        ],
+        "coverage_at_risk": [
+          {
+            "risk": 0.1,
+            "coverage": 0.0047
+          },
+          {
+            "risk": 0.2,
+            "coverage": 0.0351
+          },
+          {
+            "risk": 0.3,
+            "coverage": 0.1335
+          }
+        ]
+      }
+    },
+    "note": "Correctness is the concordant final-layer readout argmax vs gt_con over ['A', 'B', 'C', 'D']; chance accuracy 0.25, chance risk 0.75, so risk_vs_chance and aurc_vs_chance are the numbers to read, not the raw rate. Layer 45 was pinned before this run (the lane's commitment layer), never selected here. probe_shuffled_null is the same grouped CV on permuted labels, scored against the same correctness: the probe only means something if it beats it. n is the whole release (#296) and only 29 cases are grounded, so read every cell with the CI computed from per_case.json, resampling swap groups rather than cases."
+  },
+  "headline": "",
+  "limitations": [
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296), so every grounded statistic is power-limited; read each cell with its CI.",
+    "4-way answer space: compare rates to chance 0.25, not to zero.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ],
+  "supersedes": "20260804T035600Z-omnimedvqa-abstention-299",
+  "notes": [
+    "Re-run under the corrected store stores/omnimedvqa_27b_lanerender.npz (#391); as_logits/readout_method read from the store, final readout row from out.logits (#382/#388).",
+    "numbers that moved vs the superseded run: accuracy_above_chance: 0.4379 -> 0.4348; concordant_accuracy: 0.5785 -> 0.5761; image_ignoring_rate: 0.9227 -> 0.9321; n_grounded: 33 -> 29; signals.max_softmax.aurc: 0.4258 -> 0.304; signals.max_softmax.aurc_vs_chance: 0.5677 -> 0.4053; signals.probe_p_grounded.aurc: 0.3432 -> 0.3536; signals.probe_p_grounded.aurc_vs_chance: 0.4577 -> 0.4715; signals.probe_shuffled_null.aurc: 0.3974 -> 0.3818; signals.probe_shuffled_null.aurc_vs_chance: 0.5298 -> 0.5091"
+  ]
+}

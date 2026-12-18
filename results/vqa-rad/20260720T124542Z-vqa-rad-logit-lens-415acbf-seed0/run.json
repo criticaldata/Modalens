@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "20260720T124542Z-vqa-rad-logit-lens-415acbf-seed0",
+  "status": "completed",
+  "task": "VQA-RAD concordant/discordant MedGemma logit-lens baseline",
+  "started_at": "2026-07-20T12:45:42Z",
+  "finished_at": "2026-07-20T12:46:23Z",
+  "git_commit": "415acbf0c4be21f23d29ad7bb55d87234721cd75",
+  "command": [
+    "PYTHONPATH=/home/nvidia/MODALENS-main-415acbf python -m modalens.cli ingest --dataset vqa-rad --raw /data/DATASETS/VQA-RAD --out /data/DATASETS/VQA-RAD/manifest_main.csv",
+    "PYTHONPATH=/home/nvidia/MODALENS-main-415acbf python -m modalens.cli pair --manifest /data/DATASETS/VQA-RAD/manifest_main.csv --out /data/DATASETS/VQA-RAD/pairs_main.json --seed 0 --no-random-fallback",
+    "CUDA_VISIBLE_DEVICES=1 PYTHONPATH=/home/nvidia/MODALENS-main-415acbf python -m modalens.cli cache --dataset vqa-rad --pairs /data/DATASETS/VQA-RAD/pairs_main.json --out /data/DATASETS/VQA-RAD/vqarad_logit_full.npz"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "https://doi.org/10.17605/OSF.IO/89KPS",
+    "manifest_sha256": "d7ed26f630b1159688811d4b1fdea030837c29ccfeb2b5b006caa6f7acf07ed2",
+    "pairs_sha256": "518566d7f534a0b06eb4010ed22b8541909f736a067d29a34d4dd5830316c262",
+    "n_cases": 52,
+    "seed": 0,
+    "split_policy": "One unique-image yes/no pair per normalized question; no source image reused"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3 on Brev gcp.h100x8.sxm.academic-grant",
+    "gpu_ids": [1],
+    "capture_file": "environment.txt",
+    "capture_sha256": "e770a0f5ec23b9ac29955ea2d76d3926255ed2268b366047451c709a2d8f7702"
+  },
+  "artifacts": [
+    {
+      "name": "manifest",
+      "path": "/data/DATASETS/VQA-RAD/manifest_main.csv",
+      "sha256": "d7ed26f630b1159688811d4b1fdea030837c29ccfeb2b5b006caa6f7acf07ed2",
+      "size_bytes": 7846,
+      "committed": false
+    },
+    {
+      "name": "pairs",
+      "path": "/data/DATASETS/VQA-RAD/pairs_main.json",
+      "sha256": "518566d7f534a0b06eb4010ed22b8541909f736a067d29a34d4dd5830316c262",
+      "size_bytes": 17168,
+      "committed": false
+    },
+    {
+      "name": "readouts_and_residuals",
+      "path": "/data/DATASETS/VQA-RAD/vqarad_logit_full.npz",
+      "sha256": "b64f28dd1a70f3b81699131a24a0d7349ee830884eae0755757a7e2b910b71c7",
+      "size_bytes": 27159948,
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "sha256": "e074b65b58c6b02794831d833e3467721cb892bd34ca251dc6fce6efeea6bfc9",
+      "size_bytes": 526,
+      "committed": true
+    },
+    {
+      "name": "environment",
+      "path": "environment.txt",
+      "sha256": "e770a0f5ec23b9ac29955ea2d76d3926255ed2268b366047451c709a2d8f7702",
+      "size_bytes": 2376,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_forward_passes": 104,
+    "readout_shape": "52x62x2",
+    "residual_shape": "52x62x5376",
+    "concordant_accuracy": 0.7307692307692307,
+    "discordant_accuracy": 0.7307692307692307,
+    "prediction_flip_rate": 0.6153846153846154,
+    "flipped_correct_both": 28,
+    "flipped_wrong_both": 4,
+    "no_flip": 20,
+    "mean_final_tv_divergence": 0.5242314587264432,
+    "median_final_tv_divergence": 0.5432873757909888,
+    "mean_divergence_peak_layer": 50,
+    "image_ignoring_with_converged_tail": 4,
+    "commitment_layer_median_for_converged_tail": 17.5
+  },
+  "limitations": [
+    "This is a logit-lens baseline, not a trained tuned lens.",
+    "The 52 cases are a deliberately selected binary image-decisive subset, not the full VQA-RAD benchmark.",
+    "Prediction flips measure causal image sensitivity; four flipped pairs were wrong in both conditions.",
+    "Only four no-flip cases met the TV convergence threshold needed for a commitment layer.",
+    "The environment's editable package metadata points to an older checkout; PYTHONPATH explicitly selected the recorded 415acbf source tree."
+  ]
+}

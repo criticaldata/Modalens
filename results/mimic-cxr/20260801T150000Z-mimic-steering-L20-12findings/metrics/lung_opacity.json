@@ -1,0 +1,130 @@
+{
+  "n_cases": 150,
+  "layer": 20,
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_lung_opacity_test_n3199_27b_resid.npz",
+  "n_image_ignoring": 145,
+  "n_concordant_correct": 83,
+  "direction_norm": 119.86996602477619,
+  "scales": [
+    0.0,
+    500.0,
+    1500.0,
+    3000.0,
+    6000.0
+  ],
+  "results": {
+    "targeted": [
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 0.0
+      },
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 500.0
+      },
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 1500.0
+      },
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 3000.0
+      },
+      {
+        "flip_rate": 0.4068965517241379,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 6000.0
+      }
+    ],
+    "global": [
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 0.0
+      },
+      {
+        "flip_rate": 0.43448275862068964,
+        "n_eligible": 145,
+        "degradation_rate": 0.3132530120481928,
+        "n_degrade_eligible": 83,
+        "scale": 500.0
+      },
+      {
+        "flip_rate": 0.4482758620689655,
+        "n_eligible": 145,
+        "degradation_rate": 0.26506024096385544,
+        "n_degrade_eligible": 83,
+        "scale": 1500.0
+      },
+      {
+        "flip_rate": 0.42758620689655175,
+        "n_eligible": 145,
+        "degradation_rate": 0.25301204819277107,
+        "n_degrade_eligible": 83,
+        "scale": 3000.0
+      },
+      {
+        "flip_rate": 0.43448275862068964,
+        "n_eligible": 145,
+        "degradation_rate": 0.3132530120481928,
+        "n_degrade_eligible": 83,
+        "scale": 6000.0
+      }
+    ],
+    "random_null": [
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 0.0
+      },
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 500.0
+      },
+      {
+        "flip_rate": 0.41379310344827586,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 1500.0
+      },
+      {
+        "flip_rate": 0.4,
+        "n_eligible": 145,
+        "degradation_rate": 0.0,
+        "n_degrade_eligible": 83,
+        "scale": 3000.0
+      },
+      {
+        "flip_rate": 0.42758620689655175,
+        "n_eligible": 145,
+        "degradation_rate": 0.27710843373493976,
+        "n_degrade_eligible": 83,
+        "scale": 6000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "task": "EXP #418 response-bias floor sweep across cached stores",
+  "n_stores_scored": 7,
+  "stores_skipped": {},
+  "note": "normalized_excess is the cross-lane comparable figure: raw rates sit on different scales because the floor depends on the answer space and on how skewed that model's answers are",
+  "rows": [
+    {
+      "store": "mimic_tunedlens_test.npz",
+      "model": "google/medgemma-27b-it",
+      "readout": "tuned_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.7552,
+        "no": 0.2448
+      },
+      "image_ignoring_observed": 0.9916,
+      "bias_floor": 0.6303,
+      "excess_over_floor": 0.3613,
+      "normalized_excess": 0.9772,
+      "carries_signal_above_floor": true
+    },
+    {
+      "store": "perfinding_no_finding_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.5173,
+        "no": 0.4827
+      },
+      "image_ignoring_observed": 0.9637,
+      "bias_floor": 0.5006,
+      "excess_over_floor": 0.4631,
+      "normalized_excess": 0.9274,
+      "carries_signal_above_floor": true
+    },
+    {
+      "store": "perfinding_pneumothorax_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.0422,
+        "no": 0.9578
+      },
+      "image_ignoring_observed": 0.9919,
+      "bias_floor": 0.9192,
+      "excess_over_floor": 0.0727,
+      "normalized_excess": 0.8995,
+      "carries_signal_above_floor": true
+    },
+    {
+      "store": "perfinding_cardiomegaly_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.5055,
+        "no": 0.4945
+      },
+      "image_ignoring_observed": 0.9356,
+      "bias_floor": 0.5001,
+      "excess_over_floor": 0.4355,
+      "normalized_excess": 0.8712,
+      "carries_signal_above_floor": true
+    },
+    {
+      "store": "perfinding_atelectasis_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.8074,
+        "no": 0.1926
+      },
+      "image_ignoring_observed": 0.9512,
+      "bias_floor": 0.689,
+      "excess_over_floor": 0.2622,
+      "normalized_excess": 0.8432,
+      "carries_signal_above_floor": true
+    },
+    {
+      "store": "perfinding_atelectasis_test_n3199_4b.npz",
+      "model": "google/medgemma-4b-it",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.7024,
+        "no": 0.2976
+      },
+      "image_ignoring_observed": 0.9344,
+      "bias_floor": 0.5819,
+      "excess_over_floor": 0.3524,
+      "normalized_excess": 0.843,
+      "carries_signal_above_floor": true
+    },
+    {
+      "store": "mimic_basegemma27b_test_merged.npz",
+      "model": "google/gemma-3-27b-it",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_answers": 2,
+      "answer_share": {
+        "yes": 0.7906,
+        "no": 0.2094
+      },
+      "image_ignoring_observed": 0.9378,
+      "bias_floor": 0.6688,
+      "excess_over_floor": 0.2689,
+      "normalized_excess": 0.8121,
+      "carries_signal_above_floor": true
+    }
+  ],
+  "floor_range": [
+    0.5001,
+    0.9192
+  ],
+  "verdict": "Scored 7 stores. Floors span 0.500 to 0.919, so raw image-ignoring rates are NOT comparable across these stores: the same raw number means different things depending on the answer space and the model's own answer skew. Report normalized_excess for any cross-lane statement."
+}

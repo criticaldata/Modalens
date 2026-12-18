@@ -1,0 +1,445 @@
+{
+  "retracted": true,
+  "superseded_by": "summary.json",
+  "superseded_reason": "the coarse 0.5x-4x grid sampled only magnitudes at which every arm, including the magnitude-matched random null, had already collapsed (degradation 0.47 to 0.51), so its 'NONLINEAR DIRECTION WINS' verdict measured collapse, not steering. Retained as evidence, not deleted.",
+  "task": "EXP-M54 nonlinear steering direction (#408)",
+  "layer": 20,
+  "scales_relative": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "directions": {
+    "D1": "difference-of-means (current method)",
+    "D2": "linear-probe weight vector",
+    "D3": "mean MLP-probe logit gradient (nonlinear analogue)",
+    "null": "magnitude-matched random unit direction"
+  },
+  "direction_cosines": {
+    "D1_D2": -0.0191,
+    "D1_D3": -0.0162,
+    "D2_D3": 0.5644
+  },
+  "primary_endpoint": "selective flip = flip minus degradation, paired D3 vs D1. Raw flip cannot separate steering from disruption (#392).",
+  "train_accuracy": {
+    "linear": 0.9805,
+    "mlp": 1.0
+  },
+  "class_balance": {
+    "n_image_ignoring": 894,
+    "n_grounded": 82,
+    "ignoring_share": 0.916,
+    "note": "difference-of-means is a contrast between two class means, so an extreme imbalance makes the minority mean the noisier of the two and is worth reading alongside the D1 cosines"
+  },
+  "fitted_on": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_train_atelectasis_resid_bf16.npz",
+  "holdout_validation": {
+    "linear": {
+      "auroc": 0.6742,
+      "train_accuracy": 0.997,
+      "holdout_accuracy": 0.8549
+    },
+    "mlp": {
+      "auroc": 0.704,
+      "train_accuracy": 1.0,
+      "holdout_accuracy": 0.8833
+    }
+  },
+  "majority_class_baseline": 0.916,
+  "probes_generalise": true,
+  "generalisation_bar": "held-out AUROC >= 0.60 for BOTH probes. Below that their directions are noise and injecting them is wasted GPU, and the orthogonality to difference-of-means says nothing.",
+  "status": "complete",
+  "arms_scored": {
+    "D1": {
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.028,
+          "ci95": [
+            0.014,
+            0.044
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.028
+      },
+      "1.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.042,
+          "ci95": [
+            0.026,
+            0.06
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.042
+      },
+      "2.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.184,
+          "ci95": [
+            0.15,
+            0.218
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4375,
+          "ci95": [
+            0.3702,
+            0.5048
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.2535
+      },
+      "4.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.206,
+          "ci95": [
+            0.172,
+            0.242
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.476,
+          "ci95": [
+            0.4087,
+            0.5433
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.27
+      }
+    },
+    "D2": {
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.198,
+          "ci95": [
+            0.164,
+            0.234
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.476,
+          "ci95": [
+            0.4087,
+            0.5433
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.278
+      },
+      "1.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.712,
+          "ci95": [
+            0.672,
+            0.752
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.3702,
+          "ci95": [
+            0.3077,
+            0.4375
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.3418
+      },
+      "2.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.766,
+          "ci95": [
+            0.73,
+            0.802
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.5,
+          "ci95": [
+            0.4327,
+            0.5673
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.266
+      },
+      "4.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.202,
+          "ci95": [
+            0.168,
+            0.238
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4856,
+          "ci95": [
+            0.4183,
+            0.5529
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.2836
+      }
+    },
+    "D3": {
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.796,
+          "ci95": [
+            0.76,
+            0.83
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.5096,
+          "ci95": [
+            0.4423,
+            0.5769
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.2864
+      },
+      "1.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.798,
+          "ci95": [
+            0.762,
+            0.832
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.5144,
+          "ci95": [
+            0.4471,
+            0.5817
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.2836
+      },
+      "2.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.22,
+          "ci95": [
+            0.184,
+            0.256
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4712,
+          "ci95": [
+            0.4038,
+            0.5385
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.2512
+      },
+      "4.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.78,
+          "ci95": [
+            0.742,
+            0.816
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4904,
+          "ci95": [
+            0.4231,
+            0.5577
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.2896
+      }
+    },
+    "null": {
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.202,
+          "ci95": [
+            0.168,
+            0.238
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4663,
+          "ci95": [
+            0.399,
+            0.5337
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.2643
+      },
+      "1.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.796,
+          "ci95": [
+            0.76,
+            0.83
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.5144,
+          "ci95": [
+            0.4471,
+            0.5817
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.2816
+      },
+      "2.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.47,
+          "ci95": [
+            0.426,
+            0.514
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.5529,
+          "ci95": [
+            0.4856,
+            0.6202
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.0829
+      },
+      "4.0": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.2,
+          "ci95": [
+            0.166,
+            0.236
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.476,
+          "ci95": [
+            0.4087,
+            0.5433
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.276
+      }
+    }
+  },
+  "contrasts_D3_vs_D1_selective": {
+    "0.5": {
+      "n_paired": 500,
+      "D3_selective": 0.584,
+      "D1_selective": 0.028,
+      "D3_minus_D1": 0.556,
+      "ci95": [
+        0.512,
+        0.598
+      ],
+      "separates": true
+    },
+    "1.0": {
+      "n_paired": 500,
+      "D3_selective": 0.584,
+      "D1_selective": 0.042,
+      "D3_minus_D1": 0.542,
+      "ci95": [
+        0.498,
+        0.584
+      ],
+      "separates": true
+    },
+    "2.0": {
+      "n_paired": 500,
+      "D3_selective": 0.024,
+      "D1_selective": 0.002,
+      "D3_minus_D1": 0.022,
+      "ci95": [
+        0.008,
+        0.036
+      ],
+      "separates": true
+    },
+    "4.0": {
+      "n_paired": 500,
+      "D3_selective": 0.576,
+      "D1_selective": 0.008,
+      "D3_minus_D1": 0.568,
+      "ci95": [
+        0.524,
+        0.612
+      ],
+      "separates": true
+    }
+  },
+  "verdict": "NONLINEAR DIRECTION WINS at scale(s) 0.5, 1.0, 2.0, 4.0: D3 exceeds D1 on selective flip with the interval excluding zero. Difference-of-means is method-limited, and every steering result in this project is a lower bound by a measurable amount."
+}

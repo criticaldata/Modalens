@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T110500Z-slake-exp-s37-condition-accuracy",
+  "status": "completed",
+  "task": "EXP-S37 SLAKE condition_accuracy full pool (#288)",
+  "method": {
+    "scope": "full_pool",
+    "source_store": "20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+    "discordant_gt": "slake_json_lookup_swapped_image",
+    "compute": "brev_exec_cpu"
+  },
+  "dataset": {
+    "name": "slake",
+    "n_pool": 186,
+    "n_with_discordant_gt": 186,
+    "n_grounded": 90
+  },
+  "environment": {
+    "compute": "cpu",
+    "host": "mit-critical-data-1",
+    "access": "brev exec"
+  },
+  "metrics": {
+    "dataset": "SLAKE",
+    "arm": "S37 clinical consequence (Adapted)",
+    "mimic_counterpart": "#270 / EXP-M64",
+    "n": 186,
+    "concordant_accuracy": 0.7096774193548387,
+    "discordant_accuracy": 0.7096774193548387,
+    "n_discordant_gt": 186,
+    "status": "Adapted \u2014 category groups, not CheXpert tiers"
+  },
+  "parent": "#274",
+  "supersedes": "20260804T110000Z-slake-exp-s37-condition-accuracy-grounded"
+}

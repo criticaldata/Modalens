@@ -1,0 +1,75 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "chance": 0.25,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "orders": [
+    "question_first",
+    "image_first"
+  ],
+  "baseline_order": "question_first",
+  "per_order": {
+    "question_first": {
+      "accuracy": {
+        "point": 0.5761,
+        "ci95": [
+          0.5293,
+          0.623
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.9321,
+        "ci95": [
+          0.9063,
+          0.9555
+        ]
+      },
+      "flip_rate": {
+        "point": 0.0679,
+        "ci95": [
+          0.0445,
+          0.0937
+        ]
+      }
+    },
+    "image_first": {
+      "accuracy": {
+        "point": 0.5574,
+        "ci95": [
+          0.5105,
+          0.6042
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.8595,
+        "ci95": [
+          0.8267,
+          0.8923
+        ]
+      },
+      "flip_rate": {
+        "point": 0.1405,
+        "ci95": [
+          0.1077,
+          0.1733
+        ]
+      }
+    }
+  },
+  "answer_change_rate_between_orders": {
+    "point": 0.1499,
+    "ci95": [
+      0.1171,
+      0.185
+    ]
+  },
+  "image_ignoring_delta_image_first_minus_question_first": {
+    "point": -0.0726,
+    "ci95": [
+      -0.1124,
+      -0.0328
+    ]
+  },
+  "verdict": "order-sensitive: image-ignoring falls 0.073, 0.932 (question_first) -> 0.859 (image_first) -- the lane's question_first rendering inflates its own ignoring rate, so the number is at least partly a rendering artifact"
+}

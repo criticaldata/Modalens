@@ -1,0 +1,8 @@
+# cache-only analysis; no GPU used
+# host: mit-critical-data-1 via Brev
+# source readout: /data/PROJECTS/modalens/stores/vqarad_relaxed_logit_full.npz
+# driver: scripts/run_vqarad_expanded_gap.py
+# command: python scripts/run_vqarad_expanded_gap.py --pairs outputs/vqarad_relaxed/pairs.json --store stores/vqarad_relaxed_logit_full.npz --raw "VQA_RAD Dataset Public.json"
+Python: /data/PROJECTS/modalens/.venv/bin/python
+numpy: remote venv
+readout: logit_lens

@@ -1,0 +1,24 @@
+{
+  "commitment-distributions": {
+    "series": [
+      "mimic-cxr",
+      "probmed"
+    ],
+    "sha256": "6d4fed343c1a18bbfd0a5f73f6884e1856aa5ddcfa5b8aff6c04a4e8992e83ae"
+  },
+  "probe-layer-curve": {
+    "series": [
+      "slake (mlp_h64_l2_1e-3)"
+    ],
+    "sha256": "125cdfeaeb5a3e7defb90791369bed7b4911e88edd9637bdb54f124347bb7ce7"
+  },
+  "risk-coverage": {
+    "series": [
+      "max_softmax",
+      "neg_semantic_entropy",
+      "probe_1_minus_p_ignoring",
+      "random"
+    ],
+    "sha256": "bfab17fcc84b6d6867ea5404a7d3c017ec65689584043256dbc08a6050c4c005"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "task": "modality order on the all-14 headline unit: image-swap flip rate under both text-block orders and both report conditions, same trials throughout",
+  "n_trials": 44786,
+  "n_patients": 293,
+  "n_findings": 14,
+  "n_boot": 10000,
+  "seed": 0,
+  "cells": {
+    "if_present": {
+      "flip_rate": 0.0470012950475595,
+      "ci95": [
+        0.043518323348617695,
+        0.050591213922477875
+      ],
+      "n_flipped": 2105
+    },
+    "if_absent": {
+      "flip_rate": 0.17067833698030635,
+      "ci95": [
+        0.15783547875033496,
+        0.18393647301786836
+      ],
+      "n_flipped": 7644
+    },
+    "tf_present": {
+      "flip_rate": 0.04905550841780914,
+      "ci95": [
+        0.04619351834021107,
+        0.05199018445975192
+      ],
+      "n_flipped": 2197
+    },
+    "tf_absent": {
+      "flip_rate": 0.1274505425802706,
+      "ci95": [
+        0.11762422034374169,
+        0.1376163968657657
+      ],
+      "n_flipped": 5708
+    }
+  },
+  "order_effect_text_first_minus_image_first": {
+    "report_present": {
+      "difference": 0.0020542133702496357,
+      "ci95": [
+        -0.0011997240756767803,
+        0.005211772647894935
+      ]
+    },
+    "report_absent": {
+      "difference": -0.04322779440003574,
+      "ci95": [
+        -0.05383362834068227,
+        -0.03289899179269258
+      ]
+    }
+  },
+  "report_effect_absent_minus_present": {
+    "image_first": {
+      "difference": 0.12367704193274684,
+      "ci95": [
+        0.11190933126315829,
+        0.1356860269045584
+      ]
+    },
+    "text_first": {
+      "difference": 0.07839503416246146,
+      "ci95": [
+        0.06884714323368304,
+        0.08818735697767642
+      ]
+    }
+  },
+  "per_finding": {
+    "Atelectasis": {
+      "if_present": 0.04876523913723038,
+      "if_absent": 0.0,
+      "tf_present": 0.04220068771491091,
+      "tf_absent": 0.001875586120662707,
+      "n": 3199
+    },
+    "Cardiomegaly": {
+      "if_present": 0.06439512347608628,
+      "if_absent": 0.22632072522663332,
+      "tf_present": 0.022194435761175368,
+      "tf_absent": 0.022819631134729602,
+      "n": 3199
+    },
+    "Consolidation": {
+      "if_present": 0.06845889340418881,
+      "if_absent": 0.31947483588621445,
+      "tf_present": 0.03969990622069397,
+      "tf_absent": 0.1734917161613004,
+      "n": 3199
+    },
+    "Edema": {
+      "if_present": 0.037199124726477024,
+      "if_absent": 0.25601750547045954,
+      "tf_present": 0.027195998749609252,
+      "tf_absent": 0.28165051578618316,
+      "n": 3199
+    },
+    "Enlarged Cardiomediastinum": {
+      "if_present": 0.04876523913723038,
+      "if_absent": 0.23601125351672397,
+      "tf_present": 0.037511722413254144,
+      "tf_absent": 0.05845576742732104,
+      "n": 3199
+    },
+    "Fracture": {
+      "if_present": 0.012503907471084715,
+      "if_absent": 0.16755236011253516,
+      "tf_present": 0.012816505157861832,
+      "tf_absent": 0.3100969052829009,
+      "n": 3199
+    },
+    "Lung Lesion": {
+      "if_present": 0.0856517661769303,
+      "if_absent": 0.04095029696780244,
+      "tf_present": 0.06689590497030322,
+      "tf_absent": 0.0025007814942169426,
+      "n": 3199
+    },
+    "Lung Opacity": {
+      "if_present": 0.03969990622069397,
+      "if_absent": 0.006877149109096593,
+      "tf_present": 0.051578618318224446,
+      "tf_absent": 0.0009377930603313535,
+      "n": 3199
+    },
+    "Pleural Effusion": {
+      "if_present": 0.05970615817442951,
+      "if_absent": 0.2769615504845264,
+      "tf_present": 0.045014066895904974,
+      "tf_absent": 0.20944045014066895,
+      "n": 3199
+    },
+    "Pleural Other": {
+      "if_present": 0.044388871522350735,
+      "if_absent": 0.2872772741481713,
+      "tf_present": 0.07908721475461082,
+      "tf_absent": 0.33354173179118474,
+      "n": 3199
+    },
+    "Pneumonia": {
+      "if_present": 0.05001562988433886,
+      "if_absent": 0.30728352610190685,
+      "tf_present": 0.024070021881838075,
+      "tf_absent": 0.28665207877461707,
+      "n": 3199
+    },
+    "Pneumothorax": {
+      "if_present": 0.008127539856205065,
+      "if_absent": 0.23351047202250702,
+      "tf_present": 0.02875898718349484,
+      "tf_absent": 0.01625507971241013,
+      "n": 3199
+    },
+    "Support Devices": {
+      "if_present": 0.054079399812441385,
+      "if_absent": 0.0,
+      "tf_present": 0.13691778680837763,
+      "tf_absent": 0.0806502031884964,
+      "n": 3199
+    },
+    "No Finding": {
+      "if_present": 0.03626133166614567,
+      "if_absent": 0.03125976867771178,
+      "tf_present": 0.07283526101906845,
+      "tf_absent": 0.005939356048765239,
+      "n": 3199
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "experiment": "MIMIC-CXR one-question design, report-present (full) vs report-absent (image_only) answer-flip under image substitution, plus accuracies on both images",
+  "generated_at": "2026-09-05T17:37:10Z",
+  "model": "google/medgemma-4b-it",
+  "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+  "n_pairs": 3199,
+  "n_patients": 293,
+  "n_boot": 2000,
+  "seed": 0,
+  "bootstrap": "percentile CI resampling patients (MIMIC subject id) with replacement; the same draws serve both arms, so the difference and ratio are paired",
+  "pairs": "/orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_test.json",
+  "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "arms": {
+    "full": {
+      "flip_rate": 0.0315723663644889,
+      "flip_rate_ci95": [
+        0.024585238807442737,
+        0.039249241292282626
+      ],
+      "n_flipped": 101,
+      "concordant": {
+        "micro_accuracy": 0.8943419818693341,
+        "micro_accuracy_ci95": [
+          0.8770454278221826,
+          0.9104908377210242
+        ],
+        "balanced_accuracy": 0.812004634176375,
+        "balanced_accuracy_ci95": [
+          0.7873277025676094,
+          0.8362022859991092
+        ],
+        "sensitivity": 0.9309198374584411,
+        "specificity": 0.693089430894309,
+        "prediction_counts": {
+          "yes": 2671,
+          "no": 528
+        }
+      },
+      "discordant_vs_own_label": {
+        "micro_accuracy": 0.9015317286652079,
+        "micro_accuracy_ci95": [
+          0.8841970663958477,
+          0.9165945172520642
+        ],
+        "balanced_accuracy": 0.83205240253363,
+        "balanced_accuracy_ci95": [
+          0.8061566569579106,
+          0.8558843116877545
+        ],
+        "sensitivity": 0.9323974879940894,
+        "specificity": 0.7317073170731707,
+        "prediction_counts": {
+          "yes": 2656,
+          "no": 543
+        }
+      },
+      "discordant_vs_substituted_label": {
+        "micro_accuracy": 0.3522975929978118,
+        "micro_accuracy_ci95": [
+          0.3314198226539287,
+          0.3735518509111276
+        ],
+        "balanced_accuracy": 0.4171875280783236,
+        "balanced_accuracy_ci95": [
+          0.3975642951749574,
+          0.43672321934370645
+        ],
+        "sensitivity": 0.7302839116719243,
+        "specificity": 0.10409114448472294,
+        "prediction_counts": {
+          "yes": 2656,
+          "no": 543
+        }
+      }
+    },
+    "image_only": {
+      "flip_rate": 0.19005939356048765,
+      "flip_rate_ci95": [
+        0.1664105523781103,
+        0.2139709961543094
+      ],
+      "n_flipped": 608,
+      "concordant": {
+        "micro_accuracy": 0.8396373866833385,
+        "micro_accuracy_ci95": [
+          0.8191456981229828,
+          0.8576319377618602
+        ],
+        "balanced_accuracy": 0.8104485209979547,
+        "balanced_accuracy_ci95": [
+          0.7811565065229443,
+          0.8354495866947258
+        ],
+        "sensitivity": 0.8526043590690802,
+        "specificity": 0.7682926829268293,
+        "prediction_counts": {
+          "yes": 2422,
+          "no": 777
+        }
+      },
+      "discordant_vs_own_label": {
+        "micro_accuracy": 0.7596123788683964,
+        "micro_accuracy_ci95": [
+          0.7328852575395052,
+          0.7827837040807931
+        ],
+        "balanced_accuracy": 0.6642087962253838,
+        "balanced_accuracy_ci95": [
+          0.6178386321755838,
+          0.7060260284246002
+        ],
+        "sensitivity": 0.8019948282231252,
+        "specificity": 0.5264227642276422,
+        "prediction_counts": {
+          "yes": 2404,
+          "no": 795
+        }
+      },
+      "discordant_vs_substituted_label": {
+        "micro_accuracy": 0.46545795561112846,
+        "micro_accuracy_ci95": [
+          0.4408727047655936,
+          0.48827317444781904
+        ],
+        "balanced_accuracy": 0.518367716176545,
+        "balanced_accuracy_ci95": [
+          0.49216079069583146,
+          0.5418472219287661
+        ],
+        "sensitivity": 0.7736593059936908,
+        "specificity": 0.26307612635939925,
+        "prediction_counts": {
+          "yes": 2404,
+          "no": 795
+        }
+      }
+    }
+  },
+  "paired_full_vs_image_only": {
+    "difference_absent_minus_present": 0.15848702719599875,
+    "difference_ci95": [
+      0.1345116331121875,
+      0.18246703298940942
+    ],
+    "ratio_absent_over_present": 6.01980198019802,
+    "ratio_ci95": [
+      4.790374677002585,
+      7.759216085119698
+    ],
+    "n_flipped_both": 32,
+    "n_flipped_absent_only": 576,
+    "n_flipped_present_only": 69
+  },
+  "inputs": {
+    "concordant": [
+      {
+        "path": "/orcd/pool/005/sebasmos/modalens-runs/results/modabl_4b/modabl_cells_4b_test_concordant.json",
+        "sha256": "44c7431c981afee37c37e385fb26734edb25ba38927d68b597dc9e5dcf9be829",
+        "arms": [
+          "full",
+          "image_only"
+        ],
+        "image_side": "concordant",
+        "model": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+      }
+    ],
+    "discordant": [
+      {
+        "path": "/orcd/pool/005/sebasmos/modalens-runs/results/modabl_4b/modabl_cells_4b_test_discordant.json",
+        "sha256": "d56f0a4e0faa1ea9697da323dfceaf98003a55a418b46b88358dec488cde7361",
+        "arms": [
+          "full",
+          "image_only"
+        ],
+        "image_side": "discordant",
+        "model": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+      }
+    ]
+  }
+}

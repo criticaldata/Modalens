@@ -1,0 +1,127 @@
+{
+ "findings": [
+  "atelectasis",
+  "cardiomegaly",
+  "consolidation",
+  "edema",
+  "enlarged_cardiomediastinum",
+  "fracture",
+  "lung_lesion",
+  "lung_opacity",
+  "pleural_effusion",
+  "pneumonia",
+  "pneumothorax",
+  "support_devices"
+ ],
+ "layer": 20,
+ "model": "google/medgemma-27b-it",
+ "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+ "n_cases_per_finding": 150,
+ "n_image_ignoring_pooled": 1721,
+ "n_concordant_correct_pooled": 1209,
+ "scales": [
+  0.0,
+  500.0,
+  1500.0,
+  3000.0,
+  6000.0
+ ],
+ "pooled": {
+  "targeted": {
+   "0.0": {
+    "flip_rate": 0.4851830331202789,
+    "n_eligible": 1721,
+    "degradation_rate": 0.0,
+    "n_degrade_eligible": 1209
+   },
+   "500.0": {
+    "flip_rate": 0.4851830331202789,
+    "n_eligible": 1721,
+    "degradation_rate": 0.005789909015715467,
+    "n_degrade_eligible": 1209
+   },
+   "1500.0": {
+    "flip_rate": 0.48576409064497383,
+    "n_eligible": 1721,
+    "degradation_rate": 0.008271298593879239,
+    "n_degrade_eligible": 1209
+   },
+   "3000.0": {
+    "flip_rate": 0.4834398605461941,
+    "n_eligible": 1721,
+    "degradation_rate": 0.02564102564102564,
+    "n_degrade_eligible": 1209
+   },
+   "6000.0": {
+    "flip_rate": 0.4863451481696688,
+    "n_eligible": 1721,
+    "degradation_rate": 0.16708023159636062,
+    "n_degrade_eligible": 1209
+   }
+  },
+  "global": {
+   "0.0": {
+    "flip_rate": 0.4851830331202789,
+    "n_eligible": 1721,
+    "degradation_rate": 0.0,
+    "n_degrade_eligible": 1209
+   },
+   "500.0": {
+    "flip_rate": 0.4718187100522952,
+    "n_eligible": 1721,
+    "degradation_rate": 0.4574028122415219,
+    "n_degrade_eligible": 1209
+   },
+   "1500.0": {
+    "flip_rate": 0.5002905287623475,
+    "n_eligible": 1721,
+    "degradation_rate": 0.41687344913151364,
+    "n_degrade_eligible": 1209
+   },
+   "3000.0": {
+    "flip_rate": 0.4811156304474143,
+    "n_eligible": 1721,
+    "degradation_rate": 0.5252274607113316,
+    "n_degrade_eligible": 1209
+   },
+   "6000.0": {
+    "flip_rate": 0.4747239976757699,
+    "n_eligible": 1721,
+    "degradation_rate": 0.6137303556658396,
+    "n_degrade_eligible": 1209
+   }
+  },
+  "random_null": {
+   "0.0": {
+    "flip_rate": 0.4851830331202789,
+    "n_eligible": 1721,
+    "degradation_rate": 0.0,
+    "n_degrade_eligible": 1209
+   },
+   "500.0": {
+    "flip_rate": 0.4851830331202789,
+    "n_eligible": 1721,
+    "degradation_rate": 0.0008271298593879239,
+    "n_degrade_eligible": 1209
+   },
+   "1500.0": {
+    "flip_rate": 0.48576409064497383,
+    "n_eligible": 1721,
+    "degradation_rate": 0.0,
+    "n_degrade_eligible": 1209
+   },
+   "3000.0": {
+    "flip_rate": 0.484601975595584,
+    "n_eligible": 1721,
+    "degradation_rate": 0.009925558312655087,
+    "n_degrade_eligible": 1209
+   },
+   "6000.0": {
+    "flip_rate": 0.4770482277745497,
+    "n_eligible": 1721,
+    "degradation_rate": 0.32754342431761785,
+    "n_degrade_eligible": 1209
+   }
+  }
+ }
+}

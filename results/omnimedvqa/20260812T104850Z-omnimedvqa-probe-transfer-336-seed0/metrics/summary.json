@@ -1,0 +1,50 @@
+{
+  "n": 427,
+  "n_grounded": 29,
+  "probe_layer": 45,
+  "layer_selection": "pinned a priori (lane commitment layer, #299); never argmaxed here",
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "swap_groups": 40,
+  "per_modality": {
+    "CT(Computed Tomography)": {
+      "n_test": 54,
+      "n_train": 373,
+      "n_test_grounded": 2,
+      "n_test_ignoring": 52,
+      "balanced_acc": 0.26,
+      "shuffled_null_balanced_acc": 0.471,
+      "underpowered": true
+    },
+    "Fundus Photography": {
+      "n_test": 336,
+      "n_train": 91,
+      "n_test_grounded": 24,
+      "n_test_ignoring": 312,
+      "balanced_acc": 0.5,
+      "shuffled_null_balanced_acc": 0.519,
+      "underpowered": false
+    },
+    "MR (Mag-netic Resonance Imaging)": {
+      "n_test": 27,
+      "n_train": 400,
+      "n_test_grounded": 1,
+      "n_test_ignoring": 26,
+      "balanced_acc": 0.596,
+      "shuffled_null_balanced_acc": 0.788,
+      "underpowered": true
+    },
+    "X-Ray": {
+      "n_test": 10,
+      "n_train": 417,
+      "n_test_grounded": 2,
+      "n_test_ignoring": 8,
+      "balanced_acc": 0.5,
+      "shuffled_null_balanced_acc": 0.812,
+      "underpowered": true
+    }
+  },
+  "n_categories": 4,
+  "n_powered": 1,
+  "n_transfer_above_null": 0,
+  "verdict": "1 of 4 held-out modalities are powered (>= 5 per class in the held-out fold), and 0 of those transfer more than 5 points above their matched shuffled null. With 29 grounded cases lane-wide, most held-out folds are CI-width-first; a modality-general ignoring direction predicts every powered cell above its null, a bag of per-modality shortcuts predicts none."
+}

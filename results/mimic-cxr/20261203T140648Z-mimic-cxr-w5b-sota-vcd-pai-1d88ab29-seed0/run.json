@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "20261203T140648Z-mimic-cxr-w5b-sota-vcd-pai-1d88ab29-seed0",
+  "status": "completed",
+  "task": "Wave 5B empirical head-to-head comparison of VCD (Gaussian-noised image contrast, alpha in {0.5, 1.0}) and PAI (image-token attention amplification gamma in {1.5, 2.0, 3.0} + pure-text logit subtraction) on the 400-case MedGemma-27B cohort.",
+  "started_at": "2026-12-03T14:06:48Z",
+  "finished_at": "2026-12-03T14:06:48Z",
+  "git_commit": "1d88ab29eec0b56f0ac3723c3c3127435cc12001",
+  "command": [
+    "python scripts/run_wave5b_sota_vcd_pai.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_family_sum_argmax",
+    "prompt_version": "VCD (DDPM noise_step=500, alpha in {0.5, 1.0}) and PAI (eager image-token attention amplification gamma in {1.5, 2.0, 3.0} + pure-text logit subtraction)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "400-case stratified MIMIC-CXR MedGemma-27B cohort",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Stratified 400-case subsample (seed=0, decisive_share=0.75), 2,000-rep patient-clustered CIs"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA H200, 143771 MiB (mit_normal_gpu), MedGemma-27B eager bf16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "d10b09999e9f90992c6ad8a14885c82815ac453d84de9fe42f51d6d029db416e"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "d0fa23f603b3f5f80a1522c1ecfb06cb3007194c35ec550b2df42b8a59208c55",
+      "size_bytes": 7669,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "83d282248673bd362e5acb32f43a426247ff926216627ca07dd8645f9d818e31",
+      "size_bytes": 661,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "4e3dc9859542943ec767cf018df02b6bef68b1feaebefeb8905c91c7eb1d531e",
+      "size_bytes": 126,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "d10b09999e9f90992c6ad8a14885c82815ac453d84de9fe42f51d6d029db416e",
+      "size_bytes": 192,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "n_boot": 2000,
+    "seed": 0,
+    "full_flip": 0.005,
+    "full_chg_disc_acc": 0.1,
+    "full_conc_bal_acc": 0.9356583037786244,
+    "no_report_flip": 0.175,
+    "no_report_chg_disc_acc": 0.2733333333333333,
+    "no_report_conc_bal_acc": 0.8426157012128377,
+    "vcd_alpha_0.5_flip": 0.01,
+    "vcd_alpha_0.5_chg_disc_acc": 0.09333333333333334,
+    "vcd_alpha_0.5_conc_bal_acc": 0.9356583037786244,
+    "vcd_alpha_1_flip": 0.0075,
+    "vcd_alpha_1_chg_disc_acc": 0.09,
+    "vcd_alpha_1_conc_bal_acc": 0.938679451814878,
+    "pai_gamma_1.5_text_0_flip": 0.0075,
+    "pai_gamma_1.5_text_0_chg_disc_acc": 0.09666666666666666,
+    "pai_gamma_1.5_text_0_conc_bal_acc": 0.9356583037786244,
+    "pai_gamma_1.5_text_1_flip": 0.0125,
+    "pai_gamma_1.5_text_1_chg_disc_acc": 0.08333333333333333,
+    "pai_gamma_1.5_text_1_conc_bal_acc": 0.938679451814878,
+    "pai_gamma_2_text_0_flip": 0.0075,
+    "pai_gamma_2_text_0_chg_disc_acc": 0.09333333333333334,
+    "pai_gamma_2_text_0_conc_bal_acc": 0.9371688777967512,
+    "pai_gamma_2_text_1_flip": 0.01,
+    "pai_gamma_2_text_1_chg_disc_acc": 0.08333333333333333,
+    "pai_gamma_2_text_1_conc_bal_acc": 0.9314330750032839,
+    "pai_gamma_3_text_0_flip": 0.01,
+    "pai_gamma_3_text_0_chg_disc_acc": 0.09,
+    "pai_gamma_3_text_0_conc_bal_acc": 0.9371688777967512,
+    "pai_gamma_3_text_1_flip": 0.015,
+    "pai_gamma_3_text_1_chg_disc_acc": 0.08666666666666667,
+    "pai_gamma_3_text_1_conc_bal_acc": 0.9329436490214107
+  },
+  "limitations": [
+    "Evaluated on the 400-case stratified MedGemma-27B cohort under eager attention so PAI image-token attention amplification is exact."
+  ]
+}

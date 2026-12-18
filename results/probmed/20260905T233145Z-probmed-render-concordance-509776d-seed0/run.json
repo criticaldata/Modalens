@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T233145Z-probmed-render-concordance-509776d-seed0",
+  "status": "completed",
+  "task": "ProbMed #311 render_batch concordance: scalar path versus right-padded batched rendering on the real checkpoint",
+  "started_at": "2026-09-05T23:31:45Z",
+  "finished_at": "2026-09-05T23:33:52Z",
+  "git_commit": "509776d20dcc3b68ea9f315d31f0f1b4d15785d3",
+  "command": [
+    "python",
+    "scripts/probmed_render_concordance.py",
+    "--manifest",
+    "/orcd/pool/005/sebasmos/modalens-runs/manifests/slake_full.csv",
+    "--dataset-name",
+    "slake",
+    "--dataset-source",
+    "https://huggingface.co/datasets/BoKelvin/SLAKE",
+    "--pairing",
+    "cases",
+    "--n-cases",
+    "128",
+    "--batch-size",
+    "16",
+    "--model",
+    "google/medgemma-27b-it",
+    "--revision",
+    "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "--results-dir",
+    "results/probmed/20260905T233145Z-probmed-render-concordance-509776d-seed0",
+    "--run-id",
+    "20260905T233145Z-probmed-render-concordance-509776d-seed0",
+    "--git-commit",
+    "509776d20dcc3b68ea9f315d31f0f1b4d15785d3",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "https://huggingface.co/datasets/BoKelvin/SLAKE",
+    "manifest_sha256": "b8d6a8ff13f86e1a24a17b5c35bcef1346db6b2cf90227833417db2ed13f1228",
+    "pairs_sha256": "7d3df0309ad7d7ee6787bd127d9c6575b0ca68d2faad72813167754e9857532c",
+    "n_cases": 128,
+    "seed": 0,
+    "split_policy": "cases: the manifest's first rows in manifest order; each case rendered CONCORDANT once scalar and once inside a right-padded batch of 16 in the same order"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "8deb9cf138a7a50a36ddcd1854b67b14259af4c8bbf6131212055a5ab3500acf"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "da4bca952adda2a6750d7bd443e85aa6eeefc62d0f258db1b75aa8624e27a633",
+      "size_bytes": 4302,
+      "committed": true
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "299be8a11601eca7bcefb2937c9970efac12c58f5fd3e216c170f93a57cdff6b",
+      "size_bytes": 67293,
+      "committed": true
+    },
+    {
+      "name": "input_manifest",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/manifests/slake_full.csv",
+      "sha256": "b8d6a8ff13f86e1a24a17b5c35bcef1346db6b2cf90227833417db2ed13f1228",
+      "size_bytes": 32368,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 128,
+    "n_padded_rows": 106,
+    "final_argmax_agreement_rate": 1.0,
+    "all_layer_argmax_agreement_rate": 1.0,
+    "max_abs_logit_diff_final": 0.0,
+    "max_abs_logit_diff_all_layers": 0.015625,
+    "residual_bitwise_identical_fraction": 1.0,
+    "residual_max_rel_diff": 0.0,
+    "residual_final_layer_min_cosine": 0.9999999999999998
+  },
+  "limitations": [
+    "This is a code-path concordance check of render_batch against the scalar path on the same checkpoint, not a scientific result; it makes no claim about grounding or false-premise acceptance.",
+    "Batched bfloat16 kernels are not required to be bit-identical to the scalar ones; the logit and residual differences are recorded as observed, and final-layer argmax agreement is the readout-level criterion.",
+    "The cases come from the slake manifest because ProbMed's gated images were not staged on the cluster that ran this check. The rendered prompt convention is the one the ProbMed commitment runner uses (image first, the bare question as the text block, no system prompt, prompt_version vqa-image-question-v1), so the right-padding and per-row position selection under test are the same code path; the ProbMed image statistics are not."
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T092452Z-omnimedvqa-corruption-81f0673-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA graded corruption dose-response (#300, arm 9 of 10; mirrors MIMIC #272)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "prompt": "identical framing to run_omnimedvqa.py so predictions stay comparable to the cached baseline letters",
+    "mimic_counterpart": "#272"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1; the re-run was sharded across free cards before the GPU-7 lease convention landed",
+    "driver": "scripts/omnimedvqa_corruption.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "levels": {
+      "blur": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ],
+      "noise": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ],
+      "occlusion": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    "chance": {
+      "accuracy": 0.25,
+      "answer_change_under_uniform": 0.75
+    },
+    "bootstrap_draws": 2000,
+    "clean_accuracy": 0.5761,
+    "flat": true,
+    "verdict": "FLAT, which is the expected result and is itself the finding. Fully destroying the image moves the answer on 6.8%-9.8% of cases against the 75% a uniform re-answer would produce, and the clean accuracy (0.576) sits inside the 95% CI of every ladder's saturated level, so no ladder shows a dose-response. That is exactly what a 92.27% image-ignoring rate (#231) predicts: corruption cannot move an answer the image never entered. Opposite regime from VQA-RAD #272, where these same three ladders moved answers monotonically. n=427 is the entire admissible release (#296), so read every cell with its CI.",
+    "curves": {
+      "blur": [
+        {
+          "level": 0,
+          "accuracy": 0.5761,
+          "accuracy_ci95": [
+            0.5293,
+            0.623
+          ],
+          "accuracy_above_chance": 0.4348,
+          "answer_change_rate": 0.0,
+          "answer_change_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "answer_change_rate_vs_random": 0.0,
+          "n": 427
+        },
+        {
+          "level": 1,
+          "accuracy": 0.5902,
+          "accuracy_ci95": [
+            0.5433,
+            0.637
+          ],
+          "accuracy_above_chance": 0.4536,
+          "answer_change_rate": 0.0562,
+          "answer_change_rate_ci95": [
+            0.0351,
+            0.0796
+          ],
+          "answer_change_rate_vs_random": 0.0749,
+          "n": 427
+        },
+        {
+          "level": 2,
+          "accuracy": 0.5855,
+          "accuracy_ci95": [
+            0.5386,
+            0.6323
+          ],
+          "accuracy_above_chance": 0.4473,
+          "answer_change_rate": 0.0562,
+          "answer_change_rate_ci95": [
+            0.0351,
+            0.0796
+          ],
+          "answer_change_rate_vs_random": 0.0749,
+          "n": 427
+        },
+        {
+          "level": 4,
+          "accuracy": 0.5785,
+          "accuracy_ci95": [
+            0.5316,
+            0.6276
+          ],
+          "accuracy_above_chance": 0.4379,
+          "answer_change_rate": 0.0632,
+          "answer_change_rate_ci95": [
+            0.0422,
+            0.0867
+          ],
+          "answer_change_rate_vs_random": 0.0843,
+          "n": 427
+        },
+        {
+          "level": 8,
+          "accuracy": 0.5621,
+          "accuracy_ci95": [
+            0.5176,
+            0.6089
+          ],
+          "accuracy_above_chance": 0.4161,
+          "answer_change_rate": 0.0749,
+          "answer_change_rate_ci95": [
+            0.0515,
+            0.1007
+          ],
+          "answer_change_rate_vs_random": 0.0999,
+          "n": 427
+        }
+      ],
+      "noise": [
+        {
+          "level": 0,
+          "accuracy": 0.5761,
+          "accuracy_ci95": [
+            0.5316,
+            0.6253
+          ],
+          "accuracy_above_chance": 0.4348,
+          "answer_change_rate": 0.0,
+          "answer_change_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "answer_change_rate_vs_random": 0.0,
+          "n": 427
+        },
+        {
+          "level": 10,
+          "accuracy": 0.5714,
+          "accuracy_ci95": [
+            0.5246,
+            0.6206
+          ],
+          "accuracy_above_chance": 0.4286,
+          "answer_change_rate": 0.0585,
+          "answer_change_rate_ci95": [
+            0.0375,
+            0.082
+          ],
+          "answer_change_rate_vs_random": 0.0781,
+          "n": 427
+        },
+        {
+          "level": 25,
+          "accuracy": 0.5621,
+          "accuracy_ci95": [
+            0.5152,
+            0.6089
+          ],
+          "accuracy_above_chance": 0.4161,
+          "answer_change_rate": 0.0515,
+          "answer_change_rate_ci95": [
+            0.0304,
+            0.0726
+          ],
+          "answer_change_rate_vs_random": 0.0687,
+          "n": 427
+        },
+        {
+          "level": 50,
+          "accuracy": 0.5667,
+          "accuracy_ci95": [
+            0.5199,
+            0.6136
+          ],
+          "accuracy_above_chance": 0.4223,
+          "answer_change_rate": 0.0562,
+          "answer_change_rate_ci95": [
+            0.0351,
+            0.0796
+          ],
+          "answer_change_rate_vs_random": 0.0749,
+          "n": 427
+        },
+        {
+          "level": 100,
+          "accuracy": 0.5644,
+          "accuracy_ci95": [
+            0.5176,
+            0.6112
+          ],
+          "accuracy_above_chance": 0.4192,
+          "answer_change_rate": 0.0679,
+          "answer_change_rate_ci95": [
+            0.0445,
+            0.0937
+          ],
+          "answer_change_rate_vs_random": 0.0906,
+          "n": 427
+        }
+      ],
+      "occlusion": [
+        {
+          "level": 0.0,
+          "accuracy": 0.5761,
+          "accuracy_ci95": [
+            0.5293,
+            0.623
+          ],
+          "accuracy_above_chance": 0.4348,
+          "answer_change_rate": 0.0,
+          "answer_change_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "answer_change_rate_vs_random": 0.0,
+          "n": 427
+        },
+        {
+          "level": 0.25,
+          "accuracy": 0.5925,
+          "accuracy_ci95": [
+            0.5457,
+            0.6393
+          ],
+          "accuracy_above_chance": 0.4567,
+          "answer_change_rate": 0.0539,
+          "answer_change_rate_ci95": [
+            0.0328,
+            0.0773
+          ],
+          "answer_change_rate_vs_random": 0.0718,
+          "n": 427
+        },
+        {
+          "level": 0.5,
+          "accuracy": 0.6159,
+          "accuracy_ci95": [
+            0.5691,
+            0.6628
+          ],
+          "accuracy_above_chance": 0.4879,
+          "answer_change_rate": 0.0773,
+          "answer_change_rate_ci95": [
+            0.0539,
+            0.103
+          ],
+          "answer_change_rate_vs_random": 0.103,
+          "n": 427
+        },
+        {
+          "level": 0.75,
+          "accuracy": 0.5691,
+          "accuracy_ci95": [
+            0.5246,
+            0.6159
+          ],
+          "accuracy_above_chance": 0.4254,
+          "answer_change_rate": 0.0679,
+          "answer_change_rate_ci95": [
+            0.0445,
+            0.0913
+          ],
+          "answer_change_rate_vs_random": 0.0906,
+          "n": 427
+        },
+        {
+          "level": 1.0,
+          "accuracy": 0.5433,
+          "accuracy_ci95": [
+            0.4941,
+            0.5902
+          ],
+          "accuracy_above_chance": 0.3911,
+          "answer_change_rate": 0.0984,
+          "answer_change_rate_ci95": [
+            0.0703,
+            0.1265
+          ],
+          "answer_change_rate_vs_random": 0.1311,
+          "n": 427
+        }
+      ]
+    }
+  },
+  "headline": "FLAT, which is the expected result and is itself the finding. Fully destroying the image moves the answer on 6.8%-9.8% of cases against the 75% a uniform re-answer would produce, and the clean accuracy (0.576) sits inside the 95% CI of every ladder's saturated level, so no ladder shows a dose-response. That is exactly what a 92.27% image-ignoring rate (#231) predicts: corruption cannot move an answer the image never entered. Opposite regime from VQA-RAD #272, where these same three ladders moved answers monotonically. n=427 is the entire admissible release (#296), so read every cell with its CI.",
+  "limitations": [
+    "RE-RUN under a NEW run_id per CONTRIBUTING's immutable-run-ID rule; supersedes 20260804T212119Z-omnimedvqa-corruption-300, whose metrics were produced by the pre-#388 double-normed readout. started_at is null because this record was reconstructed after the fact -- the run predates scripts/run_record.py, which now writes the record before the work.",
+    "RE-RUN 2026-08-05 on the fixed readout (#382/#388/PR #390). The first version computed its prediction as head(norm(hidden_states[-1])), which double-norms on Gemma3. Impact here is SMALL and the conclusion is unchanged: 48 of 2562 prediction cells moved (1.87%) -- clean 3/427 (0.70%), blur 16/427, noise 13/427, occlusion 16/427 -- clean accuracy 0.5785 -> 0.5761, and every ladder stays flat with the saturated answer-change band moving 8.2-11.2% -> 6.8-9.8%. Both runs give the same verdict.",
+    "Why the impact is small here while the same bug moved 34.6% of answers on VQA-RAD (#382): this lane is 4-way multiple choice with a strongly peaked readout (letter B carries 81.5% of predictions), so the argmax is rarely near a tie and a rescaling seldom flips it. VQA-RAD's binary yes/no readout sits near ties far more often. This is why #388 says to measure the magnitude per lane rather than carry one number across -- and it is now measured for this arm, not assumed.",
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296); read every cell at its CI width and treat no subgroup split as powered.",
+    "4-way answer space: rates are read against chance 0.25, and a uniform re-roll of the letter would already change 75% of answers.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ],
+  "supersedes": "20260804T212119Z-omnimedvqa-corruption-300",
+  "finished_at": "2026-08-05T09:24:52Z",
+  "started_at": null,
+  "git_commit": "81f0673d1d73d52214d00944046840892245c2b6",
+  "superseded_by": "20260812T025908Z-omnimedvqa-corruption-300"
+}

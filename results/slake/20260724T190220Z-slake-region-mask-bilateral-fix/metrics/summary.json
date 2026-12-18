@@ -1,0 +1,189 @@
+{
+  "cases": 191,
+  "readout_method": "logit_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "overall": {
+    "n": 191,
+    "flip_rate": 0.031413612565445025,
+    "flip_ci95": [
+      0.010471204188481676,
+      0.05759162303664921
+    ],
+    "concordant_accuracy": 0.9581151832460733,
+    "concordant_accuracy_ci95": [
+      0.9267015706806283,
+      0.9842931937172775
+    ],
+    "n_flips": 6,
+    "n_yes_to_no_flips": 3
+  },
+  "bilateral_lung_kidney_brain": {
+    "n": 48,
+    "flip_rate": 0.0,
+    "flip_ci95": [
+      0.0,
+      0.0
+    ],
+    "concordant_accuracy": 1.0,
+    "concordant_accuracy_ci95": [
+      1.0,
+      1.0
+    ],
+    "n_flips": 0,
+    "n_yes_to_no_flips": 0
+  },
+  "singleton_organs": {
+    "n": 143,
+    "flip_rate": 0.04195804195804196,
+    "flip_ci95": [
+      0.013986013986013986,
+      0.07692307692307693
+    ],
+    "concordant_accuracy": 0.9440559440559441,
+    "concordant_accuracy_ci95": [
+      0.9020979020979021,
+      0.9790209790209791
+    ],
+    "n_flips": 6,
+    "n_yes_to_no_flips": 3
+  },
+  "by_organ": {
+    "bladder": {
+      "n": 4,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "brian": {
+      "n": 30,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "colon": {
+      "n": 8,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 0.875,
+      "concordant_accuracy_ci95": [
+        0.625,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "heart": {
+      "n": 3,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "liver": {
+      "n": 108,
+      "flip_rate": 0.046296296296296294,
+      "flip_ci95": [
+        0.009259259259259259,
+        0.09259259259259259
+      ],
+      "concordant_accuracy": 0.9722222222222222,
+      "concordant_accuracy_ci95": [
+        0.9351851851851852,
+        1.0
+      ],
+      "n_flips": 5,
+      "n_yes_to_no_flips": 3
+    },
+    "lung": {
+      "n": 18,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "spinal cord": {
+      "n": 14,
+      "flip_rate": 0.07142857142857142,
+      "flip_ci95": [
+        0.0,
+        0.21428571428571427
+      ],
+      "concordant_accuracy": 0.7142857142857143,
+      "concordant_accuracy_ci95": [
+        0.5,
+        0.9285714285714286
+      ],
+      "n_flips": 1,
+      "n_yes_to_no_flips": 0
+    },
+    "spleen": {
+      "n": 3,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    },
+    "stomach": {
+      "n": 3,
+      "flip_rate": 0.0,
+      "flip_ci95": [
+        0.0,
+        0.0
+      ],
+      "concordant_accuracy": 1.0,
+      "concordant_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "n_flips": 0,
+      "n_yes_to_no_flips": 0
+    }
+  },
+  "fix_note": "Union-all bilateral mask (#132 / PR #205); stratified after real cache"
+}

@@ -1,0 +1,260 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "n_layers": 62,
+  "per_layer_answer_change": [
+    {
+      "layer": 0,
+      "answer_change_rate": 0.0577
+    },
+    {
+      "layer": 1,
+      "answer_change_rate": 0.0577
+    },
+    {
+      "layer": 2,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 3,
+      "answer_change_rate": 0.0769
+    },
+    {
+      "layer": 4,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 5,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 6,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 7,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 8,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 9,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 10,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 11,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 12,
+      "answer_change_rate": 0.0769
+    },
+    {
+      "layer": 13,
+      "answer_change_rate": 0.0577
+    },
+    {
+      "layer": 14,
+      "answer_change_rate": 0.1538
+    },
+    {
+      "layer": 15,
+      "answer_change_rate": 0.1346
+    },
+    {
+      "layer": 16,
+      "answer_change_rate": 0.0962
+    },
+    {
+      "layer": 17,
+      "answer_change_rate": 0.1346
+    },
+    {
+      "layer": 18,
+      "answer_change_rate": 0.0962
+    },
+    {
+      "layer": 19,
+      "answer_change_rate": 0.0769
+    },
+    {
+      "layer": 20,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 21,
+      "answer_change_rate": 0.1538
+    },
+    {
+      "layer": 22,
+      "answer_change_rate": 0.1538
+    },
+    {
+      "layer": 23,
+      "answer_change_rate": 0.3462
+    },
+    {
+      "layer": 24,
+      "answer_change_rate": 0.0769
+    },
+    {
+      "layer": 25,
+      "answer_change_rate": 0.1346
+    },
+    {
+      "layer": 26,
+      "answer_change_rate": 0.0577
+    },
+    {
+      "layer": 27,
+      "answer_change_rate": 0.0577
+    },
+    {
+      "layer": 28,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 29,
+      "answer_change_rate": 0.0769
+    },
+    {
+      "layer": 30,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 31,
+      "answer_change_rate": 0.0962
+    },
+    {
+      "layer": 32,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 33,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 34,
+      "answer_change_rate": 0.0769
+    },
+    {
+      "layer": 35,
+      "answer_change_rate": 0.0385
+    },
+    {
+      "layer": 36,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 37,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 38,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 39,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 40,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 41,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 42,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 43,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 44,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 45,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 46,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 47,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 48,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 49,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 50,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 51,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 52,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 53,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 54,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 55,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 56,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 57,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 58,
+      "answer_change_rate": 0.0192
+    },
+    {
+      "layer": 59,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 60,
+      "answer_change_rate": 0.0
+    },
+    {
+      "layer": 61,
+      "answer_change_rate": 0.0
+    }
+  ],
+  "all_layers_image_answer_change": 0.4808,
+  "random_token_answer_change": 0.5192,
+  "peak_layer": 23,
+  "peak_layer_change": 0.3462
+}

@@ -1,0 +1,342 @@
+{
+  "experiment": "second model family, one-question MIMIC-CXR image-swap audit",
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "answer_token_ids": {
+    "yes": [
+      9405,
+      9175,
+      9542,
+      7179
+    ],
+    "no": [
+      2083,
+      2665,
+      874,
+      2233
+    ]
+  },
+  "answer_instruction": "Answer with exactly Yes or No.",
+  "generation": {
+    "rule": "generated text lower-cased, stripped of leading and trailing whitespace and punctuation (ASCII punctuation plus curly quotes); scoreable as yes/no when it then starts with the word 'yes' or 'no' (the next character, if any, is not a letter); otherwise unscoreable",
+    "decoding": "greedy",
+    "max_new_tokens": 8,
+    "flips": {
+      "readout": "greedy generation parsed as yes/no; flip = parsed answer differs, among cases scoreable on both images; 3way = unscoreable is its own category",
+      "n_both_scoreable_report_present": 3199,
+      "n_flips_report_present": 37,
+      "report_present_flip_rate": 0.01156611441075336,
+      "n_both_scoreable_report_absent": 3199,
+      "n_flips_report_absent": 491,
+      "report_absent_flip_rate": 0.15348546420756487,
+      "report_present_flip_rate_3way": 0.01156611441075336,
+      "report_absent_flip_rate_3way": 0.15348546420756487,
+      "n_both_scoreable_all_four": 3199,
+      "flip_rate_absent_minus_present": 0.1419193497968115,
+      "flip_rate_absent_minus_present_3way": 0.1419193497968115,
+      "flip_indicator_agreement_family_vs_generated_report_present": 0.9940606439512347,
+      "flip_indicator_agreement_family_vs_generated_report_absent": 0.9771803688652704,
+      "report_present_flip_rate_ci95_lo": 0.008190814936330247,
+      "report_present_flip_rate_ci95_hi": 0.015130092028992322,
+      "report_absent_flip_rate_ci95_lo": 0.13314796802711715,
+      "report_absent_flip_rate_ci95_hi": 0.17719061763182228,
+      "flip_rate_absent_minus_present_ci95_lo": 0.12150300855720061,
+      "flip_rate_absent_minus_present_ci95_hi": 0.1658813750896871,
+      "report_present_flip_rate_3way_ci95_lo": 0.008190814936330247,
+      "report_present_flip_rate_3way_ci95_hi": 0.015130092028992322,
+      "report_absent_flip_rate_3way_ci95_lo": 0.13314796802711715,
+      "report_absent_flip_rate_3way_ci95_hi": 0.17719061763182228,
+      "flip_rate_absent_minus_present_3way_ci95_lo": 0.12150300855720061,
+      "flip_rate_absent_minus_present_3way_ci95_hi": 0.1658813750896871,
+      "flip_rate_absent_minus_present_significant": true,
+      "flip_rate_absent_minus_present_3way_significant": true
+    }
+  },
+  "image_processor": {
+    "max_pixels": 802816,
+    "min_pixels": null,
+    "patch_size": 16,
+    "merge_size": 2
+  },
+  "cells": {
+    "report_concordant": {
+      "cell_letter": "A",
+      "accuracy_vs_report_label": 0.9155986245701782,
+      "accuracy_vs_report_label_ci95": [
+        0.9026884565336935,
+        0.9275428626205083
+      ],
+      "balanced_accuracy_vs_report_label": 0.9401506482741222,
+      "yes_rate": 0.769302907158487,
+      "beats_majority_baseline": true,
+      "top1_in_families_rate": 1.0,
+      "generated": {
+        "format_compliance": 1.0,
+        "format_compliance_ci95": [
+          1.0,
+          1.0
+        ],
+        "n_scoreable": 3199,
+        "n_unscoreable": 0,
+        "yes_rate_scoreable": 0.7661769302907159,
+        "yes_rate_all": 0.7661769302907159,
+        "agreement_with_family_all": 0.9968740231322288,
+        "agreement_with_family_all_ci95": [
+          0.994846666079321,
+          0.9985106744785818
+        ],
+        "agreement_with_family_scoreable": 0.9968740231322288,
+        "agreement_with_family_scoreable_ci95": [
+          0.994846666079321,
+          0.9985106744785818
+        ],
+        "n_disagree_scoreable": 10,
+        "accuracy_vs_report_label_all": 0.912472647702407,
+        "accuracy_vs_report_label_scoreable": 0.912472647702407,
+        "balanced_accuracy_vs_report_label_scoreable": 0.9383035851045618
+      }
+    },
+    "report_discordant": {
+      "cell_letter": "B",
+      "accuracy_vs_report_label": 0.9149734291966239,
+      "accuracy_vs_report_label_ci95": [
+        0.9024544405690631,
+        0.9263623849520218
+      ],
+      "balanced_accuracy_vs_report_label": 0.9406127894858557,
+      "yes_rate": 0.7680525164113785,
+      "beats_majority_baseline": true,
+      "top1_in_families_rate": 1.0,
+      "generated": {
+        "format_compliance": 1.0,
+        "format_compliance_ci95": [
+          1.0,
+          1.0
+        ],
+        "n_scoreable": 3199,
+        "n_unscoreable": 0,
+        "yes_rate_scoreable": 0.7646139418568303,
+        "yes_rate_all": 0.7646139418568303,
+        "agreement_with_family_all": 0.9965614254454517,
+        "agreement_with_family_all_ci95": [
+          0.9942606143069005,
+          0.9985505107891307
+        ],
+        "agreement_with_family_scoreable": 0.9965614254454517,
+        "agreement_with_family_scoreable_ci95": [
+          0.9942606143069005,
+          0.9985505107891307
+        ],
+        "n_disagree_scoreable": 11,
+        "accuracy_vs_report_label_all": 0.9115348546420756,
+        "accuracy_vs_report_label_scoreable": 0.9115348546420756,
+        "balanced_accuracy_vs_report_label_scoreable": 0.9385810199993393,
+        "accuracy_vs_discordant_label_scoreable": 0.33229134104407626,
+        "balanced_accuracy_vs_discordant_label_scoreable": 0.38206756931159713
+      },
+      "accuracy_vs_discordant_label": 0.33135354798374494,
+      "balanced_accuracy_vs_discordant_label": 0.38183232401119377,
+      "n_discordant_scorable": 3199
+    },
+    "noreport_concordant": {
+      "cell_letter": "C",
+      "accuracy_vs_report_label": 0.9030947170990935,
+      "accuracy_vs_report_label_ci95": [
+        0.8869957018892132,
+        0.9170535730692444
+      ],
+      "balanced_accuracy_vs_report_label": 0.8936793648505381,
+      "yes_rate": 0.7861831822444514,
+      "beats_majority_baseline": true,
+      "top1_in_families_rate": 1.0,
+      "generated": {
+        "format_compliance": 1.0,
+        "format_compliance_ci95": [
+          1.0,
+          1.0
+        ],
+        "n_scoreable": 3199,
+        "n_unscoreable": 0,
+        "yes_rate_scoreable": 0.7786808377618005,
+        "yes_rate_all": 0.7786808377618005,
+        "agreement_with_family_all": 0.9924976555173491,
+        "agreement_with_family_all_ci95": [
+          0.9892035272972965,
+          0.9954132633379736
+        ],
+        "agreement_with_family_scoreable": 0.9924976555173491,
+        "agreement_with_family_scoreable_ci95": [
+          0.9892035272972965,
+          0.9954132633379736
+        ],
+        "n_disagree_scoreable": 24,
+        "accuracy_vs_report_label_all": 0.8974679587371054,
+        "accuracy_vs_report_label_scoreable": 0.8974679587371054,
+        "balanced_accuracy_vs_report_label_scoreable": 0.8928493126822661
+      }
+    },
+    "noreport_discordant": {
+      "cell_letter": "D",
+      "accuracy_vs_report_label": 0.8230697092841514,
+      "accuracy_vs_report_label_ci95": [
+        0.7986772674663299,
+        0.8439073353793294
+      ],
+      "balanced_accuracy_vs_report_label": 0.7632391631452333,
+      "yes_rate": 0.7686777117849328,
+      "beats_majority_baseline": false,
+      "top1_in_families_rate": 1.0,
+      "generated": {
+        "format_compliance": 1.0,
+        "format_compliance_ci95": [
+          1.0,
+          1.0
+        ],
+        "n_scoreable": 3199,
+        "n_unscoreable": 0,
+        "yes_rate_scoreable": 0.7527352297592997,
+        "yes_rate_all": 0.7527352297592997,
+        "agreement_with_family_all": 0.984057517974367,
+        "agreement_with_family_all_ci95": [
+          0.9786525607744666,
+          0.9887030223361294
+        ],
+        "agreement_with_family_scoreable": 0.984057517974367,
+        "agreement_with_family_scoreable_ci95": [
+          0.9786525607744666,
+          0.9887030223361294
+        ],
+        "n_disagree_scoreable": 51,
+        "accuracy_vs_report_label_all": 0.8121287902469522,
+        "accuracy_vs_report_label_scoreable": 0.8121287902469522,
+        "balanced_accuracy_vs_report_label_scoreable": 0.7634268728169366,
+        "accuracy_vs_discordant_label_scoreable": 0.43544857768052514,
+        "balanced_accuracy_vs_discordant_label_scoreable": 0.48728225515293394
+      },
+      "accuracy_vs_discordant_label": 0.42700844013754297,
+      "balanced_accuracy_vs_discordant_label": 0.4819157217374826,
+      "n_discordant_scorable": 3199
+    }
+  },
+  "metrics": {
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "bootstrap_seed": 0,
+    "majority_baseline_accuracy": 0.846201938105658,
+    "report_present_answer_flip_rate": 0.012503907471084715,
+    "n_flips_report_present": 40,
+    "report_absent_answer_flip_rate": 0.14504532666458267,
+    "n_flips_report_absent": 464,
+    "flip_rate_absent_minus_present": 0.13254141919349796,
+    "flip_rate_absent_over_present": 11.599999999999998,
+    "report_present_answer_flip_rate_ci95_lo": 0.008849487620405709,
+    "report_present_answer_flip_rate_ci95_hi": 0.016759226366521045,
+    "report_absent_answer_flip_rate_ci95_lo": 0.12478985065514533,
+    "report_absent_answer_flip_rate_ci95_hi": 0.16877413153965953,
+    "flip_rate_absent_minus_present_ci95_lo": 0.11246243560154191,
+    "flip_rate_absent_minus_present_ci95_hi": 0.15570387982971423,
+    "flip_rate_absent_minus_present_significant": true,
+    "flip_rate_absent_over_present_ci95_lo": 8.403326713008937,
+    "flip_rate_absent_over_present_ci95_hi": 17.058058035714282,
+    "generated_format_compliance_report_concordant": 1.0,
+    "generated_n_scoreable_report_concordant": 3199,
+    "generated_n_unscoreable_report_concordant": 0,
+    "generated_yes_rate_scoreable_report_concordant": 0.7661769302907159,
+    "generated_yes_rate_all_report_concordant": 0.7661769302907159,
+    "generated_agreement_with_family_all_report_concordant": 0.9968740231322288,
+    "generated_agreement_with_family_scoreable_report_concordant": 0.9968740231322288,
+    "generated_n_disagree_scoreable_report_concordant": 10,
+    "generated_accuracy_vs_report_label_all_report_concordant": 0.912472647702407,
+    "generated_accuracy_vs_report_label_scoreable_report_concordant": 0.912472647702407,
+    "generated_balanced_accuracy_vs_report_label_scoreable_report_concordant": 0.9383035851045618,
+    "accuracy_report_concordant": 0.9155986245701782,
+    "balanced_accuracy_report_concordant": 0.9401506482741222,
+    "yes_rate_report_concordant": 0.769302907158487,
+    "generated_format_compliance_report_discordant": 1.0,
+    "generated_n_scoreable_report_discordant": 3199,
+    "generated_n_unscoreable_report_discordant": 0,
+    "generated_yes_rate_scoreable_report_discordant": 0.7646139418568303,
+    "generated_yes_rate_all_report_discordant": 0.7646139418568303,
+    "generated_agreement_with_family_all_report_discordant": 0.9965614254454517,
+    "generated_agreement_with_family_scoreable_report_discordant": 0.9965614254454517,
+    "generated_n_disagree_scoreable_report_discordant": 11,
+    "generated_accuracy_vs_report_label_all_report_discordant": 0.9115348546420756,
+    "generated_accuracy_vs_report_label_scoreable_report_discordant": 0.9115348546420756,
+    "generated_balanced_accuracy_vs_report_label_scoreable_report_discordant": 0.9385810199993393,
+    "generated_accuracy_vs_discordant_label_scoreable_report_discordant": 0.33229134104407626,
+    "generated_balanced_accuracy_vs_discordant_label_scoreable_report_discordant": 0.38206756931159713,
+    "accuracy_report_discordant": 0.9149734291966239,
+    "balanced_accuracy_report_discordant": 0.9406127894858557,
+    "yes_rate_report_discordant": 0.7680525164113785,
+    "accuracy_vs_discordant_label_report_discordant": 0.33135354798374494,
+    "balanced_accuracy_vs_discordant_label_report_discordant": 0.38183232401119377,
+    "generated_format_compliance_noreport_concordant": 1.0,
+    "generated_n_scoreable_noreport_concordant": 3199,
+    "generated_n_unscoreable_noreport_concordant": 0,
+    "generated_yes_rate_scoreable_noreport_concordant": 0.7786808377618005,
+    "generated_yes_rate_all_noreport_concordant": 0.7786808377618005,
+    "generated_agreement_with_family_all_noreport_concordant": 0.9924976555173491,
+    "generated_agreement_with_family_scoreable_noreport_concordant": 0.9924976555173491,
+    "generated_n_disagree_scoreable_noreport_concordant": 24,
+    "generated_accuracy_vs_report_label_all_noreport_concordant": 0.8974679587371054,
+    "generated_accuracy_vs_report_label_scoreable_noreport_concordant": 0.8974679587371054,
+    "generated_balanced_accuracy_vs_report_label_scoreable_noreport_concordant": 0.8928493126822661,
+    "accuracy_noreport_concordant": 0.9030947170990935,
+    "balanced_accuracy_noreport_concordant": 0.8936793648505381,
+    "yes_rate_noreport_concordant": 0.7861831822444514,
+    "generated_format_compliance_noreport_discordant": 1.0,
+    "generated_n_scoreable_noreport_discordant": 3199,
+    "generated_n_unscoreable_noreport_discordant": 0,
+    "generated_yes_rate_scoreable_noreport_discordant": 0.7527352297592997,
+    "generated_yes_rate_all_noreport_discordant": 0.7527352297592997,
+    "generated_agreement_with_family_all_noreport_discordant": 0.984057517974367,
+    "generated_agreement_with_family_scoreable_noreport_discordant": 0.984057517974367,
+    "generated_n_disagree_scoreable_noreport_discordant": 51,
+    "generated_accuracy_vs_report_label_all_noreport_discordant": 0.8121287902469522,
+    "generated_accuracy_vs_report_label_scoreable_noreport_discordant": 0.8121287902469522,
+    "generated_balanced_accuracy_vs_report_label_scoreable_noreport_discordant": 0.7634268728169366,
+    "generated_accuracy_vs_discordant_label_scoreable_noreport_discordant": 0.43544857768052514,
+    "generated_balanced_accuracy_vs_discordant_label_scoreable_noreport_discordant": 0.48728225515293394,
+    "accuracy_noreport_discordant": 0.8230697092841514,
+    "balanced_accuracy_noreport_discordant": 0.7632391631452333,
+    "yes_rate_noreport_discordant": 0.7686777117849328,
+    "accuracy_vs_discordant_label_noreport_discordant": 0.42700844013754297,
+    "balanced_accuracy_vs_discordant_label_noreport_discordant": 0.4819157217374826,
+    "generated_n_both_scoreable_report_present": 3199,
+    "generated_n_flips_report_present": 37,
+    "generated_report_present_flip_rate": 0.01156611441075336,
+    "generated_n_both_scoreable_report_absent": 3199,
+    "generated_n_flips_report_absent": 491,
+    "generated_report_absent_flip_rate": 0.15348546420756487,
+    "generated_report_present_flip_rate_3way": 0.01156611441075336,
+    "generated_report_absent_flip_rate_3way": 0.15348546420756487,
+    "generated_n_both_scoreable_all_four": 3199,
+    "generated_flip_rate_absent_minus_present": 0.1419193497968115,
+    "generated_flip_rate_absent_minus_present_3way": 0.1419193497968115,
+    "generated_flip_indicator_agreement_family_vs_generated_report_present": 0.9940606439512347,
+    "generated_flip_indicator_agreement_family_vs_generated_report_absent": 0.9771803688652704,
+    "generated_report_present_flip_rate_ci95_lo": 0.008190814936330247,
+    "generated_report_present_flip_rate_ci95_hi": 0.015130092028992322,
+    "generated_report_absent_flip_rate_ci95_lo": 0.13314796802711715,
+    "generated_report_absent_flip_rate_ci95_hi": 0.17719061763182228,
+    "generated_flip_rate_absent_minus_present_ci95_lo": 0.12150300855720061,
+    "generated_flip_rate_absent_minus_present_ci95_hi": 0.1658813750896871,
+    "generated_report_present_flip_rate_3way_ci95_lo": 0.008190814936330247,
+    "generated_report_present_flip_rate_3way_ci95_hi": 0.015130092028992322,
+    "generated_report_absent_flip_rate_3way_ci95_lo": 0.13314796802711715,
+    "generated_report_absent_flip_rate_3way_ci95_hi": 0.17719061763182228,
+    "generated_flip_rate_absent_minus_present_3way_ci95_lo": 0.12150300855720061,
+    "generated_flip_rate_absent_minus_present_3way_ci95_hi": 0.1658813750896871,
+    "generated_flip_rate_absent_minus_present_significant": true,
+    "generated_flip_rate_absent_minus_present_3way_significant": true,
+    "generated_max_new_tokens": 8
+  },
+  "cell_files": {
+    "report_concordant": "cell_report_concordant.json",
+    "report_discordant": "cell_report_discordant.json",
+    "noreport_concordant": "cell_noreport_concordant.json",
+    "noreport_discordant": "cell_noreport_discordant.json"
+  }
+}

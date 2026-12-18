@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T231400Z-vqarad-rating-sheet-259-seed0",
+  "status": "machine_side_complete",
+  "task": "VQA-RAD image-ignoring rating sheet (#259; mirrors MIMIC EXP-M49 #104) \u2014 turnkey sheet for a human to validate the automatic image-ignoring labels",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "selection": "all flip (grounded) + all automatically image-ignoring cases, shuffled (seed 0) so row order does not leak the label",
+    "auto_label": "trajectory.analyze_case image_ignoring; kept in key.csv, not in the rater-facing sheet",
+    "agreement": "scripts/vqarad_rating_sheet.py --score <filled sheet.csv> reports raw agreement + Cohen's kappa vs key.csv"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_rows": 52,
+    "n_flip": 32,
+    "n_image_ignoring": 20,
+    "cache_sha256": "b64f28dd1a70f3b81699131a24a0d7349ee830884eae0755757a7e2b910b71c7",
+    "note": "52-case logit-lens pilot (#124). vqarad_logit_full.npz stays on the box; hash recorded."
+  },
+  "environment": {
+    "hardware": "CPU on mit-critical-data-1 (brev 8xH100); no GPU",
+    "driver": "scripts/vqarad_rating_sheet.py",
+    "capture_file": "environment.txt"
+  },
+  "headline": "Machine side of #259: 52-row rating sheet + hidden key committed. The agreement pass is now ANSWERED without a human, by a rater-free proxy on a wider pool -- see the sibling run 20260805T064620Z-vqarad-proxy-rater-259 (kappa 0.4303 [0.2467, 0.5803]). The sheet itself still awaits a human rater, but note the 52-case pool cannot yield a kappa from anyone: the counterfactual filter keeps only image-decisive questions, so any honest rater's label is constant on it and chance agreement is 1.0.",
+  "limitations": [
+    "52-case logit-lens pilot. The agreement half of the DoD is met by the proxy run, not by this sheet: on this pool the proxy (and any human applying the same criterion) is constant, so kappa is 0/0 by construction. That is a property of the pool, not of the rater.",
+    "The scorer's degenerate-kappa guard is therefore load-bearing here rather than defensive -- it is the case this pool actually produces."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "analysis": "probmed-crossimage-commitment-v1",
+  "estimand": {
+    "primary": "case-level one-sided Mann-Whitney ordering of commitment depth",
+    "smaller_group": "image_ignoring",
+    "comparison_group": "image_sensitive (answer changes under decisive image swap)",
+    "cluster_unit_for_descriptive_bootstrap": "source image group",
+    "interpretation": "A case-level p_less tests stochastic ordering. Equal medians do not establish a null or equivalence; the terminal-depth mass and lower tail must be reported."
+  },
+  "counts": {
+    "n_rows": 2634,
+    "n_unique_case_ids": 2634,
+    "n_never_diverged": 660,
+    "n_retained_for_depth_analysis": 1974,
+    "n_source_image_groups": 857,
+    "n_source_groups_after_sentinel_exclusion": 796,
+    "n_source_groups_with_both_labels_after_sentinel_exclusion": 434
+  },
+  "families": {
+    "counts": {
+      "entity": 1865,
+      "grounding": 769
+    },
+    "present": [
+      "entity",
+      "grounding"
+    ],
+    "absent_from_this_cell": [
+      "modality",
+      "body_part"
+    ]
+  },
+  "depth_by_group": {
+    "image_ignoring": {
+      "n": 924,
+      "mean": 56.85281385281385,
+      "q25": 61.0,
+      "median": 62.0,
+      "q75": 62.0
+    },
+    "image_sensitive": {
+      "n": 1050,
+      "mean": 61.999047619047616,
+      "q25": 62.0,
+      "median": 62.0,
+      "q75": 62.0
+    }
+  },
+  "terminal_saturation": {
+    "max_n_layers": 62,
+    "n_depths_at_terminal_layer_image_ignoring": 543,
+    "n_depths_at_terminal_layer_image_sensitive": 1049,
+    "n_depths_before_terminal_layer_image_ignoring": 381,
+    "n_depths_before_terminal_layer_image_sensitive": 1,
+    "median_difference_ignoring_minus_image_sensitive": 0.0
+  },
+  "descriptive_effects": {
+    "mean_difference_ignoring_minus_image_sensitive": -5.146233766233763,
+    "auc_ignoring_earlier": 0.705803957946815
+  },
+  "cluster_bootstrap": {
+    "unit": "source image group (case_id prefix before ::)",
+    "n_groups": 796,
+    "n_resamples_requested": 3000,
+    "n_resamples_valid": 3000,
+    "seed": 0,
+    "mean_depth_difference_ignoring_minus_image_sensitive_ci95": [
+      -5.925731466615604,
+      -4.37711976032286
+    ],
+    "auc_ignoring_earlier_ci95": [
+      0.6914555811296056,
+      0.7199441002390118
+    ]
+  },
+  "warnings": [
+    "Never-diverged rows are excluded from depth summaries; they are not layer-zero commitments.",
+    "Image-sensitive means the final answer changed under the decisive swap; it does not certify clinical correctness.",
+    "This cell contains only the families listed above; absent families are not represented by zeroes.",
+    "The case-level Mann-Whitney result is retained separately and is not a median-separation or equivalence test."
+  ],
+  "case_level_mann_whitney": {
+    "u": 285429.0,
+    "p_less": 0.0,
+    "n_ignoring": 924,
+    "n_grounded": 1050
+  },
+  "case_level_mann_whitney_interpretation": "The stored p_less is a case-level stochastic-ordering result. It is not evidence of different medians or equivalence because both observed medians are terminal."
+}

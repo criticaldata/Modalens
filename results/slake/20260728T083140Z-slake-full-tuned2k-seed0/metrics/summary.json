@@ -1,0 +1,42 @@
+{
+  "cases": 186,
+  "readout_method": "tuned_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "lens_checkpoint": "/data/PROJECTS/modalens/runs/20260722T133300Z-gl03-wikitext103-tuned-lens-2k-seed0/checkpoints/best",
+  "prediction_flip_rate": 0.34408602150537637,
+  "prediction_flip_rate_ci95": [
+    0.27956989247311825,
+    0.41397849462365593
+  ],
+  "concordant_accuracy": 0.6612903225806451,
+  "concordant_accuracy_ci95": [
+    0.5913978494623656,
+    0.7311827956989247
+  ],
+  "discordant_accuracy": 0.6612903225806451,
+  "discordant_accuracy_ci95": [
+    0.5913978494623656,
+    0.7258064516129032
+  ],
+  "mean_final_tv": 0.32961642756561416,
+  "mean_final_tv_ci95": [
+    0.2721478620303095,
+    0.3890663594664841
+  ],
+  "n_flips": 64,
+  "n_boot": 10000,
+  "seed": 0,
+  "logit_lens_comparison": {
+    "logit_flip": 0.4838709677419355,
+    "logit_flip_ci95": [
+      0.41397849462365593,
+      0.5591397849462365
+    ],
+    "logit_acc": 0.7096774193548387,
+    "logit_acc_ci95": [
+      0.6451612903225806,
+      0.7741935483870968
+    ]
+  }
+}

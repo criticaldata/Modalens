@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T000500Z-vqarad-control-matrix-277",
+  "status": "completed",
+  "task": "VQA-RAD control matrix (#277): unified 10-arm table with MIMIC #264-273 columns, bootstrap CI per run cell",
+  "method": {
+    "source": "synthesis of committed lane results (flip_audit, blank per_case, aurc/steering/dose summaries, pool-mining) via scripts/vqarad_control_matrix.py; local CPU, no model",
+    "ci": "percentile bootstrap (modalens.stats.bootstrap_ci, seed 0) over per-case data where committed",
+    "commitment": "partition_commitment convention (never-diverged excluded, still-apart -> n_layers=62)"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "pool_ceiling_cases": 66
+  },
+  "headline": "n=52 (hard ceiling 66). All ten arms resolved: #264/#265/#266/#267/#272 run on real MedGemma-27B with bootstrap CIs, #268 mining + #270 + #271 from cache, #269 an honest null (prose), #273 blocked by the ceiling. Wide CIs = the power limit.",
+  "limitations": [
+    "#271 AURC cell reports a point pending a per-case CI re-run (inherited from #263, tracked there).",
+    "#264 steering is non-specific (random null ~ answer-axis); #267 random-key control masks nearly all text; #269 free-gen unmappable under the strict rule. All flagged in-cell.",
+    "Every conclusion bounded by the CI width at n<=66; VQA-RAD is the lowest-power lane (#277)."
+  ]
+}

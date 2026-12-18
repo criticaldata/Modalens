@@ -1,0 +1,108 @@
+{
+  "task": "EXP-M51 tuned-lens seed stability (#404)",
+  "n_seeds": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stores": {
+    "0": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed0.npz",
+    "1": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed1.npz",
+    "2": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed2.npz",
+    "3": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed3.npz",
+    "4": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed4.npz"
+  },
+  "n_cases_shared": 3199,
+  "n_cases_with_depth_every_seed": 1531,
+  "pairwise": [
+    {
+      "seed_a": 0,
+      "seed_b": 1,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 0,
+      "seed_b": 2,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 0,
+      "seed_b": 3,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 0,
+      "seed_b": 4,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 1,
+      "seed_b": 2,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 1,
+      "seed_b": 3,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 1,
+      "seed_b": 4,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 2,
+      "seed_b": 3,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 2,
+      "seed_b": 4,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    },
+    {
+      "seed_a": 3,
+      "seed_b": 4,
+      "commitment_depth_pearson_r": 1.0,
+      "image_ignoring_label_agreement": 1.0
+    }
+  ],
+  "mean_pairwise_commitment_depth_r": 1.0,
+  "mean_pairwise_r_ci95": [
+    1.0,
+    1.0
+  ],
+  "median_per_case_mad_layers": 0.0,
+  "fraction_cases_same_ignoring_label_all_seeds": 1.0,
+  "logit_lens_is_deterministic": true,
+  "n_distinct_seed_stores": 1,
+  "seed_sweep_is_vacuous": true,
+  "store_sha256": {
+    "0": "799e897cb5a87d85",
+    "1": "799e897cb5a87d85",
+    "2": "799e897cb5a87d85",
+    "3": "799e897cb5a87d85",
+    "4": "799e897cb5a87d85"
+  },
+  "reference_cross_instrument_r_from_91": -0.09,
+  "verdict": "VACUOUS, NOT STABLE, for the trainer AS IT WAS AT THIS COMMIT. All 5 seed stores were bit-identical, so the seed changed nothing and r = 1.0 is a tautology rather than a measurement. Root cause: this tuned-lens training WAS fully deterministic. The translators initialize to zero (not randomly), the batch order was a fixed modular sweep with no shuffling, and there are no stochastic ops in the fit, so torch.manual_seed had nothing to act on. `--seed` was accepted and recorded but could not change the result.\n\nTHIS IS NO LONGER TRUE OF THE CURRENT TRAINER. #422 was filed off this finding and fixed by PR #434, merged to main 2026-08-21, which gives the seed the one degree of freedom it can honestly own here: data order. On current main `scripts/train_medgemma_tuned_lens.py` calls `order_train_rows(train_rows, args.seed, args.legacy_order)`, and `scripts/check_seed_effect_422.py` records `seed_changes_the_checkpoint: true`. Its verdict draws the line this record needs: \"#404's negative stands for the code as it was; this is the positive for the code as it is.\" The zero-variance property now holds only under `--legacy-order`, which exists so already-reported lenses stay regenerable.\n\nWhat this DID establish, scoped accordingly: the lens used in #91 was trained by the pre-#422 deterministic path, so ITS r = -0.09 against the logit lens cannot be training noise. That is a statement about that lens under that data order, not a property of the tuned-lens instrument in general, and #405 rests on it in that scoped form. It was established by reading the training code and by the identical checkpoint hashes, not by the seed sweep, and the sweep itself must not be reported as evidence of stability.",
+  "superseded_by_trainer_change": {
+    "issue": 422,
+    "fixed_by_pr": 434,
+    "merged_to_main": "2026-08-21",
+    "effect": "seed now permutes training data order; seed_changes_the_checkpoint is true on main",
+    "this_record_holds_under": "--legacy-order"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "best_val_kl": 233.3504224721823,
+  "best_step": 900,
+  "num_steps": 1000,
+  "wall_seconds": 1270.1542298530694
+}

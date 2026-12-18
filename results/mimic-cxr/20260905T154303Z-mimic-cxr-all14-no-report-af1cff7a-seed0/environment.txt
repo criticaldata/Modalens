@@ -1,0 +1,7 @@
+python 3.11.15
+torch 2.10.0+cu128
+transformers 5.3.0
+numpy 2.4.6
+model google/medgemma-27b-it rev 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+hardware NVIDIA H200 (node3200) and NVIDIA H100 (node3009)
+launcher slurm/38-all14-no-report.sh at af1cff7ec61a1d5329132c8a71de42cd5dea6dab

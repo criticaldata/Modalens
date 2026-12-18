@@ -1,0 +1,26 @@
+[68] job 22063795_0 node node1604 start 2026-09-05T23:09:05Z
+[68] repo /orcd/scratch/orcd/011/sebasmos/modalens-wt/480 HEAD 472607f361b2f1af0aa5c995960b870f960097e8 branch fix/480-mimic-missing-arms dirty_paths 0
+[68] python /home/sebasmos/.conda/envs/modalens/bin/python 3.11.15 numpy 2.4.6
+test subjects: 293
+atelectasis                      n= 12000 grounded= 1003 ( 8.36%) patients= 808
+cardiomegaly                     n= 12000 grounded=  806 ( 6.72%) patients= 499
+consolidation                    n= 12000 grounded=  625 ( 5.21%) patients= 321
+edema                            n= 12000 grounded=  502 ( 4.18%) patients= 302
+enlarged_cardiomediastinum       n= 12000 grounded=  612 ( 5.10%) patients= 404
+fracture                         n= 12000 grounded=  270 ( 2.25%) patients= 182
+lung_lesion                      n= 12000 grounded= 1140 ( 9.50%) patients= 711
+lung_opacity                     n= 12000 grounded= 1016 ( 8.47%) patients= 796
+no_finding                       n= 12000 grounded=  500 ( 4.17%) patients= 373
+pleural_effusion                 n= 12000 grounded=  814 ( 6.78%) patients= 506
+pleural_other                    n= 12000 grounded=  568 ( 4.73%) patients= 400
+pneumonia                        n= 12000 grounded=  507 ( 4.22%) patients= 279
+pneumothorax                     n= 12000 grounded=  106 ( 0.88%) patients=  73
+support_devices                  n= 12000 grounded= 1340 (11.17%) patients= 955
+
+grounded: 6029 cases / 2426 patients, test overlap 0 (asserted)
+ignoring controls: 1409 cases / 825 patients (pool of 1409 from grounded-free, test-free patients)
+wrote 7438 pairs to /orcd/pool/005/sebasmos/modalens-runs/pairs/mimic_grounded_cohort_480.json
+stage-2 residual estimate: 7438 cases x ~1.3 MB = ~9.44 GB
+DONE, wrote /orcd/pool/005/sebasmos/modalens-runs/results/mine480/stage1_summary.json
+finding overlap histogram (cases grounded under N findings): {2: 1422, 1: 3725, 3: 526, 5: 80, 4: 221, 7: 19, 6: 26, 8: 5, 11: 2, 9: 3}
+[68] done 2026-09-05T23:09:14Z

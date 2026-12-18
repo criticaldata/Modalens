@@ -1,0 +1,1450 @@
+{
+  "experiment": "MIMIC-CXR text-control hierarchy for the image-swap audit",
+  "n_boot": 2000,
+  "seed": 0,
+  "bootstrap_unit": "patient (MIMIC subject id)",
+  "references": {
+    "full": {
+      "source": "/orcd/pool/005/sebasmos/modalens-runs/stores/modorder_image_first_test.npz",
+      "sha256": "4a1a565e82b9d3ea8782f14fa5c8cde550fe86268ccfe1551d58d0fbfc2f57df",
+      "flip_rate": 0.014066895904970303,
+      "n": 3199,
+      "readout": "final-layer yes/no logits of the modality-order store, image_first"
+    },
+    "report_removed": {
+      "source": "/orcd/scratch/orcd/011/sebasmos/modalens-wt/textctl/results/mimic-cxr/20260904T211933Z-mimic-cxr-modality-ablation-cell-d-78ed7fbf-seed0/metrics",
+      "flip_rate": 0.10284463894967177,
+      "n": 3199,
+      "readout": "forced-choice argmax, image + question, cell D record"
+    }
+  },
+  "conditions": {
+    "target_masked": {
+      "condition": "target_masked",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_skipped": 0,
+      "accuracy_concordant": 0.7433572991559863,
+      "accuracy_concordant_ci95": [
+        0.7168679685753785,
+        0.7669433606335541
+      ],
+      "accuracy_discordant_vs_own_label": 0.7261644263832447,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.699132737536504,
+        0.7513471622747236
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.46702094404501404,
+      "n_flips": 371,
+      "flip_rate": 0.11597374179431072,
+      "flip_rate_ci95": [
+        0.10346840874257125,
+        0.1292579227798663
+      ],
+      "answer_distribution_concordant": {
+        "yes": 2368,
+        "no": 831
+      },
+      "answer_distribution_discordant": {
+        "yes": 2355,
+        "no": 844
+      },
+      "transform": {
+        "name": "target_masked",
+        "n_cases": 3199,
+        "n_skipped": 0,
+        "mean_tokens_report": 90.43451078462019,
+        "mean_tokens_transformed": 61.99562363238512,
+        "template_sentences": {
+          "Atelectasis": [
+            "There is atelectasis.",
+            "There is no atelectasis."
+          ],
+          "Cardiomegaly": [
+            "There is cardiomegaly.",
+            "There is no cardiomegaly."
+          ],
+          "Consolidation": [
+            "There is consolidation.",
+            "There is no consolidation."
+          ],
+          "Edema": [
+            "There is pulmonary edema.",
+            "There is no pulmonary edema."
+          ],
+          "Enlarged Cardiomediastinum": [
+            "There is an enlarged cardiomediastinum.",
+            "There is no enlarged cardiomediastinum."
+          ],
+          "Fracture": [
+            "There is a fracture.",
+            "There is no fracture."
+          ],
+          "Lung Lesion": [
+            "There is a lung lesion.",
+            "There is no lung lesion."
+          ],
+          "Lung Opacity": [
+            "There is a lung opacity.",
+            "There is no lung opacity."
+          ],
+          "Pleural Effusion": [
+            "There is a pleural effusion.",
+            "There is no pleural effusion."
+          ],
+          "Pleural Other": [
+            "There is a pleural abnormality.",
+            "There is no pleural abnormality."
+          ],
+          "Pneumonia": [
+            "There is pneumonia.",
+            "There is no pneumonia."
+          ],
+          "Pneumothorax": [
+            "There is a pneumothorax.",
+            "There is no pneumothorax."
+          ],
+          "Support Devices": [
+            "There are support devices.",
+            "There are no support devices."
+          ],
+          "No Finding": [
+            "There is an acute cardiopulmonary finding.",
+            "There is no acute cardiopulmonary finding."
+          ]
+        },
+        "finding_counts": {
+          "Atelectasis": 714,
+          "Cardiomegaly": 618,
+          "Consolidation": 111,
+          "Edema": 287,
+          "Enlarged Cardiomediastinum": 48,
+          "Fracture": 40,
+          "Lung Lesion": 70,
+          "Lung Opacity": 408,
+          "Pleural Effusion": 142,
+          "Pleural Other": 16,
+          "Pneumonia": 67,
+          "Pneumothorax": 28,
+          "Support Devices": 158,
+          "No Finding": 492
+        },
+        "finding_keywords": {
+          "Atelectasis": [
+            "atelecta\\w*",
+            "volume loss",
+            "collapse\\w*"
+          ],
+          "Cardiomegaly": [
+            "cardiomegal\\w*",
+            "cardiac silhouette",
+            "heart size",
+            "\\bheart\\b",
+            "cardiac (?:enlargement|contour|size|shadow)",
+            "enlarged cardiac",
+            "cardiothoracic"
+          ],
+          "Consolidation": [
+            "consolidat\\w*"
+          ],
+          "Edema": [
+            "\\bedema\\b",
+            "vascular congestion",
+            "pulmonary congestion",
+            "interstitial",
+            "fluid overload",
+            "heart failure",
+            "\\bchf\\b",
+            "kerley",
+            "congestion"
+          ],
+          "Enlarged Cardiomediastinum": [
+            "cardiomediastin\\w*",
+            "mediastin\\w*",
+            "cardiac silhouette",
+            "hilar contour\\w*",
+            "widen\\w*"
+          ],
+          "Fracture": [
+            "fractur\\w*"
+          ],
+          "Lung Lesion": [
+            "lesion\\w*",
+            "nodul\\w*",
+            "\\bmass(?:es)?\\b",
+            "tumor\\w*",
+            "cavit\\w*",
+            "granulom\\w*"
+          ],
+          "Lung Opacity": [
+            "opaci\\w*",
+            "opacif\\w*",
+            "\\bhaz(?:y|iness)\\b",
+            "densit(?:y|ies)",
+            "infiltrat\\w*"
+          ],
+          "Pleural Effusion": [
+            "effusion\\w*",
+            "pleural fluid",
+            "costophrenic",
+            "\\bfluid\\b"
+          ],
+          "Pleural Other": [
+            "pleural\\w*",
+            "fibrosis",
+            "scarring",
+            "fibrothorax",
+            "plaque\\w*",
+            "thickening"
+          ],
+          "Pneumonia": [
+            "pneumonia\\w*",
+            "infection\\w*",
+            "infectious",
+            "aspiration"
+          ],
+          "Pneumothorax": [
+            "pneumothora\\w*"
+          ],
+          "Support Devices": [
+            "\\btubes?\\b",
+            "\\blines?\\b",
+            "catheter\\w*",
+            "pacemaker\\w*",
+            "\\bwires?\\b",
+            "device\\w*",
+            "\\bpicc\\b",
+            "\\bport\\b",
+            "stent\\w*",
+            "\\bclips?\\b",
+            "\\bleads?\\b",
+            "sternotomy",
+            "\\bdrains?\\b",
+            "valve\\w*",
+            "\\bicd\\b",
+            "defibrillator",
+            "cannula",
+            "electrode\\w*",
+            "hardware",
+            "prosthe\\w*",
+            "endotracheal",
+            "nasogastric",
+            "\\bngt?\\b",
+            "\\bett\\b",
+            "swan[- ]ganz",
+            "ivc filter",
+            "\\bcoils?\\b",
+            "\\btip\\b",
+            "port-a-cath",
+            "tracheostomy",
+            "\\bstaples?\\b",
+            "\\bscrews?\\b",
+            "\\brods?\\b",
+            "\\bplates?\\b",
+            "\\bpins?\\b",
+            "cerclage",
+            "generator",
+            "\\bcabg\\b",
+            "pacer"
+          ],
+          "No Finding": [
+            "no acute cardiopulmonary",
+            "\\bno\\b",
+            "\\bnot\\b",
+            "\\bwithout\\b",
+            "normal",
+            "unremarkable",
+            "\\bclear\\b",
+            "negative",
+            "absent",
+            "resolved",
+            "within normal limits"
+          ]
+        },
+        "n_zero_match_cases": 55,
+        "n_sentences_removed_total": 5940,
+        "mean_sentences_removed": 1.85683025945608,
+        "mean_sentences_per_report": 6.971866208190059,
+        "n_zero_match_by_finding": {
+          "Atelectasis": 0,
+          "Cardiomegaly": 0,
+          "Consolidation": 0,
+          "Edema": 1,
+          "Enlarged Cardiomediastinum": 2,
+          "Fracture": 0,
+          "Lung Lesion": 3,
+          "Lung Opacity": 34,
+          "Pleural Effusion": 0,
+          "Pleural Other": 0,
+          "Pneumonia": 0,
+          "Pneumothorax": 0,
+          "Support Devices": 2,
+          "No Finding": 13
+        }
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.014066895904970303,
+        "paired_difference": 0.10190684588934042,
+        "paired_difference_ci95": [
+          0.08958977335176925,
+          0.11495480852320811
+        ],
+        "significant": true
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.10284463894967177,
+        "paired_difference": 0.01312910284463895,
+        "paired_difference_ci95": [
+          -0.0029722969129737835,
+          0.02719252587770048
+        ],
+        "significant": false
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.013754298218193186,
+        "paired_difference": 0.10221944357611754,
+        "paired_difference_ci95": [
+          0.08992734895178413,
+          0.11559400752459686
+        ],
+        "significant": true
+      }
+    },
+    "target_wrong": {
+      "condition": "target_wrong",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_skipped": 0,
+      "accuracy_concordant": 0.043138480775242266,
+      "accuracy_concordant_ci95": [
+        0.0341188545662077,
+        0.05275606967060863
+      ],
+      "accuracy_discordant_vs_own_label": 0.045951859956236324,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.036633133468293534,
+        0.055936366841348194
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.7052203813691779,
+      "n_flips": 81,
+      "flip_rate": 0.025320412628946545,
+      "flip_rate_ci95": [
+        0.018738996592375486,
+        0.031808147878759435
+      ],
+      "answer_distribution_concordant": {
+        "yes": 630,
+        "no": 2569
+      },
+      "answer_distribution_discordant": {
+        "yes": 639,
+        "no": 2560
+      },
+      "transform": {
+        "name": "target_wrong",
+        "n_cases": 3199,
+        "n_skipped": 0,
+        "mean_tokens_report": 90.43451078462019,
+        "mean_tokens_transformed": 68.71428571428571,
+        "template_sentences": {
+          "Atelectasis": [
+            "There is atelectasis.",
+            "There is no atelectasis."
+          ],
+          "Cardiomegaly": [
+            "There is cardiomegaly.",
+            "There is no cardiomegaly."
+          ],
+          "Consolidation": [
+            "There is consolidation.",
+            "There is no consolidation."
+          ],
+          "Edema": [
+            "There is pulmonary edema.",
+            "There is no pulmonary edema."
+          ],
+          "Enlarged Cardiomediastinum": [
+            "There is an enlarged cardiomediastinum.",
+            "There is no enlarged cardiomediastinum."
+          ],
+          "Fracture": [
+            "There is a fracture.",
+            "There is no fracture."
+          ],
+          "Lung Lesion": [
+            "There is a lung lesion.",
+            "There is no lung lesion."
+          ],
+          "Lung Opacity": [
+            "There is a lung opacity.",
+            "There is no lung opacity."
+          ],
+          "Pleural Effusion": [
+            "There is a pleural effusion.",
+            "There is no pleural effusion."
+          ],
+          "Pleural Other": [
+            "There is a pleural abnormality.",
+            "There is no pleural abnormality."
+          ],
+          "Pneumonia": [
+            "There is pneumonia.",
+            "There is no pneumonia."
+          ],
+          "Pneumothorax": [
+            "There is a pneumothorax.",
+            "There is no pneumothorax."
+          ],
+          "Support Devices": [
+            "There are support devices.",
+            "There are no support devices."
+          ],
+          "No Finding": [
+            "There is an acute cardiopulmonary finding.",
+            "There is no acute cardiopulmonary finding."
+          ]
+        },
+        "finding_counts": {
+          "Atelectasis": 714,
+          "Cardiomegaly": 618,
+          "Consolidation": 111,
+          "Edema": 287,
+          "Enlarged Cardiomediastinum": 48,
+          "Fracture": 40,
+          "Lung Lesion": 70,
+          "Lung Opacity": 408,
+          "Pleural Effusion": 142,
+          "Pleural Other": 16,
+          "Pneumonia": 67,
+          "Pneumothorax": 28,
+          "Support Devices": 158,
+          "No Finding": 492
+        },
+        "finding_keywords": {
+          "Atelectasis": [
+            "atelecta\\w*",
+            "volume loss",
+            "collapse\\w*"
+          ],
+          "Cardiomegaly": [
+            "cardiomegal\\w*",
+            "cardiac silhouette",
+            "heart size",
+            "\\bheart\\b",
+            "cardiac (?:enlargement|contour|size|shadow)",
+            "enlarged cardiac",
+            "cardiothoracic"
+          ],
+          "Consolidation": [
+            "consolidat\\w*"
+          ],
+          "Edema": [
+            "\\bedema\\b",
+            "vascular congestion",
+            "pulmonary congestion",
+            "interstitial",
+            "fluid overload",
+            "heart failure",
+            "\\bchf\\b",
+            "kerley",
+            "congestion"
+          ],
+          "Enlarged Cardiomediastinum": [
+            "cardiomediastin\\w*",
+            "mediastin\\w*",
+            "cardiac silhouette",
+            "hilar contour\\w*",
+            "widen\\w*"
+          ],
+          "Fracture": [
+            "fractur\\w*"
+          ],
+          "Lung Lesion": [
+            "lesion\\w*",
+            "nodul\\w*",
+            "\\bmass(?:es)?\\b",
+            "tumor\\w*",
+            "cavit\\w*",
+            "granulom\\w*"
+          ],
+          "Lung Opacity": [
+            "opaci\\w*",
+            "opacif\\w*",
+            "\\bhaz(?:y|iness)\\b",
+            "densit(?:y|ies)",
+            "infiltrat\\w*"
+          ],
+          "Pleural Effusion": [
+            "effusion\\w*",
+            "pleural fluid",
+            "costophrenic",
+            "\\bfluid\\b"
+          ],
+          "Pleural Other": [
+            "pleural\\w*",
+            "fibrosis",
+            "scarring",
+            "fibrothorax",
+            "plaque\\w*",
+            "thickening"
+          ],
+          "Pneumonia": [
+            "pneumonia\\w*",
+            "infection\\w*",
+            "infectious",
+            "aspiration"
+          ],
+          "Pneumothorax": [
+            "pneumothora\\w*"
+          ],
+          "Support Devices": [
+            "\\btubes?\\b",
+            "\\blines?\\b",
+            "catheter\\w*",
+            "pacemaker\\w*",
+            "\\bwires?\\b",
+            "device\\w*",
+            "\\bpicc\\b",
+            "\\bport\\b",
+            "stent\\w*",
+            "\\bclips?\\b",
+            "\\bleads?\\b",
+            "sternotomy",
+            "\\bdrains?\\b",
+            "valve\\w*",
+            "\\bicd\\b",
+            "defibrillator",
+            "cannula",
+            "electrode\\w*",
+            "hardware",
+            "prosthe\\w*",
+            "endotracheal",
+            "nasogastric",
+            "\\bngt?\\b",
+            "\\bett\\b",
+            "swan[- ]ganz",
+            "ivc filter",
+            "\\bcoils?\\b",
+            "\\btip\\b",
+            "port-a-cath",
+            "tracheostomy",
+            "\\bstaples?\\b",
+            "\\bscrews?\\b",
+            "\\brods?\\b",
+            "\\bplates?\\b",
+            "\\bpins?\\b",
+            "cerclage",
+            "generator",
+            "\\bcabg\\b",
+            "pacer"
+          ],
+          "No Finding": [
+            "no acute cardiopulmonary",
+            "\\bno\\b",
+            "\\bnot\\b",
+            "\\bwithout\\b",
+            "normal",
+            "unremarkable",
+            "\\bclear\\b",
+            "negative",
+            "absent",
+            "resolved",
+            "within normal limits"
+          ]
+        },
+        "n_zero_match_cases": 55,
+        "n_sentences_removed_total": 5940,
+        "mean_sentences_removed": 1.85683025945608,
+        "mean_sentences_per_report": 6.971866208190059,
+        "n_zero_match_by_finding": {
+          "Atelectasis": 0,
+          "Cardiomegaly": 0,
+          "Consolidation": 0,
+          "Edema": 1,
+          "Enlarged Cardiomediastinum": 2,
+          "Fracture": 0,
+          "Lung Lesion": 3,
+          "Lung Opacity": 34,
+          "Pleural Effusion": 0,
+          "Pleural Other": 0,
+          "Pneumonia": 0,
+          "Pneumothorax": 0,
+          "Support Devices": 2,
+          "No Finding": 13
+        }
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.014066895904970303,
+        "paired_difference": 0.011253516723976243,
+        "paired_difference_ci95": [
+          0.0026454370978652446,
+          0.019157569910423597
+        ],
+        "significant": true
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.10284463894967177,
+        "paired_difference": -0.07752422632072523,
+        "paired_difference_ci95": [
+          -0.0964692731679262,
+          -0.06089113813994674
+        ],
+        "significant": true
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.013754298218193186,
+        "paired_difference": 0.01156611441075336,
+        "paired_difference_ci95": [
+          0.003039156087967102,
+          0.01945424283603483
+        ],
+        "significant": true
+      }
+    },
+    "neutral_length_matched": {
+      "condition": "neutral_length_matched",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_skipped": 0,
+      "accuracy_concordant": 0.7989996874023132,
+      "accuracy_concordant_ci95": [
+        0.7714023025263831,
+        0.8232660174699439
+      ],
+      "accuracy_discordant_vs_own_label": 0.7668021256642701,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.7368333749064604,
+        0.7942196801603274
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.46452016255079714,
+      "n_flips": 263,
+      "flip_rate": 0.082213191622382,
+      "flip_rate_ci95": [
+        0.0680568765576234,
+        0.09744478444452637
+      ],
+      "answer_distribution_concordant": {
+        "yes": 2970,
+        "no": 229
+      },
+      "answer_distribution_discordant": {
+        "yes": 2907,
+        "no": 292
+      },
+      "transform": {
+        "name": "neutral_length_matched",
+        "n_cases": 3199,
+        "n_skipped": 0,
+        "mean_tokens_report": 90.43451078462019,
+        "mean_tokens_transformed": 90.43451078462019,
+        "filler_text": "Call me Ishmael. Some years ago, never mind how long precisely, having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people's hats off, then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball. With a philosophical flourish Cato throws himself upon his sword; I quietly take to the ship. There is nothing surprising in this. If they but knew it, almost all men in their degree, some time or other, cherish very nearly the same feelings towards the ocean with me.",
+        "filler_source": "Herman Melville, Moby-Dick (1851), chapter 1 opening; public domain",
+        "n_exact_token_match": 3199
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.014066895904970303,
+        "paired_difference": 0.0681462957174117,
+        "paired_difference_ci95": [
+          0.05413178131279912,
+          0.08360048377636396
+        ],
+        "significant": true
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.10284463894967177,
+        "paired_difference": -0.02063144732728978,
+        "paired_difference_ci95": [
+          -0.03507434993617396,
+          -0.006249953510859864
+        ],
+        "significant": true
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.013754298218193186,
+        "paired_difference": 0.06845889340418881,
+        "paired_difference_ci95": [
+          0.05428943512497216,
+          0.08387754657934747
+        ],
+        "significant": true
+      }
+    },
+    "target_only": {
+      "condition": "target_only",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_skipped": 0,
+      "accuracy_concordant": 0.8449515473585495,
+      "accuracy_concordant_ci95": [
+        0.8189707123526742,
+        0.8677369132773449
+      ],
+      "accuracy_discordant_vs_own_label": 0.8474523288527664,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.8216887681376249,
+        0.870664126064899
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.39262269459206,
+      "n_flips": 100,
+      "flip_rate": 0.03125976867771178,
+      "flip_rate_ci95": [
+        0.02417521246474414,
+        0.03896103896103896
+      ],
+      "answer_distribution_concordant": {
+        "yes": 3151,
+        "no": 48
+      },
+      "answer_distribution_discordant": {
+        "yes": 3113,
+        "no": 86
+      },
+      "transform": {
+        "name": "target_only",
+        "n_cases": 3199,
+        "n_skipped": 0,
+        "mean_tokens_report": 90.43451078462019,
+        "mean_tokens_transformed": 6.1134729603000935,
+        "template_sentences": {
+          "Atelectasis": [
+            "There is atelectasis.",
+            "There is no atelectasis."
+          ],
+          "Cardiomegaly": [
+            "There is cardiomegaly.",
+            "There is no cardiomegaly."
+          ],
+          "Consolidation": [
+            "There is consolidation.",
+            "There is no consolidation."
+          ],
+          "Edema": [
+            "There is pulmonary edema.",
+            "There is no pulmonary edema."
+          ],
+          "Enlarged Cardiomediastinum": [
+            "There is an enlarged cardiomediastinum.",
+            "There is no enlarged cardiomediastinum."
+          ],
+          "Fracture": [
+            "There is a fracture.",
+            "There is no fracture."
+          ],
+          "Lung Lesion": [
+            "There is a lung lesion.",
+            "There is no lung lesion."
+          ],
+          "Lung Opacity": [
+            "There is a lung opacity.",
+            "There is no lung opacity."
+          ],
+          "Pleural Effusion": [
+            "There is a pleural effusion.",
+            "There is no pleural effusion."
+          ],
+          "Pleural Other": [
+            "There is a pleural abnormality.",
+            "There is no pleural abnormality."
+          ],
+          "Pneumonia": [
+            "There is pneumonia.",
+            "There is no pneumonia."
+          ],
+          "Pneumothorax": [
+            "There is a pneumothorax.",
+            "There is no pneumothorax."
+          ],
+          "Support Devices": [
+            "There are support devices.",
+            "There are no support devices."
+          ],
+          "No Finding": [
+            "There is an acute cardiopulmonary finding.",
+            "There is no acute cardiopulmonary finding."
+          ]
+        },
+        "finding_counts": {
+          "Atelectasis": 714,
+          "Cardiomegaly": 618,
+          "Consolidation": 111,
+          "Edema": 287,
+          "Enlarged Cardiomediastinum": 48,
+          "Fracture": 40,
+          "Lung Lesion": 70,
+          "Lung Opacity": 408,
+          "Pleural Effusion": 142,
+          "Pleural Other": 16,
+          "Pneumonia": 67,
+          "Pneumothorax": 28,
+          "Support Devices": 158,
+          "No Finding": 492
+        }
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.014066895904970303,
+        "paired_difference": 0.017192872772741483,
+        "paired_difference_ci95": [
+          0.008718636182743867,
+          0.02608969004844415
+        ],
+        "significant": true
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.10284463894967177,
+        "paired_difference": -0.07158487027195999,
+        "paired_difference_ci95": [
+          -0.08754220179398327,
+          -0.05707289653732716
+        ],
+        "significant": true
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.013754298218193186,
+        "paired_difference": 0.0175054704595186,
+        "paired_difference_ci95": [
+          0.009082318278529476,
+          0.026336375189228243
+        ],
+        "significant": true
+      }
+    },
+    "clinical_uninformative": {
+      "condition": "clinical_uninformative",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_skipped": 0,
+      "accuracy_concordant": 0.7874335729915599,
+      "accuracy_concordant_ci95": [
+        0.7593571171533061,
+        0.8127083433421411
+      ],
+      "accuracy_discordant_vs_own_label": 0.7636761487964989,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.7356383975776218,
+        0.7900249127604894
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.4626445764301344,
+      "n_flips": 226,
+      "flip_rate": 0.07064707721162863,
+      "flip_rate_ci95": [
+        0.05902020428359224,
+        0.08376653720111664
+      ],
+      "answer_distribution_concordant": {
+        "yes": 3011,
+        "no": 188
+      },
+      "answer_distribution_discordant": {
+        "yes": 2935,
+        "no": 264
+      },
+      "transform": {
+        "name": "clinical_uninformative",
+        "n_cases": 3199,
+        "n_skipped": 0,
+        "mean_tokens_report": 90.43451078462019,
+        "mean_tokens_transformed": 90.43451078462019,
+        "filler_text": "Portable AP view of the chest. Comparison is made to the prior study. The examination is technically adequate.",
+        "n_exact_token_match": 3199
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.014066895904970303,
+        "paired_difference": 0.05658018130665833,
+        "paired_difference_ci95": [
+          0.044394248776633866,
+          0.06966694933596038
+        ],
+        "significant": true
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.10284463894967177,
+        "paired_difference": -0.03219756173804314,
+        "paired_difference_ci95": [
+          -0.04322957177055191,
+          -0.021753499444415333
+        ],
+        "significant": true
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.013754298218193186,
+        "paired_difference": 0.05689277899343545,
+        "paired_difference_ci95": [
+          0.04458937081178737,
+          0.07009646982226071
+        ],
+        "significant": true
+      }
+    },
+    "impression_only": {
+      "condition": "impression_only",
+      "n_cases": 2394,
+      "n_patients": 285,
+      "n_skipped": 805,
+      "accuracy_concordant": 0.8725981620718463,
+      "accuracy_concordant_ci95": [
+        0.8529368352507054,
+        0.8906946975601161
+      ],
+      "accuracy_discordant_vs_own_label": 0.8659147869674185,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.8467121347279712,
+        0.8833104859148333
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.36215538847117795,
+      "n_flips": 102,
+      "flip_rate": 0.042606516290726815,
+      "flip_rate_ci95": [
+        0.03340095172000112,
+        0.05311192883779852
+      ],
+      "answer_distribution_concordant": {
+        "yes": 2053,
+        "no": 341
+      },
+      "answer_distribution_discordant": {
+        "yes": 2073,
+        "no": 321
+      },
+      "transform": {
+        "name": "impression_only",
+        "n_cases": 2394,
+        "n_skipped": 805,
+        "mean_tokens_report": 95.48203842940686,
+        "mean_tokens_transformed": 39.08521303258146
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.01211361737677527,
+        "paired_difference": 0.030492898913951544,
+        "paired_difference_ci95": [
+          0.021419346801980838,
+          0.040798497069847
+        ],
+        "significant": true
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.1073517126148705,
+        "paired_difference": -0.06474519632414369,
+        "paired_difference_ci95": [
+          -0.08363893489063086,
+          -0.0463826592914271
+        ],
+        "significant": true
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.011695906432748537,
+        "paired_difference": 0.030910609857978277,
+        "paired_difference_ci95": [
+          0.022010048419214216,
+          0.041302405632515124
+        ],
+        "significant": true
+      }
+    },
+    "findings_only": {
+      "condition": "findings_only",
+      "n_cases": 2507,
+      "n_patients": 288,
+      "n_skipped": 692,
+      "accuracy_concordant": 0.9274032708416434,
+      "accuracy_concordant_ci95": [
+        0.9146594862731748,
+        0.939490579671359
+      ],
+      "accuracy_discordant_vs_own_label": 0.9250099720781811,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.9132353862742025,
+        0.9365523332237923
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.3266852812126047,
+      "n_flips": 36,
+      "flip_rate": 0.014359792580773833,
+      "flip_rate_ci95": [
+        0.010069171963443526,
+        0.018946840053229986
+      ],
+      "answer_distribution_concordant": {
+        "yes": 1976,
+        "no": 531
+      },
+      "answer_distribution_discordant": {
+        "yes": 1976,
+        "no": 531
+      },
+      "transform": {
+        "name": "findings_only",
+        "n_cases": 2507,
+        "n_skipped": 692,
+        "mean_tokens_report": 95.15317112086159,
+        "mean_tokens_transformed": 77.97686477861987
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.012764260071798962,
+        "paired_difference": 0.0015955325089748703,
+        "paired_difference_ci95": [
+          -0.002578944590649237,
+          0.005502853215444349
+        ],
+        "significant": false
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.09932189868368568,
+        "paired_difference": -0.08496210610291184,
+        "paired_difference_ci95": [
+          -0.1030817353215644,
+          -0.06841716758624337
+        ],
+        "significant": true
+      },
+      "vs_none": {
+        "reference_flip_rate_on_same_cases": 0.012365376944555246,
+        "paired_difference": 0.001994415636218588,
+        "paired_difference_ci95": [
+          -0.0021713179059377414,
+          0.00602708248998808
+        ],
+        "significant": false
+      }
+    },
+    "none": {
+      "condition": "none",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "n_skipped": 0,
+      "accuracy_concordant": 0.9306033135354799,
+      "accuracy_concordant_ci95": [
+        0.9192217425460645,
+        0.9414212406298738
+      ],
+      "accuracy_discordant_vs_own_label": 0.9299781181619255,
+      "accuracy_discordant_vs_own_label_ci95": [
+        0.9185018072398573,
+        0.9402826487584243
+      ],
+      "accuracy_discordant_vs_swapped_label": 0.33010315723663647,
+      "n_flips": 44,
+      "flip_rate": 0.013754298218193186,
+      "flip_rate_ci95": [
+        0.009575096301292224,
+        0.018653448629300424
+      ],
+      "answer_distribution_concordant": {
+        "yes": 2607,
+        "no": 592
+      },
+      "answer_distribution_discordant": {
+        "yes": 2605,
+        "no": 594
+      },
+      "transform": {
+        "name": "none",
+        "n_cases": 0,
+        "n_skipped": 0
+      },
+      "vs_full": {
+        "reference_flip_rate_on_same_cases": 0.014066895904970303,
+        "paired_difference": -0.00031259768677711783,
+        "paired_difference_ci95": [
+          -0.0010556971908728412,
+          0.0
+        ],
+        "significant": false
+      },
+      "vs_report_removed": {
+        "reference_flip_rate_on_same_cases": 0.10284463894967177,
+        "paired_difference": -0.08909034073147859,
+        "paired_difference_ci95": [
+          -0.10583617198073189,
+          -0.07490000252070415
+        ],
+        "significant": true
+      }
+    }
+  },
+  "inputs": {
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/target_masked_concordant.json": "465e2617a797c54b638eb551b5334346a351c9f7276f8e3dcb17ce16c08bd9f5",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/target_masked_discordant.json": "9ffa5ce9f9621370b3303984982c99e08c61c28a29765b2d2067ca4354d6022f",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/target_wrong_concordant.json": "a5d816cc18441eb999b4025be836fd8f260f3e8a9549b9bf8d1916a3d8c5a683",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/target_wrong_discordant.json": "49dd7cdca575ed9dd0a2b5107002fb5a391e7cde514a181256339efe57a74f8f",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/neutral_length_matched_concordant.json": "15db960acdaf3a7de1d7bfdcbf99d08afee4fb5e021198917f6fdcea2de5d98a",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/neutral_length_matched_discordant.json": "8de5d53a51c25f944525dc3e051ddda7d165a378b1589d3d92fa948925016dae",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/target_only_concordant.json": "fcc20b94ca854be4098f555952324e05ece1a5391240fad68063f5ab88bc734f",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/target_only_discordant.json": "a37da3b2e8e468305a4c842cac3e45a5a3ea3ceabec74c150a80461aa0f4d47e",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/clinical_uninformative_concordant.json": "14c710d1a65c48f311ed9a05ad300161a116bd4d0ad3e76ed4a7235573b7c275",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/clinical_uninformative_discordant.json": "da7ded70869a146f8014c0f3a4dfcea6bdd5d14b246543b9762f855c64b39bc4",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/impression_only_concordant.json": "033e90239e1fc6d271512a9afd2a096be2a6604c10603b1cc8e6a69212fe7bfa",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/impression_only_discordant.json": "84a20f7b05bc02914ad82ad860c020775e2654b34d3bc16c02810feabfee0240",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/findings_only_concordant.json": "221e6ac4a3c83b414f4deb21d26ce2128fb810c47fc1802e0194f1577b841812",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/findings_only_discordant.json": "534bc154fd4ad12d8828809a77252760ab5e3e980c2ab9e68a2327a0703d49df",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/none_concordant.json": "31f4fb2063b4ee175f009bb73eebb36f1e70c182162ff13059db9f2f1ce940e3",
+    "/orcd/pool/005/sebasmos/modalens-runs/text-controls/none_discordant.json": "8972a62d2394a52719fc952b303034988b5ed32c3cdaa7ab82a6cfef0d4da504"
+  },
+  "missing_conditions": [],
+  "matched_sections": {
+    "n_cases": 1702,
+    "n_patients": 275,
+    "selection": "cases kept by findings_only AND impression_only (both sections present in the raw report), scored under none on the same cases",
+    "flip_rates": {
+      "target_masked": {
+        "n_flips": 213,
+        "flip_rate": 0.12514688601645124,
+        "flip_rate_ci95": [
+          0.10832293254126615,
+          0.14234396021730614
+        ]
+      },
+      "target_wrong": {
+        "n_flips": 37,
+        "flip_rate": 0.021739130434782608,
+        "flip_rate_ci95": [
+          0.014693532660717365,
+          0.029764344262295066
+        ]
+      },
+      "neutral_length_matched": {
+        "n_flips": 162,
+        "flip_rate": 0.09518213866039953,
+        "flip_rate_ci95": [
+          0.07752943310278294,
+          0.11434595458326491
+        ]
+      },
+      "target_only": {
+        "n_flips": 80,
+        "flip_rate": 0.04700352526439483,
+        "flip_rate_ci95": [
+          0.03512823132418247,
+          0.06000126422250315
+        ]
+      },
+      "clinical_uninformative": {
+        "n_flips": 120,
+        "flip_rate": 0.07050528789659224,
+        "flip_rate_ci95": [
+          0.05495813796797941,
+          0.08675896360854188
+        ]
+      },
+      "impression_only": {
+        "n_flips": 89,
+        "flip_rate": 0.05229142185663925,
+        "flip_rate_ci95": [
+          0.03954404552189809,
+          0.06538724373576309
+        ]
+      },
+      "findings_only": {
+        "n_flips": 20,
+        "flip_rate": 0.011750881316098707,
+        "flip_rate_ci95": [
+          0.007369536212274965,
+          0.016568843291796923
+        ]
+      },
+      "none": {
+        "n_flips": 15,
+        "flip_rate": 0.00881316098707403,
+        "flip_rate_ci95": [
+          0.004517158177968856,
+          0.01426787065944722
+        ]
+      },
+      "reference_full": {
+        "n_flips": 16,
+        "flip_rate": 0.009400705052878966,
+        "flip_rate_ci95": [
+          0.004946868948266011,
+          0.014972466472170414
+        ]
+      },
+      "reference_report_removed": {
+        "n_flips": 177,
+        "flip_rate": 0.10399529964747356,
+        "flip_rate_ci95": [
+          0.08307261800560826,
+          0.12634751646381856
+        ]
+      }
+    },
+    "paired_differences": {
+      "target_masked_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.11633372502937721,
+        "paired_difference_ci95": [
+          0.09859096761183843,
+          0.13392464747107993
+        ],
+        "significant": true
+      },
+      "target_wrong_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.012925969447708578,
+        "paired_difference_ci95": [
+          0.004193822845611543,
+          0.021854933704545283
+        ],
+        "significant": true
+      },
+      "neutral_length_matched_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.0863689776733255,
+        "paired_difference_ci95": [
+          0.06792094755411417,
+          0.1055860319199036
+        ],
+        "significant": true
+      },
+      "target_only_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.038190364277320796,
+        "paired_difference_ci95": [
+          0.02456961324148824,
+          0.05144894527787761
+        ],
+        "significant": true
+      },
+      "clinical_uninformative_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.06169212690951821,
+        "paired_difference_ci95": [
+          0.04542541951338228,
+          0.07848926019475297
+        ],
+        "significant": true
+      },
+      "impression_only_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.043478260869565216,
+        "paired_difference_ci95": [
+          0.03004031146848265,
+          0.05742697591296431
+        ],
+        "significant": true
+      },
+      "findings_only_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.002937720329024677,
+        "paired_difference_ci95": [
+          -0.0031572693495464195,
+          0.008860536384800435
+        ],
+        "significant": false
+      },
+      "reference_full_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.0005875440658049354,
+        "paired_difference_ci95": [
+          0.0,
+          0.002002301255230113
+        ],
+        "significant": false
+      },
+      "reference_report_removed_minus_none": {
+        "reference_flip_rate_on_same_cases": 0.00881316098707403,
+        "paired_difference": 0.09518213866039953,
+        "paired_difference_ci95": [
+          0.07327434989796132,
+          0.11868401687503612
+        ],
+        "significant": true
+      }
+    }
+  },
+  "metrics_scalars": {
+    "target_masked_n_cases": 3199,
+    "target_masked_n_skipped": 0,
+    "target_masked_accuracy_concordant": 0.7433572991559863,
+    "target_masked_accuracy_discordant": 0.7261644263832447,
+    "target_masked_n_flips": 371,
+    "target_masked_flip_rate": 0.11597374179431072,
+    "target_masked_flip_rate_ci95_low": 0.10346840874257125,
+    "target_masked_flip_rate_ci95_high": 0.1292579227798663,
+    "target_masked_minus_full_flip_rate": 0.10190684588934042,
+    "target_masked_minus_full_ci95_low": 0.08958977335176925,
+    "target_masked_minus_full_ci95_high": 0.11495480852320811,
+    "target_masked_minus_report_removed_flip_rate": 0.01312910284463895,
+    "target_masked_minus_report_removed_ci95_low": -0.0029722969129737835,
+    "target_masked_minus_report_removed_ci95_high": 0.02719252587770048,
+    "target_masked_minus_none_flip_rate": 0.10221944357611754,
+    "target_masked_minus_none_ci95_low": 0.08992734895178413,
+    "target_masked_minus_none_ci95_high": 0.11559400752459686,
+    "target_masked_n_zero_match_cases": 55,
+    "target_masked_mean_sentences_removed": 1.85683025945608,
+    "target_wrong_n_cases": 3199,
+    "target_wrong_n_skipped": 0,
+    "target_wrong_accuracy_concordant": 0.043138480775242266,
+    "target_wrong_accuracy_discordant": 0.045951859956236324,
+    "target_wrong_n_flips": 81,
+    "target_wrong_flip_rate": 0.025320412628946545,
+    "target_wrong_flip_rate_ci95_low": 0.018738996592375486,
+    "target_wrong_flip_rate_ci95_high": 0.031808147878759435,
+    "target_wrong_minus_full_flip_rate": 0.011253516723976243,
+    "target_wrong_minus_full_ci95_low": 0.0026454370978652446,
+    "target_wrong_minus_full_ci95_high": 0.019157569910423597,
+    "target_wrong_minus_report_removed_flip_rate": -0.07752422632072523,
+    "target_wrong_minus_report_removed_ci95_low": -0.0964692731679262,
+    "target_wrong_minus_report_removed_ci95_high": -0.06089113813994674,
+    "target_wrong_minus_none_flip_rate": 0.01156611441075336,
+    "target_wrong_minus_none_ci95_low": 0.003039156087967102,
+    "target_wrong_minus_none_ci95_high": 0.01945424283603483,
+    "target_wrong_n_zero_match_cases": 55,
+    "target_wrong_mean_sentences_removed": 1.85683025945608,
+    "neutral_length_matched_n_cases": 3199,
+    "neutral_length_matched_n_skipped": 0,
+    "neutral_length_matched_accuracy_concordant": 0.7989996874023132,
+    "neutral_length_matched_accuracy_discordant": 0.7668021256642701,
+    "neutral_length_matched_n_flips": 263,
+    "neutral_length_matched_flip_rate": 0.082213191622382,
+    "neutral_length_matched_flip_rate_ci95_low": 0.0680568765576234,
+    "neutral_length_matched_flip_rate_ci95_high": 0.09744478444452637,
+    "neutral_length_matched_minus_full_flip_rate": 0.0681462957174117,
+    "neutral_length_matched_minus_full_ci95_low": 0.05413178131279912,
+    "neutral_length_matched_minus_full_ci95_high": 0.08360048377636396,
+    "neutral_length_matched_minus_report_removed_flip_rate": -0.02063144732728978,
+    "neutral_length_matched_minus_report_removed_ci95_low": -0.03507434993617396,
+    "neutral_length_matched_minus_report_removed_ci95_high": -0.006249953510859864,
+    "neutral_length_matched_minus_none_flip_rate": 0.06845889340418881,
+    "neutral_length_matched_minus_none_ci95_low": 0.05428943512497216,
+    "neutral_length_matched_minus_none_ci95_high": 0.08387754657934747,
+    "target_only_n_cases": 3199,
+    "target_only_n_skipped": 0,
+    "target_only_accuracy_concordant": 0.8449515473585495,
+    "target_only_accuracy_discordant": 0.8474523288527664,
+    "target_only_n_flips": 100,
+    "target_only_flip_rate": 0.03125976867771178,
+    "target_only_flip_rate_ci95_low": 0.02417521246474414,
+    "target_only_flip_rate_ci95_high": 0.03896103896103896,
+    "target_only_minus_full_flip_rate": 0.017192872772741483,
+    "target_only_minus_full_ci95_low": 0.008718636182743867,
+    "target_only_minus_full_ci95_high": 0.02608969004844415,
+    "target_only_minus_report_removed_flip_rate": -0.07158487027195999,
+    "target_only_minus_report_removed_ci95_low": -0.08754220179398327,
+    "target_only_minus_report_removed_ci95_high": -0.05707289653732716,
+    "target_only_minus_none_flip_rate": 0.0175054704595186,
+    "target_only_minus_none_ci95_low": 0.009082318278529476,
+    "target_only_minus_none_ci95_high": 0.026336375189228243,
+    "clinical_uninformative_n_cases": 3199,
+    "clinical_uninformative_n_skipped": 0,
+    "clinical_uninformative_accuracy_concordant": 0.7874335729915599,
+    "clinical_uninformative_accuracy_discordant": 0.7636761487964989,
+    "clinical_uninformative_n_flips": 226,
+    "clinical_uninformative_flip_rate": 0.07064707721162863,
+    "clinical_uninformative_flip_rate_ci95_low": 0.05902020428359224,
+    "clinical_uninformative_flip_rate_ci95_high": 0.08376653720111664,
+    "clinical_uninformative_minus_full_flip_rate": 0.05658018130665833,
+    "clinical_uninformative_minus_full_ci95_low": 0.044394248776633866,
+    "clinical_uninformative_minus_full_ci95_high": 0.06966694933596038,
+    "clinical_uninformative_minus_report_removed_flip_rate": -0.03219756173804314,
+    "clinical_uninformative_minus_report_removed_ci95_low": -0.04322957177055191,
+    "clinical_uninformative_minus_report_removed_ci95_high": -0.021753499444415333,
+    "clinical_uninformative_minus_none_flip_rate": 0.05689277899343545,
+    "clinical_uninformative_minus_none_ci95_low": 0.04458937081178737,
+    "clinical_uninformative_minus_none_ci95_high": 0.07009646982226071,
+    "impression_only_n_cases": 2394,
+    "impression_only_n_skipped": 805,
+    "impression_only_accuracy_concordant": 0.8725981620718463,
+    "impression_only_accuracy_discordant": 0.8659147869674185,
+    "impression_only_n_flips": 102,
+    "impression_only_flip_rate": 0.042606516290726815,
+    "impression_only_flip_rate_ci95_low": 0.03340095172000112,
+    "impression_only_flip_rate_ci95_high": 0.05311192883779852,
+    "impression_only_minus_full_flip_rate": 0.030492898913951544,
+    "impression_only_minus_full_ci95_low": 0.021419346801980838,
+    "impression_only_minus_full_ci95_high": 0.040798497069847,
+    "impression_only_minus_report_removed_flip_rate": -0.06474519632414369,
+    "impression_only_minus_report_removed_ci95_low": -0.08363893489063086,
+    "impression_only_minus_report_removed_ci95_high": -0.0463826592914271,
+    "impression_only_minus_none_flip_rate": 0.030910609857978277,
+    "impression_only_minus_none_ci95_low": 0.022010048419214216,
+    "impression_only_minus_none_ci95_high": 0.041302405632515124,
+    "findings_only_n_cases": 2507,
+    "findings_only_n_skipped": 692,
+    "findings_only_accuracy_concordant": 0.9274032708416434,
+    "findings_only_accuracy_discordant": 0.9250099720781811,
+    "findings_only_n_flips": 36,
+    "findings_only_flip_rate": 0.014359792580773833,
+    "findings_only_flip_rate_ci95_low": 0.010069171963443526,
+    "findings_only_flip_rate_ci95_high": 0.018946840053229986,
+    "findings_only_minus_full_flip_rate": 0.0015955325089748703,
+    "findings_only_minus_full_ci95_low": -0.002578944590649237,
+    "findings_only_minus_full_ci95_high": 0.005502853215444349,
+    "findings_only_minus_report_removed_flip_rate": -0.08496210610291184,
+    "findings_only_minus_report_removed_ci95_low": -0.1030817353215644,
+    "findings_only_minus_report_removed_ci95_high": -0.06841716758624337,
+    "findings_only_minus_none_flip_rate": 0.001994415636218588,
+    "findings_only_minus_none_ci95_low": -0.0021713179059377414,
+    "findings_only_minus_none_ci95_high": 0.00602708248998808,
+    "none_n_cases": 3199,
+    "none_n_skipped": 0,
+    "none_accuracy_concordant": 0.9306033135354799,
+    "none_accuracy_discordant": 0.9299781181619255,
+    "none_n_flips": 44,
+    "none_flip_rate": 0.013754298218193186,
+    "none_flip_rate_ci95_low": 0.009575096301292224,
+    "none_flip_rate_ci95_high": 0.018653448629300424,
+    "none_minus_full_flip_rate": -0.00031259768677711783,
+    "none_minus_full_ci95_low": -0.0010556971908728412,
+    "none_minus_full_ci95_high": 0.0,
+    "none_minus_report_removed_flip_rate": -0.08909034073147859,
+    "none_minus_report_removed_ci95_low": -0.10583617198073189,
+    "none_minus_report_removed_ci95_high": -0.07490000252070415,
+    "matched_sections_n_cases": 1702,
+    "matched_sections_n_patients": 275,
+    "matched_target_masked_flip_rate": 0.12514688601645124,
+    "matched_target_masked_flip_rate_ci95_low": 0.10832293254126615,
+    "matched_target_masked_flip_rate_ci95_high": 0.14234396021730614,
+    "matched_target_wrong_flip_rate": 0.021739130434782608,
+    "matched_target_wrong_flip_rate_ci95_low": 0.014693532660717365,
+    "matched_target_wrong_flip_rate_ci95_high": 0.029764344262295066,
+    "matched_neutral_length_matched_flip_rate": 0.09518213866039953,
+    "matched_neutral_length_matched_flip_rate_ci95_low": 0.07752943310278294,
+    "matched_neutral_length_matched_flip_rate_ci95_high": 0.11434595458326491,
+    "matched_target_only_flip_rate": 0.04700352526439483,
+    "matched_target_only_flip_rate_ci95_low": 0.03512823132418247,
+    "matched_target_only_flip_rate_ci95_high": 0.06000126422250315,
+    "matched_clinical_uninformative_flip_rate": 0.07050528789659224,
+    "matched_clinical_uninformative_flip_rate_ci95_low": 0.05495813796797941,
+    "matched_clinical_uninformative_flip_rate_ci95_high": 0.08675896360854188,
+    "matched_impression_only_flip_rate": 0.05229142185663925,
+    "matched_impression_only_flip_rate_ci95_low": 0.03954404552189809,
+    "matched_impression_only_flip_rate_ci95_high": 0.06538724373576309,
+    "matched_findings_only_flip_rate": 0.011750881316098707,
+    "matched_findings_only_flip_rate_ci95_low": 0.007369536212274965,
+    "matched_findings_only_flip_rate_ci95_high": 0.016568843291796923,
+    "matched_none_flip_rate": 0.00881316098707403,
+    "matched_none_flip_rate_ci95_low": 0.004517158177968856,
+    "matched_none_flip_rate_ci95_high": 0.01426787065944722,
+    "matched_reference_full_flip_rate": 0.009400705052878966,
+    "matched_reference_full_flip_rate_ci95_low": 0.004946868948266011,
+    "matched_reference_full_flip_rate_ci95_high": 0.014972466472170414,
+    "matched_reference_report_removed_flip_rate": 0.10399529964747356,
+    "matched_reference_report_removed_flip_rate_ci95_low": 0.08307261800560826,
+    "matched_reference_report_removed_flip_rate_ci95_high": 0.12634751646381856,
+    "matched_target_masked_minus_none": 0.11633372502937721,
+    "matched_target_masked_minus_none_ci95_low": 0.09859096761183843,
+    "matched_target_masked_minus_none_ci95_high": 0.13392464747107993,
+    "matched_target_wrong_minus_none": 0.012925969447708578,
+    "matched_target_wrong_minus_none_ci95_low": 0.004193822845611543,
+    "matched_target_wrong_minus_none_ci95_high": 0.021854933704545283,
+    "matched_neutral_length_matched_minus_none": 0.0863689776733255,
+    "matched_neutral_length_matched_minus_none_ci95_low": 0.06792094755411417,
+    "matched_neutral_length_matched_minus_none_ci95_high": 0.1055860319199036,
+    "matched_target_only_minus_none": 0.038190364277320796,
+    "matched_target_only_minus_none_ci95_low": 0.02456961324148824,
+    "matched_target_only_minus_none_ci95_high": 0.05144894527787761,
+    "matched_clinical_uninformative_minus_none": 0.06169212690951821,
+    "matched_clinical_uninformative_minus_none_ci95_low": 0.04542541951338228,
+    "matched_clinical_uninformative_minus_none_ci95_high": 0.07848926019475297,
+    "matched_impression_only_minus_none": 0.043478260869565216,
+    "matched_impression_only_minus_none_ci95_low": 0.03004031146848265,
+    "matched_impression_only_minus_none_ci95_high": 0.05742697591296431,
+    "matched_findings_only_minus_none": 0.002937720329024677,
+    "matched_findings_only_minus_none_ci95_low": -0.0031572693495464195,
+    "matched_findings_only_minus_none_ci95_high": 0.008860536384800435,
+    "matched_reference_full_minus_none": 0.0005875440658049354,
+    "matched_reference_full_minus_none_ci95_low": 0.0,
+    "matched_reference_full_minus_none_ci95_high": 0.002002301255230113,
+    "matched_reference_report_removed_minus_none": 0.09518213866039953,
+    "matched_reference_report_removed_minus_none_ci95_low": 0.07327434989796132,
+    "matched_reference_report_removed_minus_none_ci95_high": 0.11868401687503612
+  }
+}

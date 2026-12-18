@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "20261204T122814Z-mimic-cxr-w5b-maira2-medgemma-4ec6b18e-seed0",
+  "status": "completed",
+  "task": "Wave 5B MAIRA-2 two-image longitudinal conditioning (I_prior, I_curr, R_prior) and 3-way interval-change classification on same-patient MIMIC-CXR pairs (google/medgemma-27b-it).",
+  "started_at": "2026-12-04T12:28:14Z",
+  "finished_at": "2026-12-04T12:28:14Z",
+  "git_commit": "4ec6b18e0050f456aaeedb6fce3f81dd777013e8",
+  "command": [
+    "python scripts/run_wave5b_two_image_maira2.py --arch medgemma --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "Same-patient longitudinal two-image (I_prior, I_curr, R_prior) vs single-image (+R, -R, MIT-3b) binary finding and 3-way interval-change classification",
+    "answer_labels": [
+      "yes",
+      "no",
+      "new_or_worsened",
+      "resolved_or_improved",
+      "unchanged"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR same-patient test pairs (work/modalens-runs/pairs/mimic_test.json)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Same-patient stratified subsample (seed=0) with 2,000-rep patient-clustered CIs"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B300 SXM6 AC, 275040 MiB (mit_preemptable), bf16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "c22d50335fdd5df53d03a839f8ee0f26e14e9d8a0020f93ccc040dc855417319"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "b16d34758e28415da9f1a05f30f81a57f936dd1ba1e4f128bbcef65022690cab",
+      "size_bytes": 9430,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "44a86c3f299003fcc17db5a9c3c9a4754adcca84c5a0e46a32e091b3887e9cd7",
+      "size_bytes": 455,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "14d6546c359a1aaa9ba7fe12d73afb4486236849d68cd1f5d78c857b33f4541f",
+      "size_bytes": 595,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "c22d50335fdd5df53d03a839f8ee0f26e14e9d8a0020f93ccc040dc855417319",
+      "size_bytes": 186,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_boot": 2000,
+    "seed": 0,
+    "no_report_flip": 0.3025,
+    "no_report_chg_disc_acc": 0.43333333333333335,
+    "no_report_conc_bal_acc": 0.750370825021738,
+    "single_prior_report_flip": 0.305,
+    "single_prior_report_chg_disc_acc": 0.42333333333333334,
+    "single_prior_report_conc_bal_acc": 0.7577106030382077,
+    "single_prior_report_interval_macro_f1": 0.39823744693309915,
+    "single_prior_report_interval_bal_acc": 0.519788471432572,
+    "describe_first_flip": 0.3575,
+    "describe_first_chg_disc_acc": 0.5333333333333333,
+    "describe_first_conc_bal_acc": 0.6555419160145262,
+    "describe_first_interval_macro_f1": 0.39443205410276905,
+    "describe_first_interval_bal_acc": 0.49866666666666665,
+    "two_image_flip": 0.1975,
+    "two_image_chg_disc_acc": 0.30666666666666664,
+    "two_image_conc_bal_acc": 0.678763234617155,
+    "two_image_interval_macro_f1": 0.393576904735703,
+    "two_image_interval_bal_acc": 0.5290509106868554
+  },
+  "limitations": [
+    "Evaluated on same-patient MIMIC-CXR frontal pairs where both prior and current CheXpert labels are available."
+  ]
+}

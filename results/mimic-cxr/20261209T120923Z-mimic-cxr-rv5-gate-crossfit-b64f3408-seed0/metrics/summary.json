@@ -1,0 +1,725 @@
+{
+  "experiment": "RV5 (f): hybrid gate with the threshold chosen by patient-level 2-fold cross-fit instead of on the evaluation data",
+  "n_boot": 2000,
+  "seed": 0,
+  "primary_label": "asked_finding_label",
+  "labels": {
+    "asked_finding_label": "primary here: the swapped image is labelled yes when the asked finding is in that image's own CheXpert positive set (manifest label column), the same rule that labels the original image; this is the label of results/mimic-cxr/20260905T235737Z-mimic-cxr-asked-finding-rescoring-38b117a6-seed0",
+    "pairs_record_flag": "the discordant_answer field stored with the per-trial outputs. In the per-finding pairs files it is not recomputed for the asked finding: it is the same value for all 13 questions of a pair. The Wave 5 to Wave 7 drivers (decision curve, 13-question LoRA, subgroups) read this field, so manuscript numbers such as report-absent changed accuracy 41.6% are on this flag. Reported for reconciliation only."
+  },
+  "label_comparison": {
+    "n_trials": 41587,
+    "n_trials_where_the_two_swapped_image_labels_differ": 15872,
+    "n_label_changed_asked_finding_label": 8416,
+    "n_label_changed_pairs_record_flag": 18962,
+    "n_changed_under_flag_but_unchanged_under_asked_label": 13209,
+    "n_changed_under_asked_label_but_unchanged_under_flag": 2663,
+    "swapped_positive_share_asked_finding_label": 0.1536537860389064,
+    "swapped_positive_share_pairs_record_flag": 0.39637386683338544,
+    "original_positive_share": 0.15423088946064875,
+    "n_pairs_whose_flag_is_identical_across_all_13_questions": 3199,
+    "n_pairs": 3199
+  },
+  "asked_finding_label": {
+    "validation_split_outputs": "not available: no report-present, report-absent or fallback-arm per-trial outputs exist for the validation split under work/modalens-runs, so the threshold cannot be chosen on validation data",
+    "method": "patient-level 2-fold cross-fit on the test patients, labelled as such; gate score, threshold grid and net benefit (prevalence 0.15, threshold 1/6) are those of scripts/run_wave6_cpu_dca.py",
+    "gate": "defer from the report-present answer to the fallback arm when the report-absent lowercase-token logit margin contradicts the report-present answer by more than tau",
+    "primary_13q": {
+      "report_present_to_mit3b": {
+        "n_trials": 41587,
+        "n_patients": 293,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.10752779655956941,
+          "report_present_net_benefit": 0.10358084630246492,
+          "delta_vs_report_present": {
+            "point": 0.003946950257104495,
+            "low": 0.002953270122517137,
+            "high": 0.004997448209997365
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            147,
+            146
+          ],
+          "tau_selected_for_fold": [
+            "5.0",
+            "6.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.1067286469867457,
+            "low": 0.09908729801308606,
+            "high": 0.11365472895517274
+          },
+          "report_present_net_benefit": {
+            "point": 0.10329978326221312,
+            "low": 0.09613301091477457,
+            "high": 0.10981242612059568
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.09405223398743602,
+            "low": 0.08634277908476533,
+            "high": 0.10086492963763169
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.003428863724532577,
+            "low": 0.0017132512828621313,
+            "high": 0.0048312811387264095
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.012676412999309675,
+            "low": 0.010266800050250754,
+            "high": 0.015106731267376133
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.0038849130042916845,
+          "delta_min": 0.0027682321282105765,
+          "delta_max": 0.004073852636618344,
+          "delta_pct_2.5": 0.003311651943571704,
+          "delta_pct_97.5": 0.004004688538226634,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.10739452426732386,
+          "tau_selection_counts": {
+            "5.0": 15,
+            "6.0": 382,
+            "8.0": 3
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      },
+      "report_present_to_no_report": {
+        "n_trials": 41587,
+        "n_patients": 293,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.10753150277132159,
+          "report_present_net_benefit": 0.10358084630246492,
+          "delta_vs_report_present": {
+            "point": 0.0039506564688566725,
+            "low": 0.002620431936562285,
+            "high": 0.005376668294153651
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            147,
+            146
+          ],
+          "tau_selected_for_fold": [
+            "6.0",
+            "8.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.1067057410904355,
+            "low": 0.09955926914276139,
+            "high": 0.11367511496124551
+          },
+          "report_present_net_benefit": {
+            "point": 0.10329978326221312,
+            "low": 0.09613301091477457,
+            "high": 0.10981242612059568
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.09384265620079514,
+            "low": 0.0864321465897831,
+            "high": 0.10049633600331376
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.0034059578282223807,
+            "low": 0.0023199329693792516,
+            "high": 0.005476557702528927
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.012863084889640358,
+            "low": 0.010870657138172875,
+            "high": 0.015407292011127033
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.0036683632957088485,
+          "delta_min": 0.0029055384297805575,
+          "delta_max": 0.004019121607083537,
+          "delta_pct_2.5": 0.002966931765171317,
+          "delta_pct_97.5": 0.003986939714773768,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.10717797455874102,
+          "tau_selection_counts": {
+            "6.0": 319,
+            "8.0": 81
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      },
+      "report_present_to_lora_full": {
+        "n_trials": 41587,
+        "n_patients": 293,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.10950786547414779,
+          "report_present_net_benefit": 0.10358084630246492,
+          "delta_vs_report_present": {
+            "point": 0.005927019171682868,
+            "low": 0.004631582957791947,
+            "high": 0.0072289169581796694
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            147,
+            146
+          ],
+          "tau_selected_for_fold": [
+            "5.0",
+            "6.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.10910534772157374,
+            "low": 0.1018722735599695,
+            "high": 0.11584744730761422
+          },
+          "report_present_net_benefit": {
+            "point": 0.10329978326221312,
+            "low": 0.09613301091477457,
+            "high": 0.10981242612059568
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.10253743891930606,
+            "low": 0.09514749419028501,
+            "high": 0.10955790981500249
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.005805564459360618,
+            "low": 0.004205027042433034,
+            "high": 0.007346971606025946
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.00656790880226768,
+            "low": 0.00372995874207092,
+            "high": 0.009332651245041821
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.0057665665955540365,
+          "delta_min": 0.005411691798738086,
+          "delta_max": 0.005998631550907768,
+          "delta_pct_2.5": 0.005527278592918807,
+          "delta_pct_97.5": 0.00596395741249179,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.10927617785858622,
+          "tau_selection_counts": {
+            "5.0": 128,
+            "6.0": 272
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      }
+    },
+    "heldout_6q": {
+      "report_present_to_mit6_27b": {
+        "n_trials": 3618,
+        "n_patients": 62,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.22164615109117944,
+          "report_present_net_benefit": 0.21554695224970605,
+          "delta_vs_report_present": {
+            "point": 0.006099198841473391,
+            "low": 0.0028679778467768195,
+            "high": 0.009885882507415011
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            31,
+            31
+          ],
+          "tau_selected_for_fold": [
+            "6.0",
+            "6.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.2217915670299127,
+            "low": 0.19040163766482862,
+            "high": 0.24878770270633702
+          },
+          "report_present_net_benefit": {
+            "point": 0.21568014604197372,
+            "low": 0.18617931756120457,
+            "high": 0.24415823311679694
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.21439647077984536,
+            "low": 0.18443238599168416,
+            "high": 0.2426666674827041
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.006111420987938987,
+            "low": -0.00033670760434039506,
+            "high": 0.008769089147710766
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.007395096250067346,
+            "low": -0.0012552657448318364,
+            "high": 0.014211326182235648
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.00487334528720398,
+          "delta_min": -0.0003486349167841629,
+          "delta_max": 0.006815704885581947,
+          "delta_pct_2.5": 0.0022335080722738127,
+          "delta_pct_97.5": 0.006343371037084962,
+          "share_of_splits_with_positive_delta": 0.99,
+          "hybrid_net_benefit_mean": 0.22008228276202643,
+          "tau_selection_counts": {
+            "6.0": 247,
+            "1.0": 14,
+            "3.0": 41,
+            "8.0": 13,
+            "0.5": 26,
+            "4.0": 10,
+            "-1.0": 2,
+            "5.0": 43,
+            "0.0": 2,
+            "-2.0": 2
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      },
+      "report_present_to_mit3b": {
+        "n_trials": 3618,
+        "n_patients": 62,
+        "in_sample_selection": {
+          "tau": "8.0",
+          "net_benefit": 0.2185978557914652,
+          "report_present_net_benefit": 0.21554695224970605,
+          "delta_vs_report_present": {
+            "point": 0.003050903541759159,
+            "low": 0.0014536606689519727,
+            "high": 0.004730629163705613
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            31,
+            31
+          ],
+          "tau_selected_for_fold": [
+            "8.0",
+            "8.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.2187433089550008,
+            "low": 0.18915455796755212,
+            "high": 0.24728383384087788
+          },
+          "report_present_net_benefit": {
+            "point": 0.21568014604197372,
+            "low": 0.18617931756120457,
+            "high": 0.24415823311679694
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.1939355746537449,
+            "low": 0.16461148268973286,
+            "high": 0.22200098461996523
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.0030631629130270788,
+            "low": 0.0005428040782089312,
+            "high": 0.0049893481851539375
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.024807734301255907,
+            "low": 0.017563688512304172,
+            "high": 0.03163243265541392
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.0026080163657197473,
+          "delta_min": 0.0011051976261551022,
+          "delta_max": 0.0034547856478134298,
+          "delta_pct_2.5": 0.0013477280799106838,
+          "delta_pct_97.5": 0.003285839063488456,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.21781695384054223,
+          "tau_selection_counts": {
+            "8.0": 328,
+            "6.0": 72
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      }
+    }
+  },
+  "pairs_record_flag": {
+    "validation_split_outputs": "not available: no report-present, report-absent or fallback-arm per-trial outputs exist for the validation split under work/modalens-runs, so the threshold cannot be chosen on validation data",
+    "method": "patient-level 2-fold cross-fit on the test patients, labelled as such; gate score, threshold grid and net benefit (prevalence 0.15, threshold 1/6) are those of scripts/run_wave6_cpu_dca.py",
+    "gate": "defer from the report-present answer to the fallback arm when the report-absent lowercase-token logit margin contradicts the report-present answer by more than tau",
+    "primary_13q": {
+      "report_present_to_mit3b": {
+        "n_trials": 41587,
+        "n_patients": 293,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.10436786966655986,
+          "report_present_net_benefit": 0.10251754060862778,
+          "delta_vs_report_present": {
+            "point": 0.0018503290579320875,
+            "low": 0.001129790500548461,
+            "high": 0.002598701833260423
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            147,
+            146
+          ],
+          "tau_selected_for_fold": [
+            "6.0",
+            "8.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.10393745074218283,
+            "low": 0.09649113040769176,
+            "high": 0.11101505630167635
+          },
+          "report_present_net_benefit": {
+            "point": 0.10235184712887904,
+            "low": 0.09516886546776651,
+            "high": 0.10938438110932637
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.09430996009752898,
+            "low": 0.08667467653091415,
+            "high": 0.1011055063867262
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.0015856036133037876,
+            "low": 0.0005190820113083038,
+            "high": 0.0024721394786439465
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.009627490644653847,
+            "low": 0.007510174206965917,
+            "high": 0.011669738283962616
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.001699097944672305,
+          "delta_min": 0.0009915347509031613,
+          "delta_max": 0.0019050931749873268,
+          "delta_pct_2.5": 0.0013477028125033767,
+          "delta_pct_97.5": 0.0018766443575738267,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.10414882586136937,
+          "tau_selection_counts": {
+            "6.0": 302,
+            "8.0": 85,
+            "5.0": 13
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      },
+      "report_present_to_no_report": {
+        "n_trials": 41587,
+        "n_patients": 293,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.10526591258053376,
+          "report_present_net_benefit": 0.10251754060862778,
+          "delta_vs_report_present": {
+            "point": 0.0027483719719059857,
+            "low": 0.0015939475042104178,
+            "high": 0.0039266369886698715
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            147,
+            146
+          ],
+          "tau_selected_for_fold": [
+            "6.0",
+            "6.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.1051190014399583,
+            "low": 0.09731721096883095,
+            "high": 0.11211991643152647
+          },
+          "report_present_net_benefit": {
+            "point": 0.10235184712887904,
+            "low": 0.09516886546776651,
+            "high": 0.10938438110932637
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.09371771169252385,
+            "low": 0.08627560886453409,
+            "high": 0.10075057157677443
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.0027671543110792535,
+            "low": 0.0011826774569589974,
+            "high": 0.0039459612527243644
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.011401289747434443,
+            "low": 0.009299080207214355,
+            "high": 0.013394968916688252
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.002689566980400309,
+          "delta_min": 0.001724953934547635,
+          "delta_max": 0.0028524480998259605,
+          "delta_pct_2.5": 0.00180000972144598,
+          "delta_pct_97.5": 0.002815301686676782,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.10513929489709736,
+          "tau_selection_counts": {
+            "6.0": 389,
+            "8.0": 10,
+            "5.0": 1
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      },
+      "report_present_to_lora_full": {
+        "n_trials": 41587,
+        "n_patients": 293,
+        "in_sample_selection": {
+          "tau": "-2.0",
+          "net_benefit": 0.10880563348545265,
+          "report_present_net_benefit": 0.10251754060862778,
+          "delta_vs_report_present": {
+            "point": 0.006288092876824872,
+            "low": 0.0038163753895383893,
+            "high": 0.008711810711852579
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            147,
+            146
+          ],
+          "tau_selected_for_fold": [
+            "-2.0",
+            "-2.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.10870540327329115,
+            "low": 0.10016079704387226,
+            "high": 0.11562771720827038
+          },
+          "report_present_net_benefit": {
+            "point": 0.10235184712887904,
+            "low": 0.09516886546776651,
+            "high": 0.10938438110932637
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.10974620657956416,
+            "low": 0.1011516129788914,
+            "high": 0.11732826919883485
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.006353556144412104,
+            "low": 0.0029647894596058636,
+            "high": 0.008681529009080736
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": -0.0010408033062730138,
+            "low": -0.00408172029448995,
+            "high": 0.000593090533494097
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.006078966561786994,
+          "delta_min": 0.0040889431171948765,
+          "delta_max": 0.006468243630052425,
+          "delta_pct_2.5": 0.004429983978912034,
+          "delta_pct_97.5": 0.006391599134368323,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.10852869447848407,
+          "tau_selection_counts": {
+            "-2.0": 357,
+            "4.0": 4,
+            "-1.0": 26,
+            "5.0": 13
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      }
+    },
+    "heldout_6q": {
+      "report_present_to_mit6_27b": {
+        "n_trials": 3618,
+        "n_patients": 62,
+        "in_sample_selection": {
+          "tau": "3.0",
+          "net_benefit": 0.21982968955055088,
+          "report_present_net_benefit": 0.2097315253370853,
+          "delta_vs_report_present": {
+            "point": 0.010098164213465571,
+            "low": 0.004403147446822601,
+            "high": 0.015743699500379977
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            31,
+            31
+          ],
+          "tau_selected_for_fold": [
+            "3.0",
+            "5.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.21866360435124657,
+            "low": 0.19191245056780934,
+            "high": 0.24366376579563642
+          },
+          "report_present_net_benefit": {
+            "point": 0.20979900839535412,
+            "low": 0.18238175565175097,
+            "high": 0.2368714777223689
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.21564435307445892,
+            "low": 0.18718032874004498,
+            "high": 0.24206108068832596
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.008864595955892451,
+            "low": 0.0021984574737997286,
+            "high": 0.014580672034760038
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.003019251276787649,
+            "low": -0.0036232358332143693,
+            "high": 0.010542101360534404
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.008705174069918081,
+          "delta_min": 0.0035463727445484983,
+          "delta_max": 0.010701856497572798,
+          "delta_pct_2.5": 0.006555603913847593,
+          "delta_pct_97.5": 0.010140038287736883,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.21810875388959008,
+          "tau_selection_counts": {
+            "3.0": 176,
+            "5.0": 20,
+            "-2.0": 33,
+            "1.0": 58,
+            "6.0": 50,
+            "-1.0": 21,
+            "2.0": 2,
+            "2.5": 19,
+            "1.5": 3,
+            "0.5": 17,
+            "8.0": 1
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      },
+      "report_present_to_mit3b": {
+        "n_trials": 3618,
+        "n_patients": 62,
+        "in_sample_selection": {
+          "tau": "6.0",
+          "net_benefit": 0.21408781248248038,
+          "report_present_net_benefit": 0.2097315253370853,
+          "delta_vs_report_present": {
+            "point": 0.004356287145395071,
+            "low": 0.0012000138554851554,
+            "high": 0.007822841979542302
+          },
+          "note": "interval treats the selected threshold as fixed, so it is optimistic"
+        },
+        "two_fold_crossfit": {
+          "fold_sizes_patients": [
+            31,
+            31
+          ],
+          "tau_selected_for_fold": [
+            "6.0",
+            "8.0"
+          ],
+          "hybrid_net_benefit": {
+            "point": 0.21365296259594968,
+            "low": 0.18644575805611224,
+            "high": 0.24079459865186995
+          },
+          "report_present_net_benefit": {
+            "point": 0.20979900839535412,
+            "low": 0.18238175565175097,
+            "high": 0.2368714777223689
+          },
+          "fallback_arm_net_benefit": {
+            "point": 0.1917604175666594,
+            "low": 0.16461820025813553,
+            "high": 0.21783823901967456
+          },
+          "delta_hybrid_minus_report_present": {
+            "point": 0.0038539542005955607,
+            "low": 0.0013923007123969656,
+            "high": 0.007565252934868901
+          },
+          "delta_hybrid_minus_fallback_arm": {
+            "point": 0.021892545029290278,
+            "low": 0.015050194888672827,
+            "high": 0.029123253163352892
+          },
+          "note": "each half's threshold is chosen on the other half; the two held-out net benefits are averaged; the bootstrap resamples patients within each half and repeats the selection"
+        },
+        "repeated_splits": {
+          "n_splits": 200,
+          "delta_hybrid_minus_report_present_mean": 0.0037156993978887908,
+          "delta_min": 0.0017152198808100538,
+          "delta_max": 0.004828661384966487,
+          "delta_pct_2.5": 0.002545879279890486,
+          "delta_pct_97.5": 0.004431487631139091,
+          "share_of_splits_with_positive_delta": 1.0,
+          "hybrid_net_benefit_mean": 0.2131192792175608,
+          "tau_selection_counts": {
+            "6.0": 245,
+            "8.0": 153,
+            "5.0": 2
+          },
+          "note": "point estimates over repeated random patient splits (seeds 0 to n_splits-1); spread across splits, not a confidence interval"
+        }
+      }
+    }
+  },
+  "validation_split_outputs": "not available: no report-present, report-absent or fallback-arm per-trial outputs exist for the validation split under work/modalens-runs, so the threshold cannot be chosen on validation data and a patient-level 2-fold cross-fit on the test patients is reported instead"
+}

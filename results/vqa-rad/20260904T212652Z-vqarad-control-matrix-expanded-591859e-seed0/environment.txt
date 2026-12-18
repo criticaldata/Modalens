@@ -1,0 +1,8 @@
+# VQA-RAD control-matrix assembly (post-processing only)
+Python 3.12.7
+compute=CPU-only local assembly; no model inference and no GPU
+source_expanded_gap=results/vqa-rad/20260904T212652Z-vqarad-expanded-gap-591859e-seed0/summary.json
+source_expanded_gap_sha256=e9b3d4bc22b5f6939e096658dcc52a0d6130d3cd647add504ee5b348a3f11eaa
+source_base_lane=results/vqa-rad/20260821T060000Z-vqarad-basevsmedical-14ce6bbb-seed0/pairs.json
+source_base_lane_sha256=afaad0f768fa1e505947c910dbd12a51009e7ca8a84da4eadb86767608cf3f8e
+generated_at=2026-09-04T21:29:07Z

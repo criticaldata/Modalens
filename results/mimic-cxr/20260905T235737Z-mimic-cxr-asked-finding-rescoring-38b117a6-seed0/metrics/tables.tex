@@ -1,0 +1,55 @@
+% Primary table body, report present, all 14 questions: concordant accuracy, concordant balanced accuracy, discordant accuracy against the asked finding's substitute label, flip rate on label-changed, label-unchanged and all trials
+MedGemma-27B & MIMIC-CXR test & 0.648 & 0.717 & 0.589 & 0.043 & 0.048 & 0.047 \\
+MedGemma-4B & MIMIC-CXR test & 0.673 & 0.708 & 0.610 & 0.073 & 0.075 & 0.074 \\
+% Same rows with 95% patient-clustered intervals, all 14 questions
+MedGemma-27B & MIMIC-CXR test & 0.648 [0.635, 0.662] & 0.717 [0.710, 0.725] & 0.589 [0.576, 0.602] & 0.043 [0.038, 0.048] & 0.048 [0.045, 0.052] & 0.047 [0.044, 0.051] \\
+MedGemma-4B & MIMIC-CXR test & 0.673 [0.661, 0.686] & 0.708 [0.701, 0.714] & 0.610 [0.598, 0.624] & 0.073 [0.066, 0.080] & 0.075 [0.069, 0.080] & 0.074 [0.069, 0.079] \\
+% Report absent, all 14 questions, same columns
+MedGemma-27B & MIMIC-CXR test, no report & 0.504 & 0.665 & 0.505 & 0.148 & 0.177 & 0.171 \\
+MedGemma-4B & MIMIC-CXR test, no report & 0.577 & 0.669 & 0.579 & 0.244 & 0.220 & 0.225 \\
+
+% Transition table body, all 14 questions: Model & Label & Report & Correct, correct & Correct, wrong & Wrong, correct & Wrong, wrong & Total
+MedGemma-27B & Changed & present & 297 & 5{,}730 & 3{,}215 & 105 & 9{,}347 \\
+MedGemma-27B & Changed & absent & 1{,}058 & 4{,}014 & 3{,}945 & 330 & 9{,}347 \\
+MedGemma-27B & Unchanged & present & 22{,}073 & 929 & 774 & 11{,}663 & 35{,}439 \\
+MedGemma-27B & Unchanged & absent & 14{,}428 & 3{,}085 & 3{,}171 & 14{,}755 & 35{,}439 \\
+MedGemma-4B & Changed & present & 520 & 5{,}577 & 3{,}090 & 160 & 9{,}347 \\
+MedGemma-4B & Changed & absent & 1{,}824 & 3{,}566 & 3{,}503 & 454 & 9{,}347 \\
+MedGemma-4B & Unchanged & present & 22{,}560 & 1{,}484 & 1{,}159 & 10{,}236 & 35{,}439 \\
+MedGemma-4B & Unchanged & absent & 16{,}641 & 3{,}832 & 3{,}975 & 10{,}991 & 35{,}439 \\
+
+% Primary table body, report present, the 13 finding-specific questions, the composite No Finding question excluded: concordant accuracy, concordant balanced accuracy, discordant accuracy against the asked finding's substitute label, flip rate on label-changed, label-unchanged and all trials
+MedGemma-27B & MIMIC-CXR test & 0.649 & 0.767 & 0.593 & 0.044 & 0.049 & 0.048 \\
+MedGemma-4B & MIMIC-CXR test & 0.692 & 0.791 & 0.624 & 0.072 & 0.075 & 0.075 \\
+% Same rows with 95% patient-clustered intervals, the 13 finding-specific questions, the composite No Finding question excluded
+MedGemma-27B & MIMIC-CXR test & 0.649 [0.635, 0.665] & 0.767 [0.758, 0.776] & 0.593 [0.579, 0.608] & 0.044 [0.038, 0.050] & 0.049 [0.045, 0.053] & 0.048 [0.044, 0.052] \\
+MedGemma-4B & MIMIC-CXR test & 0.692 [0.679, 0.707] & 0.791 [0.783, 0.798] & 0.624 [0.610, 0.640] & 0.072 [0.065, 0.079] & 0.075 [0.070, 0.080] & 0.075 [0.070, 0.079] \\
+% Report absent, the 13 finding-specific questions, the composite No Finding question excluded, same columns
+MedGemma-27B & MIMIC-CXR test, no report & 0.478 & 0.655 & 0.479 & 0.156 & 0.188 & 0.181 \\
+MedGemma-4B & MIMIC-CXR test, no report & 0.565 & 0.686 & 0.568 & 0.229 & 0.217 & 0.220 \\
+
+% Transition table body, the 13 finding-specific questions, the composite No Finding question excluded: Model & Label & Report & Correct, correct & Correct, wrong & Wrong, correct & Wrong, wrong & Total
+MedGemma-27B & Changed & present & 277 & 5{,}117 & 2{,}931 & 91 & 8{,}416 \\
+MedGemma-27B & Changed & absent & 995 & 3{,}566 & 3{,}537 & 318 & 8{,}416 \\
+MedGemma-27B & Unchanged & present & 20{,}719 & 891 & 730 & 10{,}831 & 33{,}171 \\
+MedGemma-27B & Unchanged & absent & 12{,}232 & 3{,}075 & 3{,}156 & 14{,}708 & 33{,}171 \\
+MedGemma-4B & Changed & present & 491 & 5{,}163 & 2{,}644 & 118 & 8{,}416 \\
+MedGemma-4B & Changed & absent & 1{,}526 & 3{,}249 & 3{,}242 & 399 & 8{,}416 \\
+MedGemma-4B & Unchanged & present & 21{,}730 & 1{,}407 & 1{,}085 & 8{,}949 & 33{,}171 \\
+MedGemma-4B & Unchanged & absent & 15{,}190 & 3{,}529 & 3{,}680 & 10{,}772 & 33{,}171 \\
+
+% Macro rows for the modality-cells table: full, image + question, report + question, question only
+Pooled balanced accuracy, 14 findings & 0.717 & 0.665 & 0.770 & 0.500 \\
+Pooled balanced accuracy, 13 findings & 0.767 & 0.655 & 0.837 & 0.500 \\
+Macro-averaged balanced accuracy, 14 findings & 0.719 & 0.576 & 0.770 & 0.500 \\
+Macro-averaged balanced accuracy, 13 findings & 0.718 & 0.580 & 0.776 & 0.500 \\
+% Same rows with intervals
+Pooled, 14 & 0.717 [0.710, 0.725] & 0.665 [0.658, 0.672] & 0.770 [0.764, 0.776] & 0.500 [0.500, 0.500] \\
+Pooled, 13 & 0.767 [0.758, 0.776] & 0.655 [0.648, 0.663] & 0.837 [0.831, 0.843] & 0.500 [0.500, 0.500] \\
+Macro, 14 & 0.719 [0.706, 0.732] & 0.576 [0.564, 0.588] & 0.770 [0.759, 0.782] & 0.500 [0.500, 0.500] \\
+Macro, 13 & 0.718 [0.704, 0.731] & 0.580 [0.568, 0.593] & 0.776 [0.764, 0.788] & 0.500 [0.500, 0.500] \\
+% Interaction (full - text_only) - (image_only - question_only) on balanced accuracy, per aggregation
+% pooled_all14: image effect with report -0.053 [-0.059, -0.047]; without report 0.165 [0.158, 0.172]; interaction -0.218 [-0.224, -0.212]
+% pooled_real13: image effect with report -0.070 [-0.076, -0.063]; without report 0.155 [0.148, 0.163]; interaction -0.226 [-0.232, -0.218]
+% macro_all14: image effect with report -0.052 [-0.060, -0.042]; without report 0.076 [0.064, 0.088]; interaction -0.128 [-0.141, -0.115]
+% macro_real13: image effect with report -0.059 [-0.067, -0.049]; without report 0.080 [0.068, 0.093]; interaction -0.139 [-0.152, -0.124]

@@ -1,0 +1,139 @@
+{
+  "issue": 173,
+  "task": "SLAKE difference-of-means steering intervention",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 186,
+  "n_image_ignoring": 96,
+  "n_grounded": 90,
+  "steer_layer": 35,
+  "n_steered": 96,
+  "dom_raw_norm": 1682.6187744140625,
+  "unsteered_agrees_with_cache": 0.7604166666666666,
+  "scales": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "steering_diff_of_means": [
+    {
+      "scale": 0.25,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 0.5,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 1.0,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 2.0,
+      "n": 96,
+      "flip_rate": 0.0833,
+      "flip_toward_gold_rate": 0.0303,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.1111,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 4.0,
+      "n": 96,
+      "flip_rate": 0.2604,
+      "flip_toward_gold_rate": 0.1818,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.3016,
+      "n_correct_before": 63
+    }
+  ],
+  "null_random_direction": [
+    {
+      "scale": 0.25,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 0.5,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 1.0,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 2.0,
+      "n": 96,
+      "flip_rate": 0.0104,
+      "flip_toward_gold_rate": 0.0303,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 4.0,
+      "n": 96,
+      "flip_rate": 0.0312,
+      "flip_toward_gold_rate": 0.0303,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0317,
+      "n_correct_before": 63
+    }
+  ],
+  "dom_best_flip": {
+    "scale": 4.0,
+    "n": 96,
+    "flip_rate": 0.2604,
+    "flip_toward_gold_rate": 0.1818,
+    "n_eligible_toward_gold": 33,
+    "degradation": 0.3016,
+    "n_correct_before": 63
+  },
+  "random_best_flip": {
+    "scale": 4.0,
+    "n": 96,
+    "flip_rate": 0.0312,
+    "flip_toward_gold_rate": 0.0303,
+    "n_eligible_toward_gold": 33,
+    "degradation": 0.0317,
+    "n_correct_before": 63
+  },
+  "beats_random_null": true,
+  "notes": [
+    "Direction estimated from cached residuals; answers from hooked forwards.",
+    "Scale multiplies the unnormalized DOM vector (scale=1 = full class-mean gap).",
+    "Random null is magnitude-matched to ||DOM||."
+  ]
+}

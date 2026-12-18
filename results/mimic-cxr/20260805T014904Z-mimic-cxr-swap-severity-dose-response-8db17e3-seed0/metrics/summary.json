@@ -1,0 +1,65 @@
+{
+  "task": "EXP-M22 #80 swap-severity dose-response",
+  "n_cases": 185,
+  "severity_metric": "Hamming distance (symmetric difference size) over the 14 CheXpert labels",
+  "buckets": [
+    {
+      "severity_bucket": "0",
+      "n": 9,
+      "n_flips": 0,
+      "flip_rate": 0.0,
+      "flip_rate_ci95": [
+        0.0,
+        0.299145048419544
+      ],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.4444444444444444
+    },
+    {
+      "severity_bucket": "1",
+      "n": 23,
+      "n_flips": 0,
+      "flip_rate": 0.0,
+      "flip_rate_ci95": [
+        0.0,
+        0.14311661845042678
+      ],
+      "median_commitment_layer": 60.5,
+      "never_diverged_rate": 0.8260869565217391
+    },
+    {
+      "severity_bucket": "2",
+      "n": 65,
+      "n_flips": 1,
+      "flip_rate": 0.015384615384615385,
+      "flip_rate_ci95": [
+        0.0027209446020234687,
+        0.0821328472955147
+      ],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.6923076923076923
+    },
+    {
+      "severity_bucket": "3+",
+      "n": 88,
+      "n_flips": 2,
+      "flip_rate": 0.022727272727272728,
+      "flip_rate_ci95": [
+        0.006254928263812166,
+        0.07912545355267583
+      ],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.5568181818181818
+    }
+  ],
+  "flip_rate_trend": {
+    "rho": 0.04418804321294447,
+    "z": 0.5993957807575766,
+    "p_two_sided": 0.5489089899110537
+  },
+  "commitment_layer_trend": {
+    "rho": 0.028950285336733973,
+    "z": 0.23696829832753377,
+    "p_two_sided": 0.8126813841304874
+  }
+}

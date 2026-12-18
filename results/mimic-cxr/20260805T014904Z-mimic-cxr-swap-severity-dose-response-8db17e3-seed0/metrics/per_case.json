@@ -1,0 +1,1297 @@
+[
+  {
+    "case_id": "img_000059",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001003",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 47,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002557",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_006334",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005782",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000213",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001006",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004545",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005164",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003834",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004876",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003496",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003663",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005132",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002603",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004169",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 56,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002227",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002100",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004927",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003598",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000972",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002277",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000184",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000743",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001450",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005881",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004216",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002323",
+    "severity": 4,
+    "flipped": true,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000003",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003134",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004926",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005406",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005325",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004197",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000606",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 61,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005886",
+    "severity": 2,
+    "flipped": true,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001378",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 46,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001745",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003018",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 21,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005840",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003728",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005312",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005905",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000702",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003940",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004143",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001943",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001560",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003103",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002882",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 46,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002240",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003462",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_006161",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002979",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004799",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 19,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003954",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003115",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 47,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000726",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000020",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 56,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002732",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003108",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005432",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002515",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 61,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001836",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003831",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 23,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002096",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001095",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000271",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 56,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_004110",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003873",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000803",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002512",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002894",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 58,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001802",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003160",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000119",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001473",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000947",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003421",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005675",
+    "severity": 6,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005757",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003265",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001586",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003248",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 57,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001458",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000157",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005400",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001758",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000778",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 23,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005634",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001509",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000173",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004993",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002402",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002523",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003569",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004506",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000429",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000206",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002783",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005048",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000823",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_006211",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005402",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002027",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001795",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005313",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000725",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003053",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005057",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000878",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001311",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005665",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000879",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002211",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001855",
+    "severity": 3,
+    "flipped": true,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_004683",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003236",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001550",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000442",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000976",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001692",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_004884",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 58,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_000350",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004824",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001076",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001234",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004680",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004971",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003930",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001380",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003938",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001833",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000295",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002423",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003346",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004144",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000772",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002580",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_006081",
+    "severity": 0,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004796",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005876",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_006309",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_006249",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005724",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000030",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002541",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002885",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002224",
+    "severity": 7,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001161",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002391",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_005071",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003002",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003180",
+    "severity": 6,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000601",
+    "severity": 6,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002947",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001071",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 58,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_001439",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002177",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005554",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005343",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003100",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005484",
+    "severity": 6,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_004294",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002767",
+    "severity": 6,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_003936",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000416",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002916",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001573",
+    "severity": 5,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002961",
+    "severity": 6,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002385",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_003142",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_002748",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000737",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002110",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005566",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005824",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001334",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_004463",
+    "severity": 1,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_000716",
+    "severity": 3,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_001872",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002604",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_002024",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 59,
+    "never_diverged": false
+  },
+  {
+    "case_id": "img_006098",
+    "severity": 2,
+    "flipped": false,
+    "commitment_layer": 0,
+    "never_diverged": true
+  },
+  {
+    "case_id": "img_005469",
+    "severity": 4,
+    "flipped": false,
+    "commitment_layer": null,
+    "never_diverged": false
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "20260811T085421Z-mimic-definition-sensitivity-1dc87703-seed0",
+  "status": "completed",
+  "task": "#406: does the MIMIC commitment finding survive its own definitional choices? Every divergence metric crossed with a threshold sweep, 24 cells.",
+  "started_at": "2026-08-11T04:54:21-04:00",
+  "finished_at": "2026-08-11T04:54:21-04:00",
+  "git_commit": "1dc877030e11235809049bba32956d1a9bba8617",
+  "command": [
+    "python3",
+    "scripts/commitment_definition_sensitivity.py",
+    "--out",
+    "results/mimic-cxr/406-definition-sensitivity/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "out.logits, uncalibrated logit lens, scored from cached per-layer answer distributions",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-perfinding-v1: Report {FINDINGS+IMPRESSION} then Question: Does this chest X-ray show {finding}?",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, atelectasis per-finding test cohort, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "no split; scores the cached test store across the metric-by-threshold grid"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "0a62a2aaf805193a1512f105ee127c0c5c7056522748e0c0fee9402cdb292732"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/406-definition-sensitivity/summary.json",
+      "sha256": "ba492ff8fe77f7e069f8874396a256979af01b017927986971920c4ed5f9942c",
+      "size_bytes": 7892,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cells": 24,
+    "fraction_cells_median_late": 1.0,
+    "fraction_cells_median_saturated": 0.4167,
+    "median_min": 58.0,
+    "median_max": 62.0,
+    "reconverged_rate_min": 0.041,
+    "reconverged_rate_max": 0.4701,
+    "image_ignoring_rate": 0.9512
+  },
+  "limitations": [
+    "The lateness claim holds in 24 of 24 cells, but 10 of 24 have a median pinned at the ceiling where the number is set by the still-apart mapping rather than measured. Read the claim as robust only in the unsaturated cells.",
+    "The reconverged fraction, the only population with a genuinely measured depth, moves from 0.041 to 0.470 across the grid, so the number is stable while the population it is computed over moves elevenfold.",
+    "One finding (atelectasis) and one store. CPU-only, so started_at is the artifact commit time rather than a sacct record."
+  ]
+}

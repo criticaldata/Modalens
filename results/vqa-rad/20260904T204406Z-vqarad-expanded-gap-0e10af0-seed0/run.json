@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T204406Z-vqarad-expanded-gap-0e10af0-seed0",
+  "status": "completed",
+  "task": "VQA-RAD expanded control-matrix gaps (#270/#273), corrected clinical-consequence scoring",
+  "started_at": "2026-09-04T20:44:03Z",
+  "finished_at": "2026-09-04T20:44:06Z",
+  "git_commit": "0e10af0be7294974f8f647ae0d3fa8fc2553d77a",
+  "supersedes": "20260904T120114Z-vqarad-expanded-gap-b37439df-seed0",
+  "superseded_by": "20260904T211309Z-vqarad-expanded-gap-9631bd5-seed0",
+  "command": [
+    "/data/PROJECTS/modalens/.venv/bin/python",
+    "scripts/run_vqarad_expanded_gap.py",
+    "--pairs",
+    "/data/PROJECTS/modalens/outputs/vqarad_relaxed/pairs.json",
+    "--store",
+    "/data/PROJECTS/modalens/stores/vqarad_relaxed_logit_full.npz",
+    "--raw",
+    "/data/DATASETS/VQA-RAD/VQA_RAD Dataset Public.json",
+    "--out",
+    "results/vqa-rad/20260904T204406Z-vqarad-expanded-gap-0e10af0-seed0/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "VQA-RAD canonical OSF release https://doi.org/10.17605/OSF.IO/89KPS",
+    "manifest_sha256": "c4029820be9ac9104ef1ee1fda6affafa51c591a624a8d4d819542ce48799f3b",
+    "pairs_sha256": "391d796bc2ec43d03e31240759617b7dfb4f5cf005612246ea2d7673de245887",
+    "n_cases": 64,
+    "seed": 0,
+    "split_policy": "relaxed 64-case pool; image-sharing connected components are the uncertainty and frozen-split unit",
+    "pairing_tiers": {"same_patient": 64}
+  },
+  "environment": {
+    "hardware": "CPU-only cache analysis on mit-critical-data-1 via Brev (no GPU)",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "a2cd8f6af2c58e22f9e53c713670f361e312103efd81f336f6b95544e42e1e2b"
+  },
+  "artifacts": [
+    {"name": "README.md", "path": "README.md", "sha256": "80846dd41a0935694859411edb6e39d01276aa9f6178d216f21f47ea9a6c9444", "size_bytes": 2135, "committed": true},
+    {"name": "environment.txt", "path": "environment.txt", "sha256": "a2cd8f6af2c58e22f9e53c713670f361e312103efd81f336f6b95544e42e1e2b", "size_bytes": 472, "committed": true},
+    {"name": "manifest.csv", "path": "manifest.csv", "sha256": "c4029820be9ac9104ef1ee1fda6affafa51c591a624a8d4d819542ce48799f3b", "size_bytes": 9384, "committed": true},
+    {"name": "pairs.json", "path": "pairs.json", "sha256": "391d796bc2ec43d03e31240759617b7dfb4f5cf005612246ea2d7673de245887", "size_bytes": 25779, "committed": true},
+    {"name": "per_case.json", "path": "per_case.json", "sha256": "013c6f2346580be6c8ea2ddd5ab49a273df1b0fdcbc32a4df7041a3140bae9c9", "size_bytes": 30153, "committed": true},
+    {"name": "summary.json", "path": "summary.json", "sha256": "48998e4cd0247a8fffa51c4a5e1ab1bfd228c703b3ab6347795df25fd4302279", "size_bytes": 16298, "committed": true},
+    {"name": "vqarad_relaxed_logit_full.npz", "path": "/data/PROJECTS/modalens/stores/vqarad_relaxed_logit_full.npz", "sha256": "4653081f3ca853e030bf9a367d8948f3b30580e655b85ea7e22604c867600d71", "size_bytes": 33427662, "committed": false}
+  ],
+  "metrics": {
+    "n_cases": 64,
+    "n_swap_groups": 32,
+    "n_image_sharing_components": 22,
+    "clinical_concordant_accuracy": 0.7031,
+    "clinical_discordant_accuracy": 0.2969,
+    "clinical_discordant_image_truth_accuracy": 0.7031,
+    "clinical_paired_accuracy_drop": 0.4062,
+    "frozen_dev_n": 32,
+    "frozen_replication_n": 32,
+    "frozen_informative_checks": 2,
+    "frozen_replicated_informative_checks": 2
+  },
+  "limitations": [
+    "The relaxed pool permits image reuse across question groups; all intervals and the split use image-sharing components to preserve the dependence structure.",
+    "The pool has 32 image-decisive question groups / 64 cases and remains close to the VQA-RAD release ceiling; small question-type cells are underpowered.",
+    "The #270 row is a model-answer retained-label accuracy contrast, not a clinical consequence or human-outcome measure.",
+    "The discordant_image_truth_accuracy field is a separate diagnostic against the inferred swapped-image label and is not the primary #270 contrast.",
+    "The #273 row is an adapted within-pool stability check, not an untouched-cohort replication.",
+    "The external readout cache is not committed; its hash and remote path are recorded above."
+  ]
+}

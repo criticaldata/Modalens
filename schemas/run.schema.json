@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/criticaldata/MODALENS/schemas/run.schema.json",
+  "title": "MODALENS reproducible run record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "status",
+    "task",
+    "started_at",
+    "finished_at",
+    "git_commit",
+    "command",
+    "model",
+    "method",
+    "dataset",
+    "environment",
+    "artifacts",
+    "metrics",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z0-9-]+-[a-z0-9-]+-[0-9a-f]{7,12}-seed[0-9]+$"
+    },
+    "supersedes": {
+      "description": "run_id(s) this record replaces; run IDs are immutable, so a re-run supersedes rather than overwrites",
+      "$ref": "#/$defs/run_ids"
+    },
+    "superseded_by": {
+      "description": "the other direction of the same edge, declared on the record being replaced",
+      "$ref": "#/$defs/run_ids"
+    },
+    "status": {
+      "enum": ["planned", "running", "completed", "failed"]
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "git_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["name", "revision"],
+      "properties": {
+        "name": {"type": "string"},
+        "revision": {"type": "string", "minLength": 7}
+      },
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "object",
+      "required": ["readout", "prompt_version", "answer_labels"],
+      "properties": {
+        "readout": {"type": "string"},
+        "lens_checkpoint": {"type": ["string", "null"]},
+        "lens_checkpoint_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prompt_version": {"type": "string"},
+        "answer_labels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"},
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataset": {
+      "type": "object",
+      "required": [
+        "name",
+        "source",
+        "manifest_sha256",
+        "pairs_sha256",
+        "n_cases",
+        "seed",
+        "split_policy"
+      ],
+      "properties": {
+        "name": {"type": "string"},
+        "source": {"type": "string"},
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pairs_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "n_cases": {"type": "integer", "minimum": 1},
+        "seed": {"type": "integer", "minimum": 0},
+        "split": {"type": "string", "minLength": 1},
+        "split_policy": {"type": "string"},
+        "pairing_tiers": {
+          "description": "Optional per-tier swap counts from Pair.swap_source (#453), derived from the pairs file. Absent for lanes whose pairs carry no swap_source.",
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0},
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "required": ["hardware", "gpu_ids", "capture_file", "capture_sha256"],
+      "properties": {
+        "hardware": {"type": "string"},
+        "gpu_ids": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0},
+          "uniqueItems": true
+        },
+        "capture_file": {"type": "string"},
+        "capture_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "sha256", "size_bytes", "committed"],
+        "properties": {
+          "name": {"type": "string"},
+          "path": {"type": "string"},
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "committed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["number", "integer", "string", "boolean", "null"]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "run_ids": {
+      "anyOf": [
+        {"type": "string"},
+        {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}
+      ]
+    }
+  }
+}

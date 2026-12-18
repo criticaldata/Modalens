@@ -1,0 +1,89 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "chance": 0.25,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "source_metadata": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+  "readout_is_logits": true,
+  "gt_join": "modalens.datasets.omnimedvqa._item_to_case over the raw QA JSONs",
+  "gt_disagreements_vs_cache": 0,
+  "conditions": {
+    "concordant": {
+      "source": "corrected lane-render ReadoutStore (#391)",
+      "accuracy": 0.5761,
+      "accuracy_ci95": [
+        0.5293,
+        0.623
+      ],
+      "accuracy_above_chance": 0.4348,
+      "letter_distribution": {
+        "A": 0.1663,
+        "B": 0.8173,
+        "C": 0.0164,
+        "D": 0.0
+      },
+      "top_letter_share": 0.8173
+    },
+    "question_only": {
+      "source": "legacy blank_readout (#194; no corrected blank-image store yet)",
+      "accuracy": 0.5363,
+      "accuracy_ci95": [
+        0.4895,
+        0.5831
+      ],
+      "accuracy_above_chance": 0.3817,
+      "letter_distribution": {
+        "A": 0.2623,
+        "B": 0.7213,
+        "C": 0.0164,
+        "D": 0.0
+      },
+      "top_letter_share": 0.7213
+    },
+    "image_only": {
+      "source": "fresh forward pass",
+      "accuracy": 0.5082,
+      "accuracy_ci95": [
+        0.4614,
+        0.555
+      ],
+      "accuracy_above_chance": 0.3443,
+      "letter_distribution": {
+        "A": 0.9766,
+        "B": 0.0117,
+        "C": 0.0,
+        "D": 0.0117
+      },
+      "top_letter_share": 0.9766
+    },
+    "both_dropped": {
+      "source": "fresh forward pass",
+      "accuracy": 0.5152,
+      "accuracy_ci95": [
+        0.4684,
+        0.5644
+      ],
+      "accuracy_above_chance": 0.3536,
+      "letter_distribution": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "top_letter_share": 1.0
+    }
+  },
+  "gt_letter_distribution": {
+    "A": 0.5152,
+    "B": 0.4731,
+    "C": 0.0117,
+    "D": 0.0
+  },
+  "image_adds_accuracy": 0.0398,
+  "image_adds_accuracy_ci95": [
+    0.0094,
+    0.0703
+  ],
+  "note": "n is the whole admissible pool of the release (#296), not a sample \u2014 read every cell at its CI width. image_only carries no option list, so its letter is unanchored and its distribution measures position bias, not accuracy; compare it against gt_letter_distribution before calling a skew a bias."
+}

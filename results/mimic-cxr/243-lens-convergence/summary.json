@@ -1,0 +1,119 @@
+{
+  "task": "#243/#91: does MIMIC commitment depth depend on tuned-lens convergence?",
+  "logit_lens_store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+  "n_layers": 62,
+  "per_lens": {
+    "incumbent": {
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test.npz",
+      "val_kl": null,
+      "depths": {
+        "n_cases": 3199,
+        "n_with_real_depth": 1000,
+        "real_depth_rate": 0.3126,
+        "real_depth_rate_ci95": [
+          0.2968,
+          0.3289
+        ],
+        "median_depth": 61.0,
+        "mean_depth": 55.889,
+        "p25_p75": [
+          60.0,
+          61.0
+        ],
+        "n_layers": 62
+      },
+      "vs_logit_lens": {
+        "n_both_real": 156,
+        "pearson_r": -0.1549,
+        "mean_abs_layer_gap": 14.821,
+        "median_logit_depth": 59.0,
+        "median_tuned_depth": 61.0,
+        "identical_depth_rate": 0.2179
+      }
+    },
+    "steps_4000": {
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_gl03_4000.npz",
+      "val_kl": 176.37,
+      "depths": {
+        "n_cases": 3199,
+        "n_with_real_depth": 738,
+        "real_depth_rate": 0.2307,
+        "real_depth_rate_ci95": [
+          0.2164,
+          0.2456
+        ],
+        "median_depth": 61.0,
+        "mean_depth": 57.142,
+        "p25_p75": [
+          59.0,
+          61.0
+        ],
+        "n_layers": 62
+      },
+      "vs_logit_lens": {
+        "n_both_real": 136,
+        "pearson_r": -0.042,
+        "mean_abs_layer_gap": 13.853,
+        "median_logit_depth": 59.0,
+        "median_tuned_depth": 61.0,
+        "identical_depth_rate": 0.2132
+      },
+      "vs_incumbent": {
+        "n_both_real": 527,
+        "pearson_r": 0.5316,
+        "mean_abs_layer_gap": 1.911,
+        "median_logit_depth": 61.0,
+        "median_tuned_depth": 61.0,
+        "identical_depth_rate": 0.6907
+      }
+    },
+    "steps_16000": {
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_gl03_16000.npz",
+      "val_kl": 141.73,
+      "depths": {
+        "n_cases": 3199,
+        "n_with_real_depth": 1000,
+        "real_depth_rate": 0.3126,
+        "real_depth_rate_ci95": [
+          0.2968,
+          0.3289
+        ],
+        "median_depth": 61.0,
+        "mean_depth": 55.889,
+        "p25_p75": [
+          60.0,
+          61.0
+        ],
+        "n_layers": 62
+      },
+      "vs_logit_lens": {
+        "n_both_real": 156,
+        "pearson_r": -0.1549,
+        "mean_abs_layer_gap": 14.821,
+        "median_logit_depth": 59.0,
+        "median_tuned_depth": 61.0,
+        "identical_depth_rate": 0.2179
+      },
+      "vs_incumbent": {
+        "n_both_real": 1000,
+        "pearson_r": 1.0,
+        "mean_abs_layer_gap": 0.0,
+        "median_logit_depth": 61.0,
+        "median_tuned_depth": 61.0,
+        "identical_depth_rate": 1.0
+      }
+    }
+  },
+  "pearson_r_by_lens": {
+    "incumbent": -0.1549,
+    "steps_4000": -0.042,
+    "steps_16000": -0.1549
+  },
+  "verdict": "#91's CONCLUSION holds under every lens here: the two readouts disagree at each rung, so the qualitative finding is a property of the instruments rather than of training length. logit-vs-tuned r ranges -0.1549 to -0.0420 across 3 lenses (spread 0.1129; the rule fixed in advance called 0.15 the line). THE DEPTHS THEMSELVES ARE A SEPARATE QUESTION AND THEY ARE NOT STABLE: steps_4000: r=0.5316 against the incumbent's own depths, mean shift 1.911 layers, 0.6907 identical; steps_16000: r=1.0 against the incumbent's own depths, mean shift 0.0 layers, 1.0 identical. Cases resolving a real depth by lens: {'incumbent': 1000, 'steps_4000': 738, 'steps_16000': 1000}. So the same cohort yields materially different commitment layers depending on how long the lens trained, even where the conclusion drawn from them survives. Any number quoting a depth must name its lens checkpoint, which no store currently does.",
+  "limitations": [
+    "Val KL is still falling at 16k steps, so the deepest rung is the best lens available rather than a converged one. Criterion (1) of #50, a visible plateau, is not met by any rung here.",
+    "Criterion (2) of #50, non-inferiority to the logit lens on VQA-RAD concordant accuracy, is a VQA-RAD measurement and is deliberately out of scope here; this is the MIMIC-side question only.",
+    "The incumbent store records no lens checkpoint, so which rung it came from is inferred from its 2026-08-02 13:49 mtime (2k or 4k) rather than read. That gap is itself part of what this reports.",
+    "Only reconverged cases carry a measured depth; still-apart cases are mapped to n_layers by convention and are excluded from every depth statistic here."
+  ]
+}

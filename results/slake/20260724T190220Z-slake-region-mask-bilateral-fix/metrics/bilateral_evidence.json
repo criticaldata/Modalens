@@ -1,0 +1,21 @@
+{
+  "n_region_mask_pairs": 191,
+  "n_true_bilateral_left_right_in_pool": 0,
+  "lung_pairs_only_cancer_label": 18,
+  "raw_imgs_with_both_lungs": 214,
+  "raw_imgs_with_both_kidneys": 218,
+  "pixel_demos_old_vs_new": [
+    {
+      "image": "xmlab120",
+      "Left Lung": {"n_pixels": 1173, "old_mean": 4.115, "new_mean": 0.657},
+      "Right Lung": {"n_pixels": 154, "old_mean": 223.045, "new_mean": 0.617}
+    },
+    {
+      "image": "xmlab0",
+      "Left Kidney": {"n_pixels": 1106, "old_mean": 1.102, "new_mean": 0.319},
+      "Right Kidney": {"n_pixels": 1056, "old_mean": 118.104, "new_mean": 0.362}
+    }
+  ],
+  "npz_sha256": "f872d6d8e531e0b0b391a55688949436c87a1e987ff2845ed8cb6690ad1f1c23",
+  "run_dir": "/data/PROJECTS/modalens/runs/20260724T190220Z-slake-region-mask-bilateral-fix"
+}

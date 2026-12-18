@@ -1,0 +1,122 @@
+{
+  "issue": "#273",
+  "experiment": "EXP-M67 frozen-protocol replication, stage 3: statistics vs baseline",
+  "protocol_path": "/orcd/pool/005/sebasmos/code/MODALENS/configs/frozen_protocol_273.json",
+  "protocol_sha256": "a756e332879e3bb5f7fc323d405bea93ddb764e0de611db0b250bc307b9e4d70",
+  "cohort_summary_path": "/orcd/pool/005/sebasmos/modalens-runs/results/frozen273/cohort_summary.json",
+  "cohort_n_patients": 650,
+  "probe_layer": 20,
+  "probe_layer_note": "fixed in advance; never selected on this run's own data (#249 guard)",
+  "seed": 0,
+  "n_boot": 10000,
+  "bootstrap": "patient-clustered percentile bootstrap on the new cohort; baseline treated as a fixed constant",
+  "results": {
+    "image_ignoring_rate": {
+      "new_cohort_value": 0.9395248380129589,
+      "new_cohort_ci95": [
+        0.9352572948691618,
+        0.943661544123518
+      ],
+      "baseline_value": 0.952172553923101,
+      "baseline_source": "results/commitment-stability/summary.json, pooled.image_ignoring_rate.case_weighted_mean",
+      "diff": -0.012647715910142021,
+      "diff_ci95": [
+        -0.016915259053939202,
+        -0.00851100979958297
+      ],
+      "replicated": false,
+      "sentence": "image_ignoring_rate: new cohort 0.9395 [0.9352572948691618, 0.943661544123518], baseline 0.9522, difference -0.0126 [-0.016915259053939202, -0.00851100979958297]; this DOES NOT REPLICATE (the CI on the difference excludes zero)."
+    },
+    "never_diverged_rate": {
+      "new_cohort_value": 0.5709918591128095,
+      "new_cohort_ci95": [
+        0.5563390750848002,
+        0.5847337174110725
+      ],
+      "baseline_value": 0.6229831437708899,
+      "baseline_source": "results/commitment-stability/summary.json, pooled.never_diverged_rate.case_weighted_mean",
+      "diff": -0.05199128465808045,
+      "diff_ci95": [
+        -0.06664406868608974,
+        -0.03824942635981743
+      ],
+      "replicated": false,
+      "sentence": "never_diverged_rate: new cohort 0.5710 [0.5563390750848002, 0.5847337174110725], baseline 0.6230, difference -0.0520 [-0.06664406868608974, -0.03824942635981743]; this DOES NOT REPLICATE (the CI on the difference excludes zero)."
+    },
+    "commitment_layer_median_diverged_only": {
+      "new_cohort_value": 61.0,
+      "new_cohort_ci95": [
+        61.0,
+        61.0
+      ],
+      "baseline_value": 60.76923076923077,
+      "baseline_source": "results/commitment-stability/summary.json, pooled.median_commitment_layer_diverged_only.case_weighted_mean",
+      "diff": 0.2307692307692335,
+      "diff_ci95": [
+        0.2307692307692335,
+        0.2307692307692335
+      ],
+      "replicated": false,
+      "sentence": "commitment_layer_median_diverged_only: new cohort 61.0000 [61.0, 61.0], baseline 60.7692, difference +0.2308 [0.2307692307692335, 0.2307692307692335]; this DOES NOT REPLICATE (the CI on the difference excludes zero)."
+    },
+    "probe_auroc_at_layer20": {
+      "new_cohort_value": 0.45821661998132585,
+      "new_cohort_ci95": [
+        0.41359978040952655,
+        0.5123366924168954
+      ],
+      "baseline_value": 0.7922,
+      "baseline_source": "results/probe-null-bands/nullbands_paper_27b_test_L20-30-34-41-61_seed{0..4}.json, auroc_curve[layer_index.index(20)], median across the 5 seeds",
+      "probe_consistency_check_baseline_refit_auroc": 0.7922416833196191,
+      "diff": -0.33398338001867417,
+      "diff_ci95": [
+        -0.37860021959047346,
+        -0.2798633075831046
+      ],
+      "replicated": false,
+      "sentence": "probe_auroc_at_layer20: new cohort 0.4582 [0.41359978040952655, 0.5123366924168954], baseline 0.7922, difference -0.3340 [-0.37860021959047346, -0.2798633075831046]; this DOES NOT REPLICATE (the CI on the difference excludes zero)."
+    },
+    "aurc_probe_vs_max_softmax": {
+      "probe": {
+        "new_cohort_value": 0.41352724029780236,
+        "new_cohort_ci95": [
+          0.39039887995446715,
+          0.4369769347109733
+        ],
+        "baseline_value": 0.48958805688634066,
+        "diff": -0.0760608165885383,
+        "diff_ci95": [
+          -0.09918917693187351,
+          -0.05261112217536734
+        ],
+        "replicated": false
+      },
+      "max_softmax": {
+        "new_cohort_value": 0.3458313945623976,
+        "new_cohort_ci95": [
+          0.3228199386256963,
+          0.3694685634106792
+        ],
+        "baseline_value": 0.3741426189795199,
+        "diff": -0.028311224417122305,
+        "diff_ci95": [
+          -0.05132268035382359,
+          -0.004674055568840707
+        ],
+        "replicated": false
+      },
+      "baseline_source": "results/aurc/aurc_<finding>_test_n600_seed0.json for the 4 findings above, results[...]['aurc'], pooled case-weighted by n_test",
+      "sentence": "aurc_probe_vs_max_softmax: probe AURC new cohort 0.4135 [0.39039887995446715, 0.4369769347109733], baseline 0.4896, difference -0.0761 [-0.09918917693187351, -0.05261112217536734] (DOES NOT REPLICATE); max-softmax AURC new cohort 0.3458 [0.3228199386256963, 0.3694685634106792], baseline 0.3741, difference -0.0283 [-0.05132268035382359, -0.004674055568840707] (DOES NOT REPLICATE)."
+    }
+  },
+  "non_replicating_statistics_first": [
+    "image_ignoring_rate",
+    "never_diverged_rate",
+    "commitment_layer_median_diverged_only",
+    "probe_auroc_at_layer20",
+    "aurc_probe_vs_max_softmax.probe",
+    "aurc_probe_vs_max_softmax.max_softmax"
+  ],
+  "verdict": "6 of 6 statistics did NOT replicate: ['image_ignoring_rate', 'never_diverged_rate', 'commitment_layer_median_diverged_only', 'probe_auroc_at_layer20', 'aurc_probe_vs_max_softmax.probe', 'aurc_probe_vs_max_softmax.max_softmax']",
+  "phi_note": "aggregate statistics only; no report text, dicom id or study id in this file"
+}

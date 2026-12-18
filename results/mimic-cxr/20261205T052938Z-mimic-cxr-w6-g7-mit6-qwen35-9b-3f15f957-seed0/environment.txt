@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-05T05:29:38Z
+git_commit: 3f15f957bd6ac53d5e990ab959b2b7b642f6bffd
+python: 3.12.14
+hardware: MIT ORCD NVIDIA H100 80GB HBM3 (mit_preemptable, Hopper bf16 LoRA r=16 alpha=32)
+torch: 2.13.0+cu130
+transformers: 5.16.1
+numpy: 2.3.5
+scipy: 1.18.1

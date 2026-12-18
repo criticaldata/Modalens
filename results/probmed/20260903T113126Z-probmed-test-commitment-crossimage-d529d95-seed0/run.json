@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "run_id": "20260903T113126Z-probmed-test-commitment-crossimage-d529d95-seed0",
+  "supersedes": "20260821T193530Z-probmed-test-commitment-crossimage-decisive-logitlens-full-seed0",
+  "status": "completed",
+  "task": "ProbMed decisive cross-image commitment diagnostic: fixed question, opposite-answer partner, image-ignoring versus image-sensitive commitment depth",
+  "started_at": "2026-09-03T11:41:16Z",
+  "finished_at": "2026-09-03T12:02:48Z",
+  "git_commit": "d529d954589325b17482ebb2a694d779912af8af",
+  "command": [
+    "/data/PROJECTS/modalens/.venv/bin/python",
+    "scripts/run_probmed_imageswap_commitment.py",
+    "--manifest",
+    "/data/PROJECTS/modalens/probmed_manifest_full.csv",
+    "--out-store",
+    "/data/PROJECTS/modalens/codex-runs/probmed-crossimage-d529d95/stores/20260903T113126Z-probmed-test-commitment-crossimage-d529d95-seed0.npz",
+    "--results-dir",
+    "/data/PROJECTS/modalens/codex-runs/probmed-crossimage-d529d95/results/probmed/20260903T113126Z-probmed-test-commitment-crossimage-d529d95-seed0",
+    "--run-id",
+    "20260903T113126Z-probmed-test-commitment-crossimage-d529d95-seed0",
+    "--side",
+    "gt",
+    "--threshold",
+    "0.05",
+    "--seed",
+    "0",
+    "--bootstrap",
+    "3000",
+    "--question-swap-store",
+    "/data/PROJECTS/modalens/stores/20260805T175716Z-probmed-test-commitment-logitlens-full-seed0.npz",
+    "--git-commit",
+    "d529d954589325b17482ebb2a694d779912af8af"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "manifest_sha256": "f60fcb532717a8934d6c4a43178cc9d6ff5237597225a8a217bcacec347c6f45",
+    "pairs_sha256": "a90b47a3e4225caef2e6eb87518606de650918227cdcc8fc5776788d585739ff",
+    "n_cases": 2634,
+    "seed": 0,
+    "split_policy": "gt questions only; decisive opposite-polarity partner from a different ProbMed image group; no random fallback"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      3
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "deed2c768e8c7e0de72993520a3dc1fa8bccdc34295a3ec38759799676c00e55"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "8bec8ab0dcec5f18be856f6e3f1c51cb0e6323b90a2cea5d23b6e3a730d5e8d0",
+      "size_bytes": 2075,
+      "committed": true
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "b8e9888feeec400b3072822e6527c603f42308fa44b2e97c6182ab7999b67868",
+      "size_bytes": 342059,
+      "committed": true
+    },
+    {
+      "name": "probmed_families.json",
+      "path": "probmed_families.json",
+      "sha256": "051d9feb1357789cdf9b55576deb82808ec025f2c38c20b03e32cbac6c0fee85",
+      "size_bytes": 104395,
+      "committed": true
+    },
+    {
+      "name": "probmed_swap_pairing.json",
+      "path": "probmed_swap_pairing.json",
+      "sha256": "a90b47a3e4225caef2e6eb87518606de650918227cdcc8fc5776788d585739ff",
+      "size_bytes": 2608029,
+      "committed": true
+    },
+    {
+      "name": "probmed_crossimage_analysis.json",
+      "path": "probmed_crossimage_analysis.json",
+      "sha256": "e997248488ece79b4b4ae3253c0606859daad9ceb216dc02499348e1b6691411",
+      "size_bytes": 3047,
+      "committed": true
+    },
+    {
+      "name": "20260903T113126Z-probmed-test-commitment-crossimage-d529d95-seed0.npz",
+      "path": "/data/PROJECTS/modalens/codex-runs/probmed-crossimage-d529d95/stores/20260903T113126Z-probmed-test-commitment-crossimage-d529d95-seed0.npz",
+      "sha256": "868368400bbc4bf06ede7e634760ec17327eb6a6a9b03c4248aea9f911586fce",
+      "size_bytes": 1408996125,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 2634,
+    "n_layers": 62,
+    "model": "google/medgemma-27b-it",
+    "readout_method": "logit_lens",
+    "threshold_primary": 0.05,
+    "final_answer_flip_rate": 0.39863325740318906,
+    "peak_divergence_median": 0.6327997413095641,
+    "peak_divergence_max": 0.9999999995434998,
+    "n_cases_peak_div_gt_threshold": 1974,
+    "image_ignoring_rate": 0.6013667425968109,
+    "n_image_ignoring": 1584,
+    "n_committed_to_text": 382,
+    "n_never_diverged": 660,
+    "never_diverged_rate": 0.2505694760820046,
+    "n_still_apart": 1592,
+    "median_commitment_layer_all": 62.0,
+    "median_commitment_layer_ignoring": 62.0,
+    "median_commitment_layer_grounded": 62.0,
+    "never_diverged_rate_ignoring": 0.4166666666666667,
+    "never_diverged_rate_grounded": 0.0,
+    "commitment_verdict": "terminally_saturated_medians_with_lower_tail_difference",
+    "commitment_analysis_artifact": "probmed_crossimage_analysis.json",
+    "commitment_threshold": 0.05,
+    "source_question_side": "gt",
+    "provenance_record": "probmed-specific writer; nested analysis stays in sidecars"
+  },
+  "limitations": [
+    "Logit-lens readout, not a trained MedGemma tuned lens; this is a cross-image diagnostic and not a tuned-lens confirmation.",
+    "The decisive partner subset contains 2634 of 6158 requested gt cases (42.8%); 3524 cases have no opposite-answer partner and are excluded rather than randomly paired.",
+    "The retained cell contains only the families listed in probmed_families.json; absent families are not represented by zeroes.",
+    "Never-diverged rows are excluded from commitment-depth summaries; they are not layer-zero commitments, and still-apart rows enter at the terminal depth.",
+    "Image-sensitive means that the final answer changed under the decisive image swap; it does not certify clinical correctness.",
+    "The case-level Mann-Whitney result is retained in probmed_crossimage_analysis.json; the summary marks it as not a median-separation result because both observed medians are terminal."
+  ]
+}

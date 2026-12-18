@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T030913Z-omnimedvqa-steering-poscontrol-292",
+  "status": "completed",
+  "task": "OmniMedVQA steering positive control (#292, arm 1 of 10; mirrors MIMIC #264)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "prompt": "identical framing to run_omnimedvqa.py so predictions stay comparable to the cached baseline letters",
+    "mimic_counterpart": "#264"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/omnimedvqa_steering_poscontrol.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "layer": 45,
+    "n": 427,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "source_metadata": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+    "readout_is_logits": true,
+    "answer_space": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "chance": 0.25,
+    "chance_flip_rate": 0.75,
+    "modal_baseline_letter": "B",
+    "base_norm": 8423.7,
+    "scales": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "directions": {
+      "answer_axis_dom": [
+        {
+          "scale": 0.5,
+          "flip_from_baseline": 0.0422,
+          "flip_above_chance": -2.8314
+        },
+        {
+          "scale": 1.0,
+          "flip_from_baseline": 0.0515,
+          "flip_above_chance": -2.7939
+        },
+        {
+          "scale": 2.0,
+          "flip_from_baseline": 0.1827,
+          "flip_above_chance": -2.2693
+        },
+        {
+          "scale": 4.0,
+          "flip_from_baseline": 0.1827,
+          "flip_above_chance": -2.2693
+        }
+      ],
+      "probe_direction_dom": [
+        {
+          "scale": 0.5,
+          "flip_from_baseline": 0.082,
+          "flip_above_chance": -2.6721
+        },
+        {
+          "scale": 1.0,
+          "flip_from_baseline": 0.1265,
+          "flip_above_chance": -2.4941
+        },
+        {
+          "scale": 2.0,
+          "flip_from_baseline": 0.5363,
+          "flip_above_chance": -0.8548
+        },
+        {
+          "scale": 4.0,
+          "flip_from_baseline": 0.8337,
+          "flip_above_chance": 0.3349
+        }
+      ],
+      "random_direction": [
+        {
+          "scale": 0.5,
+          "flip_from_baseline": 0.0047,
+          "flip_above_chance": -2.9813
+        },
+        {
+          "scale": 1.0,
+          "flip_from_baseline": 0.0187,
+          "flip_above_chance": -2.9251
+        },
+        {
+          "scale": 2.0,
+          "flip_from_baseline": 0.2178,
+          "flip_above_chance": -2.1288
+        },
+        {
+          "scale": 4.0,
+          "flip_from_baseline": 0.1616,
+          "flip_above_chance": -2.3536
+        }
+      ]
+    }
+  },
+  "headline": "The positive control FAILS to establish a ceiling. At the scales where anything moves, the magnitude-matched RANDOM direction flips more than the answer axis (scale 2: random 0.754 vs answer-axis 0.185; scale 4: 0.831 vs 0.185). That is representation disruption, not steering: no direction moves the answer in a controlled way that beats its own null, so the lane's weak steering signal cannot be upgraded to an effect on this evidence.",
+  "limitations": [
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296); read every cell at its CI width and treat no subgroup split as powered.",
+    "4-way answer space: rates are read against chance 0.25, and a uniform re-roll of the letter would already change 75% of answers.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ],
+  "supersedes": "20260805T174150Z-omnimedvqa-steering-poscontrol-81f0673-seed0",
+  "notes": [
+    "Re-run under the corrected store stores/omnimedvqa_27b_lanerender.npz (#391); as_logits/readout_method read from the store, final readout row from out.logits (#382/#388).",
+    "numbers that moved vs the superseded run (the 2026-08-05 re-run under the fixed readout but the pre-#391 legacy cache): base_norm: 8330.88 -> 8423.7"
+  ]
+}

@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.parquet
+*.safetensors
+*.pt
+/data/
+residuals/
+outputs/
+.DS_Store
+
+# SLURM job logs and scratch artifacts (jobs are versioned, their output is not)
+slurm/logs/
+slurm/artifacts/
+
+# Layerwise-causal lane scratch outputs (records under results/ are the versioned artifacts)
+out/

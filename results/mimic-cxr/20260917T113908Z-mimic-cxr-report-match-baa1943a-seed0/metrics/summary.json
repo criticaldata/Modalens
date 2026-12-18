@@ -1,0 +1,756 @@
+{
+  "config": {
+    "split": "test",
+    "n_pairs": 3199,
+    "n_patients": 293,
+    "n_boot": 2000,
+    "seed": 0,
+    "group_counts": {
+      "identical": 55,
+      "resolved_only": 880,
+      "omitted_only": 818,
+      "mixed": 1446
+    },
+    "n_changed_distribution": {
+      "0": 55,
+      "1": 719,
+      "2": 824,
+      "3": 796,
+      "4": 474,
+      "5": 237,
+      "6": 79,
+      "7": 14,
+      "8": 1
+    },
+    "units": {
+      "27b_concordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n_cases": 3199,
+        "generated_answers": {
+          "yes": 3156,
+          "no": 43
+        }
+      },
+      "27b_discordant": {
+        "model": "google/medgemma-27b-it",
+        "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n_cases": 3199,
+        "generated_answers": {
+          "yes": 3096,
+          "no": 103
+        }
+      },
+      "4b_concordant": {
+        "model": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n_cases": 3199,
+        "generated_answers": {
+          "yes": 3198,
+          "no": 1
+        }
+      },
+      "4b_discordant": {
+        "model": "google/medgemma-4b-it",
+        "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+        "answer_instruction": "Answer with exactly Yes or No.",
+        "n_cases": 3199,
+        "generated_answers": {
+          "yes": 3193,
+          "no": 6
+        }
+      }
+    }
+  },
+  "models": {
+    "27b": {
+      "label": "MedGemma-27B",
+      "groups": {
+        "all": {
+          "n": 3199,
+          "concordant_flag_rate_readout": {
+            "point": 0.004063769928102532,
+            "low": 0.0020304945088511768,
+            "high": 0.006390504921854758
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.013441700531416068,
+            "low": 0.009270229631376777,
+            "high": 0.018033082698679058
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.027399264011836955,
+            "low": 0.023676428111031003,
+            "high": 0.031248047748405082
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.012503907471084715,
+            "low": 0.008047032523888841,
+            "high": 0.017524019405355983
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.03219756173804314,
+            "low": 0.025360910217186592,
+            "high": 0.039445668469904174
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.04983645680672514,
+            "low": 0.043238847510337235,
+            "high": 0.0567452703989062
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.008440137542982182,
+            "low": 0.004296687841644272,
+            "high": 0.013383048958594455
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.018755861206627072,
+            "low": 0.012993493792679337,
+            "high": 0.0251071469840445
+          }
+        },
+        "identical": {
+          "n": 55,
+          "concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.05454545454545454,
+            "low": 0.0,
+            "high": 0.13335820895522374
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.04761100242718715,
+            "low": 0.01866477556604107,
+            "high": 0.09005264326623696
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.01818181818181818,
+            "low": 0.0,
+            "high": 0.06818181818181818
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.04011482117824595,
+            "low": 0.014852738370080915,
+            "high": 0.07644712446710956
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": -0.03636363636363636,
+            "low": -0.09757293161166906,
+            "high": 0.0
+          }
+        },
+        "resolved_only": {
+          "n": 880,
+          "concordant_flag_rate_readout": {
+            "point": 0.0011363636363636363,
+            "low": 0.0,
+            "high": 0.0038560411311053984
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.007954545454545454,
+            "low": 0.0024271109149749926,
+            "high": 0.01403925631895394
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.020737434351527056,
+            "low": 0.016397559371561485,
+            "high": 0.025524956588337294
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.003409090909090909,
+            "low": 0.0,
+            "high": 0.00818761440529812
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.02159090909090909,
+            "low": 0.01270134683538915,
+            "high": 0.031513690895291734
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.03819051121774299,
+            "low": 0.030038447094055204,
+            "high": 0.047192584846584236
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.0022727272727272726,
+            "low": -0.00223469936135378,
+            "high": 0.007344617901533442
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.013636363636363637,
+            "low": 0.005766185994095427,
+            "high": 0.02216947401875098
+          }
+        },
+        "omitted_only": {
+          "n": 818,
+          "concordant_flag_rate_readout": {
+            "point": 0.008557457212713936,
+            "low": 0.0026455026455026454,
+            "high": 0.015524291681084549
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.022004889975550123,
+            "low": 0.010908991771587192,
+            "high": 0.03396333349175419
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.037275718634707335,
+            "low": 0.02786270793282347,
+            "high": 0.047165529911594235
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.03178484107579462,
+            "low": 0.01780774050930358,
+            "high": 0.0481439426388891
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.06601466992665037,
+            "low": 0.04796864761871918,
+            "high": 0.08610229428565472
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.08296138830986761,
+            "low": 0.0655424592028199,
+            "high": 0.10221399442637813
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.023227383863080688,
+            "low": 0.009684146105563672,
+            "high": 0.0389294403892944
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.04400977995110024,
+            "low": 0.027516950167053012,
+            "high": 0.06303141799068211
+          }
+        },
+        "mixed": {
+          "n": 1446,
+          "concordant_flag_rate_readout": {
+            "point": 0.003457814661134163,
+            "low": 0.0007066639772696145,
+            "high": 0.0067169710745464024
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.01037344398340249,
+            "low": 0.0047453219537604676,
+            "high": 0.016912423356964933
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.025097621277895374,
+            "low": 0.020354919961997148,
+            "high": 0.03094056169826645
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.007607192254495159,
+            "low": 0.0038160710154984965,
+            "high": 0.012517821099406865
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.020055325034578148,
+            "low": 0.012335238657817622,
+            "high": 0.029218595116187022
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.03855494097567403,
+            "low": 0.031839669547079806,
+            "high": 0.0467310558385026
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.004149377593360996,
+            "low": 0.0013531570997117055,
+            "high": 0.007843909217230195
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.009681881051175659,
+            "low": 0.004282047346288695,
+            "high": 0.016548596769287417
+          }
+        }
+      },
+      "contrasts": {
+        "omitted_minus_resolved_discordant_flag_rate_readout": {
+          "point": 0.02837575016670371,
+          "low": 0.014451189351943006,
+          "high": 0.0448092606567594
+        },
+        "resolved_only_minus_identical_discordant_flag_rate_readout": {
+          "point": 0.003409090909090909,
+          "low": 0.0,
+          "high": 0.00818761440529812
+        },
+        "omitted_only_minus_identical_discordant_flag_rate_readout": {
+          "point": 0.03178484107579462,
+          "low": 0.01780774050930358,
+          "high": 0.0481439426388891
+        },
+        "mixed_minus_identical_discordant_flag_rate_readout": {
+          "point": 0.007607192254495159,
+          "low": 0.0038160710154984965,
+          "high": 0.012517821099406865
+        },
+        "omitted_minus_resolved_discordant_flag_rate_generated": {
+          "point": 0.044423760835741274,
+          "low": 0.02543634751525865,
+          "high": 0.06642600171159009
+        },
+        "resolved_only_minus_identical_discordant_flag_rate_generated": {
+          "point": 0.0034090909090909102,
+          "low": -0.0465467347742247,
+          "high": 0.02929977800369302
+        },
+        "omitted_only_minus_identical_discordant_flag_rate_generated": {
+          "point": 0.047832851744832185,
+          "low": -0.0029304966917422302,
+          "high": 0.08074088631667159
+        },
+        "mixed_minus_identical_discordant_flag_rate_generated": {
+          "point": 0.0018735068527599673,
+          "low": -0.047632200847577015,
+          "high": 0.026718909659193355
+        }
+      },
+      "discordant_sensitivity_to_profile_change_readout": {
+        "point": 0.01272264631043257,
+        "low": 0.008183461690659559,
+        "high": 0.017832953444560245
+      },
+      "discordant_specificity_same_profile_readout": {
+        "point": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "discordant_balanced_accuracy_readout": {
+        "point": 0.5063613231552163,
+        "low": 0.5040917308453298,
+        "high": 0.5089164767222801
+      },
+      "discordant_sensitivity_to_profile_change_generated": {
+        "point": 0.03244274809160305,
+        "low": 0.025631762786261107,
+        "high": 0.039824312962576554
+      },
+      "discordant_specificity_same_profile_generated": {
+        "point": 0.9818181818181818,
+        "low": 0.9318181818181818,
+        "high": 1.0
+      },
+      "discordant_balanced_accuracy_generated": {
+        "point": 0.5071304649548924,
+        "low": 0.4823378038231245,
+        "high": 0.5190192404289053
+      }
+    },
+    "4b": {
+      "label": "MedGemma-4B",
+      "groups": {
+        "all": {
+          "n": 3199,
+          "concordant_flag_rate_readout": {
+            "point": 0.00031259768677711783,
+            "low": 0.0,
+            "high": 0.0010365498451385053
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.00031259768677711783,
+            "low": 0.0,
+            "high": 0.0010365498451385053
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.0003794253341353495,
+            "low": 6.191902850027683e-05,
+            "high": 0.0011001323710606763
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.001875586120662707,
+            "low": 0.00032698447144856123,
+            "high": 0.003975057042449611
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.001875586120662707,
+            "low": 0.00032698447144856123,
+            "high": 0.003975057042449611
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.001887581126027822,
+            "low": 0.00040734066699391774,
+            "high": 0.0038550104424904083
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.0015629884338855893,
+            "low": 0.0002889109491276728,
+            "high": 0.003585808553383723
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.0015629884338855893,
+            "low": 0.0002889109491276728,
+            "high": 0.003585808553383723
+          }
+        },
+        "identical": {
+          "n": 55,
+          "concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 7.017307752076621e-05,
+            "low": 6.0944535738698865e-05,
+            "high": 8.140151523135906e-05
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 6.996258750653148e-05,
+            "low": 6.087260413523181e-05,
+            "high": 8.136989177655687e-05
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "resolved_only": {
+          "n": 880,
+          "concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 5.851431859944321e-05,
+            "low": 5.522133908292618e-05,
+            "high": 6.221211176175571e-05
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 6.631942831425228e-05,
+            "low": 5.867647628199329e-05,
+            "high": 7.773264427846008e-05
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "omitted_only": {
+          "n": 818,
+          "concordant_flag_rate_readout": {
+            "point": 0.0012224938875305623,
+            "low": 0.0,
+            "high": 0.004132660059668733
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.0012224938875305623,
+            "low": 0.0,
+            "high": 0.004132660059668733
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 0.0012851969816016823,
+            "low": 6.875058269039175e-05,
+            "high": 0.004171851125905285
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.007334963325183374,
+            "low": 0.0013312505050434075,
+            "high": 0.015365409238648672
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.007334963325183374,
+            "low": 0.0013312505050434075,
+            "high": 0.015365409238648672
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 0.007166078832071217,
+            "low": 0.0013783807173192051,
+            "high": 0.014839722342449345
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.006112469437652812,
+            "low": 0.0011360760302689436,
+            "high": 0.01381311121654091
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.006112469437652812,
+            "low": 0.0011360760302689436,
+            "high": 0.01381311121654091
+          }
+        },
+        "mixed": {
+          "n": 1446,
+          "concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "concordant_mean_p_no_family": {
+            "point": 7.409294143682908e-05,
+            "low": 5.6058904444055244e-05,
+            "high": 0.00010426058007078625
+          },
+          "discordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_unscoreable_rate": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_mean_p_no_family": {
+            "point": 7.905290338820634e-05,
+            "low": 5.9267749220053944e-05,
+            "high": 0.00011645063997185848
+          },
+          "discordant_minus_concordant_flag_rate_readout": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "discordant_minus_concordant_flag_rate_generated": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      },
+      "contrasts": {
+        "omitted_minus_resolved_discordant_flag_rate_readout": {
+          "point": 0.007334963325183374,
+          "low": 0.0013312505050434075,
+          "high": 0.015365409238648672
+        },
+        "resolved_only_minus_identical_discordant_flag_rate_readout": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "omitted_only_minus_identical_discordant_flag_rate_readout": {
+          "point": 0.007334963325183374,
+          "low": 0.0013312505050434075,
+          "high": 0.015365409238648672
+        },
+        "mixed_minus_identical_discordant_flag_rate_readout": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "omitted_minus_resolved_discordant_flag_rate_generated": {
+          "point": 0.007334963325183374,
+          "low": 0.0013312505050434075,
+          "high": 0.015365409238648672
+        },
+        "resolved_only_minus_identical_discordant_flag_rate_generated": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "omitted_only_minus_identical_discordant_flag_rate_generated": {
+          "point": 0.007334963325183374,
+          "low": 0.0013312505050434075,
+          "high": 0.015365409238648672
+        },
+        "mixed_minus_identical_discordant_flag_rate_generated": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "discordant_sensitivity_to_profile_change_readout": {
+        "point": 0.0019083969465648854,
+        "low": 0.00033188686778161126,
+        "high": 0.0040523769729677835
+      },
+      "discordant_specificity_same_profile_readout": {
+        "point": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "discordant_balanced_accuracy_readout": {
+        "point": 0.5009541984732825,
+        "low": 0.5001659434338909,
+        "high": 0.5020261884864838
+      },
+      "discordant_sensitivity_to_profile_change_generated": {
+        "point": 0.0019083969465648854,
+        "low": 0.00033188686778161126,
+        "high": 0.0040523769729677835
+      },
+      "discordant_specificity_same_profile_generated": {
+        "point": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "discordant_balanced_accuracy_generated": {
+        "point": 0.5009541984732825,
+        "low": 0.5001659434338909,
+        "high": 0.5020261884864838
+      }
+    }
+  },
+  "headline": "MedGemma-27B, logit readout: flags a mismatch on 1.25% of substituted images against 0.41% of the report's own; omitted-only pairs 3.18%, resolved-only 0.34%, same-profile 0.00%; balanced accuracy of the flag against any profile change 0.506.",
+  "verdict": "The flag separates changed from unchanged profiles above chance"
+}

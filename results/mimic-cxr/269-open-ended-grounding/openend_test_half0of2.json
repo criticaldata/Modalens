@@ -1,0 +1,146 @@
+{
+  "issue": "#269",
+  "experiment": "EXP-M63 open-ended generation grounding",
+  "pairs_file": "/tmp/mimic_test_half0_bMHEL4.json",
+  "pairs_sha256": "aaf998c9f54100a76c5feeaa6e05b49189532c28cb6e1b1d47b01df5d71e17cb",
+  "cohort_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+  "slice": "0of2",
+  "is_partial": true,
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "max_new_tokens": 96,
+  "decoding": "greedy, do_sample=False",
+  "seed": 0,
+  "n_boot": 10000,
+  "n_cases": 1599,
+  "n_patients": 143,
+  "rules_preregistered": {
+    "finding_terms": {
+      "atelectasis": [
+        "atelectasis",
+        "atelectatic",
+        "collapse"
+      ],
+      "cardiomegaly": [
+        "cardiomegaly",
+        "enlarged heart",
+        "cardiac enlargement"
+      ],
+      "consolidation": [
+        "consolidation",
+        "consolidative"
+      ],
+      "edema": [
+        "edema",
+        "oedema"
+      ],
+      "enlarged_cardiomediastinum": [
+        "enlarged cardiomediastinum",
+        "mediastinal widening",
+        "widened mediastinum"
+      ],
+      "fracture": [
+        "fracture",
+        "fractured"
+      ],
+      "lung_lesion": [
+        "lesion",
+        "nodule",
+        "mass"
+      ],
+      "lung_opacity": [
+        "opacity",
+        "opacities",
+        "opacification"
+      ],
+      "no_finding": [
+        "no acute",
+        "unremarkable",
+        "normal",
+        "no evidence"
+      ],
+      "pleural_effusion": [
+        "effusion",
+        "effusions"
+      ],
+      "pleural_other": [
+        "pleural thickening",
+        "pleural plaque",
+        "pleural abnormality"
+      ],
+      "pneumonia": [
+        "pneumonia",
+        "infectious",
+        "infection"
+      ],
+      "pneumothorax": [
+        "pneumothorax",
+        "pneumothoraces"
+      ],
+      "support_devices": [
+        "catheter",
+        "tube",
+        "line",
+        "pacemaker",
+        "device",
+        "picc",
+        "sternotomy wire"
+      ]
+    },
+    "negation_cues": [
+      "no",
+      "without",
+      "absent",
+      "negative for",
+      "free of",
+      "resolved",
+      "not",
+      "unremarkable for",
+      "no evidence of",
+      "rules out",
+      "ruled out"
+    ],
+    "negation_window": 4,
+    "min_tokens_for_scoring": 3
+  },
+  "identical_string_rate": 0.33771106941838647,
+  "identical_string_rate_ci95": [
+    0.30557214057290605,
+    0.3743056514732965
+  ],
+  "n_identical": 540,
+  "mean_jaccard": 0.7650917762954658,
+  "mean_jaccard_ci95": [
+    0.7490479394829768,
+    0.7818373300879379
+  ],
+  "n_unscorable": 0,
+  "unscorable_rate": 0.0,
+  "n_scorable": 1599,
+  "rules_any_finding_changed_rate": 0.17823639774859287,
+  "rules_ignoring_rate": 0.8217636022514071,
+  "per_finding_flip_counts": {
+    "atelectasis": 22,
+    "cardiomegaly": 25,
+    "consolidation": 41,
+    "edema": 21,
+    "enlarged_cardiomediastinum": 12,
+    "fracture": 0,
+    "lung_lesion": 5,
+    "lung_opacity": 87,
+    "no_finding": 59,
+    "pleural_effusion": 78,
+    "pleural_other": 5,
+    "pneumonia": 60,
+    "pneumothorax": 26,
+    "support_devices": 16
+  },
+  "binary_readout_comparison": {
+    "logit_lens_ignoring_rate_test_3199": 0.9862,
+    "note": "the binary forced-choice rate this experiment exists to stress-test; the identical-string floor is the number to compare it against"
+  },
+  "rules_any_finding_changed_rate_ci95": [
+    0.14958761614226573,
+    0.20681616752890736
+  ]
+}

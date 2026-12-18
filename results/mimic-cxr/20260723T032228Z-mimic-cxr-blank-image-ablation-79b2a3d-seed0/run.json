@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run_id": "20260723T032228Z-mimic-cxr-blank-image-ablation-79b2a3d-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR blank-image ablation -- EXP-M25 #82",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens_final_answer_only",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 200,
+    "manifest_sha256": "f4a7e589bb6b8b70ad86b17132ec62afea852e0f9260ebc35329b4bba5999d00",
+    "pairs_sha256": "cc6fb4a7de47dee3b577d5cb633a3e70dd53cc703b075cb66c6bb3b1df581242",
+    "note": "200-case capped pool (limit=200), DA-09 pairing (seed=0), default FINDINGS+IMPRESSION sections. Manifest/pairs contain real report text and are NOT committed; only their hashes are recorded here."
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3, ORCD SLURM (mit_normal_gpu/mit_preemptable)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "b232cdf7a4da24a7305e6c532705c469dd5ed27dedb4ce34d0082372fa9f7995"
+  },
+  "metrics": {
+    "pure_text_prior_rate": 0.975,
+    "n_agree": 195,
+    "n_disagree": 5
+  },
+  "artifacts": [
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "sha256": "5a141a1613eb36f05095343a4451a5575d6a69d5b50c2b2c7b7a9a92cf11f79f",
+      "size_bytes": 798,
+      "committed": true
+    }
+  ],
+  "limitations": [
+    "Only final-layer answer compared (not the full per-layer residual trajectory); this is a separate, lighter axis from the image-swap DISCORDANT test.",
+    "200-case capped pool, not the full split.",
+    "Blank sentinel is a fixed neutral gray, not a dataset-mean image (deliberate -- see modalens.render.blank_image_for's docstring)."
+  ]
+}

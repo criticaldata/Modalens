@@ -1,0 +1,14 @@
+% Text-derived report status of the asked finding, 13 finding-specific questions: Model & Group & Trials & Flip, report present & Flip, report absent & Absent minus present & Same answer as without the report (original image) & Yes with report, original & Yes without report, original
+MedGemma-27B & Mentioned, no hedge & 12{,}069 & 1.36\% [1.14, 1.58] & 19.55\% [17.98, 21.21] & +18.19 [+16.64, +19.86] & 80.74\% [79.70, 81.81] & 53.58\% [50.36, 56.44] & 62.33\% [58.97, 65.32] \\
+MedGemma-27B & Hedged (grades 1 to 4) & 7{,}414 & 1.61\% [1.30, 1.95] & 17.98\% [16.47, 19.57] & +16.37 [+14.85, +17.97] & 82.94\% [81.65, 84.13] & 70.70\% [67.24, 73.93] & 73.98\% [71.10, 76.68] \\
+MedGemma-27B & Hedged, threshold terms excluded & 6{,}012 & 1.68\% [1.35, 2.07] & 18.23\% [16.63, 19.92] & +16.55 [+14.88, +18.21] & 82.02\% [80.61, 83.30] & 65.88\% [62.08, 69.60] & 71.29\% [68.12, 74.37] \\
+MedGemma-27B & Not mentioned & 22{,}104 & 7.72\% [7.11, 8.36] & 17.43\% [16.02, 18.78] & +9.71 [+8.46, +11.01] & 70.91\% [69.61, 72.22] & 38.40\% [36.21, 40.37] & 63.34\% [61.54, 65.04] \\
+MedGemma-4B & Mentioned, no hedge & 12{,}069 & 2.96\% [2.57, 3.34] & 18.76\% [17.44, 20.12] & +15.80 [+14.47, +17.22] & 83.41\% [82.46, 84.29] & 54.49\% [51.34, 57.40] & 57.13\% [53.80, 60.21] \\
+MedGemma-4B & Hedged (grades 1 to 4) & 7{,}414 & 3.16\% [2.70, 3.67] & 22.54\% [20.91, 24.25] & +19.38 [+17.85, +21.08] & 82.74\% [81.49, 83.94] & 69.05\% [65.55, 72.25] & 67.26\% [63.72, 70.53] \\
+MedGemma-4B & Hedged, threshold terms excluded & 6{,}012 & 3.18\% [2.69, 3.68] & 22.44\% [20.81, 24.26] & +19.26 [+17.64, +21.06] & 82.72\% [81.36, 83.98] & 64.47\% [60.40, 68.33] & 64.82\% [60.88, 68.63] \\
+MedGemma-4B & Not mentioned & 22{,}104 & 11.36\% [10.54, 12.13] & 23.52\% [22.14, 24.90] & +12.17 [+10.92, +13.41] & 75.80\% [74.86, 76.76] & 30.09\% [28.18, 31.94] & 49.11\% [46.87, 51.30] \\
+
+% Cross-tabulation, trials: text group (rows) against CheXpert status (columns pos, neg, unc, blank)
+Mentioned, no hedge & 3{,}364 & 1{,}258 & 459 & 6{,}988 \\
+Hedged (grades 1 to 4) & 2{,}961 & 680 & 792 & 2{,}981 \\
+Not mentioned & 89 & 8 & 28 & 21{,}979 \\

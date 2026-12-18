@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-07T17:58:48Z
+git_commit: 087d9817a0967c03ac6038554bf242e8466b689d
+python: 3.12.14
+hardware: MIT ORCD NVIDIA RTX A6000
+torch: 2.13.0+cu130
+transformers: 5.16.1
+numpy: 2.3.5
+scipy: 1.18.1

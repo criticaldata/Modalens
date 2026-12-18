@@ -1,0 +1,100 @@
+{
+  "issue": 273,
+  "title": "frozen-protocol replication on an untouched MIMIC train cohort",
+  "why": "the 293-patient / 3199-pair test split is exhausted: every case has been looked at repeatedly across the flip rate, the commitment test, the probe, steering, AURC, the blank-image floor and the per-layer sweeps, and selection/analysis choices have been made with those results visible. The only fix is a replication on a cohort nobody has looked at, run once, under a protocol frozen in advance and committed before the job is submitted.",
+
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "lens": "logit_lens",
+  "lens_note": "no --lens flag: this project has no verified tuned-lens checkpoint used as a default anywhere on MIMIC; every headline number (commitment layer, probe, AURC) is computed on the logit-lens readout, so the replication uses the same instrument.",
+  "answer_space": ["yes", "no"],
+  "decoding": "greedy",
+  "seed": 0,
+
+  "probe_layer": 20,
+  "probe_layer_note": "the commitment layer pinned in scripts/run_mimic_aurc.py (#161) and cited in BACKLOG.md as 'layer 20 of 62, replicated, in paper' (AUROC 0.90/0.91/0.89 test/val/4B, #93). Fixed in advance, NOT selected on this run's data. The issue itself flags that the ARGMAX layer among {20,30,34,41,61} alternates between 41 and 61 across seeds on the test split (a plateau, the #249 defect) -- that is a warning against picking from that plateau, not an instruction to use it. Layer 20 is the one number this project has committed to elsewhere and never re-selected.",
+
+  "frozen_probe_source": {
+    "description": "no pre-trained probe artifact exists anywhere in this project (LogisticProbe has no save/load; grepped for .joblib/.pkl/.npz probe files, none found) -- every probe number in this project, including the baseline this replication diffs against, is produced by refitting at RUN TIME under a fixed RECIPE, never by applying stale trained weights cross-cohort. 'Frozen' means the recipe's free knobs are fixed in advance and never re-tuned on the new cohort's own results: layer 20 (never argmax-selected), the pooled 4-finding set below, modalens.probe.patient_grouped_split(test_fraction=0.3, seed=0), modalens.probe.fit_layer_probes defaults. The new cohort's probe is fit fresh on the new cohort's own train patients and scored on its own held-out patients, under this identical recipe -- exactly mirroring how scripts/summarize_probe_null_bands.py produced the baseline this compares against, and honoring scripts/run_abstention_regime_sweep.py's #249 layer-selection guard (the layer is chosen in advance, never by argmax on the data being scored).",
+    "findings": ["Atelectasis", "Cardiomegaly", "Pleural Effusion", "Support Devices"],
+    "findings_note": "the exact 4-finding pool slurm/15-fit-probe.sh and the probe-null-bands 'paper' set both use; this is the established residual-cached probe subset in this project, not a new choice made for #273.",
+    "stores_glob_test_baseline": "perfinding_{finding}_test_n3199_27b_resid.npz",
+    "stores_glob_new_cohort": "frozen273_{finding}_resid.npz",
+    "seed": 0,
+    "test_fraction": 0.3,
+    "expected_test_auroc_at_layer20_seed0": 0.7922,
+    "expected_test_auroc_at_layer20_seed0_source": "results/probe-null-bands/nullbands_paper_27b_test_L20-30-34-41-61_seed0.json, auroc_curve[layer_index.index(20)]",
+    "consistency_check": "run_frozen_protocol_stats.py first refits this exact recipe on the EXISTING test-split stores and asserts it reproduces 0.7922 (verified by hand: reproduced 0.7922416833196191) before applying the identical recipe to the new cohort; a mismatch means the recipe drifted from the baseline's and the run must refuse to proceed."
+  },
+
+  "cohort": {
+    "source_pool": "pairs/mimic_train_<finding>.json (the #162 fixed-question-per-finding pair files; all 13 real findings share an identical underlying case/patient pool of 19,020 cases / 5,159 patients, differing only in the question/answer asked)",
+    "findings": [
+      "Atelectasis", "Cardiomegaly", "Consolidation", "Edema",
+      "Enlarged Cardiomediastinum", "Fracture", "Lung Lesion", "Lung Opacity",
+      "Pleural Effusion", "Pleural Other", "Pneumonia", "Pneumothorax",
+      "Support Devices"
+    ],
+    "findings_note": "the same 13 real CheXpert findings used by commitment-stability (#229), fit_probe/probe-null-bands (#164) and run_mimic_aurc (#161); 'No Finding' is excluded everywhere in this project as the null class.",
+    "disjointness_requirement": [
+      "patient-disjoint from all 293 test-split patients (pairs/mimic_test.json)",
+      "patient-disjoint from every patient touched by ANY existing cached store under stores/ (train, val, or test; resolved via each store's manifest join)"
+    ],
+    "disjointness_enforcement": "asserted in code (SystemExit on violation), not left to a comment; see scripts/sample_frozen_protocol_cohort.py",
+    "stratification": "one shared patient pool is sampled once, then every one of the 13 findings' fixed-question pairs is drawn for exactly that sampled patient set, mirroring how the existing test-split baselines themselves are structured (13 per-finding files sharing the same 293 patients)."
+  },
+
+  "statistics": [
+    {
+      "name": "image_ignoring_rate",
+      "definition": "trajectory.label_image_ignoring rate, pooled case-weighted across the 13 findings",
+      "baseline_source": "results/commitment-stability/summary.json, pooled.image_ignoring_rate.case_weighted_mean",
+      "baseline_value": 0.952172553923101,
+      "direction": "two-sided",
+      "alpha": 0.05
+    },
+    {
+      "name": "never_diverged_rate",
+      "definition": "trajectory.CaseTrajectory.never_diverged rate (partition_commitment), pooled case-weighted across the 13 findings",
+      "baseline_source": "results/commitment-stability/summary.json, pooled.never_diverged_rate.case_weighted_mean",
+      "baseline_value": 0.6229831437708899,
+      "direction": "two-sided",
+      "alpha": 0.05
+    },
+    {
+      "name": "commitment_layer_median_diverged_only",
+      "definition": "median commitment layer over diverged cases only (partition_commitment.median), pooled case-weighted across the 13 findings",
+      "baseline_source": "results/commitment-stability/summary.json, pooled.median_commitment_layer_diverged_only.case_weighted_mean",
+      "baseline_value": 60.76923076923077,
+      "direction": "two-sided",
+      "alpha": 0.05
+    },
+    {
+      "name": "probe_auroc_at_layer20",
+      "definition": "AUROC of the frozen layer-20 probe (see frozen_probe_source) on the new cohort's residual subset",
+      "baseline_source": "results/probe-null-bands/nullbands_paper_27b_test_L20-30-34-41-61_seed{0..4}.json, auroc_curve[layer_index.index(20)], median across the 5 seeds",
+      "baseline_value": 0.7922,
+      "baseline_seed_values": [0.7922, 0.787, 0.7861, 0.7981, 0.8033],
+      "direction": "two-sided, higher is better",
+      "alpha": 0.05
+    },
+    {
+      "name": "aurc_probe_vs_max_softmax",
+      "definition": "risk-coverage AURC of (1 - P(image-ignoring)) from the frozen layer-20 probe vs max-softmax confidence, pooled case-weighted across the SAME 4 residual-cached findings the probe is fit on (Atelectasis, Cardiomegaly, Pleural Effusion, Support Devices) -- not the full 13, since AURC needs a residual-cached probe score and only these 4 findings get residuals cached on the new cohort",
+      "baseline_source": "results/aurc/aurc_<finding>_test_n600_seed0.json for the 4 findings above, results[...]['aurc'], pooled case-weighted by n_test",
+      "baseline_value_probe": 0.48958805688634066,
+      "baseline_value_max_softmax": 0.3741426189795199,
+      "baseline_n_test_pooled": 668,
+      "direction": "lower is better",
+      "alpha": 0.05
+    }
+  ],
+
+  "definition_of_done": [
+    "this protocol file committed before the job is submitted; its content hash (and git SHA if tracked) recorded in every downstream run output",
+    "patient disjointness from all existing stores verified in code, failing loudly rather than warning",
+    "every pre-registered statistic above reported, including any that moved against the project, with a CI on the difference from the test-split value",
+    "one sentence per statistic on whether it replicated, with the non-replicating statistic (if any) reported first",
+    "one run: no re-runs, no added arms, no post hoc filters"
+  ]
+}

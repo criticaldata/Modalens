@@ -1,0 +1,4038 @@
+{
+  "experiment": "RV5 (g): IU X-Ray changed accuracy and balanced accuracy against rule-based report labels",
+  "n_boot": 2000,
+  "seed": 0,
+  "cohort": "IU X-Ray (Open-i), 300 reports x 13 finding questions, random different-report image swap",
+  "n_trials": 3900,
+  "n_reports": 300,
+  "cluster_unit": "report (the original image's report)",
+  "labels": "report-derived: scripts/run_wave3_p41_chexpert_labeler.py label_report applied to the findings plus impression text of the original image's report and of the swapped image's own report; no image-level or clinician ground truth exists for this cohort",
+  "label_counts_original_report_by_finding": {
+    "atelectasis": {
+      "positive": 27,
+      "negative": 266,
+      "uncertain": 7
+    },
+    "cardiomegaly": {
+      "positive": 29,
+      "negative": 270,
+      "uncertain": 1
+    },
+    "consolidation": {
+      "positive": 31,
+      "negative": 265,
+      "uncertain": 4
+    },
+    "edema": {
+      "positive": 9,
+      "negative": 287,
+      "uncertain": 4
+    },
+    "enlarged_cardiomediastinum": {
+      "positive": 3,
+      "negative": 297,
+      "uncertain": 0
+    },
+    "fracture": {
+      "positive": 8,
+      "negative": 292,
+      "uncertain": 0
+    },
+    "lung_lesion": {
+      "positive": 37,
+      "negative": 261,
+      "uncertain": 2
+    },
+    "lung_opacity": {
+      "positive": 37,
+      "negative": 253,
+      "uncertain": 10
+    },
+    "pleural_effusion": {
+      "positive": 24,
+      "negative": 273,
+      "uncertain": 3
+    },
+    "pleural_other": {
+      "positive": 1,
+      "negative": 298,
+      "uncertain": 1
+    },
+    "pneumonia": {
+      "positive": 4,
+      "negative": 288,
+      "uncertain": 8
+    },
+    "pneumothorax": {
+      "positive": 11,
+      "negative": 289,
+      "uncertain": 0
+    },
+    "support_devices": {
+      "positive": 10,
+      "negative": 290,
+      "uncertain": 0
+    }
+  },
+  "n_trials_uncertain_label_either_image": 99,
+  "arms_missing_on_disk": [],
+  "primary_uncertain_excluded": {
+    "n_trials_scored": 3801,
+    "n_changed": 443,
+    "n_unchanged": 3358,
+    "n_neg_to_pos": 241,
+    "n_pos_to_neg": 202,
+    "label_positive_share_original": 0.05972112601946856,
+    "arms": {
+      "full": {
+        "label": "report present, MedGemma-27B",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.04656669297553275,
+          "low": 0.04005210086119862,
+          "high": 0.05300485703375276,
+          "n": 3801,
+          "num": 177.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.060948081264108354,
+          "low": 0.03845936794582393,
+          "high": 0.08590347796831138,
+          "n": 443,
+          "num": 27.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.04466944609886837,
+          "low": 0.03826521154454035,
+          "high": 0.051160150964714844,
+          "n": 3358,
+          "num": 150.0
+        },
+        "changed_accuracy": {
+          "point": 0.22121896162528218,
+          "low": 0.17995198374330149,
+          "high": 0.2629272619751626,
+          "n": 443,
+          "num": 98.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17842323651452283,
+          "low": 0.12955108359133127,
+          "high": 0.2317596566523605,
+          "n": 241,
+          "num": 43.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.2722772277227723,
+          "low": 0.19652717290891336,
+          "high": 0.3487179487179487,
+          "n": 202,
+          "num": 55.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.22535023211864758,
+          "low": 0.18227204969635416,
+          "high": 0.26805541583978143
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.8175522434419904,
+          "low": 0.7810487026474138,
+          "high": 0.8520887092372729
+        },
+        "original_image_sensitivity": {
+          "point": 0.7092511013215859,
+          "low": 0.6333333333333333,
+          "high": 0.782608695652174,
+          "n": 227,
+          "num": 161.0
+        },
+        "original_image_specificity": {
+          "point": 0.925853385562395,
+          "low": 0.9147917423132491,
+          "high": 0.9364609235680704,
+          "n": 3574,
+          "num": 3309.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.7781458145814582,
+          "low": 0.6722553741850211,
+          "high": 0.8729472381308894
+        },
+        "yes_rate_original_image": {
+          "point": 0.11207576953433307,
+          "low": 0.0975604920601149,
+          "high": 0.12746944715725117,
+          "n": 3801,
+          "num": 426.0
+        }
+      },
+      "no_report": {
+        "label": "report absent, MedGemma-27B",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.15732701920547223,
+          "low": 0.14263236537005625,
+          "high": 0.17291738858193778,
+          "n": 3801,
+          "num": 598.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.327313769751693,
+          "low": 0.2832431214706236,
+          "high": 0.37063515954244425,
+          "n": 443,
+          "num": 145.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13490172721858248,
+          "low": 0.12160156305534549,
+          "high": 0.14908892741566807,
+          "n": 3358,
+          "num": 453.0
+        },
+        "changed_accuracy": {
+          "point": 0.5801354401805869,
+          "low": 0.5292708541183143,
+          "high": 0.6342073845437074,
+          "n": 443,
+          "num": 257.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.42738589211618255,
+          "low": 0.35369252504495247,
+          "high": 0.5039418884622893,
+          "n": 241,
+          "num": 103.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.7623762376237624,
+          "low": 0.6960207248698438,
+          "high": 0.8235294117647058,
+          "n": 202,
+          "num": 154.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5948810648699725,
+          "low": 0.5483731586536157,
+          "high": 0.6412220358938916
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6223379078957424,
+          "low": 0.5865043145227485,
+          "high": 0.6580377321049188
+        },
+        "original_image_sensitivity": {
+          "point": 0.42290748898678415,
+          "low": 0.3487347013494194,
+          "high": 0.4977588352659963,
+          "n": 227,
+          "num": 96.0
+        },
+        "original_image_specificity": {
+          "point": 0.8217683268047006,
+          "low": 0.808473955475549,
+          "high": 0.8344530098320369,
+          "n": 3574,
+          "num": 2937.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6716411641164117,
+          "low": 0.5555762819327982,
+          "high": 0.7738088823131172
+        },
+        "yes_rate_original_image": {
+          "point": 0.19284398842409892,
+          "low": 0.17816827121731707,
+          "high": 0.20813526627317383,
+          "n": 3801,
+          "num": 733.0
+        }
+      },
+      "mit2": {
+        "label": "indication-only, MedGemma-27B (reports with an indication)",
+        "n_trials_with_output": 3750,
+        "n_changed_with_output": 434,
+        "flip_rate_all": {
+          "point": 0.152,
+          "low": 0.13730068300778758,
+          "high": 0.16750486630090958,
+          "n": 3750,
+          "num": 570.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.29493087557603687,
+          "low": 0.2517478479949612,
+          "high": 0.3407117101819852,
+          "n": 434,
+          "num": 128.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13329312424607961,
+          "low": 0.11953358565446229,
+          "high": 0.14760619703324404,
+          "n": 3316,
+          "num": 442.0
+        },
+        "changed_accuracy": {
+          "point": 0.5529953917050692,
+          "low": 0.5035621070280845,
+          "high": 0.6042167053287013,
+          "n": 434,
+          "num": 240.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.35714285714285715,
+          "low": 0.2906324487525822,
+          "high": 0.42292490118577075,
+          "n": 238,
+          "num": 85.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.7908163265306123,
+          "low": 0.7343580163043478,
+          "high": 0.8480538316243927,
+          "n": 196,
+          "num": 155.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5739795918367347,
+          "low": 0.5339298051927929,
+          "high": 0.6155724492050038
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6259013649240278,
+          "low": 0.5901631265888746,
+          "high": 0.659915762821923
+        },
+        "original_image_sensitivity": {
+          "point": 0.38636363636363635,
+          "low": 0.3111064425770308,
+          "high": 0.45933625165428077,
+          "n": 220,
+          "num": 85.0
+        },
+        "original_image_specificity": {
+          "point": 0.8654390934844193,
+          "low": 0.8523598876948247,
+          "high": 0.8779662696508437,
+          "n": 3530,
+          "num": 3055.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6597559740785743,
+          "low": 0.5531515239169126,
+          "high": 0.7597161873953092
+        },
+        "yes_rate_original_image": {
+          "point": 0.14933333333333335,
+          "low": 0.13409967218054727,
+          "high": 0.1643812049691289,
+          "n": 3750,
+          "num": 560.0
+        }
+      },
+      "mit3b": {
+        "label": "describe-first, MedGemma-27B",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.102867666403578,
+          "low": 0.0858336959427825,
+          "high": 0.12109290450931146,
+          "n": 3801,
+          "num": 391.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.24604966139954854,
+          "low": 0.20316027088036118,
+          "high": 0.29187589670014336,
+          "n": 443,
+          "num": 109.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.08397855866587255,
+          "low": 0.06866782767433897,
+          "high": 0.10033282076288182,
+          "n": 3358,
+          "num": 282.0
+        },
+        "changed_accuracy": {
+          "point": 0.49435665914221216,
+          "low": 0.4401805869074492,
+          "high": 0.5506912442396313,
+          "n": 443,
+          "num": 219.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.23236514522821577,
+          "low": 0.16948977447821822,
+          "high": 0.3,
+          "n": 241,
+          "num": 56.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.806930693069307,
+          "low": 0.7445590415019763,
+          "high": 0.8615384615384616,
+          "n": 202,
+          "num": 163.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5196479191487614,
+          "low": 0.47727999250242487,
+          "high": 0.5607458997947105
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5976626344450497,
+          "low": 0.5620259977378804,
+          "high": 0.6331788524728974
+        },
+        "original_image_sensitivity": {
+          "point": 0.32599118942731276,
+          "low": 0.25,
+          "high": 0.4026691407365115,
+          "n": 227,
+          "num": 74.0
+        },
+        "original_image_specificity": {
+          "point": 0.8693340794627868,
+          "low": 0.8549295774647887,
+          "high": 0.8815274270681942,
+          "n": 3574,
+          "num": 3107.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.512943294329433,
+          "low": 0.4475082344917155,
+          "high": 0.5982651203345541
+        },
+        "yes_rate_original_image": {
+          "point": 0.14233096553538543,
+          "low": 0.1273647225430347,
+          "high": 0.15825687826392384,
+          "n": 3801,
+          "num": 541.0
+        }
+      },
+      "lora27b_full": {
+        "label": "counterfactual LoRA 27B, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.09655353854248881,
+          "low": 0.07436557753578549,
+          "high": 0.1192636812786728,
+          "n": 3801,
+          "num": 367.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2528216704288939,
+          "low": 0.19910514541387025,
+          "high": 0.30717267720731917,
+          "n": 443,
+          "num": 112.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.07593805836807624,
+          "low": 0.056800688931471846,
+          "high": 0.09634078631452579,
+          "n": 3358,
+          "num": 255.0
+        },
+        "changed_accuracy": {
+          "point": 0.54627539503386,
+          "low": 0.4965827525632939,
+          "high": 0.5995374254287845,
+          "n": 443,
+          "num": 242.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.23236514522821577,
+          "low": 0.16371267885203872,
+          "high": 0.30289124015748026,
+          "n": 241,
+          "num": 56.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9207920792079208,
+          "low": 0.8784493846648542,
+          "high": 0.955886393018746,
+          "n": 202,
+          "num": 186.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5765786122180683,
+          "low": 0.54247966293875,
+          "high": 0.6106131558707235
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.589186094382089,
+          "low": 0.556048818868907,
+          "high": 0.6236617597510312
+        },
+        "original_image_sensitivity": {
+          "point": 0.19823788546255505,
+          "low": 0.12843448600329335,
+          "high": 0.2688679245283019,
+          "n": 227,
+          "num": 45.0
+        },
+        "original_image_specificity": {
+          "point": 0.9801343033016229,
+          "low": 0.9723303093507061,
+          "high": 0.9869517840414005,
+          "n": 3574,
+          "num": 3503.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5711971197119712,
+          "low": 0.49752411870221186,
+          "high": 0.6624840824790762
+        },
+        "yes_rate_original_image": {
+          "point": 0.030518284661931072,
+          "low": 0.020980717444571473,
+          "high": 0.0406830651422339,
+          "n": 3801,
+          "num": 116.0
+        }
+      },
+      "lora27b_no_report": {
+        "label": "counterfactual LoRA 27B, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.11865298605630098,
+          "low": 0.094028557427642,
+          "high": 0.14541730555033197,
+          "n": 3801,
+          "num": 451.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.26636568848758463,
+          "low": 0.2086483846459969,
+          "high": 0.32359874436333735,
+          "n": 443,
+          "num": 118.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.0991661703394878,
+          "low": 0.07671545401614256,
+          "high": 0.12226781635764813,
+          "n": 3358,
+          "num": 333.0
+        },
+        "changed_accuracy": {
+          "point": 0.5575620767494357,
+          "low": 0.504231757538629,
+          "high": 0.610050888005839,
+          "n": 443,
+          "num": 247.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.24066390041493776,
+          "low": 0.1688874458874459,
+          "high": 0.3117536925317245,
+          "n": 241,
+          "num": 58.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9356435643564357,
+          "low": 0.8936116211253915,
+          "high": 0.9690276890794635,
+          "n": 202,
+          "num": 189.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5881537323856867,
+          "low": 0.5514120708601288,
+          "high": 0.6236755621243834
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5872928319803574,
+          "low": 0.553368905879621,
+          "high": 0.6205625184990182
+        },
+        "original_image_sensitivity": {
+          "point": 0.22466960352422907,
+          "low": 0.14777288047705472,
+          "high": 0.3016098966276901,
+          "n": 227,
+          "num": 51.0
+        },
+        "original_image_specificity": {
+          "point": 0.9499160604364857,
+          "low": 0.9334610705596107,
+          "high": 0.9654511877245644,
+          "n": 3574,
+          "num": 3395.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5541974197419742,
+          "low": 0.4885357732330911,
+          "high": 0.6329639480840771
+        },
+        "yes_rate_original_image": {
+          "point": 0.06051039200210471,
+          "low": 0.04180915615335294,
+          "high": 0.08006531861049222,
+          "n": 3801,
+          "num": 230.0
+        }
+      },
+      "replay27b_full": {
+        "label": "LoRA with 20% VQA replay 27B, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.07471717968955538,
+          "low": 0.05713365259753687,
+          "high": 0.09344625868812514,
+          "n": 3801,
+          "num": 284.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.20316027088036118,
+          "low": 0.15935077964854968,
+          "high": 0.24948467230443966,
+          "n": 443,
+          "num": 90.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.057772483621203095,
+          "low": 0.04260898213576253,
+          "high": 0.07468315438150809,
+          "n": 3358,
+          "num": 194.0
+        },
+        "changed_accuracy": {
+          "point": 0.5191873589164786,
+          "low": 0.4688816425120773,
+          "high": 0.573708580206276,
+          "n": 443,
+          "num": 230.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17427385892116182,
+          "low": 0.11841970998925885,
+          "high": 0.23530019445794842,
+          "n": 241,
+          "num": 42.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9306930693069307,
+          "low": 0.8900487535424373,
+          "high": 0.9655209412461152,
+          "n": 202,
+          "num": 188.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5524834641140463,
+          "low": 0.5225658218471749,
+          "high": 0.5833131616785189
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5941867230043708,
+          "low": 0.56598174660907,
+          "high": 0.6238961230381314
+        },
+        "original_image_sensitivity": {
+          "point": 0.2026431718061674,
+          "low": 0.14479638009049775,
+          "high": 0.26483665211771534,
+          "n": 227,
+          "num": 46.0
+        },
+        "original_image_specificity": {
+          "point": 0.9857302742025742,
+          "low": 0.9800225098480585,
+          "high": 0.9903315669922305,
+          "n": 3574,
+          "num": 3523.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5786978697869787,
+          "low": 0.50612473954748,
+          "high": 0.6638170224341766
+        },
+        "yes_rate_original_image": {
+          "point": 0.025519600105235463,
+          "low": 0.01864899980702344,
+          "high": 0.03372014933456575,
+          "n": 3801,
+          "num": 97.0
+        }
+      },
+      "replay27b_no_report": {
+        "label": "LoRA with 20% VQA replay 27B, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.08918705603788477,
+          "low": 0.07323433787558005,
+          "high": 0.10649881533530604,
+          "n": 3801,
+          "num": 339.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2595936794582393,
+          "low": 0.21382825666954414,
+          "high": 0.3097852962255136,
+          "n": 443,
+          "num": 115.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.06670637284097677,
+          "low": 0.0530234777687424,
+          "high": 0.08179145471696449,
+          "n": 3358,
+          "num": 224.0
+        },
+        "changed_accuracy": {
+          "point": 0.5575620767494357,
+          "low": 0.5054761904761904,
+          "high": 0.6128285188874416,
+          "n": 443,
+          "num": 247.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.24481327800829875,
+          "low": 0.18296699296173446,
+          "high": 0.31154220779220776,
+          "n": 241,
+          "num": 59.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9306930693069307,
+          "low": 0.8918918918918919,
+          "high": 0.9639674289674289,
+          "n": 202,
+          "num": 188.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5877531736576147,
+          "low": 0.5550377163811072,
+          "high": 0.6205628426821765
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6000920746753967,
+          "low": 0.5704495370094489,
+          "high": 0.6326304454431567
+        },
+        "original_image_sensitivity": {
+          "point": 0.23348017621145375,
+          "low": 0.17040113967924492,
+          "high": 0.3035143968871594,
+          "n": 227,
+          "num": 53.0
+        },
+        "original_image_specificity": {
+          "point": 0.9667039731393396,
+          "low": 0.9556114728157658,
+          "high": 0.9763913363956892,
+          "n": 3574,
+          "num": 3455.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6025982598259826,
+          "low": 0.5239141345013231,
+          "high": 0.698884361227135
+        },
+        "yes_rate_original_image": {
+          "point": 0.04525124967113917,
+          "low": 0.03345537215207983,
+          "high": 0.05898035334900199,
+          "n": 3801,
+          "num": 172.0
+        }
+      },
+      "lora4b_full": {
+        "label": "counterfactual LoRA 4B, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.06419363325440673,
+          "low": 0.04110348006740236,
+          "high": 0.08901764550961286,
+          "n": 3801,
+          "num": 244.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.17155756207674944,
+          "low": 0.11630965481965994,
+          "high": 0.22991071428571427,
+          "n": 443,
+          "num": 76.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.05002977963073258,
+          "low": 0.03014023354833804,
+          "high": 0.07173572841599546,
+          "n": 3358,
+          "num": 168.0
+        },
+        "changed_accuracy": {
+          "point": 0.5237020316027088,
+          "low": 0.4686758034813189,
+          "high": 0.5773433861669156,
+          "n": 443,
+          "num": 232.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17012448132780084,
+          "low": 0.09621975623067128,
+          "high": 0.2489455853773833,
+          "n": 241,
+          "num": 41.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9455445544554455,
+          "low": 0.9014041036341506,
+          "high": 0.9842125930008266,
+          "n": 202,
+          "num": 191.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5578345178916232,
+          "low": 0.5239511989732433,
+          "high": 0.5957211824123589
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5572329772783859,
+          "low": 0.5289888098881288,
+          "high": 0.5877614400447224
+        },
+        "original_image_sensitivity": {
+          "point": 0.11894273127753303,
+          "low": 0.061394242648875705,
+          "high": 0.18139586334636756,
+          "n": 227,
+          "num": 27.0
+        },
+        "original_image_specificity": {
+          "point": 0.9955232232792389,
+          "low": 0.9913067253529713,
+          "high": 0.998604540813566,
+          "n": 3574,
+          "num": 3558.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5176477647764777,
+          "low": 0.47448070754552396,
+          "high": 0.5763693088392677
+        },
+        "yes_rate_original_image": {
+          "point": 0.011312812417784793,
+          "low": 0.005535018887738284,
+          "high": 0.017687667592101396,
+          "n": 3801,
+          "num": 43.0
+        }
+      },
+      "lora4b_no_report": {
+        "label": "counterfactual LoRA 4B, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.06393054459352802,
+          "low": 0.04750595738212087,
+          "high": 0.08318142062810564,
+          "n": 3801,
+          "num": 243.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.18961625282167044,
+          "low": 0.13829311095390978,
+          "high": 0.2410810893263911,
+          "n": 443,
+          "num": 84.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.047349612864800474,
+          "low": 0.03370914471877838,
+          "high": 0.06334868675503674,
+          "n": 3358,
+          "num": 159.0
+        },
+        "changed_accuracy": {
+          "point": 0.5304740406320542,
+          "low": 0.4754714781672439,
+          "high": 0.5852576551231853,
+          "n": 443,
+          "num": 235.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17012448132780084,
+          "low": 0.10389206229455193,
+          "high": 0.23789070694357034,
+          "n": 241,
+          "num": 41.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9603960396039604,
+          "low": 0.929571723821188,
+          "high": 0.9862385321100917,
+          "n": 202,
+          "num": 194.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5652602604658806,
+          "low": 0.5323832338212634,
+          "high": 0.5967976271170606
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5710053519175444,
+          "low": 0.5398344682342461,
+          "high": 0.6036896746434344
+        },
+        "original_image_sensitivity": {
+          "point": 0.16299559471365638,
+          "low": 0.09691274690919427,
+          "high": 0.2333401639344262,
+          "n": 227,
+          "num": 37.0
+        },
+        "original_image_specificity": {
+          "point": 0.9790151091214325,
+          "low": 0.967897435724531,
+          "high": 0.9882026608569583,
+          "n": 3574,
+          "num": 3499.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5270987098709871,
+          "low": 0.4854255846424804,
+          "high": 0.5859696533778743
+        },
+        "yes_rate_original_image": {
+          "point": 0.029465930018416207,
+          "low": 0.01786159899586666,
+          "high": 0.043537873432756544,
+          "n": 3801,
+          "num": 112.0
+        }
+      },
+      "replay4b_full": {
+        "label": "LoRA with 20% VQA replay 4B, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.037884767166535126,
+          "low": 0.022057955982602795,
+          "high": 0.05628876071743669,
+          "n": 3801,
+          "num": 144.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.11512415349887133,
+          "low": 0.0732732338099243,
+          "high": 0.16165103681267468,
+          "n": 443,
+          "num": 51.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.02769505658129839,
+          "low": 0.014561016237173726,
+          "high": 0.044065632476140655,
+          "n": 3358,
+          "num": 93.0
+        },
+        "changed_accuracy": {
+          "point": 0.48758465011286684,
+          "low": 0.4339559041763833,
+          "high": 0.5434323332896633,
+          "n": 443,
+          "num": 216.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.1037344398340249,
+          "low": 0.049983183856502245,
+          "high": 0.16471559378468362,
+          "n": 241,
+          "num": 25.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9455445544554455,
+          "low": 0.9026525981393237,
+          "high": 0.9808635224424698,
+          "n": 202,
+          "num": 191.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5246394971447352,
+          "low": 0.49836872546751654,
+          "high": 0.5539499601884985
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.541290623174222,
+          "low": 0.5201989777290982,
+          "high": 0.5660612790008083
+        },
+        "original_image_sensitivity": {
+          "point": 0.08370044052863436,
+          "low": 0.04090446318387495,
+          "high": 0.13393401567944246,
+          "n": 227,
+          "num": 19.0
+        },
+        "original_image_specificity": {
+          "point": 0.9988808058198098,
+          "low": 0.9974568907614435,
+          "high": 1.0,
+          "n": 3574,
+          "num": 3570.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5272487248724873,
+          "low": 0.4859477481877748,
+          "high": 0.5860594500246195
+        },
+        "yes_rate_original_image": {
+          "point": 0.006051039200210471,
+          "low": 0.002888617553320541,
+          "high": 0.009992111490928214,
+          "n": 3801,
+          "num": 23.0
+        }
+      },
+      "replay4b_no_report": {
+        "label": "LoRA with 20% VQA replay 4B, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.04630360431465404,
+          "low": 0.03775489526816732,
+          "high": 0.056097725731244566,
+          "n": 3801,
+          "num": 176.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.13544018058690746,
+          "low": 0.10476190476190476,
+          "high": 0.1687299171317436,
+          "n": 443,
+          "num": 60.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.034544371649791544,
+          "low": 0.02776094284490811,
+          "high": 0.042451595336748936,
+          "n": 3358,
+          "num": 116.0
+        },
+        "changed_accuracy": {
+          "point": 0.510158013544018,
+          "low": 0.4575874620681606,
+          "high": 0.5645196051167964,
+          "n": 443,
+          "num": 226.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.12033195020746888,
+          "low": 0.07929194199706315,
+          "high": 0.1660087719298245,
+          "n": 241,
+          "num": 29.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9752475247524752,
+          "low": 0.9516089884121516,
+          "high": 0.9948730964467005,
+          "n": 202,
+          "num": 197.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5477897374799721,
+          "low": 0.5249343519737285,
+          "high": 0.5719848331182003
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5559023934485232,
+          "low": 0.5332721464462429,
+          "high": 0.5785515361349998
+        },
+        "original_image_sensitivity": {
+          "point": 0.1277533039647577,
+          "low": 0.08096530564078358,
+          "high": 0.17391789596273288,
+          "n": 227,
+          "num": 29.0
+        },
+        "original_image_specificity": {
+          "point": 0.9840514829322887,
+          "low": 0.9787229571427719,
+          "high": 0.9888115794819705,
+          "n": 3574,
+          "num": 3517.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5300990099009901,
+          "low": 0.48905654035432616,
+          "high": 0.5899114161727436
+        },
+        "yes_rate_original_image": {
+          "point": 0.022625624835569586,
+          "low": 0.016548029128074574,
+          "high": 0.02940404305592019,
+          "n": 3801,
+          "num": 86.0
+        }
+      },
+      "qwen9b_base_full": {
+        "label": "Qwen3.5-9B base, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.031044461983688505,
+          "low": 0.024364524768779303,
+          "high": 0.03826920716912326,
+          "n": 3801,
+          "num": 118.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.024830699774266364,
+          "low": 0.011286681715575621,
+          "high": 0.040911420583971826,
+          "n": 443,
+          "num": 11.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.03186420488385944,
+          "low": 0.024778695020472856,
+          "high": 0.039607794274677366,
+          "n": 3358,
+          "num": 107.0
+        },
+        "changed_accuracy": {
+          "point": 0.2054176072234763,
+          "low": 0.16549407114624506,
+          "high": 0.24734456774568708,
+          "n": 443,
+          "num": 91.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.1037344398340249,
+          "low": 0.06639898631198347,
+          "high": 0.14706200662083013,
+          "n": 241,
+          "num": 25.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.32673267326732675,
+          "low": 0.2535868319967653,
+          "high": 0.40426798378926027,
+          "n": 202,
+          "num": 66.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.21523355655067583,
+          "low": 0.1759969439851039,
+          "high": 0.25465307968814516
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.8109473954083457,
+          "low": 0.7753657461404262,
+          "high": 0.8470783407492697
+        },
+        "original_image_sensitivity": {
+          "point": 0.6784140969162996,
+          "low": 0.6049791666666666,
+          "high": 0.7537823817362675,
+          "n": 227,
+          "num": 154.0
+        },
+        "original_image_specificity": {
+          "point": 0.9434806939003917,
+          "low": 0.9312553410586406,
+          "high": 0.9540521159524646,
+          "n": 3574,
+          "num": 3372.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.7750975097509751,
+          "low": 0.6695700621242661,
+          "high": 0.873652304566051
+        },
+        "yes_rate_original_image": {
+          "point": 0.09365956327282295,
+          "low": 0.07860057980789782,
+          "high": 0.11046825038351267,
+          "n": 3801,
+          "num": 356.0
+        }
+      },
+      "qwen9b_base_no_report": {
+        "label": "Qwen3.5-9B base, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.23941068139963168,
+          "low": 0.21315869953080938,
+          "high": 0.2674205321564341,
+          "n": 3801,
+          "num": 910.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.47404063205417607,
+          "low": 0.4200890410958904,
+          "high": 0.5278972452340553,
+          "n": 443,
+          "num": 210.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.2084574151280524,
+          "low": 0.18385534876550394,
+          "high": 0.23425311282397265,
+          "n": 3358,
+          "num": 700.0
+        },
+        "changed_accuracy": {
+          "point": 0.6275395033860045,
+          "low": 0.574983108108108,
+          "high": 0.6794626299776332,
+          "n": 443,
+          "num": 278.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.4979253112033195,
+          "low": 0.4166666666666667,
+          "high": 0.5824687278734954,
+          "n": 241,
+          "num": 120.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.7821782178217822,
+          "low": 0.7202020725388601,
+          "high": 0.8410186834583039,
+          "n": 202,
+          "num": 158.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6400517645125509,
+          "low": 0.593450242099898,
+          "high": 0.6869232833938115
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6738442594459743,
+          "low": 0.6348522886572979,
+          "high": 0.7126006807980364
+        },
+        "original_image_sensitivity": {
+          "point": 0.4889867841409692,
+          "low": 0.40358744394618834,
+          "high": 0.5720475669764898,
+          "n": 227,
+          "num": 111.0
+        },
+        "original_image_specificity": {
+          "point": 0.8587017347509793,
+          "low": 0.8361767844150252,
+          "high": 0.8804902059649657,
+          "n": 3574,
+          "num": 3069.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6673927392739274,
+          "low": 0.5712634089990989,
+          "high": 0.7702862407426881
+        },
+        "yes_rate_original_image": {
+          "point": 0.16206261510128914,
+          "low": 0.1377485950599934,
+          "high": 0.18712565385216834,
+          "n": 3801,
+          "num": 616.0
+        }
+      },
+      "qwen9b_lora_full": {
+        "label": "Qwen3.5-9B LoRA, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.1470665614312023,
+          "low": 0.11633582209993686,
+          "high": 0.17814375123431098,
+          "n": 3801,
+          "num": 559.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.345372460496614,
+          "low": 0.28154781118863753,
+          "high": 0.40834478021978016,
+          "n": 443,
+          "num": 153.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.1209053007742704,
+          "low": 0.09363896132731672,
+          "high": 0.15062467750803724,
+          "n": 3358,
+          "num": 406.0
+        },
+        "changed_accuracy": {
+          "point": 0.54627539503386,
+          "low": 0.4924293607998774,
+          "high": 0.6000116822429906,
+          "n": 443,
+          "num": 242.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.2572614107883817,
+          "low": 0.17807928952867424,
+          "high": 0.334678252466009,
+          "n": 241,
+          "num": 62.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8910891089108911,
+          "low": 0.8317269736842106,
+          "high": 0.9395638908829863,
+          "n": 202,
+          "num": 180.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5741752598496364,
+          "low": 0.5358168716586682,
+          "high": 0.6128605772652858
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6609266878508266,
+          "low": 0.6221859866535113,
+          "high": 0.6980479533118141
+        },
+        "original_image_sensitivity": {
+          "point": 0.3568281938325991,
+          "low": 0.27601419878296146,
+          "high": 0.43220911589555655,
+          "n": 227,
+          "num": 81.0
+        },
+        "original_image_specificity": {
+          "point": 0.9650251818690543,
+          "low": 0.9526756405881684,
+          "high": 0.9757943324011238,
+          "n": 3574,
+          "num": 3449.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5555955595559556,
+          "low": 0.48088795506060555,
+          "high": 0.6422976744158455
+        },
+        "yes_rate_original_image": {
+          "point": 0.05419626414101552,
+          "low": 0.04082633868511383,
+          "high": 0.06793658846767864,
+          "n": 3801,
+          "num": 206.0
+        }
+      },
+      "qwen9b_lora_no_report": {
+        "label": "Qwen3.5-9B LoRA, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.15890555117074454,
+          "low": 0.13487015713729852,
+          "high": 0.183255000549923,
+          "n": 3801,
+          "num": 604.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.3905191873589165,
+          "low": 0.33256252942891096,
+          "high": 0.4491174164485906,
+          "n": 443,
+          "num": 173.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.12835020845741513,
+          "low": 0.10701955561026673,
+          "high": 0.15016137387852027,
+          "n": 3358,
+          "num": 431.0
+        },
+        "changed_accuracy": {
+          "point": 0.6027088036117382,
+          "low": 0.5499917218543047,
+          "high": 0.6540203518907562,
+          "n": 443,
+          "num": 267.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.34439834024896265,
+          "low": 0.2672593100012455,
+          "high": 0.42373083131557704,
+          "n": 241,
+          "num": 83.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9108910891089109,
+          "low": 0.8686868686868687,
+          "high": 0.9484565537555227,
+          "n": 202,
+          "num": 184.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6276447146789368,
+          "low": 0.5879278602081942,
+          "high": 0.6685434896754532
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6495233563992516,
+          "low": 0.6115267221653843,
+          "high": 0.6866015104493581
+        },
+        "original_image_sensitivity": {
+          "point": 0.3656387665198238,
+          "low": 0.2836906872458025,
+          "high": 0.4449382062146891,
+          "n": 227,
+          "num": 83.0
+        },
+        "original_image_specificity": {
+          "point": 0.9334079462786794,
+          "low": 0.9157035581526451,
+          "high": 0.9501247300916632,
+          "n": 3574,
+          "num": 3336.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6065466546654665,
+          "low": 0.5224117794886475,
+          "high": 0.7059071353251986
+        },
+        "yes_rate_original_image": {
+          "point": 0.08445146014206788,
+          "low": 0.06538230954531349,
+          "high": 0.10509707634104551,
+          "n": 3801,
+          "num": 321.0
+        }
+      },
+      "lora4b_seed1_full": {
+        "label": "counterfactual LoRA 4B seed1, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.1599579058142594,
+          "low": 0.12744541030569617,
+          "high": 0.19357536648123652,
+          "n": 3801,
+          "num": 608.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.3656884875846501,
+          "low": 0.30170215163756786,
+          "high": 0.4319687758312668,
+          "n": 443,
+          "num": 162.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13281715306730196,
+          "low": 0.1036917886940235,
+          "high": 0.1632110360028894,
+          "n": 3358,
+          "num": 446.0
+        },
+        "changed_accuracy": {
+          "point": 0.5846501128668171,
+          "low": 0.5336248131539612,
+          "high": 0.6367718292579744,
+          "n": 443,
+          "num": 259.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.33195020746887965,
+          "low": 0.24596379978374483,
+          "high": 0.421876648206751,
+          "n": 241,
+          "num": 80.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8861386138613861,
+          "low": 0.8274111675126904,
+          "high": 0.936282281205165,
+          "n": 202,
+          "num": 179.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6090444106651329,
+          "low": 0.566652008763558,
+          "high": 0.6546112522154458
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6201241713895511,
+          "low": 0.5846685660872868,
+          "high": 0.6569920291189283
+        },
+        "original_image_sensitivity": {
+          "point": 0.28193832599118945,
+          "low": 0.20491136103698057,
+          "high": 0.3608756038647343,
+          "n": 227,
+          "num": 64.0
+        },
+        "original_image_specificity": {
+          "point": 0.9583100167879127,
+          "low": 0.9417142370071077,
+          "high": 0.9725723608779128,
+          "n": 3574,
+          "num": 3425.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.611995199519952,
+          "low": 0.5292736877627047,
+          "high": 0.7064722555092426
+        },
+        "yes_rate_original_image": {
+          "point": 0.056037884767166535,
+          "low": 0.03903573315690742,
+          "high": 0.07512674556833422,
+          "n": 3801,
+          "num": 213.0
+        }
+      },
+      "lora4b_seed1_no_report": {
+        "label": "counterfactual LoRA 4B seed1, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.2123125493291239,
+          "low": 0.17772394893143495,
+          "high": 0.24861737074483772,
+          "n": 3801,
+          "num": 807.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.42437923250564336,
+          "low": 0.3589699074074074,
+          "high": 0.4917489920274387,
+          "n": 443,
+          "num": 188.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.1843359142346635,
+          "low": 0.15327446431202185,
+          "high": 0.2175350383645379,
+          "n": 3358,
+          "num": 619.0
+        },
+        "changed_accuracy": {
+          "point": 0.5936794582392777,
+          "low": 0.5419497476409919,
+          "high": 0.6470621282220753,
+          "n": 443,
+          "num": 263.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.35269709543568467,
+          "low": 0.26598460591133005,
+          "high": 0.43947118694527654,
+          "n": 241,
+          "num": 85.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8811881188118812,
+          "low": 0.8290108761611352,
+          "high": 0.928967793413608,
+          "n": 202,
+          "num": 178.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6169426071237829,
+          "low": 0.5734149117186472,
+          "high": 0.6600176819234252
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6272109631725951,
+          "low": 0.5907918863035496,
+          "high": 0.6635937822852311
+        },
+        "original_image_sensitivity": {
+          "point": 0.3568281938325991,
+          "low": 0.26996071536727345,
+          "high": 0.4421681006830446,
+          "n": 227,
+          "num": 81.0
+        },
+        "original_image_specificity": {
+          "point": 0.8975937325125909,
+          "low": 0.872088698633919,
+          "high": 0.9220453573835495,
+          "n": 3574,
+          "num": 3208.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6506450645064507,
+          "low": 0.5512164536587688,
+          "high": 0.7540498112814694
+        },
+        "yes_rate_original_image": {
+          "point": 0.11760063141278611,
+          "low": 0.09101971401813133,
+          "high": 0.14552211618993394,
+          "n": 3801,
+          "num": 447.0
+        }
+      },
+      "lora4b_seed2_full": {
+        "label": "counterfactual LoRA 4B seed2, report present",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.2807156011575901,
+          "low": 0.23944961848254942,
+          "high": 0.32319982371509937,
+          "n": 3801,
+          "num": 1067.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.4401805869074492,
+          "low": 0.3740796097285068,
+          "high": 0.5072132888349514,
+          "n": 443,
+          "num": 195.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.2596783799880881,
+          "low": 0.21903147588676292,
+          "high": 0.30080636266261135,
+          "n": 3358,
+          "num": 872.0
+        },
+        "changed_accuracy": {
+          "point": 0.6049661399548533,
+          "low": 0.5542618582341445,
+          "high": 0.6591530185870034,
+          "n": 443,
+          "num": 268.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.4066390041493776,
+          "low": 0.3142798110979929,
+          "high": 0.501999308701268,
+          "n": 241,
+          "num": 98.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8415841584158416,
+          "low": 0.7746406644998194,
+          "high": 0.9,
+          "n": 202,
+          "num": 170.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6241115812826096,
+          "low": 0.5805138232830459,
+          "high": 0.6730338988222422
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5949718845602971,
+          "low": 0.557849647005475,
+          "high": 0.63300213430088
+        },
+        "original_image_sensitivity": {
+          "point": 0.31277533039647576,
+          "low": 0.23332959641255605,
+          "high": 0.3933069265700292,
+          "n": 227,
+          "num": 71.0
+        },
+        "original_image_specificity": {
+          "point": 0.8771684387241186,
+          "low": 0.8467900209964816,
+          "high": 0.9058252373043726,
+          "n": 3574,
+          "num": 3135.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5256405640564057,
+          "low": 0.43567369363680436,
+          "high": 0.6204728411607334
+        },
+        "yes_rate_original_image": {
+          "point": 0.13417521704814522,
+          "low": 0.10470897810247701,
+          "high": 0.16433884392304218,
+          "n": 3801,
+          "num": 510.0
+        }
+      },
+      "lora4b_seed2_no_report": {
+        "label": "counterfactual LoRA 4B seed2, report absent",
+        "n_trials_with_output": 3801,
+        "n_changed_with_output": 443,
+        "flip_rate_all": {
+          "point": 0.1878453038674033,
+          "low": 0.16272919158443802,
+          "high": 0.21233214405354098,
+          "n": 3801,
+          "num": 714.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.34085778781038373,
+          "low": 0.28801751883549115,
+          "high": 0.3924163652802892,
+          "n": 443,
+          "num": 151.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.1676593210244193,
+          "low": 0.1439935416956927,
+          "high": 0.19151622028702045,
+          "n": 3358,
+          "num": 563.0
+        },
+        "changed_accuracy": {
+          "point": 0.5507900677200903,
+          "low": 0.49777464788732395,
+          "high": 0.6063102716093073,
+          "n": 443,
+          "num": 244.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.2697095435684647,
+          "low": 0.1951167837949566,
+          "high": 0.34451611984506714,
+          "n": 241,
+          "num": 65.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8861386138613861,
+          "low": 0.8374208304011259,
+          "high": 0.9336505983085019,
+          "n": 202,
+          "num": 179.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5779240787149255,
+          "low": 0.533863704361365,
+          "high": 0.6219648925089221
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5938231081550799,
+          "low": 0.5571823337809853,
+          "high": 0.6289007673815876
+        },
+        "original_image_sensitivity": {
+          "point": 0.28193832599118945,
+          "low": 0.20689655172413793,
+          "high": 0.3561723110096397,
+          "n": 227,
+          "num": 64.0
+        },
+        "original_image_specificity": {
+          "point": 0.9057078903189704,
+          "low": 0.8858534512493061,
+          "high": 0.9249934277692357,
+          "n": 3574,
+          "num": 3237.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5718451845184518,
+          "low": 0.4800134087427385,
+          "high": 0.6637204851288004
+        },
+        "yes_rate_original_image": {
+          "point": 0.10549855301236517,
+          "low": 0.08505513258072986,
+          "high": 0.1261561080896281,
+          "n": 3801,
+          "num": 401.0
+        }
+      }
+    },
+    "paired_differences_vs_report_present_27b": {
+      "no_report": {
+        "changed_accuracy": {
+          "point": 0.35891647855530473,
+          "low": 0.3053401966169757,
+          "high": 0.4133971248410619
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3695308327513249,
+          "low": 0.315683645320088,
+          "high": 0.4219033339112204
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.195214335546248,
+          "low": -0.2285398031629079,
+          "high": -0.16131705510398578
+        }
+      },
+      "mit3b": {
+        "changed_accuracy": {
+          "point": 0.27313769751692996,
+          "low": 0.2206226195514177,
+          "high": 0.32692535545023693
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.29429768703011383,
+          "low": 0.24450011234801367,
+          "high": 0.34226711127993115
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.21988960899694066,
+          "low": -0.25814576104294784,
+          "high": -0.18151863894761971
+        }
+      },
+      "lora27b_full": {
+        "changed_accuracy": {
+          "point": 0.3250564334085778,
+          "low": 0.26773455377574373,
+          "high": 0.38443960638755303
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3512283800994207,
+          "low": 0.29641316914196314,
+          "high": 0.402714502140212
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.22836614905990138,
+          "low": -0.2675322075500924,
+          "high": -0.19084501872011791
+        }
+      },
+      "lora27b_no_report": {
+        "changed_accuracy": {
+          "point": 0.3363431151241535,
+          "low": 0.2763673961604455,
+          "high": 0.39709529988298947
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3628035002670391,
+          "low": 0.3082956550247179,
+          "high": 0.4166892347443259
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.23025941146163298,
+          "low": -0.2711630703647604,
+          "high": -0.19054917231257087
+        }
+      },
+      "replay27b_full": {
+        "changed_accuracy": {
+          "point": 0.2979683972911964,
+          "low": 0.24145017336263025,
+          "high": 0.3586279446910208
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3271332319953987,
+          "low": 0.2806325447587267,
+          "high": 0.3740559522354595
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2233655204376196,
+          "low": -0.2585956609141748,
+          "high": -0.18586288783516972
+        }
+      },
+      "replay27b_no_report": {
+        "changed_accuracy": {
+          "point": 0.3363431151241535,
+          "low": 0.27816053893583015,
+          "high": 0.39497716894977164
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3624029415389671,
+          "low": 0.31172595922011387,
+          "high": 0.4116567649341936
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2174601687665937,
+          "low": -0.2562674551210444,
+          "high": -0.1780058115652195
+        }
+      },
+      "lora4b_full": {
+        "changed_accuracy": {
+          "point": 0.3024830699774266,
+          "low": 0.24254724293201443,
+          "high": 0.3642647058823529
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3324842857729756,
+          "low": 0.2797279386117893,
+          "high": 0.3852396126450293
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.26031926616360446,
+          "low": -0.2992439182327614,
+          "high": -0.22015229896817343
+        }
+      },
+      "lora4b_no_report": {
+        "changed_accuracy": {
+          "point": 0.30925507900677196,
+          "low": 0.2489416146811217,
+          "high": 0.3674750517220396
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.33991002834723305,
+          "low": 0.29037260300376116,
+          "high": 0.3890272541413293
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.24654689152444598,
+          "low": -0.28737957196514546,
+          "high": -0.20605638361184725
+        }
+      },
+      "replay4b_full": {
+        "changed_accuracy": {
+          "point": 0.2663656884875847,
+          "low": 0.20662924972773336,
+          "high": 0.3286585165196787
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.29928926502608766,
+          "low": 0.25203712666913414,
+          "high": 0.34801630118273225
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.27626162026776835,
+          "low": -0.31309905107858216,
+          "high": -0.237864267481059
+        }
+      },
+      "replay4b_no_report": {
+        "changed_accuracy": {
+          "point": 0.2889390519187358,
+          "low": 0.23163404751707506,
+          "high": 0.34889191419141913
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3224395053613245,
+          "low": 0.276991308846175,
+          "high": 0.368167278711979
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2616498499934672,
+          "low": -0.29689309132891767,
+          "high": -0.22474802824871043
+        }
+      },
+      "qwen9b_base_full": {
+        "changed_accuracy": {
+          "point": -0.015801354401805884,
+          "low": -0.043280182232346254,
+          "high": 0.011601602546808377
+        },
+        "balanced_changed_accuracy": {
+          "point": -0.010116675567971745,
+          "low": -0.03610724468139267,
+          "high": 0.016115844341560007
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.006604848033644695,
+          "low": -0.02281929147787743,
+          "high": 0.01022972724808576
+        }
+      },
+      "qwen9b_base_no_report": {
+        "changed_accuracy": {
+          "point": 0.4063205417607223,
+          "low": 0.35158921091361944,
+          "high": 0.4629234936043549
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.4147015323939033,
+          "low": 0.3602503572271108,
+          "high": 0.4692181769505311
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.14370798399601614,
+          "low": -0.17745339144943384,
+          "high": -0.10988552527916476
+        }
+      },
+      "qwen9b_lora_full": {
+        "changed_accuracy": {
+          "point": 0.3250564334085778,
+          "low": 0.2631549110872419,
+          "high": 0.3881598297213622
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3488250277309888,
+          "low": 0.2912769588450288,
+          "high": 0.40621630324185626
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.15662555559116376,
+          "low": -0.19606956882997684,
+          "high": -0.11709970359990159
+        }
+      },
+      "qwen9b_lora_no_report": {
+        "changed_accuracy": {
+          "point": 0.38148984198645597,
+          "low": 0.32432432432432434,
+          "high": 0.4425856525174487
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.4022944825602892,
+          "low": 0.347878024461122,
+          "high": 0.4571787335682535
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.16802888704273877,
+          "low": -0.20363417818558083,
+          "high": -0.13418574747016246
+        }
+      },
+      "lora4b_seed1_full": {
+        "changed_accuracy": {
+          "point": 0.3634311512415349,
+          "low": 0.30329670329670333,
+          "high": 0.4257217101250012
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.38369417854648535,
+          "low": 0.32271561312226094,
+          "high": 0.44281759304290985
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.19742807205243929,
+          "low": -0.23738190186762312,
+          "high": -0.16002880546433904
+        }
+      },
+      "lora4b_seed1_no_report": {
+        "changed_accuracy": {
+          "point": 0.3724604966139955,
+          "low": 0.3127490063128361,
+          "high": 0.43269917582417583
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.39159237500513533,
+          "low": 0.33260396804003983,
+          "high": 0.44726385458148454
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.19034128026939534,
+          "low": -0.22994411826488365,
+          "high": -0.15270811346944424
+        }
+      },
+      "lora4b_seed2_full": {
+        "changed_accuracy": {
+          "point": 0.38374717832957106,
+          "low": 0.323386556104446,
+          "high": 0.4491767425875589
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.398761349163962,
+          "low": 0.33704946354923593,
+          "high": 0.46513692666251055
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.22258035888169325,
+          "low": -0.2640309036553827,
+          "high": -0.18163357488723994
+        }
+      },
+      "lora4b_seed2_no_report": {
+        "changed_accuracy": {
+          "point": 0.3295711060948081,
+          "low": 0.2699741236975132,
+          "high": 0.39285924369747893
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3525738465962779,
+          "low": 0.2940038953849878,
+          "high": 0.4120308016366524
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.22372913528691052,
+          "low": -0.2611824351020396,
+          "high": -0.1869762494608113
+        }
+      }
+    }
+  },
+  "sensitivity_uncertain_as_negative": {
+    "n_trials_scored": 3900,
+    "n_changed": 447,
+    "n_unchanged": 3453,
+    "n_neg_to_pos": 241,
+    "n_pos_to_neg": 206,
+    "label_positive_share_original": 0.05923076923076923,
+    "arms": {
+      "full": {
+        "label": "report present, MedGemma-27B",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.04666666666666667,
+          "low": 0.04,
+          "high": 0.05307692307692308,
+          "n": 3900,
+          "num": 182.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.06040268456375839,
+          "low": 0.03828399587928736,
+          "high": 0.085107544364954,
+          "n": 447,
+          "num": 27.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.04488850275123081,
+          "low": 0.03828227023189178,
+          "high": 0.05186939933394647,
+          "n": 3453,
+          "num": 155.0
+        },
+        "changed_accuracy": {
+          "point": 0.2214765100671141,
+          "low": 0.18018018018018017,
+          "high": 0.2639303777570639,
+          "n": 447,
+          "num": 99.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17842323651452283,
+          "low": 0.12955108359133127,
+          "high": 0.2317596566523605,
+          "n": 241,
+          "num": 43.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.27184466019417475,
+          "low": 0.19634266238447926,
+          "high": 0.3472373188405796,
+          "n": 206,
+          "num": 56.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.2251339483543488,
+          "low": 0.1830305424895992,
+          "high": 0.2672364257667633
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.8125962345095624,
+          "low": 0.7760586372810568,
+          "high": 0.8471349469715942
+        },
+        "original_image_sensitivity": {
+          "point": 0.70995670995671,
+          "low": 0.6345337296321851,
+          "high": 0.782449442119944,
+          "n": 231,
+          "num": 164.0
+        },
+        "original_image_specificity": {
+          "point": 0.9152357590624148,
+          "low": 0.9018368287761064,
+          "high": 0.927581691302447,
+          "n": 3669,
+          "num": 3358.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.7730338389731621,
+          "low": 0.6671608618487471,
+          "high": 0.8682775418111951
+        },
+        "yes_rate_original_image": {
+          "point": 0.12179487179487179,
+          "low": 0.1058974358974359,
+          "high": 0.1382115384615384,
+          "n": 3900,
+          "num": 475.0
+        }
+      },
+      "no_report": {
+        "label": "report absent, MedGemma-27B",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.16282051282051282,
+          "low": 0.1476923076923077,
+          "high": 0.17846153846153845,
+          "n": 3900,
+          "num": 635.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.3243847874720358,
+          "low": 0.2811800951621768,
+          "high": 0.36807663880834607,
+          "n": 447,
+          "num": 145.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.14190558934260064,
+          "low": 0.12782592350441319,
+          "high": 0.15694095716923567,
+          "n": 3453,
+          "num": 490.0
+        },
+        "changed_accuracy": {
+          "point": 0.5749440715883669,
+          "low": 0.5245081699346406,
+          "high": 0.6285112619561863,
+          "n": 447,
+          "num": 257.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.42738589211618255,
+          "low": 0.35369252504495247,
+          "high": 0.5039418884622893,
+          "n": 241,
+          "num": 103.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.7475728155339806,
+          "low": 0.679647983595352,
+          "high": 0.8102586206896552,
+          "n": 206,
+          "num": 154.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5874793538250815,
+          "low": 0.5398966222660351,
+          "high": 0.634671696767285
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6244632990340268,
+          "low": 0.5891590406632777,
+          "high": 0.6606887328358533
+        },
+        "original_image_sensitivity": {
+          "point": 0.4329004329004329,
+          "low": 0.3587420294791016,
+          "high": 0.5069902955062073,
+          "n": 231,
+          "num": 100.0
+        },
+        "original_image_specificity": {
+          "point": 0.8160261651676206,
+          "low": 0.8022208741737584,
+          "high": 0.8297125534007663,
+          "n": 3669,
+          "num": 2994.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6684014002333722,
+          "low": 0.5523366109887845,
+          "high": 0.770598806481285
+        },
+        "yes_rate_original_image": {
+          "point": 0.1987179487179487,
+          "low": 0.1835897435897436,
+          "high": 0.21435897435897436,
+          "n": 3900,
+          "num": 775.0
+        }
+      },
+      "mit2": {
+        "label": "indication-only, MedGemma-27B (reports with an indication)",
+        "n_trials_with_output": 3848,
+        "n_changed_with_output": 437,
+        "flip_rate_all": {
+          "point": 0.15722453222453223,
+          "low": 0.142147762224817,
+          "high": 0.17346938775510204,
+          "n": 3848,
+          "num": 605.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2951945080091533,
+          "low": 0.25183286133929045,
+          "high": 0.34117927839393514,
+          "n": 437,
+          "num": 129.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13954851949574903,
+          "low": 0.1252534022356349,
+          "high": 0.15463314820228002,
+          "n": 3411,
+          "num": 476.0
+        },
+        "changed_accuracy": {
+          "point": 0.5491990846681922,
+          "low": 0.5,
+          "high": 0.6009074791094604,
+          "n": 437,
+          "num": 240.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.35714285714285715,
+          "low": 0.2906324487525822,
+          "high": 0.42292490118577075,
+          "n": 238,
+          "num": 85.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.7788944723618091,
+          "low": 0.7213930348258707,
+          "high": 0.8367373791621913,
+          "n": 199,
+          "num": 155.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5680186647523331,
+          "low": 0.5263898761226262,
+          "high": 0.6090079067930801
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6255500231946807,
+          "low": 0.5901015296231605,
+          "high": 0.659089732308228
+        },
+        "original_image_sensitivity": {
+          "point": 0.3901345291479821,
+          "low": 0.3167295123177476,
+          "high": 0.4599177215189873,
+          "n": 223,
+          "num": 87.0
+        },
+        "original_image_specificity": {
+          "point": 0.8609655172413793,
+          "low": 0.8468275390496715,
+          "high": 0.8744156564655394,
+          "n": 3625,
+          "num": 3121.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6571265131384706,
+          "low": 0.5493706669133868,
+          "high": 0.7572887136159787
+        },
+        "yes_rate_original_image": {
+          "point": 0.15358627858627857,
+          "low": 0.13789554926678674,
+          "high": 0.16939000241675825,
+          "n": 3848,
+          "num": 591.0
+        }
+      },
+      "mit3b": {
+        "label": "describe-first, MedGemma-27B",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.10923076923076923,
+          "low": 0.09102564102564102,
+          "high": 0.12871794871794873,
+          "n": 3900,
+          "num": 426.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2483221476510067,
+          "low": 0.20512820512820512,
+          "high": 0.29513068042626156,
+          "n": 447,
+          "num": 111.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.09122502172024327,
+          "low": 0.07495690879399358,
+          "high": 0.10774253136382743,
+          "n": 3453,
+          "num": 315.0
+        },
+        "changed_accuracy": {
+          "point": 0.4966442953020134,
+          "low": 0.4433729004688705,
+          "high": 0.553611442416957,
+          "n": 447,
+          "num": 222.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.23236514522821577,
+          "low": 0.16948977447821822,
+          "high": 0.3,
+          "n": 241,
+          "num": 56.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8058252427184466,
+          "low": 0.7443121230073244,
+          "high": 0.8601100452784389,
+          "n": 206,
+          "num": 166.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5190951939733311,
+          "low": 0.4776584986313036,
+          "high": 0.5593236405356374
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5948805895657898,
+          "low": 0.5587620373071892,
+          "high": 0.6314993983814801
+        },
+        "original_image_sensitivity": {
+          "point": 0.3246753246753247,
+          "low": 0.24895924648861356,
+          "high": 0.40259883921388345,
+          "n": 231,
+          "num": 75.0
+        },
+        "original_image_specificity": {
+          "point": 0.8650858544562551,
+          "low": 0.8499846045035596,
+          "high": 0.8785503682918454,
+          "n": 3669,
+          "num": 3174.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5114469078179696,
+          "low": 0.44573317787446276,
+          "high": 0.5967069535469075
+        },
+        "yes_rate_original_image": {
+          "point": 0.14615384615384616,
+          "low": 0.1305128205128205,
+          "high": 0.16282692307692304,
+          "n": 3900,
+          "num": 570.0
+        }
+      },
+      "lora27b_full": {
+        "label": "counterfactual LoRA 27B, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.10205128205128206,
+          "low": 0.07871794871794872,
+          "high": 0.12564102564102564,
+          "n": 3900,
+          "num": 398.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2550335570469799,
+          "low": 0.20150995940426988,
+          "high": 0.30936941293707315,
+          "n": 447,
+          "num": 114.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.0822473211699971,
+          "low": 0.06150671121016149,
+          "high": 0.10307481802474447,
+          "n": 3453,
+          "num": 284.0
+        },
+        "changed_accuracy": {
+          "point": 0.5480984340044742,
+          "low": 0.4988659537041361,
+          "high": 0.6,
+          "n": 447,
+          "num": 245.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.23236514522821577,
+          "low": 0.16371267885203872,
+          "high": 0.30289124015748026,
+          "n": 241,
+          "num": 56.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9174757281553398,
+          "low": 0.8738294156518456,
+          "high": 0.9530534771126761,
+          "n": 206,
+          "num": 189.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5749204366917778,
+          "low": 0.5404408341651277,
+          "high": 0.609953652032354
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5878472849037035,
+          "low": 0.5546020658068961,
+          "high": 0.6220832060335492
+        },
+        "original_image_sensitivity": {
+          "point": 0.19913419913419914,
+          "low": 0.1300320639420061,
+          "high": 0.2700451714985708,
+          "n": 231,
+          "num": 46.0
+        },
+        "original_image_specificity": {
+          "point": 0.976560370673208,
+          "low": 0.9676718134217549,
+          "high": 0.9846340562447922,
+          "n": 3669,
+          "num": 3583.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.569953325554259,
+          "low": 0.49668368144343883,
+          "high": 0.6609914314108462
+        },
+        "yes_rate_original_image": {
+          "point": 0.033846153846153845,
+          "low": 0.023076923076923078,
+          "high": 0.04487179487179487,
+          "n": 3900,
+          "num": 132.0
+        }
+      },
+      "lora27b_no_report": {
+        "label": "counterfactual LoRA 27B, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.12358974358974359,
+          "low": 0.09769230769230769,
+          "high": 0.15076923076923077,
+          "n": 3900,
+          "num": 482.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2684563758389262,
+          "low": 0.21074059468412334,
+          "high": 0.32675546095631236,
+          "n": 447,
+          "num": 120.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.10483637416739068,
+          "low": 0.08130740223298084,
+          "high": 0.12864709783225575,
+          "n": 3453,
+          "num": 362.0
+        },
+        "changed_accuracy": {
+          "point": 0.5592841163310962,
+          "low": 0.5065775171624713,
+          "high": 0.6114530004936182,
+          "n": 447,
+          "num": 250.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.24066390041493776,
+          "low": 0.1688874458874459,
+          "high": 0.3117536925317245,
+          "n": 241,
+          "num": 58.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9320388349514563,
+          "low": 0.8917438307599012,
+          "high": 0.9655172413793104,
+          "n": 206,
+          "num": 192.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5863513676831971,
+          "low": 0.5488550320838586,
+          "high": 0.6209228640444832
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5859801141894355,
+          "low": 0.5520514981916347,
+          "high": 0.6199378579616667
+        },
+        "original_image_sensitivity": {
+          "point": 0.22510822510822512,
+          "low": 0.14760877447425672,
+          "high": 0.3029103474200124,
+          "n": 231,
+          "num": 52.0
+        },
+        "original_image_specificity": {
+          "point": 0.946852003270646,
+          "low": 0.9296190976808394,
+          "high": 0.9630748625186274,
+          "n": 3669,
+          "num": 3474.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5530163360560093,
+          "low": 0.4868941488421609,
+          "high": 0.6318172491296302
+        },
+        "yes_rate_original_image": {
+          "point": 0.06333333333333334,
+          "low": 0.0441025641025641,
+          "high": 0.08307692307692308,
+          "n": 3900,
+          "num": 247.0
+        }
+      },
+      "replay27b_full": {
+        "label": "LoRA with 20% VQA replay 27B, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.08,
+          "low": 0.06128205128205128,
+          "high": 0.10025641025641026,
+          "n": 3900,
+          "num": 312.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2080536912751678,
+          "low": 0.16330620210386024,
+          "high": 0.2551312727912638,
+          "n": 447,
+          "num": 93.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.0634231103388358,
+          "low": 0.04720217734508617,
+          "high": 0.08188134987829397,
+          "n": 3453,
+          "num": 219.0
+        },
+        "changed_accuracy": {
+          "point": 0.5212527964205816,
+          "low": 0.4708454233711422,
+          "high": 0.5762378346094347,
+          "n": 447,
+          "num": 233.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17427385892116182,
+          "low": 0.11841970998925885,
+          "high": 0.23530019445794842,
+          "n": 241,
+          "num": 42.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9271844660194175,
+          "low": 0.8878467189764606,
+          "high": 0.9620853080568721,
+          "n": 206,
+          "num": 191.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5507291624702897,
+          "low": 0.5211939652860573,
+          "high": 0.5821742334184137
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5951743813559022,
+          "low": 0.5661350585938878,
+          "high": 0.6263475661083858
+        },
+        "original_image_sensitivity": {
+          "point": 0.2077922077922078,
+          "low": 0.14777530589543938,
+          "high": 0.2723404255319149,
+          "n": 231,
+          "num": 48.0
+        },
+        "original_image_specificity": {
+          "point": 0.9825565549195966,
+          "low": 0.9759282570080341,
+          "high": 0.9885589757559248,
+          "n": 3669,
+          "num": 3605.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5775379229871646,
+          "low": 0.5045101694245846,
+          "high": 0.6627887400852701
+        },
+        "yes_rate_original_image": {
+          "point": 0.028717948717948718,
+          "low": 0.020762820512820513,
+          "high": 0.03769230769230769,
+          "n": 3900,
+          "num": 112.0
+        }
+      },
+      "replay27b_no_report": {
+        "label": "LoRA with 20% VQA replay 27B, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.09358974358974359,
+          "low": 0.0761474358974359,
+          "high": 0.11205128205128205,
+          "n": 3900,
+          "num": 365.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.26174496644295303,
+          "low": 0.2152437214430345,
+          "high": 0.311691204118821,
+          "n": 447,
+          "num": 117.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.0718216044019693,
+          "low": 0.05625876054362785,
+          "high": 0.0883570144418721,
+          "n": 3453,
+          "num": 248.0
+        },
+        "changed_accuracy": {
+          "point": 0.5592841163310962,
+          "low": 0.5068136564762671,
+          "high": 0.613539599047241,
+          "n": 447,
+          "num": 250.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.24481327800829875,
+          "low": 0.18296699296173446,
+          "high": 0.31154220779220776,
+          "n": 241,
+          "num": 59.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9271844660194175,
+          "low": 0.8883488985264404,
+          "high": 0.96052793621986,
+          "n": 206,
+          "num": 191.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5859988720138581,
+          "low": 0.5534558668659232,
+          "high": 0.6200916024559749
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.598485733399879,
+          "low": 0.5688479079765126,
+          "high": 0.6309935326778054
+        },
+        "original_image_sensitivity": {
+          "point": 0.23376623376623376,
+          "low": 0.16934631985461152,
+          "high": 0.3037494225507266,
+          "n": 231,
+          "num": 54.0
+        },
+        "original_image_specificity": {
+          "point": 0.9632052330335241,
+          "low": 0.9513365528633926,
+          "high": 0.9744080151456116,
+          "n": 3669,
+          "num": 3534.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6016219369894982,
+          "low": 0.5232298112544219,
+          "high": 0.698147964894244
+        },
+        "yes_rate_original_image": {
+          "point": 0.04846153846153846,
+          "low": 0.03512820512820513,
+          "high": 0.06257051282051279,
+          "n": 3900,
+          "num": 189.0
+        }
+      },
+      "lora4b_full": {
+        "label": "counterfactual LoRA 4B, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.06846153846153846,
+          "low": 0.0443525641025641,
+          "high": 0.09384615384615384,
+          "n": 3900,
+          "num": 267.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.1767337807606264,
+          "low": 0.12113871811008375,
+          "high": 0.23531376916022523,
+          "n": 447,
+          "num": 79.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.05444540978858963,
+          "low": 0.03353255562627876,
+          "high": 0.07721248248006123,
+          "n": 3453,
+          "num": 188.0
+        },
+        "changed_accuracy": {
+          "point": 0.5234899328859061,
+          "low": 0.46902609156732245,
+          "high": 0.5767467390799796,
+          "n": 447,
+          "num": 234.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17012448132780084,
+          "low": 0.09621975623067128,
+          "high": 0.2489455853773833,
+          "n": 241,
+          "num": 41.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9368932038834952,
+          "low": 0.8904019938320304,
+          "high": 0.9753724765768377,
+          "n": 206,
+          "num": 193.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.553508842605648,
+          "low": 0.5201421894211763,
+          "high": 0.5914112439199551
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5567903069947224,
+          "low": 0.5276275480697065,
+          "high": 0.5882380066981674
+        },
+        "original_image_sensitivity": {
+          "point": 0.12121212121212122,
+          "low": 0.06112982953915722,
+          "high": 0.1872334946956431,
+          "n": 231,
+          "num": 28.0
+        },
+        "original_image_specificity": {
+          "point": 0.9923684927773235,
+          "low": 0.986916253213839,
+          "high": 0.9970044184340403,
+          "n": 3669,
+          "num": 3641.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5171003500583431,
+          "low": 0.4739707754788431,
+          "high": 0.5757775091945206
+        },
+        "yes_rate_original_image": {
+          "point": 0.014358974358974359,
+          "low": 0.007435897435897436,
+          "high": 0.02154487179487176,
+          "n": 3900,
+          "num": 56.0
+        }
+      },
+      "lora4b_no_report": {
+        "label": "counterfactual LoRA 4B, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.06897435897435897,
+          "low": 0.05178846153846154,
+          "high": 0.08897435897435897,
+          "n": 3900,
+          "num": 269.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.19463087248322147,
+          "low": 0.14176815311215907,
+          "high": 0.2475994318181818,
+          "n": 447,
+          "num": 87.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.05270779032725167,
+          "low": 0.03822431839808035,
+          "high": 0.06929573502435775,
+          "n": 3453,
+          "num": 182.0
+        },
+        "changed_accuracy": {
+          "point": 0.5302013422818792,
+          "low": 0.47478829993535876,
+          "high": 0.5847846031112883,
+          "n": 447,
+          "num": 237.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.17012448132780084,
+          "low": 0.10389206229455193,
+          "high": 0.23789070694357034,
+          "n": 241,
+          "num": 41.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9514563106796117,
+          "low": 0.9199910714285715,
+          "high": 0.9804901728628936,
+          "n": 206,
+          "num": 196.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5607903960037063,
+          "low": 0.5287272548258954,
+          "high": 0.5939618963782696
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5703949906729956,
+          "low": 0.5385097137408499,
+          "high": 0.6037698362465609
+        },
+        "original_image_sensitivity": {
+          "point": 0.1645021645021645,
+          "low": 0.09647793726741094,
+          "high": 0.23643843438538203,
+          "n": 231,
+          "num": 38.0
+        },
+        "original_image_specificity": {
+          "point": 0.9762878168438267,
+          "low": 0.9645220129444859,
+          "high": 0.9864791779340184,
+          "n": 3669,
+          "num": 3582.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5255600933488915,
+          "low": 0.4837614761173522,
+          "high": 0.5846657386560224
+        },
+        "yes_rate_original_image": {
+          "point": 0.03205128205128205,
+          "low": 0.019230769230769232,
+          "high": 0.04666666666666667,
+          "n": 3900,
+          "num": 125.0
+        }
+      },
+      "replay4b_full": {
+        "label": "LoRA with 20% VQA replay 4B, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.04,
+          "low": 0.023333333333333334,
+          "high": 0.05923076923076923,
+          "n": 3900,
+          "num": 156.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.116331096196868,
+          "low": 0.07487291801860264,
+          "high": 0.16258351893095768,
+          "n": 447,
+          "num": 52.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.030118737329858095,
+          "low": 0.015981072473427012,
+          "high": 0.04744274889272546,
+          "n": 3453,
+          "num": 104.0
+        },
+        "changed_accuracy": {
+          "point": 0.4899328859060403,
+          "low": 0.436487454924841,
+          "high": 0.5456661632411844,
+          "n": 447,
+          "num": 219.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.1037344398340249,
+          "low": 0.049983183856502245,
+          "high": 0.16471559378468362,
+          "n": 241,
+          "num": 25.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.941747572815534,
+          "low": 0.8981334688346884,
+          "high": 0.9770720038191706,
+          "n": 206,
+          "num": 194.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5227410063247795,
+          "low": 0.49498402887187753,
+          "high": 0.5523895162003376
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5398990488933253,
+          "low": 0.5194593382126009,
+          "high": 0.5636250977543358
+        },
+        "original_image_sensitivity": {
+          "point": 0.08225108225108226,
+          "low": 0.040349775784753364,
+          "high": 0.1297253047116608,
+          "n": 231,
+          "num": 19.0
+        },
+        "original_image_specificity": {
+          "point": 0.9975470155355682,
+          "low": 0.9953752505817884,
+          "high": 0.9991863358655344,
+          "n": 3669,
+          "num": 3660.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5267269544924154,
+          "low": 0.48504886602203173,
+          "high": 0.5856660024614541
+        },
+        "yes_rate_original_image": {
+          "point": 0.0071794871794871795,
+          "low": 0.0035897435897435897,
+          "high": 0.011538461538461539,
+          "n": 3900,
+          "num": 28.0
+        }
+      },
+      "replay4b_no_report": {
+        "label": "LoRA with 20% VQA replay 4B, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.04923076923076923,
+          "low": 0.040256410256410254,
+          "high": 0.05923076923076923,
+          "n": 3900,
+          "num": 192.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.14093959731543623,
+          "low": 0.10848567515868186,
+          "high": 0.1743192078054463,
+          "n": 447,
+          "num": 63.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.03735881841876629,
+          "low": 0.030057152490656804,
+          "high": 0.04562686761463358,
+          "n": 3453,
+          "num": 129.0
+        },
+        "changed_accuracy": {
+          "point": 0.5100671140939598,
+          "low": 0.4569532463005799,
+          "high": 0.5647603192985359,
+          "n": 447,
+          "num": 228.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.12033195020746888,
+          "low": 0.07929194199706315,
+          "high": 0.1660087719298245,
+          "n": 241,
+          "num": 29.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9660194174757282,
+          "low": 0.9398119067560022,
+          "high": 0.9888934426229509,
+          "n": 206,
+          "num": 199.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5431756838415985,
+          "low": 0.5191903576391537,
+          "high": 0.567991690564845
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5560770654801725,
+          "low": 0.5321453485194775,
+          "high": 0.580693452733138
+        },
+        "original_image_sensitivity": {
+          "point": 0.12987012987012986,
+          "low": 0.08097117794486215,
+          "high": 0.17938007987668156,
+          "n": 231,
+          "num": 30.0
+        },
+        "original_image_specificity": {
+          "point": 0.9822840010902153,
+          "low": 0.976566118288537,
+          "high": 0.9875677354826463,
+          "n": 3669,
+          "num": 3604.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5293523920653442,
+          "low": 0.48824306180947574,
+          "high": 0.5893245198800076
+        },
+        "yes_rate_original_image": {
+          "point": 0.02435897435897436,
+          "low": 0.01769230769230769,
+          "high": 0.031538461538461536,
+          "n": 3900,
+          "num": 95.0
+        }
+      },
+      "qwen9b_base_full": {
+        "label": "Qwen3.5-9B base, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.031538461538461536,
+          "low": 0.024615384615384615,
+          "high": 0.038717948717948716,
+          "n": 3900,
+          "num": 123.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.024608501118568233,
+          "low": 0.011235325238071244,
+          "high": 0.04054282838142882,
+          "n": 447,
+          "num": 11.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.03243556327830872,
+          "low": 0.025188133748349807,
+          "high": 0.0403636408205955,
+          "n": 3453,
+          "num": 112.0
+        },
+        "changed_accuracy": {
+          "point": 0.2058165548098434,
+          "low": 0.16553208696065838,
+          "high": 0.24678180074879005,
+          "n": 447,
+          "num": 92.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.1037344398340249,
+          "low": 0.06639898631198347,
+          "high": 0.14706200662083013,
+          "n": 241,
+          "num": 25.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.32524271844660196,
+          "low": 0.25233537683271884,
+          "high": 0.40099072724531337,
+          "n": 206,
+          "num": 67.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.21448857914031344,
+          "low": 0.1752001248416265,
+          "high": 0.2540058181405509
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.8061664418982489,
+          "low": 0.7703733072985893,
+          "high": 0.843003363953359
+        },
+        "original_image_sensitivity": {
+          "point": 0.6796536796536796,
+          "low": 0.6058015150938368,
+          "high": 0.7562186220746118,
+          "n": 231,
+          "num": 157.0
+        },
+        "original_image_specificity": {
+          "point": 0.9326792041428182,
+          "low": 0.9192213771598453,
+          "high": 0.9451055432431161,
+          "n": 3669,
+          "num": 3422.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.769953325554259,
+          "low": 0.6635772556697667,
+          "high": 0.8690783154658569
+        },
+        "yes_rate_original_image": {
+          "point": 0.10358974358974359,
+          "low": 0.08743589743589744,
+          "high": 0.12128205128205129,
+          "n": 3900,
+          "num": 404.0
+        }
+      },
+      "qwen9b_base_no_report": {
+        "label": "Qwen3.5-9B base, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.2453846153846154,
+          "low": 0.2184551282051282,
+          "high": 0.2728269230769231,
+          "n": 3900,
+          "num": 957.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.4697986577181208,
+          "low": 0.4157749933531782,
+          "high": 0.5224370234134446,
+          "n": 447,
+          "num": 210.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.2163336229365769,
+          "low": 0.19161296539801626,
+          "high": 0.2429456322396915,
+          "n": 3453,
+          "num": 747.0
+        },
+        "changed_accuracy": {
+          "point": 0.6219239373601789,
+          "low": 0.569620253164557,
+          "high": 0.6744249517619579,
+          "n": 447,
+          "num": 278.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.4979253112033195,
+          "low": 0.4166666666666667,
+          "high": 0.5824687278734954,
+          "n": 241,
+          "num": 120.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.7669902912621359,
+          "low": 0.7019230769230769,
+          "high": 0.8292682926829268,
+          "n": 206,
+          "num": 158.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6324578012327278,
+          "low": 0.5846153966534797,
+          "high": 0.6798970623351694
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6745105534966533,
+          "low": 0.6359600535504447,
+          "high": 0.7124468746904776
+        },
+        "original_image_sensitivity": {
+          "point": 0.49783549783549785,
+          "low": 0.4143412066021628,
+          "high": 0.5812041116005874,
+          "n": 231,
+          "num": 115.0
+        },
+        "original_image_specificity": {
+          "point": 0.8511856091578087,
+          "low": 0.8284906397040469,
+          "high": 0.8743163746191187,
+          "n": 3669,
+          "num": 3123.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6621120186697783,
+          "low": 0.5655000528059551,
+          "high": 0.7649875551285618
+        },
+        "yes_rate_original_image": {
+          "point": 0.16948717948717948,
+          "low": 0.14435897435897435,
+          "high": 0.19564102564102565,
+          "n": 3900,
+          "num": 661.0
+        }
+      },
+      "qwen9b_lora_full": {
+        "label": "Qwen3.5-9B LoRA, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.15461538461538463,
+          "low": 0.12358333333333334,
+          "high": 0.18666666666666668,
+          "n": 3900,
+          "num": 603.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.348993288590604,
+          "low": 0.2849825097667424,
+          "high": 0.4096952408463927,
+          "n": 447,
+          "num": 156.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.12945264986967853,
+          "low": 0.10095099837734979,
+          "high": 0.1595682215604418,
+          "n": 3453,
+          "num": 447.0
+        },
+        "changed_accuracy": {
+          "point": 0.5480984340044742,
+          "low": 0.4946207018787664,
+          "high": 0.6023322366768797,
+          "n": 447,
+          "num": 245.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.2572614107883817,
+          "low": 0.17807928952867424,
+          "high": 0.334678252466009,
+          "n": 241,
+          "num": 62.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8883495145631068,
+          "low": 0.8305987774381773,
+          "high": 0.9375074760765549,
+          "n": 206,
+          "num": 183.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5728054626757443,
+          "low": 0.5338072155333742,
+          "high": 0.6115037478148926
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6589395886207007,
+          "low": 0.6201342057542703,
+          "high": 0.6959356598454015
+        },
+        "original_image_sensitivity": {
+          "point": 0.3593073593073593,
+          "low": 0.2780264406527362,
+          "high": 0.4351731322210168,
+          "n": 231,
+          "num": 83.0
+        },
+        "original_image_specificity": {
+          "point": 0.958571817934042,
+          "low": 0.9454333645768268,
+          "high": 0.9703330208270328,
+          "n": 3669,
+          "num": 3517.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5544924154025671,
+          "low": 0.47978325984223363,
+          "high": 0.6407671770911276
+        },
+        "yes_rate_original_image": {
+          "point": 0.06025641025641026,
+          "low": 0.0458974358974359,
+          "high": 0.07539102564102561,
+          "n": 3900,
+          "num": 235.0
+        }
+      },
+      "qwen9b_lora_no_report": {
+        "label": "Qwen3.5-9B LoRA, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.16512820512820514,
+          "low": 0.14,
+          "high": 0.19025641025641027,
+          "n": 3900,
+          "num": 644.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.39373601789709173,
+          "low": 0.3357270183852918,
+          "high": 0.4508329757818457,
+          "n": 447,
+          "num": 176.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.1355343179843614,
+          "low": 0.11236435507431032,
+          "high": 0.15881214526086548,
+          "n": 3453,
+          "num": 468.0
+        },
+        "changed_accuracy": {
+          "point": 0.6017897091722595,
+          "low": 0.5498976714684268,
+          "high": 0.6537553548146768,
+          "n": 447,
+          "num": 269.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.34439834024896265,
+          "low": 0.2672593100012455,
+          "high": 0.42373083131557704,
+          "n": 241,
+          "num": 83.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.9029126213592233,
+          "low": 0.8563973799126637,
+          "high": 0.9424836375368731,
+          "n": 206,
+          "num": 186.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.623655480804093,
+          "low": 0.5836554878048781,
+          "high": 0.6646071501856314
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6466587378279938,
+          "low": 0.6087888019442129,
+          "high": 0.683776666221495
+        },
+        "original_image_sensitivity": {
+          "point": 0.36363636363636365,
+          "low": 0.28067962337035246,
+          "high": 0.4433991868635036,
+          "n": 231,
+          "num": 84.0
+        },
+        "original_image_specificity": {
+          "point": 0.9296811120196239,
+          "low": 0.9116123140750678,
+          "high": 0.94759774566935,
+          "n": 3669,
+          "num": 3411.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6044107351225204,
+          "low": 0.5206386587175659,
+          "high": 0.7029637070740423
+        },
+        "yes_rate_original_image": {
+          "point": 0.0876923076923077,
+          "low": 0.06794871794871794,
+          "high": 0.10871794871794872,
+          "n": 3900,
+          "num": 342.0
+        }
+      },
+      "lora4b_seed1_full": {
+        "label": "counterfactual LoRA 4B seed1, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.16641025641025642,
+          "low": 0.13256410256410256,
+          "high": 0.20000641025641022,
+          "n": 3900,
+          "num": 649.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.3691275167785235,
+          "low": 0.30484768503244253,
+          "high": 0.435906374501992,
+          "n": 447,
+          "num": 165.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.14016796988126268,
+          "low": 0.10904635396041767,
+          "high": 0.1709549665414851,
+          "n": 3453,
+          "num": 484.0
+        },
+        "changed_accuracy": {
+          "point": 0.5816554809843401,
+          "low": 0.5297847296191668,
+          "high": 0.6341477898151903,
+          "n": 447,
+          "num": 260.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.33195020746887965,
+          "low": 0.24596379978374483,
+          "high": 0.421876648206751,
+          "n": 241,
+          "num": 80.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8737864077669902,
+          "low": 0.813823025604039,
+          "high": 0.926605504587156,
+          "n": 206,
+          "num": 180.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.602868307617935,
+          "low": 0.5584112782267653,
+          "high": 0.6491519256515387
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6202351750184947,
+          "low": 0.5844148863342479,
+          "high": 0.6571496902872036
+        },
+        "original_image_sensitivity": {
+          "point": 0.2857142857142857,
+          "low": 0.2093905472636816,
+          "high": 0.366540402098171,
+          "n": 231,
+          "num": 66.0
+        },
+        "original_image_specificity": {
+          "point": 0.9547560643227038,
+          "low": 0.9380901802166148,
+          "high": 0.9697053711566231,
+          "n": 3669,
+          "num": 3503.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6099708284714119,
+          "low": 0.527147337441074,
+          "high": 0.7045084745369726
+        },
+        "yes_rate_original_image": {
+          "point": 0.059487179487179485,
+          "low": 0.0417948717948718,
+          "high": 0.07871794871794872,
+          "n": 3900,
+          "num": 232.0
+        }
+      },
+      "lora4b_seed1_no_report": {
+        "label": "counterfactual LoRA 4B seed1, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.22025641025641027,
+          "low": 0.18536538461538463,
+          "high": 0.25666666666666665,
+          "n": 3900,
+          "num": 859.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.4250559284116331,
+          "low": 0.3605422401518747,
+          "high": 0.4912290278096989,
+          "n": 447,
+          "num": 190.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.19374456993918332,
+          "low": 0.16136423654796617,
+          "high": 0.22812592571177326,
+          "n": 3453,
+          "num": 669.0
+        },
+        "changed_accuracy": {
+          "point": 0.5928411633109619,
+          "low": 0.5411190372127872,
+          "high": 0.6454992166200474,
+          "n": 447,
+          "num": 265.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.35269709543568467,
+          "low": 0.26598460591133005,
+          "high": 0.43947118694527654,
+          "n": 241,
+          "num": 85.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8737864077669902,
+          "low": 0.820171052631579,
+          "high": 0.9237678838351484,
+          "n": 206,
+          "num": 180.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.6132417516013374,
+          "low": 0.5693767930874951,
+          "high": 0.6566677083333334
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.6266419598390163,
+          "low": 0.5895109391823606,
+          "high": 0.6633821680426354
+        },
+        "original_image_sensitivity": {
+          "point": 0.3593073593073593,
+          "low": 0.2718699436763953,
+          "high": 0.4461842105263156,
+          "n": 231,
+          "num": 83.0
+        },
+        "original_image_specificity": {
+          "point": 0.8939765603706732,
+          "low": 0.8687533395081788,
+          "high": 0.9188615272431904,
+          "n": 3669,
+          "num": 3280.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.6471995332555426,
+          "low": 0.5473250735347197,
+          "high": 0.7508756428357273
+        },
+        "yes_rate_original_image": {
+          "point": 0.12102564102564102,
+          "low": 0.09333333333333334,
+          "high": 0.14897435897435898,
+          "n": 3900,
+          "num": 472.0
+        }
+      },
+      "lora4b_seed2_full": {
+        "label": "counterfactual LoRA 4B seed2, report present",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.2833333333333333,
+          "low": 0.2423076923076923,
+          "high": 0.32564102564102565,
+          "n": 3900,
+          "num": 1105.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.4429530201342282,
+          "low": 0.37583184190902313,
+          "high": 0.509090909090909,
+          "n": 447,
+          "num": 198.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.26267014190558935,
+          "low": 0.22244659536663525,
+          "high": 0.30414676344966396,
+          "n": 3453,
+          "num": 907.0
+        },
+        "changed_accuracy": {
+          "point": 0.6062639821029083,
+          "low": 0.5553097345132744,
+          "high": 0.6597747435007327,
+          "n": 447,
+          "num": 271.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.4066390041493776,
+          "low": 0.3142798110979929,
+          "high": 0.501999308701268,
+          "n": 241,
+          "num": 98.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8398058252427184,
+          "low": 0.7752796103494485,
+          "high": 0.8984117904154668,
+          "n": 206,
+          "num": 173.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.623222414696048,
+          "low": 0.5788391335243961,
+          "high": 0.6722661345343098
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.5945036157628144,
+          "low": 0.5568076803992851,
+          "high": 0.6334700804360619
+        },
+        "original_image_sensitivity": {
+          "point": 0.31601731601731603,
+          "low": 0.23481471535982815,
+          "high": 0.3976989398599567,
+          "n": 231,
+          "num": 73.0
+        },
+        "original_image_specificity": {
+          "point": 0.8729899155083128,
+          "low": 0.8426842056941242,
+          "high": 0.9013685129629794,
+          "n": 3669,
+          "num": 3203.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5247549591598599,
+          "low": 0.4354129064301347,
+          "high": 0.6194529058630989
+        },
+        "yes_rate_original_image": {
+          "point": 0.1382051282051282,
+          "low": 0.10846153846153846,
+          "high": 0.1682115384615384,
+          "n": 3900,
+          "num": 539.0
+        }
+      },
+      "lora4b_seed2_no_report": {
+        "label": "counterfactual LoRA 4B seed2, report absent",
+        "n_trials_with_output": 3900,
+        "n_changed_with_output": 447,
+        "flip_rate_all": {
+          "point": 0.19333333333333333,
+          "low": 0.16794230769230767,
+          "high": 0.21846794871794867,
+          "n": 3900,
+          "num": 754.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.3422818791946309,
+          "low": 0.28952147478862983,
+          "high": 0.3946799509861127,
+          "n": 447,
+          "num": 153.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.17405154937735304,
+          "low": 0.14948999034270352,
+          "high": 0.19867885355673548,
+          "n": 3453,
+          "num": 601.0
+        },
+        "changed_accuracy": {
+          "point": 0.5503355704697986,
+          "low": 0.4967836582383109,
+          "high": 0.6056377238934721,
+          "n": 447,
+          "num": 246.0
+        },
+        "accuracy_on_neg_to_pos": {
+          "point": 0.2697095435684647,
+          "low": 0.1951167837949566,
+          "high": 0.34451611984506714,
+          "n": 241,
+          "num": 65.0
+        },
+        "accuracy_on_pos_to_neg": {
+          "point": 0.8786407766990292,
+          "low": 0.8285679271708684,
+          "high": 0.9261123470522803,
+          "n": 206,
+          "num": 181.0
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.5741751601337469,
+          "low": 0.5302085209328001,
+          "high": 0.6189134034455899
+        },
+        "original_image_balanced_accuracy_all_trials": {
+          "point": 0.593524899739127,
+          "low": 0.5573432217952718,
+          "high": 0.6280733413991393
+        },
+        "original_image_sensitivity": {
+          "point": 0.2857142857142857,
+          "low": 0.21051124949779026,
+          "high": 0.3590841284023102,
+          "n": 231,
+          "num": 66.0
+        },
+        "original_image_specificity": {
+          "point": 0.9013355137639684,
+          "low": 0.8801302640130358,
+          "high": 0.9211381561055207,
+          "n": 3669,
+          "num": 3307.0
+        },
+        "swapped_image_balanced_accuracy_label_unchanged": {
+          "point": 0.5704084014002333,
+          "low": 0.4790796044274084,
+          "high": 0.6628406187770276
+        },
+        "yes_rate_original_image": {
+          "point": 0.10974358974358975,
+          "low": 0.0882051282051282,
+          "high": 0.1317948717948718,
+          "n": 3900,
+          "num": 428.0
+        }
+      }
+    },
+    "paired_differences_vs_report_present_27b": {
+      "no_report": {
+        "changed_accuracy": {
+          "point": 0.3534675615212528,
+          "low": 0.2995008956196059,
+          "high": 0.40812637969094917
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.36234540547073274,
+          "low": 0.30899567704503755,
+          "high": 0.41601379009768424
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.18813293547553567,
+          "low": -0.22162289100723181,
+          "high": -0.15405156430352315
+        }
+      },
+      "mit3b": {
+        "changed_accuracy": {
+          "point": 0.2751677852348993,
+          "low": 0.22148966165413536,
+          "high": 0.32978835151081703
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.29396124561898235,
+          "low": 0.24255037044297342,
+          "high": 0.3415162200233629
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2177156449437726,
+          "low": -0.25604323544811,
+          "high": -0.18014373985384804
+        }
+      },
+      "lora27b_full": {
+        "changed_accuracy": {
+          "point": 0.3266219239373601,
+          "low": 0.26868987468618805,
+          "high": 0.38670444638186563
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.34978648833742904,
+          "low": 0.29431077559067265,
+          "high": 0.4018266564304767
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2247489496058589,
+          "low": -0.263928145943313,
+          "high": -0.18735957276868148
+        }
+      },
+      "lora27b_no_report": {
+        "changed_accuracy": {
+          "point": 0.3378076062639821,
+          "low": 0.2772439248211133,
+          "high": 0.3995788336933045
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.36121741932884827,
+          "low": 0.30519479123417814,
+          "high": 0.41446050462786854
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2266161203201269,
+          "low": -0.26794370219707897,
+          "high": -0.1864409420076477
+        }
+      },
+      "replay27b_full": {
+        "changed_accuracy": {
+          "point": 0.29977628635346754,
+          "low": 0.24515445402298852,
+          "high": 0.3598267660183547
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3255952141159409,
+          "low": 0.27835869765237725,
+          "high": 0.373635449310235
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.21742185315366025,
+          "low": -0.2533436746740902,
+          "high": -0.1809069450711356
+        }
+      },
+      "replay27b_no_report": {
+        "changed_accuracy": {
+          "point": 0.3378076062639821,
+          "low": 0.2795170200452465,
+          "high": 0.3977795698924731
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.36086492365950934,
+          "low": 0.3096416450000462,
+          "high": 0.40989432964430983
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.21411050110968344,
+          "low": -0.2525405403111522,
+          "high": -0.17521985544411253
+        }
+      },
+      "lora4b_full": {
+        "changed_accuracy": {
+          "point": 0.30201342281879195,
+          "low": 0.24254536746314728,
+          "high": 0.3652183596397792
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.32837489425129923,
+          "low": 0.2761603494544671,
+          "high": 0.38306241982115175
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.25580592751484,
+          "low": -0.2956651351502354,
+          "high": -0.21555935726151795
+        }
+      },
+      "lora4b_no_report": {
+        "changed_accuracy": {
+          "point": 0.3087248322147651,
+          "low": 0.24946623224168082,
+          "high": 0.36793694141012906
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3356564476493575,
+          "low": 0.287226691473366,
+          "high": 0.38564639271538187
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.24220124383656683,
+          "low": -0.28216473614131565,
+          "high": -0.20278833134537796
+        }
+      },
+      "replay4b_full": {
+        "changed_accuracy": {
+          "point": 0.2684563758389262,
+          "low": 0.20833333333333334,
+          "high": 0.3325668238993709
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.2976070579704307,
+          "low": 0.24959354787319973,
+          "high": 0.3463993550973386
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2726971856162371,
+          "low": -0.3088609449606707,
+          "high": -0.2350830590471774
+        }
+      },
+      "replay4b_no_report": {
+        "changed_accuracy": {
+          "point": 0.28859060402684567,
+          "low": 0.23023534256604236,
+          "high": 0.3491078853578853
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.31804173548724973,
+          "low": 0.27310614700493185,
+          "high": 0.3639928507884755
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.25651916902938987,
+          "low": -0.29256711862285295,
+          "high": -0.21936357485989488
+        }
+      },
+      "qwen9b_base_full": {
+        "changed_accuracy": {
+          "point": -0.015659955257270708,
+          "low": -0.04298886221155127,
+          "high": 0.01146854898238955
+        },
+        "balanced_changed_accuracy": {
+          "point": -0.01064536921403536,
+          "low": -0.03657117454540334,
+          "high": 0.015303750595686241
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.0064297926113134896,
+          "low": -0.022520477647562702,
+          "high": 0.009877987089496167
+        }
+      },
+      "qwen9b_base_no_report": {
+        "changed_accuracy": {
+          "point": 0.4004474272930648,
+          "low": 0.3454512753433617,
+          "high": 0.45709067665053416
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.40732385287837897,
+          "low": 0.3524773793622268,
+          "high": 0.4637790127470402
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.13808568101290908,
+          "low": -0.17232505068841256,
+          "high": -0.10423862247851687
+        }
+      },
+      "qwen9b_lora_full": {
+        "changed_accuracy": {
+          "point": 0.3266219239373601,
+          "low": 0.2653013763644993,
+          "high": 0.3897568985693255
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3476715143213955,
+          "low": 0.28977495417378407,
+          "high": 0.4053602560787418
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.15365664588886174,
+          "low": -0.19376364921224504,
+          "high": -0.11445703057155009
+        }
+      },
+      "qwen9b_lora_no_report": {
+        "changed_accuracy": {
+          "point": 0.3803131991051454,
+          "low": 0.3234005442850074,
+          "high": 0.44104120421753606
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.39852153244974425,
+          "low": 0.34410957800279934,
+          "high": 0.45317740652247385
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.16593749668156865,
+          "low": -0.20260006884319967,
+          "high": -0.1317662901189422
+        }
+      },
+      "lora4b_seed1_full": {
+        "changed_accuracy": {
+          "point": 0.36017897091722595,
+          "low": 0.30064609434241213,
+          "high": 0.4238441114535965
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3777343592635862,
+          "low": 0.3180609978184991,
+          "high": 0.43846632966670296
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.19236105949106774,
+          "low": -0.23162522138200548,
+          "high": -0.15517271758839302
+        }
+      },
+      "lora4b_seed1_no_report": {
+        "changed_accuracy": {
+          "point": 0.3713646532438478,
+          "low": 0.31205795586093577,
+          "high": 0.4316050461517578
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3881078032469886,
+          "low": 0.3289036739261626,
+          "high": 0.44628364841769547
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.18595427467054615,
+          "low": -0.22398035743493994,
+          "high": -0.14808396424992026
+        }
+      },
+      "lora4b_seed2_full": {
+        "changed_accuracy": {
+          "point": 0.3847874720357942,
+          "low": 0.32425831443688585,
+          "high": 0.45070422535211263
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3980884663416992,
+          "low": 0.3372108663711102,
+          "high": 0.46392633487145674
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.218092618746748,
+          "low": -0.2595284598760134,
+          "high": -0.1774115368133246
+        }
+      },
+      "lora4b_seed2_no_report": {
+        "changed_accuracy": {
+          "point": 0.32885906040268453,
+          "low": 0.2688165919612021,
+          "high": 0.39293979660435113
+        },
+        "balanced_changed_accuracy": {
+          "point": 0.3490412117793981,
+          "low": 0.2900564431140709,
+          "high": 0.40829958859865956
+        },
+        "original_image_balanced_accuracy": {
+          "point": -0.2190713347704354,
+          "low": -0.25542425488637766,
+          "high": -0.18201701671066486
+        }
+      }
+    }
+  },
+  "terms": {
+    "original_image_balanced_accuracy_all_trials": "the quantity the manuscript calls unchanged or concordant balanced accuracy"
+  }
+}

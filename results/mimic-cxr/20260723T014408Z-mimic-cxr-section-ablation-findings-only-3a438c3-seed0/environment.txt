@@ -1,0 +1,7 @@
+captured_at=2026-07-23T01:44:08Z
+Linux node4508 4.18.0-372.9.1.el8.x86_64 #1 SMP Tue May 10 14:48:47 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
+NVIDIA H100 NVL, 590.48.01, 95830 MiB
+Python 3.10.8
+numpy==2.2.6
+torch==2.13.0
+transformers==5.14.1

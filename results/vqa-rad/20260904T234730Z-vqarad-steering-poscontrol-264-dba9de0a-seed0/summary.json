@@ -1,0 +1,69 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "layer": 40,
+  "n": 52,
+  "base_norm": 4310.09,
+  "scales": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "directions": {
+    "answer_axis_dom": [
+      {
+        "scale": 0.5,
+        "flip_from_baseline": 0.2885
+      },
+      {
+        "scale": 1.0,
+        "flip_from_baseline": 0.4423
+      },
+      {
+        "scale": 2.0,
+        "flip_from_baseline": 0.5
+      },
+      {
+        "scale": 4.0,
+        "flip_from_baseline": 0.5
+      }
+    ],
+    "probe_direction_dom": [
+      {
+        "scale": 0.5,
+        "flip_from_baseline": 0.0
+      },
+      {
+        "scale": 1.0,
+        "flip_from_baseline": 0.0192
+      },
+      {
+        "scale": 2.0,
+        "flip_from_baseline": 0.0385
+      },
+      {
+        "scale": 4.0,
+        "flip_from_baseline": 0.1923
+      }
+    ],
+    "random_direction": [
+      {
+        "scale": 0.5,
+        "flip_from_baseline": 0.0
+      },
+      {
+        "scale": 1.0,
+        "flip_from_baseline": 0.0192
+      },
+      {
+        "scale": 2.0,
+        "flip_from_baseline": 0.0962
+      },
+      {
+        "scale": 4.0,
+        "flip_from_baseline": 0.1154
+      }
+    ]
+  }
+}

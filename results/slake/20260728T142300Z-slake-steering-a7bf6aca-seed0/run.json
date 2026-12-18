@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_id": "20260728T142300Z-slake-steering-a7bf6aca-seed0",
+  "superseded_by": "20260801T210000Z-slake-steering-l61-partition-fix-7c9d6d29-seed0",
+  "status": "completed",
+  "task": "SLAKE difference-of-means steering intervention on MedGemma-27B (#173): forward-hook DOM direction at the naive median commitment layer L35 among image-ignoring cases, absolute scale grid 0.25 to 4 times the raw DOM vector, magnitude-matched random null; exploratory run, invalidated readout and layer selection",
+  "started_at": "2026-07-28T14:23:00Z",
+  "finished_at": null,
+  "git_commit": "a7bf6aca8e31c9877b354035923509f3cbea9113",
+  "command": [
+    "python",
+    "scripts/run_slake_steering.py",
+    "--store",
+    "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+    "--pairs",
+    "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+    "--device",
+    "cuda:0",
+    "--threshold",
+    "0.05",
+    "--seed",
+    "0",
+    "--layer",
+    "-1",
+    "--scales",
+    "0.25,0.5,1,2,4",
+    "--out",
+    "metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forward_hook_lm_head_over_norm_of_hidden_states_last_double_norm_388",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE (BoKelvin/SLAKE, CC-BY-4.0) English image-decisive yes/no cross-image pairs, 186 cases, pairs file /data/PROJECTS/modalens/data/slake/pairs_full.json on the author's GPU box; steering direction estimated from the cached all-layer residuals of /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, not committed), the store of record 20260724T094047Z-slake-full-logit-seed0; manifest and pairs hashes inherited from that record",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "no split: the full 186-case English image-decisive yield; the 96 cases steered are those analyze_case marks image-ignoring at threshold 0.05 on the cached concordant/discordant trajectories"
+  },
+  "environment": {
+    "hardware": "author's GPU box (/data/PROJECTS/modalens), one NVIDIA GPU, CUDA_VISIBLE_DEVICES=3; GPU model not recorded at run time",
+    "gpu_ids": [
+      3
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "05d7161b3165ed0e4ea3b01f09c4f0f2bfd6fbbed3b8ec107b50fe4df16c6462"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "49dfcbae928dff5dc8dce90e843a92d204428d3701386be855dbc5eae5995cc4",
+      "size_bytes": 3311,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "headline": "INVALIDATED and superseded: L35 DOM steering under the legacy double-norm readout at a layer-0 contaminated median; not citable",
+    "verdict": "invalidated_legacy_readout_superseded",
+    "valid_for_claims": false,
+    "invalidation_reason": "the answer readout at commit a7bf6aca applied inner.norm to hidden_states[-1], which Gemma3 returns post-final-norm (#388); steer layer 35 is the naive median contaminated by never-diverged layer-0 sentinels (#241)",
+    "steer_layer": 35,
+    "steer_layer_selection": "naive median commitment layer among image-ignoring cases, never-diverged cases counted at layer 0",
+    "n_cases": 186,
+    "n_image_ignoring": 96,
+    "n_grounded": 90,
+    "n_steered": 96,
+    "dom_raw_norm": 1682.6187744140625,
+    "scale_mode": "multiplier_of_dom_raw",
+    "scales": "0.25,0.5,1,2,4",
+    "unsteered_agrees_with_cache": 0.7604166666666666,
+    "dom_flip_rate_at_scale_4": 0.2604,
+    "dom_flip_toward_gold_rate_at_scale_4": 0.1818,
+    "dom_degradation_at_scale_4": 0.3016,
+    "random_flip_rate_at_scale_4": 0.0312,
+    "random_flip_toward_gold_rate_at_scale_4": 0.0303,
+    "random_degradation_at_scale_4": 0.0317,
+    "n_eligible_toward_gold": 33,
+    "n_correct_before": 63,
+    "selection_rule_as_run": "best cell by raw flip_rate; beats_random_null if dom flip exceeds random flip by 0.05",
+    "beats_random_null_as_run": true
+  },
+  "limitations": [
+    "invalidated: every flip, toward-gold and degradation number was decoded through a double final norm (#388), the readout at commit a7bf6aca; the corrected driver at 38c8a1d9db1a198bc63253befb1304b219ac3663 reads out.logits directly; these numbers must not be cited",
+    "steer layer 35 is the naive median commitment layer contaminated by never-diverged cases counted at layer 0 (#241); superseded by the partitioned selection in 20260801T210000Z-slake-steering-l61-partition-fix-7c9d6d29-seed0",
+    "provenance backfilled on 2026-09-05 (PR #213) to schemas/run.schema.json from the committed metrics/summary.json and the PR history; the run was launched from the author's working tree on the GPU box, not from a SLURM job, so started_at is the run-id timestamp, finished_at was not recorded, and command is reconstructed from the arguments the summary records plus the driver defaults at that commit; the --out path used on the GPU box was not recorded and the committed metrics/summary.json is that output",
+    "environment.txt is a backfilled note, not a live capture: package versions and the GPU model were not recorded at run time",
+    "manifest_sha256 and pairs_sha256 are inherited from the parent store record 20260724T094047Z-slake-full-logit-seed0, whose all_layer_residual the direction was estimated from and whose pairs_full.json the driver reads; they were not rehashed for this run",
+    "the readout store slake_full.npz is not committed (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, byte size not recorded), so it is cited in dataset.source rather than listed under artifacts, which require a size"
+  ]
+}

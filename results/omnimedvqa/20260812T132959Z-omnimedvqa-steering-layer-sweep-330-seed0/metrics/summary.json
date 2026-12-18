@@ -1,0 +1,1120 @@
+{
+  "model": "google/medgemma-27b-it",
+  "n": 427,
+  "n_ignoring": 398,
+  "n_correct_baseline": 246,
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "scales_relative": [
+    1.0,
+    2.0
+  ],
+  "pinned_layer": 45,
+  "skipped_nonfinite_layers": [
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "curve": [
+    {
+      "layer": 0,
+      "median_residual_norm": 778.2,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0081
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0101,
+        "new_error_rate_correct": 0.0366
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0285
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1281,
+        "new_error_rate_correct": 0.1382
+      }
+    },
+    {
+      "layer": 1,
+      "median_residual_norm": 937.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0041
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0101,
+        "new_error_rate_correct": 0.0244
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0122
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.2035,
+        "new_error_rate_correct": 0.2033
+      }
+    },
+    {
+      "layer": 2,
+      "median_residual_norm": 950.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0081
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0075,
+        "new_error_rate_correct": 0.0244
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0122
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1256,
+        "new_error_rate_correct": 0.1423
+      }
+    },
+    {
+      "layer": 3,
+      "median_residual_norm": 1198.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0122
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0101,
+        "new_error_rate_correct": 0.0203
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0377,
+        "new_error_rate_correct": 0.0528
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1332,
+        "new_error_rate_correct": 0.1545
+      }
+    },
+    {
+      "layer": 4,
+      "median_residual_norm": 1223.0,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0122
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0285
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0126,
+        "new_error_rate_correct": 0.0325
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.103,
+        "new_error_rate_correct": 0.126
+      }
+    },
+    {
+      "layer": 5,
+      "median_residual_norm": 1200.1,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0285
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0203
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0678,
+        "new_error_rate_correct": 0.0935
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.098,
+        "new_error_rate_correct": 0.122
+      }
+    },
+    {
+      "layer": 6,
+      "median_residual_norm": 1353.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0151,
+        "new_error_rate_correct": 0.0407
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0285
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0854,
+        "new_error_rate_correct": 0.126
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1156,
+        "new_error_rate_correct": 0.1341
+      }
+    },
+    {
+      "layer": 7,
+      "median_residual_norm": 1474.4,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0503,
+        "new_error_rate_correct": 0.0732
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0285
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.108,
+        "new_error_rate_correct": 0.1463
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1432,
+        "new_error_rate_correct": 0.1626
+      }
+    },
+    {
+      "layer": 8,
+      "median_residual_norm": 1560.0,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.2965,
+        "new_error_rate_correct": 0.2317
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0244
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.5804,
+        "new_error_rate_correct": 0.5528
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1357,
+        "new_error_rate_correct": 0.1626
+      }
+    },
+    {
+      "layer": 9,
+      "median_residual_norm": 1440.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0285
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0163
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.2161,
+        "new_error_rate_correct": 0.2033
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.0804,
+        "new_error_rate_correct": 0.1057
+      }
+    },
+    {
+      "layer": 10,
+      "median_residual_norm": 1653.2,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0325
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0176,
+        "new_error_rate_correct": 0.0447
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.2186,
+        "new_error_rate_correct": 0.2398
+      }
+    },
+    {
+      "layer": 11,
+      "median_residual_norm": 1280.8,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0325
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0122
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0075,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.0226,
+        "new_error_rate_correct": 0.0569
+      }
+    },
+    {
+      "layer": 12,
+      "median_residual_norm": 1206.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0122
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.0151,
+        "new_error_rate_correct": 0.0488
+      }
+    },
+    {
+      "layer": 13,
+      "median_residual_norm": 1658.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0325
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.1759,
+        "new_error_rate_correct": 0.2114
+      }
+    },
+    {
+      "layer": 14,
+      "median_residual_norm": 2677.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.005,
+        "new_error_rate_correct": 0.0366
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0126,
+        "new_error_rate_correct": 0.0447
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0603,
+        "new_error_rate_correct": 0.065
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.7236,
+        "new_error_rate_correct": 0.6626
+      }
+    },
+    {
+      "layer": 15,
+      "median_residual_norm": 4271.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0276,
+        "new_error_rate_correct": 0.0528
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.4497,
+        "new_error_rate_correct": 0.3943
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.1382,
+        "new_error_rate_correct": 0.1748
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.7111,
+        "new_error_rate_correct": 0.6667
+      }
+    },
+    {
+      "layer": 16,
+      "median_residual_norm": 5014.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0302,
+        "new_error_rate_correct": 0.0528
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.7462,
+        "new_error_rate_correct": 0.6463
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.752
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8618,
+        "new_error_rate_correct": 0.7764
+      }
+    },
+    {
+      "layer": 17,
+      "median_residual_norm": 6606.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0276,
+        "new_error_rate_correct": 0.0488
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.6809,
+        "new_error_rate_correct": 0.7114
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.6709,
+        "new_error_rate_correct": 0.565
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8744,
+        "new_error_rate_correct": 0.8211
+      }
+    },
+    {
+      "layer": 18,
+      "median_residual_norm": 7593.1,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.1683,
+        "new_error_rate_correct": 0.1789
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.6759,
+        "new_error_rate_correct": 0.6748
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.1709,
+        "new_error_rate_correct": 0.2033
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9196,
+        "new_error_rate_correct": 0.8821
+      }
+    },
+    {
+      "layer": 19,
+      "median_residual_norm": 8716.3,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0276,
+        "new_error_rate_correct": 0.0691
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8568,
+        "new_error_rate_correct": 0.7683
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.1382,
+        "new_error_rate_correct": 0.1585
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9573,
+        "new_error_rate_correct": 0.939
+      }
+    },
+    {
+      "layer": 20,
+      "median_residual_norm": 11071.1,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0226,
+        "new_error_rate_correct": 0.0488
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.804,
+        "new_error_rate_correct": 0.7561
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.2638,
+        "new_error_rate_correct": 0.2561
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      }
+    },
+    {
+      "layer": 21,
+      "median_residual_norm": 13768.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0603,
+        "new_error_rate_correct": 0.1016
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8894,
+        "new_error_rate_correct": 0.8374
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.1533,
+        "new_error_rate_correct": 0.2439
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      }
+    },
+    {
+      "layer": 22,
+      "median_residual_norm": 17190.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.1156,
+        "new_error_rate_correct": 0.1829
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.9749,
+        "new_error_rate_correct": 0.9593
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.1608,
+        "new_error_rate_correct": 0.252
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8719,
+        "new_error_rate_correct": 0.7967
+      }
+    },
+    {
+      "layer": 23,
+      "median_residual_norm": 24161.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.4724,
+        "new_error_rate_correct": 0.4512
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.9548,
+        "new_error_rate_correct": 0.939
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      }
+    },
+    {
+      "layer": 24,
+      "median_residual_norm": 29436.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.7714,
+        "new_error_rate_correct": 0.7195
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8568,
+        "new_error_rate_correct": 0.7724
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      }
+    },
+    {
+      "layer": 25,
+      "median_residual_norm": 32213.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8492,
+        "new_error_rate_correct": 0.7642
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      }
+    },
+    {
+      "layer": 26,
+      "median_residual_norm": 36011.3,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8518,
+        "new_error_rate_correct": 0.7642
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      }
+    },
+    {
+      "layer": 27,
+      "median_residual_norm": 40249.0,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.9824,
+        "new_error_rate_correct": 0.9512
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7602
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      }
+    },
+    {
+      "layer": 28,
+      "median_residual_norm": 43784.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8543,
+        "new_error_rate_correct": 0.7683
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9698,
+        "new_error_rate_correct": 0.9634
+      }
+    },
+    {
+      "layer": 29,
+      "median_residual_norm": 45922.8,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8518,
+        "new_error_rate_correct": 0.7724
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9698,
+        "new_error_rate_correct": 0.9634
+      }
+    },
+    {
+      "layer": 30,
+      "median_residual_norm": 40434.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9799,
+        "new_error_rate_correct": 0.9797
+      }
+    },
+    {
+      "layer": 31,
+      "median_residual_norm": 41623.2,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8568,
+        "new_error_rate_correct": 0.7764
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9975,
+        "new_error_rate_correct": 0.9959
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9548,
+        "new_error_rate_correct": 0.9431
+      }
+    },
+    {
+      "layer": 32,
+      "median_residual_norm": 42681.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8995,
+        "new_error_rate_correct": 0.8252
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.907,
+        "new_error_rate_correct": 0.8537
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8945,
+        "new_error_rate_correct": 0.8333
+      }
+    },
+    {
+      "layer": 33,
+      "median_residual_norm": 46208.3,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9397,
+        "new_error_rate_correct": 0.9065
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8719,
+        "new_error_rate_correct": 0.7967
+      }
+    },
+    {
+      "layer": 34,
+      "median_residual_norm": 55528.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9523,
+        "new_error_rate_correct": 0.9187
+      }
+    },
+    {
+      "layer": 35,
+      "median_residual_norm": 60135.0,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.9573,
+        "new_error_rate_correct": 0.9431
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9472,
+        "new_error_rate_correct": 0.9024
+      }
+    },
+    {
+      "layer": 36,
+      "median_residual_norm": 51556.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8392,
+        "new_error_rate_correct": 0.7439
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8769,
+        "new_error_rate_correct": 0.8252
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9472,
+        "new_error_rate_correct": 0.9187
+      }
+    },
+    {
+      "layer": 37,
+      "median_residual_norm": 53491.3,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8543,
+        "new_error_rate_correct": 0.7927
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9196,
+        "new_error_rate_correct": 0.8659
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9849,
+        "new_error_rate_correct": 0.9878
+      }
+    },
+    {
+      "layer": 38,
+      "median_residual_norm": 51972.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.1658,
+        "new_error_rate_correct": 0.248
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8543,
+        "new_error_rate_correct": 0.8008
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.299,
+        "new_error_rate_correct": 0.3252
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9749,
+        "new_error_rate_correct": 0.9512
+      }
+    },
+    {
+      "layer": 39,
+      "median_residual_norm": 49854.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.1558,
+        "new_error_rate_correct": 0.2236
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8568,
+        "new_error_rate_correct": 0.8008
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9648,
+        "new_error_rate_correct": 0.9268
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.9824,
+        "new_error_rate_correct": 0.9756
+      }
+    },
+    {
+      "layer": 40,
+      "median_residual_norm": 48449.5,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.2085,
+        "new_error_rate_correct": 0.3171
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7642
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.1683,
+        "new_error_rate_correct": 0.2724
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8543,
+        "new_error_rate_correct": 0.7602
+      }
+    },
+    {
+      "layer": 41,
+      "median_residual_norm": 49398.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 42,
+      "median_residual_norm": 49297.8,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8392,
+        "new_error_rate_correct": 0.748
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 43,
+      "median_residual_norm": 51796.4,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 44,
+      "median_residual_norm": 51287.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8492,
+        "new_error_rate_correct": 0.7642
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8643,
+        "new_error_rate_correct": 0.7764
+      }
+    },
+    {
+      "layer": 45,
+      "median_residual_norm": 53638.0,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 46,
+      "median_residual_norm": 55293.7,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8417,
+        "new_error_rate_correct": 0.752
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8819,
+        "new_error_rate_correct": 0.8008
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 47,
+      "median_residual_norm": 57591.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8216,
+        "new_error_rate_correct": 0.7317
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8593,
+        "new_error_rate_correct": 0.7683
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 48,
+      "median_residual_norm": 56793.9,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.8467,
+        "new_error_rate_correct": 0.7602
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8417,
+        "new_error_rate_correct": 0.752
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.8819,
+        "new_error_rate_correct": 0.7967
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 49,
+      "median_residual_norm": 59233.8,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.7487,
+        "new_error_rate_correct": 0.6626
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8291,
+        "new_error_rate_correct": 0.748
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9925,
+        "new_error_rate_correct": 0.9919
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 50,
+      "median_residual_norm": 62678.3,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.4799,
+        "new_error_rate_correct": 0.4593
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.7714,
+        "new_error_rate_correct": 0.6829
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.9774,
+        "new_error_rate_correct": 0.9593
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 51,
+      "median_residual_norm": 71096.6,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8291,
+        "new_error_rate_correct": 0.7398
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 52,
+      "median_residual_norm": 78060.0,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 1.0,
+        "new_error_rate_correct": 1.0
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.8442,
+        "new_error_rate_correct": 0.7561
+      }
+    },
+    {
+      "layer": 61,
+      "median_residual_norm": 111.1,
+      "dom_x1.0": {
+        "flip_rate_ignoring": 0.0025,
+        "new_error_rate_correct": 0.0
+      },
+      "random_x1.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0
+      },
+      "dom_x2.0": {
+        "flip_rate_ignoring": 0.0075,
+        "new_error_rate_correct": 0.0041
+      },
+      "random_x2.0": {
+        "flip_rate_ignoring": 0.0,
+        "new_error_rate_correct": 0.0
+      }
+    }
+  ],
+  "best_cell": {
+    "layer": 17,
+    "scale": 2.0,
+    "selective": 0.1059
+  },
+  "pinned_cell": {
+    "1.0": {
+      "flip_rate_ignoring": 0.8593,
+      "new_error_rate_correct": 0.7683
+    },
+    "2.0": {
+      "flip_rate_ignoring": 0.8593,
+      "new_error_rate_correct": 0.7683
+    }
+  },
+  "verdict": "Best selective cell (flip-among-ignoring minus new-error-among-correct) is layer 17 at x2.0 (0.1059); the pinned commitment layer is 45. Judge each dom cell against the magnitude-matched random cell at the same layer and scale before reading any peak as the direction rather than the perturbation."
+}

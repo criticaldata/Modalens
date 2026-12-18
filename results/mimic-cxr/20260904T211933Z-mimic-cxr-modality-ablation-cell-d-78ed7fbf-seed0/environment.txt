@@ -1,0 +1,8 @@
+# Captured from the job, 2026-09-04. Quoted from slurm/logs/modabl_21994144_0.out and sacct.
+scheduler: SLURM job 21994144, array task 0, COMPLETED
+partition: mit_normal_gpu   gres: gpu:h200:1
+gpu: NVIDIA H200, 143771 MiB
+node: node2434
+window: 2026-09-04T17:19:33 to 2026-09-04T17:41:14 EDT (21:19:33Z to 21:41:14Z)
+repo HEAD at run time: 78ed7fbf8265119b86c3fffeb0e7f78f6e944fc1
+launcher: slurm/28-modality-ablation-control.sh with IMAGE_SIDE=discordant

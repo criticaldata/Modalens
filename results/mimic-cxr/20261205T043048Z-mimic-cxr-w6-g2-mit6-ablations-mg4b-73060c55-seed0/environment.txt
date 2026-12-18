@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-05T04:30:48Z
+git_commit: 73060c55fa238f2ca6b40f0f482036cd14263b92
+python: 3.12.14
+hardware: MIT ORCD NVIDIA RTX A6000 (mit_preemptable), bf16 LoRA r=16 alpha=32, 5 ablation/seed/unseen-finding arms
+torch: 2.13.0+cu130
+transformers: 5.16.1
+numpy: 2.3.5
+scipy: 1.18.1

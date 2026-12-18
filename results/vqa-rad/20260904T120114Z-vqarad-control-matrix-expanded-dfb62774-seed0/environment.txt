@@ -1,0 +1,7 @@
+# cache-only control-matrix assembly; no GPU used
+# host: local checkout after cache analysis on mit-critical-data-1 via Brev
+# driver: scripts/vqarad_control_matrix.py
+# source gap record: ../20260904T120114Z-vqarad-expanded-gap-b37439df-seed0/summary.json
+readout: logit_lens
+base pool: 52 cases
+expanded gap pool: 64 cases

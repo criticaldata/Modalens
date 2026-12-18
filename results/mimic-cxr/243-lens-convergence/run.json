@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "20260830T113146Z-mimic-lens-convergence-01884ba0-seed0",
+  "status": "completed",
+  "task": "#243/#91: does MIMIC commitment depth depend on tuned-lens convergence?",
+  "started_at": "2026-08-30T07:31:46-04:00",
+  "finished_at": "2026-08-30T10:56:00-04:00",
+  "git_commit": "01884ba002958a4dc5a0ff3ee2ceea576ef0c661",
+  "command": [
+    "slurm/64-analyze-lens-convergence-243.sh"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "tuned_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, read in place under DUA",
+    "manifest_sha256": "c8faf48d38e2c62b7ac631d4022ce4c1103b7a5bd240eabc4ef6d6861fdb1885",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "official MIMIC-CXR test split, all 3199 shared cases"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=16,cpu=16,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "945a5490b8490ebadf3462bbdda37f26ae26b4aabe7ecbea1d04514c711cece6"
+  },
+  "artifacts": [
+    {
+      "name": "lens_sensitivity_probe.json",
+      "path": "/orcd/pool/005/sebasmos/code/MODALENS-243/results/mimic-cxr/243-lens-convergence/lens_sensitivity_probe.json",
+      "sha256": "daee19dd5ff5c1cfd58ab9d69ac662846f0b30644f8c111e47d88609f26bda60",
+      "size_bytes": 14461,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "/orcd/pool/005/sebasmos/code/MODALENS-243/results/mimic-cxr/243-lens-convergence/summary.json",
+      "sha256": "7901d206db897b3a72cb247eff6fe34869483543bfa5a3a88033a06c832059b8",
+      "size_bytes": 4712,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "pearson_r_16000": -0.1549,
+    "pearson_r_4000": -0.042,
+    "depth_agreement_4000_vs_16000": 0.5316,
+    "n_resolving_16000": 1000,
+    "n_resolving_4000": 738
+  },
+  "limitations": [
+    "Val KL is still falling at 16k steps, so the deepest rung is the best lens available rather than a converged one; criterion (1) of #50, a visible plateau, is met by no rung here.",
+    "Criterion (2) of #50 is VQA-RAD non-inferiority and is deliberately out of scope: this is the MIMIC-side question only.",
+    "The incumbent store records no lens checkpoint. It was identified as steps_16000 by a bitwise match plus a two-case probe, not by reading a field, and that gap is part of what this reports.",
+    "Only reconverged cases carry a measured depth; still-apart cases are mapped to n_layers by convention and are excluded from every depth statistic.",
+    "steps_8000 was cancelled mid-run to cut filesystem contention, so the ladder here is 4k and 16k rather than all three rungs."
+  ]
+}

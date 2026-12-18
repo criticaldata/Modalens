@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T005649Z-omnimed-blank-b38c06f-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA corrected blank-image readouts and modality-ablation update (#477)",
+  "started_at": "2026-09-05T00:56:49Z",
+  "finished_at": "2026-09-05T01:08:26Z",
+  "git_commit": "b38c06f7d6034598ebf22c5c150fe94745984b14",
+  "command": [
+    "/data/PROJECTS/modalens/.venv/bin/python",
+    "scripts/omnimedvqa_corrected_blank_cache.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "/data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "356a0cdcfdd561a2878385693e457e4d1154d38a7215520f3ade734692858a04",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-case admissible release; current pairs_427.json case IDs exactly match corrected blank store",
+    "pairing_tiers": {
+      "same_patient": 427,
+      "different_label": 0,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "brev mit-critical-data-1; NVIDIA H100 80GB; CUDA_VISIBLE_DEVICES=5 for blank-image forward passes; CPU-only metric recomputation",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "e1508d2d873235df3062f32d2a8ed402b7e6947731e87dbc52a1eae48e43ffc3"
+  },
+  "artifacts": [
+    {
+      "name": "per_case.json",
+      "path": "results/omnimedvqa/20260905T005649Z-omnimed-blank-b38c06f-seed0/per_case.json",
+      "sha256": "16c35f5c6def8c6e3d1eb7c3bd1e8eae735b496ae998576140642061c4ddd300",
+      "size_bytes": 81617,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/omnimedvqa/20260905T005649Z-omnimed-blank-b38c06f-seed0/summary.json",
+      "sha256": "b5fb12182271a7896b8f165225e3f8a66b016d5ef0b4b9b10a967a4e14db2f0b",
+      "size_bytes": 2161,
+      "committed": true
+    },
+    {
+      "name": "omnimedvqa_27b_blank_corrected.npz",
+      "path": "stores/omnimedvqa_27b_blank_corrected.npz",
+      "sha256": "a457d942980fcbcbd92e3a5b8b820bf87812ad86262706007777ffdd88679dd5",
+      "size_bytes": 93696,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 427,
+    "blank_prediction_changes": 5,
+    "question_only_accuracy_old": 0.5363,
+    "question_only_accuracy": 0.5433,
+    "question_only_accuracy_delta": 0.007,
+    "image_adds_accuracy_old": 0.0398,
+    "image_adds_accuracy": 0.0328,
+    "image_adds_accuracy_delta": -0.007,
+    "image_adds_ci95_low": 0.0023,
+    "image_adds_ci95_high": 0.0609
+  },
+  "limitations": [
+    "The 427 blank-image forward passes ran from 2026-09-05T00:56:49Z to 2026-09-05T01:08:26Z. The committed store was subsequently relabeled only in prompt_version to the correct lane convention; case_ids and the entire blank_readout array were verified identical before and after that metadata-only change. Current committed store SHA256 is a457d942980fcbcbd92e3a5b8b820bf87812ad86262706007777ffdd88679dd5.",
+    "Only question_only was replaced for #477. Concordant, image_only, and both_dropped predictions are retained from the existing #294 modality-ablation per-case results; no additional GPU rerun was performed for those conditions.",
+    "The historical #294 records cite pairs SHA256 56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2, but that serialized artifact is no longer present locally. The available pairs_427.json has SHA256 356a0cdcfdd561a2878385693e457e4d1154d38a7215520f3ade734692858a04 and its 427 case IDs exactly match the corrected blank store in order.",
+    "git_commit is the bundling commit containing the corrected blank-store metadata and reproducible CPU recomputation script; the GPU forward pass itself ran from 2026-09-05T00:56:49Z to 2026-09-05T01:08:26Z from byte-equivalent builder code.",
+    "The post-forward-pass merge and bootstrap recomputation are reproducible with scripts/omnimedvqa_corrected_blank_analysis.py; that CPU script reproduces per_case.json and summary.json byte-for-byte.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves.",
+    "The 93.7 KB corrected blank-image NPZ is intentionally committed as a small verification artifact for #477 so reviewers can reproduce the corrected question-only result without rerunning the 27B model; runtime loading still uses the shared /data/PROJECTS/modalens/stores/ location."
+  ],
+  "supersedes": "20260812T024518Z-omnimedvqa-modality-ablation-294"
+}

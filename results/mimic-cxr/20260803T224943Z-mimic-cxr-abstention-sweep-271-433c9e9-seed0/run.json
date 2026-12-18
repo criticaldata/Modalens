@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T224943Z-mimic-cxr-abstention-sweep-271-433c9e9-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR abstention regime sweep and AURC (EXP-M65 #271), 13 findings. Record reconstructed 2026-09-04; the run is array 19591008 with three tasks re-run as 19647578 after a crash fix.",
+  "started_at": "2026-08-03T22:49:43Z",
+  "finished_at": "2026-08-04T19:04:25Z",
+  "git_commit": "433c9e9315043e5ab0ee8a6b6478a6371199acea",
+  "command": [
+    "sbatch slurm/33-abstention-regime-sweep.sh   # array 19591008, 10 of 13 COMPLETED, 3 FAILED",
+    "sbatch slurm/33-abstention-regime-sweep.sh   # array 19647578, the 3 retried tasks"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "mimic-report-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split, one per-finding 27B residual store of 3,199 cases each",
+    "manifest_sha256": "4885451684ff4a26a4c540679202afd3a49ad53164b5669b10ba75e4adccb428",
+    "pairs_sha256": "4885451684ff4a26a4c540679202afd3a49ad53164b5669b10ba75e4adccb428",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, one sweep per CheXpert finding, 13 findings with enough support. Every store holds the same 3,199 cases over 293 patients, split 2,190 train / 1,009 test at patient granularity."
+  },
+  "environment": {
+    "hardware": "CPU on the SLURM cluster; the sweep reads cached readouts, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "655a2dc636c8476ae6e0677b3a74345933ebaeab7dd40a13522d087881db4a4e"
+  },
+  "artifacts": [
+    {
+      "name": "abstain_atelectasis_test_b1000.json",
+      "path": "metrics/abstain_atelectasis_test_b1000.json",
+      "sha256": "d2337f7293d327c5dad6c5d954e162bce4a75c7d4d93c2c2326c49a5d3e9a7f2",
+      "size_bytes": 44433,
+      "committed": true
+    },
+    {
+      "name": "abstain_cardiomegaly_test_b1000.json",
+      "path": "metrics/abstain_cardiomegaly_test_b1000.json",
+      "sha256": "95ae3cfffbf3fef40556aa581c3ebcf5630d0948765fbcbf25dfc8b312bdd265",
+      "size_bytes": 44429,
+      "committed": true
+    },
+    {
+      "name": "abstain_consolidation_test_b1000.json",
+      "path": "metrics/abstain_consolidation_test_b1000.json",
+      "sha256": "e6a1ddd39a9169043deee66d04d798b32fbdb94287ed2dda34700566fefd413a",
+      "size_bytes": 45064,
+      "committed": true
+    },
+    {
+      "name": "abstain_edema_test_b1000.json",
+      "path": "metrics/abstain_edema_test_b1000.json",
+      "sha256": "4b6b8656c0666d9a0b93498b1c9ece2fccdfc776bf8f1548205f1114a292ea97",
+      "size_bytes": 44936,
+      "committed": true
+    },
+    {
+      "name": "abstain_enlarged_cardiomediastinum_test_b1000.json",
+      "path": "metrics/abstain_enlarged_cardiomediastinum_test_b1000.json",
+      "sha256": "796392630e7e1796e0ccd3bd0bf98ee45a15e246e9fa212c69ddbd3cd13ddd15",
+      "size_bytes": 44630,
+      "committed": true
+    },
+    {
+      "name": "abstain_fracture_test_b1000.json",
+      "path": "metrics/abstain_fracture_test_b1000.json",
+      "sha256": "35746846434cc3119764cb90d3dfda61b5f9f02b2992e90762aac09f32f4eb9b",
+      "size_bytes": 33708,
+      "committed": true
+    },
+    {
+      "name": "abstain_lung_lesion_test_b1000.json",
+      "path": "metrics/abstain_lung_lesion_test_b1000.json",
+      "sha256": "8f361ae1b15b84f55750c4259b3c8f8d9168eb82a9acf9f8a1542c7b61d74895",
+      "size_bytes": 44714,
+      "committed": true
+    },
+    {
+      "name": "abstain_lung_opacity_test_b1000.json",
+      "path": "metrics/abstain_lung_opacity_test_b1000.json",
+      "sha256": "86c7e605583f9fed9eda2c7f86be4ab685d1d708cbba97dc129ace5e36127944",
+      "size_bytes": 44699,
+      "committed": true
+    },
+    {
+      "name": "abstain_pleural_effusion_test_b1000.json",
+      "path": "metrics/abstain_pleural_effusion_test_b1000.json",
+      "sha256": "ef8e47e21a5043c6de0b3bf4aa3b905c2314502deb8640f55498f8c16cd6f357",
+      "size_bytes": 45223,
+      "committed": true
+    },
+    {
+      "name": "abstain_pleural_other_test_b1000.json",
+      "path": "metrics/abstain_pleural_other_test_b1000.json",
+      "sha256": "594f92dd22862649c1460bab185c9c3230906cb7dc3fc4c0f72d0f7588d1247e",
+      "size_bytes": 44343,
+      "committed": true
+    },
+    {
+      "name": "abstain_pneumonia_test_b1000.json",
+      "path": "metrics/abstain_pneumonia_test_b1000.json",
+      "sha256": "49c585648920035f800dcddaed6815c04ef90e64b631310a64fbeec704f90fc1",
+      "size_bytes": 44897,
+      "committed": true
+    },
+    {
+      "name": "abstain_pneumothorax_test_b1000.json",
+      "path": "metrics/abstain_pneumothorax_test_b1000.json",
+      "sha256": "9d03bb9a385de3ad3272417381f7d1fcb890101bae09c74ca279f371864ab9af",
+      "size_bytes": 33196,
+      "committed": true
+    },
+    {
+      "name": "abstain_support_devices_test_b1000.json",
+      "path": "metrics/abstain_support_devices_test_b1000.json",
+      "sha256": "d6cda34190727def867a06e1fd67133686a718a454c9072f32da2d78823d33cb",
+      "size_bytes": 44309,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "655a2dc636c8476ae6e0677b3a74345933ebaeab7dd40a13522d087881db4a4e",
+      "size_bytes": 545,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_findings": 13,
+    "n_tasks_first_pass": 13,
+    "n_failed_first_pass": 3,
+    "n_retried": 3,
+    "n_artifact_files": 13,
+    "n_cases_per_finding": 3199
+  },
+  "limitations": [
+    "Record reconstructed 2026-09-04, not written by the job.",
+    "**git_commit names the preserved code, not the logged HEAD.** The job logs record repo HEAD as 4ef37759 for array 19591008 and f09eb0ab for the retry 19647578, and environment.txt still quotes both lines, but neither commit contains any abstention sweep code: `git grep abstain_` at both, over scripts/ slurm/ modalens/, returns nothing, and the entire diff 4ef37759..f09eb0ab is the six frozen-protocol files of #273. The driver scripts/run_abstention_regime_sweep.py, its launcher slurm/33-abstention-regime-sweep.sh and its test were untracked on the shared working tree until 433c9e9 preserved them on 2026-09-03. git_commit therefore names 433c9e9, the only committed tree that holds this experiment's code at all.",
+    "**The earlier two-commit limitation is withdrawn.** It said the three failed tasks were re-run at f09eb0ab 'after a crash fix'; that was wrong twice, because f09eb0ab adds no fix and the fix was never committed at run time. The crash itself is real and is the one issue #271 records: for edema, pneumonia and pneumothorax all 205 train patients share one majority label, so every permutation of the shuffled-label null stayed degenerate and np.percentile was handed an empty array. 433c9e9 carries the up-front degenerate check that replaces it with a clean skipped:true, and those three artifacts hold that block with the exact reason string from 433c9e9.",
+    "**433c9e9 matches the retry, not the first pass.** In 433c9e9 the non-degenerate null-band branch always writes n_degenerate_shuffles. The ten first-pass artifacts do not carry that key, so they came from a slightly earlier and never-committed state of the same untracked script; only the three retried artifacts (edema, pneumonia, pneumothorax) match 433c9e9's tree exactly. No commit attests the code that wrote the other ten.",
+    "Provenance depends on leftover branches. #439 was squash-merged, so none of 4ef37759, f09eb0ab and 433c9e9 is reachable from main. 4ef37759 and f09eb0ab resolve through exp/mimic-control-matrix-264-273 and wip/abstention-regime-sweep; 433c9e9 resolves through wip/abstention-regime-sweep alone. A routine branch cleanup would void this record's provenance, so the three SHAs should be tagged.",
+    "environment.txt is a reconstruction from the job logs and says so in its header. Its 'repo HEAD' line quotes those logs, so it still names 4ef37759 and f09eb0ab.",
+    "**dataset.n_cases corrected 2026-09-05 from 13 to 3199.** The old value counted findings, not cases. Each per-finding residual store holds 3,199 cases over 293 patients, identical across all 13 artifacts; the finding count is metrics.n_findings.",
+    "pairs_sha256 is computed 2026-09-04 over the 14 committed per-finding test pair files in $WORK/pairs/mimic_test_<finding>.json, not captured at run time, so it attests those inputs as they stand now. manifest_sha256 repeats it because this lane has no separate manifest. The inputs the sweep actually opened are the cached residual stores, and each artifact carries that store's own run-time store_sha256_prefix."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T165957Z-mimic-cxr-decoding-noise-floor-153dfbd-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR decoding-noise floor: same-input flip rate vs swap-induced flip rate -- EXP-M48 #103",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "driver": "modalens.decode (generate_answer, CaseStability, same_input_noise_floor, corrected_flip_rate)",
+    "cli": "modalens resample",
+    "summarizer_script": "scripts/summarize_mimic_decoding_noise_floor.py",
+    "answer_labels": ["yes", "no"],
+    "conditions": ["concordant", "discordant"],
+    "temperatures": [0.0, 0.7, 1.0],
+    "n_samples_per_case_condition_temperature": 5,
+    "answer_parsing": "case-insensitive whole-word match against the closed answer space; non-matching generations are kept as their own 'unparsed' category rather than dropped or coerced"
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "n_cases": 40,
+    "manifest_sha256": "f4a7e589bb6b8b70ad86b17132ec62afea852e0f9260ebc35329b4bba5999d00",
+    "pairs_sha256": "a9ae28c422deea9b37efa80f9e0eb08b2549e86511a9f4b46ba07ccd98dd9fd8",
+    "note": "First 40 cases of the same 200-case direct/yes-no pool used for EXP-M42/#97, EXP-M43/#98 and EXP-M44/#99. A deliberately reduced-N pilot, not the full pool -- see limitations."
+  },
+  "environment": "see environment.txt",
+  "metrics": "see metrics/summary.json",
+  "artifacts": {
+    "sampled_answers_sha256": "7ddfa9b2832578b365c2ef7ff15629cbd715780d45496afb59ac9a8f8a74690a",
+    "committed": true,
+    "path": "metrics/per_case_stability.json",
+    "note": "Committed per PR #247 review (sebasmos): case_id/condition/temperature/answers only -- no report text, image paths, or dicom-adjacent content beyond the opaque case_id itself, consistent with existing per_case.json artifacts elsewhere in results/mimic-cxr/."
+  },
+  "limitations": [
+    "This pool's labels come from the deprecated gemma-derived MIMIC label CSVs (100% 'No Finding' per issue #170), not the official PhysioNet CheXpert/split/metadata join (PR #171, merged to main since this run was captured but not yet re-run against here). Same caveat as every other not-yet-rebuilt MIMIC result in this repo.",
+    "This is a 40-case pilot, not the full pool the issue's stated 'many generations' / 48h mit_preemptable compute budget implies. Chosen to validate the resampling driver and get a real (not synthetic) noise-floor estimate before committing a much longer run; scaling this to the full 200+ pool (or further) is future work.",
+    "The headline flip-rate numbers used throughout this repo (EXP-M42/#97, EXP-M43/#98, EXP-M44/#99, EXP-M45/#100) all come from the logit-lens readout, which reads hidden-state divergence under a single deterministic forward pass -- it never calls model.generate() and is not a free-text decoding step at all. Confirmed here: greedy decoding (temperature=0.0) is perfectly deterministic across repeated 'samples' (5/5 identical every time, greedy_is_deterministic=true), so its noise floor is 0 by construction. This means the existing headline flip-rate numbers require NO decoding-noise correction -- they were never exposed to decoding noise in the first place.",
+    "Per PR #247 review (matched-regime fix, sebasmos): sampled_by_temperature now reports a swap-induced flip rate under the SAME regime as its noise floor at each sampled temperature (majority vote across the 5 repeated samples per condition), and nets them via corrected_flip_rate. At both T=0.7 and T=1.0, the noise floor (25%/42.5%) exceeds the raw sampled swap flip rate (5.0%/10.0%), so the corrected/net swap signal is 0.0 at both -- decoding noise fully explains the apparent sampled-regime flips at this pilot's n=40. This is a genuinely different (matched) computation from the earlier greedy-vs-sampled-floor mismatch flagged in review, not a re-labeling of the same numbers.",
+    "swap_flip_rate_greedy=0.0 on this 40-case subset is a small-N estimate (0/40) and should not be read as 'flip rate is exactly zero' in general -- the full 200-case logit-lens pool (EXP-M42/#97 etc.) already reports the more reliable estimate (~3%) for this same pool.",
+    "The majority-vote swap comparison at T=0.7/1.0 is itself a coarser signal than greedy's single deterministic answer -- with only 5 samples per condition, a 3-2 majority is not much more confident than a coin flip, so swap_flip_rate_majority_vote at these temperatures should be read as noisy in its own right, on top of the floor correction already applied."
+  ]
+}

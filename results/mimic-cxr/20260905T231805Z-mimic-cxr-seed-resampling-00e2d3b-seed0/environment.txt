@@ -1,0 +1,31 @@
+# Captured from the jobs, 2026-09-05. Quoted from $WORK/logs/seedres_22053897_{0,1}.out, the per-unit driver logs $WORK/logs/seedres_*_{22054349,22053897}.log, $WORK/pairs/mimic_test_seeds_report.json and sacct -X.
+scheduler: SLURM array 22053897, submitted 16:22:29 EDT; task 0 (job 22054349) COMPLETED 16:32:24 to 18:37:30 EDT on node2501; task 1 (job 22053897) COMPLETED 18:01:11 to 19:14:47 EDT on node3101
+window: 2026-09-05T16:32:24 to 2026-09-05T19:14:47 EDT (20:32:24Z to 23:14:47Z)
+partition: task 0 mit_preemptable, gres gpu:h100:1 (the launcher's request); task 1 waited 1 h 39 min on mit_preemptable and was moved by scontrol to mit_normal_gpu with gres gpu:h200:1; cpus 8, mem 100G, time limit 06:00:00 per task
+gpu: task 0 NVIDIA H100 80GB HBM3, 81559 MiB; task 1 NVIDIA H200, 143771 MiB (one per task)
+unit timeline (EDT), task 0: smoke seed 1 (5 cases, both arms) 16:32:25 to 16:32:56 passed; seed 1 full 16:32:56 to 17:04:27; seed 1 image_only 17:04:27 to 17:36:57; seed 2 full 17:36:57 to 18:08:11; seed 2 image_only (duplicate pass, below) 18:08:11 to 18:37:30
+unit timeline (EDT), task 1: smoke seed 2 (5 cases, both arms) 18:01:13 to 18:07:41 passed; seed 1 units skipped as done; seed 2 full skipped as claimed by job 22054349; seed 2 image_only 18:07:41 to 19:14:45 (the pass on disk)
+duplicate pass: task 1 claimed the seed 2 image_only lock at 18:07:41 with owner 22053897; at 18:08:11 task 0 found no queue entry for that job id, treated the lock as stale and reclaimed it, so both workers ran the unit on the same pair file. Task 0 finished at 18:37:30 and task 1 overwrote the output file at 19:14:45. The two printed summaries are identical to every digit (accuracy 0.7493, CI [0.719, 0.7775], 535 scoreable generations, format compliance 0.16723976242575805, 3199/3199 scorable, 293 patients); the per-case output of the H100 pass was overwritten, so a per-case comparison of the two passes is not possible
+repo HEAD at run time: 00e2d3b on exp/mimic-seed-resampling (the recorded commit; launcher, driver, pair builder and summarizer unchanged since), printed by both workers
+launcher: slurm/41-seed-resampling.sh, four (seed, arm) units claimed through mkdir locks, 5-case smoke per worker on its own seed first
+pair files: python scripts/make_pair_file_seed.py --seeds 1 2 at 16:18:29 EDT from $WORK/manifests/mimic_test.csv (sha256 c8faf48d38e2c62b7ac631d4022ce4c1103b7a5bd240eabc4ef6d6861fdb1885) with the seed-0 file as reference, build_pairs_for_mimic_cxr(seed, allow_random_fallback=False) then cacheable_pairs; the seed-0 rebuild is byte-identical to the reference; substitutes differing between seeds: 0 vs 1 2806, 0 vs 2 2805, 1 vs 2 2791; 140 cases keep the same substitute under every seed; report at $WORK/pairs/mimic_test_seeds_report.json
+pair file sha256: 35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8  mimic_test.json (seed 0)
+pair file sha256: 00cf9949569f7d437066f42d95bb51783c2a68f03c18e1e39ac3d7e953396542  mimic_test_seed1.json (seed 1)
+pair file sha256: 176f8f2685a103f6b26289e9e96735d5237bece4e476bbbf7e3ffdbc7f10a687  mimic_test_seed2.json (seed 2)
+driver: scripts/run_modality_ablation.py --pairs $WORK/pairs/mimic_test_seed<s>.json --arms <full|image_only> --image-side discordant --generate 8 --n-boot 2000 --seed 0 --device-map auto, model google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, 256 image tokens; no answer instruction
+seed-0 inputs (not rerun): the readout validation's no-instruction passes under $WORK/readout-validation (SLURM 22041881 and 22041896, record 20260905T164404Z-mimic-cxr-readout-validation-f0743a6e-seed0); the two concordant passes are shared by every seed
+seed-0 input sha256: 23f5fb21450779643c4c3ad6dcd94ba29e245145896aaf5c0b557085765cc515  full_concordant_noinstr.json
+seed-0 input sha256: c935e883d8a47411ffa72aa03ee09e15f222c6476e742c3b9d28eb367f09ba1d  full_discordant_noinstr.json
+seed-0 input sha256: a53d6eec415b8ce3942b07af283a944977521f96c41fc8850dc51cb38d55d6fb  image_only_concordant_noinstr.json
+seed-0 input sha256: 79e788133c6df28fb8678e1e76471e29b4fad45b9a9924a1cda6980955c85de4  image_only_discordant_noinstr.json
+driver output sha256: adb9892d549e4ccdcbe5b3aa110b5252aba0c584ce684b772faf413393c3c700  seed1/full_discordant_noinstr.json
+driver output sha256: dd3b6bac8183bdb4d062e18cf57c6236c1c66694eb2b08eca27106f5dc91029c  seed1/image_only_discordant_noinstr.json
+driver output sha256: a01c6da88d2451f33732e51f4bdc9a1bc1cd56fc127134d6b793d5f3ee43b9d2  seed2/full_discordant_noinstr.json
+driver output sha256: 5f40b9efa24991813711a3afeb04488a9747a4c566ff115c6790e392c3ab0e1d  seed2/image_only_discordant_noinstr.json
+summarizer: scripts/summarize_seed_resampling.py --n-boot 2000 --seed 0, run on the login node at 23:18:05Z; the pair-file check (pairs_sha256 of every output and the per-case discordant answers against its pair file) passed for all three seeds
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

@@ -1,0 +1,10 @@
+{
+  "decisive_questions": 32,
+  "current_pairs": 26,
+  "current_cases": 52,
+  "leakage_safe_max_pairs": 33,
+  "leakage_safe_max_cases": 66,
+  "unsafe_upper_bound_pairs": 42,
+  "unsafe_upper_bound_cases": 84,
+  "verdict": "HARD CEILING. VQA-RAD holds only 32 image-decisive yes/no questions, so the leakage-safe pool tops out at 66 cases (52 currently cached): +14 cases, negligible for power. Report n as a hard ceiling with a CI in every cell (#277 DoD item 1); no probe/steering point estimate without one."
+}

@@ -1,0 +1,45 @@
+{
+  "n_cases": 976,
+  "n_layers": 62,
+  "model": "google/medgemma-27b-it",
+  "readout_method": "logit_lens",
+  "threshold_primary": 0.05,
+  "final_answer_flip_rate": 0.014344262295081968,
+  "peak_divergence_median": 0.07573628769223527,
+  "peak_divergence_max": 0.3849637270124042,
+  "n_cases_peak_div_gt_threshold": 700,
+  "image_ignoring_rate": 0.985655737704918,
+  "n_image_ignoring": 962,
+  "n_committed_to_text": 806,
+  "median_commitment_layer_all": 59.0,
+  "median_commitment_layer_ignoring": 59.0,
+  "median_commitment_layer_grounded": 62.0,
+  "earlier_commitment_test": {
+    "u": 3706.0,
+    "p_less": 0.0011668444867401484,
+    "n_ignoring": 962,
+    "n_grounded": 14
+  },
+  "threshold_sweep_M92": {
+    "0.02": {
+      "n_committed": 451,
+      "median_commitment_layer": 59.0,
+      "mean_commitment_layer": 51.30155210643016
+    },
+    "0.05": {
+      "n_committed": 806,
+      "median_commitment_layer": 59.0,
+      "mean_commitment_layer": 37.473945409429284
+    },
+    "0.1": {
+      "n_committed": 956,
+      "median_commitment_layer": 0.0,
+      "mean_commitment_layer": 17.448744769874477
+    },
+    "0.2": {
+      "n_committed": 976,
+      "median_commitment_layer": 0.0,
+      "mean_commitment_layer": 2.1567622950819674
+    }
+  }
+}

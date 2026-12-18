@@ -1,0 +1,3 @@
+# VQA-RAD grounded-case mining / pool ceiling (mit-critical-data-1; CPU-only, read-only over raw release)
+Python 3.12.3
+numpy==2.5.1

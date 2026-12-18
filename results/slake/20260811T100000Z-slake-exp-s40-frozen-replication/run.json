@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20260811T100000Z-slake-exp-s40-frozen-replication",
+  "status": "completed",
+  "task": "EXP-S40 SLAKE frozen-protocol replication (#291)",
+  "method": {
+    "applies": "Adapted",
+    "split_fraction": 0.5,
+    "seed": 0,
+    "unit": "swap group (question text)",
+    "commitment": "partition_commitment",
+    "source_store": "20260724T094047Z-slake-full-logit-seed0/slake_full.npz"
+  },
+  "dataset": {
+    "name": "slake",
+    "n_pool": 186
+  },
+  "environment": {
+    "compute": "cpu",
+    "host": "mit-critical-data-1",
+    "access": "brev exec",
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "metrics": {
+    "dataset": "SLAKE",
+    "arm": "S40 frozen-protocol replication",
+    "mimic_counterpart": "#273 / EXP-M67",
+    "n": 186,
+    "applies": "Adapted",
+    "n_replicated": 1,
+    "n_checks": 1,
+    "dev_n": 92,
+    "replication_n": 94,
+    "status": "Adapted",
+    "scoring_note": "1/1 informative (never_diverged); flip=complement; commitment ceiling-saturated (#410); ignoring at chance"
+  },
+  "parent": "#274"
+}

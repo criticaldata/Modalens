@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T120923Z-vqarad-rv5-replay-vs-base-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (d): VQA retention of the 20% replay LoRA against the base model, image-clustered paired differences",
+  "started_at": "2026-12-09T12:09:23.792179+00:00",
+  "finished_at": "2026-12-09T12:09:24.666076+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "vqa",
+    "--dataset",
+    "vqa-rad",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it and google/medgemma-4b-it, base and LoRA adapters",
+    "revision": "as recorded in the Wave 6 G1 and Wave 7 G11 run records"
+  },
+  "method": {
+    "readout": "closed accuracy and open token F1/recall of saved generations",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "test items as scored in the Wave 6 G1 and Wave 7 G11 per-item outputs under work/modalens-runs; manifest and pairs hashes are the sha256 of the 27B base per-item output file, which lists the scored items",
+    "manifest_sha256": "92e8639d1b7db66038bb6bfbaab800728dc92013a507a5f09d5c3cd0caf62715",
+    "pairs_sha256": "92e8639d1b7db66038bb6bfbaab800728dc92013a507a5f09d5c3cd0caf62715",
+    "n_cases": 451,
+    "seed": 0,
+    "split_policy": "held-out test items; the replay adapter saw 250 image-disjoint training items of this dataset"
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "7ff51a0b9dcadfa3fccc1d284bb180126d246d6c860742e15c8b2017d1b9bef1"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/vqa-rad/20261209T120923Z-vqarad-rv5-replay-vs-base-b64f3408-seed0/metrics/summary.json",
+      "sha256": "f843f66e9fc3ecb5b0777cb8d759f2377e1a5b741342e11c9523a5f0a718fc48",
+      "size_bytes": 8247,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/vqa-rad/20261209T120923Z-vqarad-rv5-replay-vs-base-b64f3408-seed0/inputs.sha256",
+      "sha256": "c1d0caec835ce0f9df7fbd65b1fdf892490d647c065d50db59b1781b07a5d1ed",
+      "size_bytes": 653,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "mg27b_closed_accuracy_base": 0.742647,
+    "mg27b_closed_accuracy_replay": 0.669118,
+    "mg27b_closed_accuracy_replay_minus_base": -0.073529,
+    "mg27b_closed_accuracy_replay_minus_base_low": -0.128124,
+    "mg27b_closed_accuracy_replay_minus_base_high": -0.020151,
+    "mg27b_open_token_f1_base": 0.274916,
+    "mg27b_open_token_f1_replay": 0.324142,
+    "mg27b_open_token_f1_replay_minus_base": 0.049226,
+    "mg27b_open_token_f1_replay_minus_base_low": -0.003941,
+    "mg27b_open_token_f1_replay_minus_base_high": 0.104565,
+    "mg27b_open_token_recall_base": 0.413184,
+    "mg27b_open_token_recall_replay": 0.318117,
+    "mg27b_open_token_recall_replay_minus_base": -0.095068,
+    "mg27b_open_token_recall_replay_minus_base_low": -0.153478,
+    "mg27b_open_token_recall_replay_minus_base_high": -0.04213,
+    "mg4b_closed_accuracy_base": 0.805147,
+    "mg4b_closed_accuracy_replay": 0.727941,
+    "mg4b_closed_accuracy_replay_minus_base": -0.077206,
+    "mg4b_closed_accuracy_replay_minus_base_low": -0.128697,
+    "mg4b_closed_accuracy_replay_minus_base_high": -0.025268,
+    "mg4b_open_token_f1_base": 0.339477,
+    "mg4b_open_token_f1_replay": 0.306012,
+    "mg4b_open_token_f1_replay_minus_base": -0.033465,
+    "mg4b_open_token_f1_replay_minus_base_low": -0.089189,
+    "mg4b_open_token_f1_replay_minus_base_high": 0.023105,
+    "mg4b_open_token_recall_base": 0.426124,
+    "mg4b_open_token_recall_replay": 0.295637,
+    "mg4b_open_token_recall_replay_minus_base": -0.130487,
+    "mg4b_open_token_recall_replay_minus_base_low": -0.188662,
+    "mg4b_open_token_recall_replay_minus_base_high": -0.073848
+  },
+  "limitations": [
+    "The replay adapter was trained on 250 training items of each VQA dataset, so same-dataset gains are not pure retention.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

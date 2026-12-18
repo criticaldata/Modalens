@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T063746Z-vqa-rad-modality-order-cbed86d-seed0",
+  "status": "completed",
+  "task": "VQA-RAD modality-order ablation (#347; mirrors MIMIC EXP-M43 #98)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "fresh forward pass, final-token yes/no logits; binary answer space, chance 0.5",
+    "mimic_counterpart": "#98",
+    "sharding": "device_map=auto with max_memory sized from real free GPU memory; the box is shared"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool; ceiling 64-66 whichever dedup is loosened (#268/#338)"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1, model sharded across free cards",
+    "driver": "scripts/vqarad_modality_order.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "orders": [
+      "image_first",
+      "question_first"
+    ],
+    "baseline_order": "image_first",
+    "per_order": {
+      "image_first": {
+        "accuracy": {
+          "point": 0.7308,
+          "ci95": [
+            0.6154,
+            0.8462
+          ]
+        },
+        "image_ignoring_rate": {
+          "point": 0.3846,
+          "ci95": [
+            0.25,
+            0.5192
+          ]
+        },
+        "flip_rate": {
+          "point": 0.6154,
+          "ci95": [
+            0.4808,
+            0.75
+          ]
+        }
+      },
+      "question_first": {
+        "accuracy": {
+          "point": 0.6538,
+          "ci95": [
+            0.5192,
+            0.7692
+          ]
+        },
+        "image_ignoring_rate": {
+          "point": 0.6731,
+          "ci95": [
+            0.5385,
+            0.7885
+          ]
+        },
+        "flip_rate": {
+          "point": 0.3269,
+          "ci95": [
+            0.2115,
+            0.4615
+          ]
+        }
+      }
+    },
+    "answer_change_rate_between_orders": {
+      "point": 0.2692,
+      "ci95": [
+        0.1538,
+        0.4038
+      ]
+    },
+    "image_ignoring_delta_question_first_minus_image_first": {
+      "point": 0.2885,
+      "ci95": [
+        0.1154,
+        0.4615
+      ]
+    },
+    "verdict": "order-sensitive: image-ignoring rises 0.288, 0.385 (image_first) -> 0.673 (question_first) -- order is load-bearing, but the lane already uses the LESS ignoring-prone order, so its residual image-ignoring is not explained away as a rendering artifact"
+  },
+  "headline": "order-sensitive: image-ignoring rises 0.288, 0.385 (image_first) -> 0.673 (question_first) -- order is load-bearing, but the lane already uses the LESS ignoring-prone order, so its residual image-ignoring is not explained away as a rendering artifact",
+  "limitations": [
+    "RE-RUN under a NEW run_id per CONTRIBUTING's immutable-run-ID rule; supersedes 20260804T034221Z-vqarad-modality-order-347, whose metrics came off the pre-#388 double-normed readout. started_at is null because this record was reconstructed after the fact -- the run predates scripts/run_record.py, which now writes the record before the work.",
+    "RE-RUN 2026-08-05 after #382. The first version read head(norm(hidden_states[-1])), which double-norms, and reported image-ignoring 0.692 (image_first) vs 0.769 (question_first) with a difference CI spanning zero -- 'order-invariant'. Both the numbers and that conclusion are retracted: the arm is order-SENSITIVE, delta 0.2885 [0.1154, 0.4615].",
+    "The verdict logic was also wrong and is fixed: it called BOTH directions of order-sensitivity a rendering artifact. Only a COLLAPSE under the alternative order supports that reading. Here ignoring RISES under question_first, so the lane already renders in the less ignoring-prone order and its residual image-ignoring is not explained away.",
+    "image_first is the lane's own convention and now reads 0.385, exactly the cached lane figure (1 - the 0.6154 flip rate). That agreement is the #382 reconciliation, and it did not hold before.",
+    "n=52 hard ceiling (#268/#338); at this n only a large shift is readable."
+  ],
+  "supersedes": "20260804T034221Z-vqarad-modality-order-347",
+  "finished_at": "2026-08-05T06:37:46Z",
+  "started_at": null
+}

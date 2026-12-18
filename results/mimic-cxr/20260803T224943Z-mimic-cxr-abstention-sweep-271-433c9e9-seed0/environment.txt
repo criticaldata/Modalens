@@ -1,0 +1,7 @@
+# Reconstructed 2026-09-04 from the surviving SLURM logs and sacct. NOT a capture taken
+# inside the job: the run predates the capture convention. Every line is quoted from
+# slurm/logs/ or `sacct`.
+scheduler: SLURM array 19591008 (10 COMPLETED, 3 FAILED) then 19647578 (3 COMPLETED)
+nodes: node2704 (19591008), node3111 (19647578)
+window: 2026-08-03T18:49:43 to 2026-08-04T15:04:25 EDT (22:49:43Z to 2026-08-04T19:04:25Z)
+repo HEAD: 4ef377590aa9d8611cc2b4c123fbe51bbb503ea3 (19591008), f09eb0ab386b1237f9d02473186f49a03d75f241 (19647578 retry)

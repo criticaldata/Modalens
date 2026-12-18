@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20260728T111500Z-slake-flip-audit-178",
+  "status": "completed",
+  "task": "SLAKE qualitative audit of logit-lens flip cases (#178)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "audit": "manual_category_taxonomy_over_extracted_flips",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "n_cases": 186,
+    "n_flip": 90
+  },
+  "environment": {
+    "compute": "cpu"
+  },
+  "artifacts": [
+    {
+      "name": "source_readouts",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "committed": false
+    }
+  ]
+}

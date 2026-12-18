@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T120921Z-iuxray-rv5-report-label-accuracy-b64f3408-seed0",
+  "status": "completed",
+  "task": "RV5 (g): IU X-Ray changed accuracy and balanced accuracy against rule-based report labels",
+  "started_at": "2026-12-09T12:09:21.060204+00:00",
+  "finished_at": "2026-12-09T12:09:22.358606+00:00",
+  "git_commit": "b64f3408376ca0ac6b1a219eb2dac2cb887d8b99",
+  "command": [
+    "python",
+    "scripts/run_rv5_cpu_reanalyses.py",
+    "iuxray",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "iu-xray",
+    "source": "Indiana University chest X-ray collection via NLM Open-i (NLMCXR_png.tgz, NLMCXR_reports.tgz), downloaded 2026-09-18 to $WORK/iu-xray; pairs $WORK/iu-xray/pairs/iuxray.json built by scripts/build_iuxray_pairs.py. Terms as found with the data: Indiana University Chest X-ray Collection via NLM Open-i; each report XML declares licenseType open-access, ccLicense byncnd, licenseURL http://creativecommons.org/licenses/by-nc-nd/4.0/ (CC BY-NC-ND 4.0); publisher Indiana University; de-identified, protected identifiers replaced by XXXX",
+    "manifest_sha256": "825ba5c57a5a3308765fe7a21942c14971c465bec0687b4c021c7e86883be1c8",
+    "pairs_sha256": "825ba5c57a5a3308765fe7a21942c14971c465bec0687b4c021c7e86883be1c8",
+    "n_cases": 300,
+    "seed": 0,
+    "split_policy": "every report with a frontal image and a non-empty findings-plus-impression text, capped as stated in the pairs file; the substitute is a frontal image from a different report chosen uniformly with seed 0 (the paper's random swap tier; IU has no same-patient longitudinal studies); no labels"
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "ed63a39c69d4dbff311704e86eccee1b3dc916ba03a832fa2085725616567a9a"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/iu-xray/20261209T120921Z-iuxray-rv5-report-label-accuracy-b64f3408-seed0/metrics/summary.json",
+      "sha256": "cf51824d7ce418912e99f1fa67f7b0e3bec9d6758926f7635cd5f59119bc87c0",
+      "size_bytes": 123567,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/iu-xray/20261209T120921Z-iuxray-rv5-report-label-accuracy-b64f3408-seed0/inputs.sha256",
+      "sha256": "a4af2e4f6f3879be90d5a591f686bff5c2f517fd35bfc1d6f090a5c68ca39945",
+      "size_bytes": 2544,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "full_changed_acc": 0.221219,
+    "full_balanced_changed_acc": 0.22535,
+    "full_original_bal_acc": 0.817552,
+    "no_report_changed_acc": 0.580135,
+    "no_report_balanced_changed_acc": 0.594881,
+    "no_report_original_bal_acc": 0.622338,
+    "mit2_changed_acc": 0.552995,
+    "mit2_balanced_changed_acc": 0.57398,
+    "mit2_original_bal_acc": 0.625901,
+    "mit3b_changed_acc": 0.494357,
+    "mit3b_balanced_changed_acc": 0.519648,
+    "mit3b_original_bal_acc": 0.597663,
+    "lora27b_full_changed_acc": 0.546275,
+    "lora27b_full_balanced_changed_acc": 0.576579,
+    "lora27b_full_original_bal_acc": 0.589186,
+    "replay27b_full_changed_acc": 0.519187,
+    "replay27b_full_balanced_changed_acc": 0.552483,
+    "replay27b_full_original_bal_acc": 0.594187,
+    "n_changed": 443
+  },
+  "limitations": [
+    "Labels are still report-derived (rule-based labeler on the IU reports), not clinician or image-level ground truth.",
+    "The swap is a random different-report image, so label-changed trials are few and most trials are label-unchanged negatives.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

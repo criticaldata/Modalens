@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T204406Z-vqarad-control-matrix-expanded-0e10af0-seed0",
+  "status": "completed",
+  "task": "VQA-RAD control matrix with corrected expanded gap rows (#277)",
+  "started_at": "2026-09-04T20:52:18Z",
+  "finished_at": "2026-09-04T20:52:18Z",
+  "git_commit": "6a591803ad4ae5e74213dc65dbfce30612d79d42",
+  "supersedes": "20260904T120114Z-vqarad-control-matrix-expanded-dfb62774-seed0",
+  "superseded_by": "20260904T211309Z-vqarad-control-matrix-expanded-9631bd5-seed0",
+  "command": [
+    "python",
+    "scripts/vqarad_control_matrix.py",
+    "--out-dir",
+    "results/vqa-rad/20260904T204406Z-vqarad-control-matrix-expanded-0e10af0-seed0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "control_matrix_assembly",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": ["yes", "no"]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "VQA-RAD canonical OSF release https://doi.org/10.17605/OSF.IO/89KPS",
+    "manifest_sha256": "c4029820be9ac9104ef1ee1fda6affafa51c591a624a8d4d819542ce48799f3b",
+    "pairs_sha256": "391d796bc2ec43d03e31240759617b7dfb4f5cf005612246ea2d7673de245887",
+    "n_cases": 52,
+    "seed": 0,
+    "split_policy": "base matrix n=52; #270/#273 use the expanded relaxed 64-case pool with image-sharing-component safeguards",
+    "pairing_tiers": {"same_patient": 64}
+  },
+  "environment": {
+    "hardware": "CPU-only local control-matrix assembly; no model inference and no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "dd510dff78d696d723162e871127c0619b9a796174bf2fae7a14dcb5ccf18ee9"
+  },
+  "artifacts": [
+    {"name": "README.md", "path": "README.md", "sha256": "f9c3c0bafd2136f8805ca4ff7ed55de37efd9228864550c8486a64e2eb8ffe3d", "size_bytes": 1082, "committed": true},
+    {"name": "environment.txt", "path": "environment.txt", "sha256": "dd510dff78d696d723162e871127c0619b9a796174bf2fae7a14dcb5ccf18ee9", "size_bytes": 451, "committed": true},
+    {"name": "table.json", "path": "table.json", "sha256": "806c74eade7485c89f5a26057e297cfd3d82c82de83a06648f274338e1325726", "size_bytes": 22596, "committed": true},
+    {"name": "table.md", "path": "table.md", "sha256": "70a79fed5652159dd0de3754a5b481834d98e14061bd644e5db4d55e44e51df1", "size_bytes": 3396, "committed": true},
+    {"name": "expanded_gap_summary", "path": "../20260904T204406Z-vqarad-expanded-gap-0e10af0-seed0/summary.json", "sha256": "48998e4cd0247a8fffa51c4a5e1ab1bfd228c703b3ab6347795df25fd4302279", "size_bytes": 16298, "committed": true}
+  ],
+  "metrics": {
+    "base_n": 52,
+    "expanded_gap_n": 64,
+    "n_matrix_rows": 16,
+    "n_adapted_gap_rows": 2,
+    "n_blocked_rows": 0,
+    "expanded_gap_clinical_concordant_accuracy": 0.7031,
+    "expanded_gap_clinical_retained_label_discordant_accuracy": 0.2969,
+    "expanded_gap_clinical_paired_accuracy_drop": 0.4062
+  },
+  "limitations": [
+    "The matrix combines the existing 52-case base lane with two explicitly adapted rows on the relaxed 64-case pool; n is shown per row.",
+    "The relaxed pool reuses images across question groups, so its uncertainty and frozen split use image-sharing components.",
+    "#270 is retained-label model-answer accuracy by question type, not a clinical-outcome or human-reference estimate.",
+    "#273 is an adapted within-pool stability check, not an untouched-cohort replication."
+  ]
+}

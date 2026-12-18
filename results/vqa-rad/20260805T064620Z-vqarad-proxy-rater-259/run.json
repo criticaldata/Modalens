@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T064620Z-vqarad-proxy-rater-259",
+  "status": "completed",
+  "task": "VQA-RAD rater-free validation of the automatic image-ignoring label (#259 agreement pass; answers the #280 review's ask for a free proxy, mirroring what MIMIC did on #104)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "driver": "scripts/vqarad_proxy_rater.py",
+    "proxy_rater": "VQA-RAD's own answer key: a closed yes/no question asked of several images is image-decisive iff the recorded answers differ across those images",
+    "auto_label": "model answer unchanged when the image is swapped for another image of the same question = image-ignoring",
+    "agreement": "raw agreement + Cohen's kappa (modalens.stats.cohens_kappa)",
+    "ci": "cluster bootstrap over QUESTIONS, not rows: one question can appear on up to 16 images, so rows within a question are not independent",
+    "seed": 0
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_rows": 266,
+    "n_questions": 92,
+    "note": "the WIDER pool of every closed yes/no question asked of more than one image (92 questions, 266 rows), not the 52-case cached pool. The counterfactual filter that builds the 52-case pool keeps only image-decisive questions, so the proxy label is constant there and kappa is 0/0 by construction -- the non-decisive half has to be run for the agreement to be identifiable at all"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1, model sharded by free memory",
+    "driver": "scripts/vqarad_proxy_rater.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "seed": 0,
+    "n_rows": 266,
+    "n_questions": 92,
+    "proxy_rater": "VQA-RAD's own answer key: a closed yes/no question asked of several images is image-decisive iff the recorded answers differ across those images",
+    "auto_label": "model answer unchanged when the image is swapped for another image of the same question = image-ignoring",
+    "raw_agreement": 0.7256,
+    "cohens_kappa": 0.4303,
+    "cohens_kappa_ci95_question_clustered": [
+      0.2467,
+      0.5803
+    ],
+    "contingency": {
+      "proxy_ignoring_auto_ignoring": 124,
+      "proxy_ignoring_auto_grounded": 26,
+      "proxy_grounded_auto_ignoring": 47,
+      "proxy_grounded_auto_grounded": 69
+    },
+    "by_stratum": {
+      "image_decisive": {
+        "n_rows": 116,
+        "n_questions": 32,
+        "accuracy_on_own_image": 0.75,
+        "auto_image_ignoring_rate": 0.4052
+      },
+      "image_non_decisive": {
+        "n_rows": 150,
+        "n_questions": 60,
+        "accuracy_on_own_image": 0.7667,
+        "auto_image_ignoring_rate": 0.8267
+      }
+    },
+    "measures": "construct alignment between the automatic image-swap label and a dataset-derived judgement of whether the image is needed. On decisive questions the swap partner carries the opposite answer, so a grounded model must change its answer; on non-decisive questions the partner carries the same answer, so it must not. Kappa 1 = perfectly grounded, 0 = no better than chance alignment."
+  },
+  "headline": "Cohen's kappa 0.4303 [0.2467, 0.5803], raw agreement 0.7256, on 266 rows over 92 questions. The CI excludes zero, so the automatic image-ignoring label tracks dataset-derived image necessity better than chance -- the #259 agreement pass, measured without a human rater. It is well short of 1.0, and the gap is the phenomenon itself: on image-decisive questions the model still fails to change its answer 40.5% of the time (47 of 116 rows).",
+  "limitations": [
+    "This does NOT retire the human rating sheet for the 52-case pool -- it answers the arm's underlying question on a pool where the answer is identifiable. On the 52-case pool the proxy label is constant True and kappa is undefined; a human rater would hit the same wall.",
+    "The proxy measures TASK-level image necessity from the dataset's answer key, while the automatic label measures MODEL behaviour under an image swap. Those are different constructs, so this is construct alignment, not label correctness -- the same caveat the rating sheet carries. Kappa 1 would mean a perfectly grounded model, not a perfectly accurate label.",
+    "Rows within a question are dependent (one question spans up to 16 images); the CI is a cluster bootstrap over the 92 questions, which is why it is wide.",
+    "Swap partners differ by stratum by construction: on decisive questions the partner carries the opposite answer, on non-decisive ones the same answer. That asymmetry is what makes the 2x2 informative, and it means the two strata are not interchangeable samples."
+  ]
+}

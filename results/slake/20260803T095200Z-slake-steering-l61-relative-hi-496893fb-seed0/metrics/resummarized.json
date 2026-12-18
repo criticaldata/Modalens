@@ -1,0 +1,201 @@
+{
+  "issue": 173,
+  "task": "SLAKE difference-of-means steering intervention",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n_cases": 186,
+  "n_image_ignoring": 96,
+  "n_grounded": 90,
+  "steer_layer": 61,
+  "steer_layer_selection": {
+    "method": "cli_pin",
+    "layer_policy": "cli_pin",
+    "n_ignoring": 96,
+    "n_never_diverged": 22,
+    "n_still_apart": 38,
+    "n_reconverged": 36,
+    "n_with_commitment_depth": 74,
+    "never_diverged_rate": 0.22916666666666666,
+    "median_commitment_layer_raw": 62.0,
+    "median_commitment_layer_used": 61.0,
+    "median_reconverged_only": 59.0,
+    "right_censored_partition_median": false
+  },
+  "n_steered": 96,
+  "dom_raw_norm": 16.274595260620117,
+  "mean_residual_norm": 121.69129943847656,
+  "scale_mode": "relative_to_mean_residual_norm_times_unit",
+  "scales_requested": [
+    5.0,
+    10.0,
+    20.0,
+    40.0,
+    80.0
+  ],
+  "scales_absolute": [
+    608.4564971923828,
+    1216.9129943847656,
+    2433.8259887695312,
+    4867.6519775390625,
+    9735.303955078125
+  ],
+  "unsteered_agrees_with_cache": 0.7604166666666666,
+  "scales": [
+    608.4564971923828,
+    1216.9129943847656,
+    2433.8259887695312,
+    4867.6519775390625,
+    9735.303955078125
+  ],
+  "steering_diff_of_means": [
+    {
+      "scale": 608.4564971923828,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 1216.9129943847656,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 2433.8259887695312,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 4867.6519775390625,
+      "n": 96,
+      "flip_rate": 0.1146,
+      "flip_toward_gold_rate": 0.0606,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.1429,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 9735.303955078125,
+      "n": 96,
+      "flip_rate": 0.25,
+      "flip_toward_gold_rate": 0.1515,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.3016,
+      "n_correct_before": 63
+    }
+  ],
+  "null_random_direction": [
+    {
+      "scale": 608.4564971923828,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 1216.9129943847656,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 2433.8259887695312,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 4867.6519775390625,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    },
+    {
+      "scale": 9735.303955078125,
+      "n": 96,
+      "flip_rate": 0.0,
+      "flip_toward_gold_rate": 0.0,
+      "n_eligible_toward_gold": 33,
+      "degradation": 0.0,
+      "n_correct_before": 63
+    }
+  ],
+  "dom_best_flip": {
+    "scale": 9735.303955078125,
+    "n": 96,
+    "flip_rate": 0.25,
+    "flip_toward_gold_rate": 0.1515,
+    "n_eligible_toward_gold": 33,
+    "degradation": 0.3016,
+    "n_correct_before": 63
+  },
+  "random_best_flip": {
+    "scale": 608.4564971923828,
+    "n": 96,
+    "flip_rate": 0.0,
+    "flip_toward_gold_rate": 0.0,
+    "n_eligible_toward_gold": 33,
+    "degradation": 0.0,
+    "n_correct_before": 63
+  },
+  "protocol_can_detect": true,
+  "max_observed_flip_rate": 0.25,
+  "beats_random_null": true,
+  "verdict": "dom_beats_random_null_net_negative",
+  "valid_for_claims": false,
+  "invalidation_reason": "Legacy pre-#388 readout double-normalized hidden_states[-1]; corrected driver uses out.logits and requires a fresh rerun.",
+  "notes": [
+    "Direction estimated from cached residuals; answers from hooked forwards.",
+    "Relative mode: inject (fraction * mean residual norm) * unit(DOM); absolute mode: scale * DOM raw (OmniMed-style).",
+    "Random null is magnitude-matched to the injected DOM vector.",
+    "Legacy artifact: the fresh-forward answer decoder applied inner.norm to hidden_states[-1], which is already post-final-norm in Gemma3.",
+    "This historical output is retained for provenance only and must not support a steering claim; rerun with out.logits directly.",
+    "If partition median is n_layers (still-apart right-censoring), clamping to n_layers-1 is recorded; a no-effect there is inconclusive without protocol teeth."
+  ],
+  "scale_selection": "max_flip_toward_gold_rate_tie_break_min_degradation",
+  "dom_best_net": -0.15009999999999998,
+  "random_best_net": 0.0,
+  "dom_minus_random_best_toward_gold": 0.1515,
+  "dom_minus_random_best_net": -0.15009999999999998,
+  "resummarize": {
+    "source": "results/slake/20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0/metrics/summary.json",
+    "source_sha256": "46cf2bb0f6cf66ac893e87a50dbe1838c38ecc68d2258c8bf3a64eb357900bfe",
+    "cells_unchanged": true,
+    "recomputed_fields": [
+      "beats_random_null",
+      "dom_best_flip",
+      "dom_best_net",
+      "dom_minus_random_best_net",
+      "dom_minus_random_best_toward_gold",
+      "max_observed_flip_rate",
+      "protocol_can_detect",
+      "random_best_flip",
+      "random_best_net",
+      "scale_selection",
+      "verdict"
+    ],
+    "note": "CPU re-derivation of the post-sweep selection from the committed sweep cells; not a rerun. The cells carry whatever readout produced the source file."
+  }
+}

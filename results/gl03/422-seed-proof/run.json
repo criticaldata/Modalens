@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_id": "20260813T115056Z-gl03-seed-proof-d951f7a7-seed0",
+  "status": "completed",
+  "task": "#422: --seed was a no-op on the tuned-lens trainer. Give it the data order, keep --legacy-order reproducing the pre-fix behaviour, and prove both on hardware with four short training arms scored by checkpoint hash.",
+  "started_at": "2026-08-13T07:50:56-04:00",
+  "finished_at": "2026-08-13T07:55:56-04:00",
+  "git_commit": "d951f7a7251f5dc080c069b739a7aac78a3f3ec7",
+  "command": [
+    "python",
+    "scripts/train_medgemma_tuned_lens.py",
+    "--dataset",
+    "Salesforce/wikitext",
+    "--dataset-config",
+    "wikitext-103-raw-v1",
+    "--num-steps",
+    "60",
+    "--train-limit",
+    "2000",
+    "--seed",
+    "{0,1}",
+    "[--legacy-order]",
+    "--out",
+    "$BASE/{arm};",
+    "then",
+    "python3",
+    "scripts/check_seed_effect_422.py",
+    "--base",
+    "$BASE",
+    "--out",
+    "results/gl03/422-seed-proof/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "tuned lens training, wikitext103-raw-v1, 60 steps per arm",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "text-corpus-v1 (lens training corpus, not a modalens eval set)",
+    "answer_labels": [
+      "n/a-next-token"
+    ]
+  },
+  "dataset": {
+    "name": "wikitext",
+    "source": "Salesforce/wikitext, wikitext-103-raw-v1, generic corpus, never MIMIC or VQA-RAD pairs",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 2000,
+    "seed": 0,
+    "split_policy": "four arms on identical data and hyperparameters, varying only seed and --legacy-order"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=16,cpu=16,gres/gpu:h200=1,gres/gpu=1,mem=128G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "030cc237ef514f8e6f79d6704bde21959b9e602e920fc27e90f57439142070f1"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "results/gl03/422-seed-proof/summary.json",
+      "sha256": "8488d2e3c3da654d4c431c1499038d74783a926a5c4b9f91c6c1aaabef965e36",
+      "size_bytes": 3840,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "seed_changes_the_corpus_order": true,
+    "seed_changes_the_checkpoint": true,
+    "legacy_still_ignores_the_seed": true,
+    "the_two_modes_really_differ": true,
+    "n_arms": 4,
+    "steps_per_arm": 60
+  },
+  "limitations": [
+    "The two seeded arms differ in val KL (1536.2 against 1464.0), but at 60 steps on 2000 rows that is a demonstration that the seed now has an effect, not a measurement of how much it matters for a fully trained lens.",
+    "Data order is the only degree of freedom the seed was given. The translators still initialize to zero and there are still no stochastic ops, so a seed sweep tests sensitivity to corpus order specifically, not to initialization.",
+    "Every lens already trained and reported used the legacy sequential order. Those remain regenerable with --legacy-order, and this bundle proves that arm is bit-identical across seeds, but they are NOT comparable to lenses trained under the new default."
+  ]
+}

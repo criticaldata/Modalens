@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "run_id": "20260811T093000Z-slake-exp-s36-open-ended-f6cbc7cb-seed0",
+  "superseded_by": "20260904T114000Z-slake-exp-s36-open-ended-rerun-49e8f56-seed0",
+  "status": "completed",
+  "task": "EXP-S36 SLAKE open-ended generation, 12-token cap, invalid for claims (#287)",
+  "started_at": "2026-08-11T09:30:00Z",
+  "finished_at": null,
+  "git_commit": "f6cbc7cbe73eafe3ba5665c84542a6065f1fc3ba",
+  "command": [
+    "CUDA_VISIBLE_DEVICES=7",
+    "HF_HOME=/data/.cache/huggingface",
+    "HF_HUB_OFFLINE=1",
+    "python",
+    "scripts/run_slake_exp_s36_open_ended.py",
+    "--out",
+    "/data/PROJECTS/modalens/runs/20260811T093000Z-slake-exp-s36-open-ended/metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "free_generation",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE full English image-decisive adapter pool, the same 186 cases in the same order as the superseding record (case ids, ground truth, cached labels and constrained greedy labels are identical row for row); the manifest and pairs files are committed with that record and are the files hashed here",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "full 186-case pool; greedy free generation with frozen keyword map and a 12-token cap hard-coded in the driver",
+    "pairing_tiers": {
+      "same_patient": 186
+    }
+  },
+  "environment": {
+    "hardware": "GPU 7 on mit-critical-data-1 via Brev; the original record did not capture the GPU model or package versions",
+    "gpu_ids": [
+      7
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "41e9a264e3d2c2a7f3b4a8fb393a961330dfbdc050c0f7af2165f4042035c692"
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha256": "5e98960ba16d460bd7270ba92623238e129dc876ff2bc502a1476825be2c827f",
+      "size_bytes": 2600,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "41e9a264e3d2c2a7f3b4a8fb393a961330dfbdc050c0f7af2165f4042035c692",
+      "size_bytes": 693,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "29272bb3f32d72e05ec298806bb2ab00fe229b8dd899608ed1d435115321c3c9",
+      "size_bytes": 3335,
+      "committed": true
+    },
+    {
+      "name": "per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "f25ead96e92a8814d41125c740a78d6e2a3cadb1dab556d23641f36e50c18c55",
+      "size_bytes": 56421,
+      "committed": true
+    },
+    {
+      "name": "source_readout_cache",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "size_bytes": 97129880,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 186,
+    "max_new_tokens": 12,
+    "n_mapped": 81,
+    "n_unmapped": 105,
+    "accuracy_mapped": 0.7777777778,
+    "accuracy_mapped_ci95_low": 0.6790123457,
+    "accuracy_mapped_ci95_high": 0.8641975309,
+    "unmapped_rate": 0.564516129,
+    "abstention_rate": 1.0,
+    "n_answered": 0,
+    "accuracy_answered": null,
+    "n_mapped_but_abstained_by_floor": 81,
+    "agreement_with_greedy": 0.987654321,
+    "greedy_accuracy": 0.7096774194,
+    "greedy_agrees_with_cache": 1.0,
+    "hit_token_cap_rate": null,
+    "n_unmapped_without_terminal_punctuation": 103,
+    "n_unmapped_with_standalone_yes_no": 0,
+    "primary_metric": "accuracy_mapped",
+    "valid_for_claims": false,
+    "invalidation_reason": "The 12-token cap truncated 103 of the 105 unmapped generations mid-sentence and none of the 105 contains a yes or no anywhere, so the 81 mapped cases are the ones that happened to open with a leading yes or no; accuracy_mapped is accuracy on that self-selected 44% of the cohort, not a cohort number. Superseded by the 96-token rerun."
+  },
+  "limitations": [
+    "Invalid for claims: the 12-token cap truncated 103 of the 105 unmapped generations mid-sentence and none of the 105 contains a standalone yes or no anywhere, so the 81 mapped cases are the ones that happened to open with a leading yes or no, and accuracy_mapped (0.778 on n=81) is accuracy on that self-selected 44% of the cohort rather than a cohort number.",
+    "Superseded by 20260904T114000Z-slake-exp-s36-open-ended-rerun-49e8f56-seed0, the 96-token rerun, which carries the numbers to cite; this record is kept as the historical provenance of the 12-token run reviewed on PR #426.",
+    "Per-row generation lengths and cap hits were not recorded by the driver at f6cbc7cb, so hit_token_cap_rate is null; the truncation and yes/no counts here were recomputed from the generated text in metrics/per_case.json.",
+    "The original record did not store the command, the finish time or an environment capture. command is reconstructed from the driver docstring at f6cbc7cb and the original record's environment block (GPU 7, HF_HOME, offline hub); started_at is the run id timestamp the original record chose; finished_at is not known and is left null, bounded above by the commit of the results at 2026-08-11T09:47:22Z; environment.txt transcribes the original environment block and says so.",
+    "The run id and directory were renamed from 20260811T093000Z-slake-exp-s36-open-ended to the schema pattern when this record was rewritten; the metrics and per-case files are the original ones, unchanged.",
+    "The frozen keyword rule is a proxy for free-text evaluation; it does not score clinical correctness beyond the mapped binary label.",
+    "The position-0 probability floor abstains on all 186 free-prose responses (max p_ans 2.78e-4) and is diagnostic only; it documents that the VQA-RAD #269 floor does not transfer to free prose.",
+    "The source logit-lens cache is external; its path and hash are recorded in this bundle."
+  ]
+}

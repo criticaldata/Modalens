@@ -1,0 +1,14 @@
+# Reconstructed 2026-09-04 from the surviving SLURM logs and sacct for array 19568787.
+# This is NOT a capture taken from inside the job: the job predates the capture convention.
+# Every line below is quoted from slurm/logs/modabl_19568787_{0,1,2,3}.out or from
+# `sacct -j 19568787`, and nothing here is inferred.
+scheduler: SLURM array 19568787, tasks 0-3, all COMPLETED
+partition: mit_preemptable
+gres: gpu:h100:1 (one GPU per array task)
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB   [modabl_19568787_0.out line 4]
+nodes: task0 node2905, task1 node3409, task2 node2501, task3 node2501
+window: 2026-08-03T09:44:37 to 2026-08-03T10:10:20 EDT (13:44:37Z to 14:10:20Z)
+elapsed: task0 00:25:43, task1 00:08:35, task2 00:18:32, task3 00:05:39
+repo HEAD at run time: 48eec347d8a9362ae4fa55d7d8f372f9a12ec0e2
+branch at run time: exp/mimic-control-matrix-264-273
+launcher: slurm/28-modality-ablation-control.sh

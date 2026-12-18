@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T114000Z-slake-exp-s36-open-ended-rerun-49e8f56-seed0",
+  "supersedes": "20260811T093000Z-slake-exp-s36-open-ended-f6cbc7cb-seed0",
+  "status": "completed",
+  "task": "EXP-S36 SLAKE open-ended generation / 96-token rerun (#287)",
+  "started_at": "2026-09-04T11:40:00Z",
+  "finished_at": "2026-09-04T11:55:14Z",
+  "git_commit": "d85b11ab37827756269c047c4a4608b337a3033a",
+  "command": [
+    "CUDA_VISIBLE_DEVICES=4",
+    "python",
+    "scripts/run_slake_exp_s36_open_ended.py",
+    "--device",
+    "cuda:0",
+    "--max-new-tokens",
+    "96",
+    "--out",
+    "results/slake/20260904T114000Z-slake-exp-s36-open-ended-rerun-49e8f56-seed0/metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "free_generation",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE full English image-decisive adapter pool; manifest and pairs are committed with this record",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "full 186-case pool; greedy free generation with frozen keyword map and 96-token cap",
+    "pairing_tiers": {
+      "same_patient": 186
+    }
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3 on mit-critical-data-1 via Brev",
+    "gpu_ids": [
+      4
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "0d7809025ce55d40bccd4f27ec79aff34ea450ea4b9af67880594c2c8178ccbe"
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha256": "6ac5ce8ff9fd0dcb8b8af5e40d1b87d48765c47f3467f020ed2276f87060e6f4",
+      "size_bytes": 3550,
+      "committed": true
+    },
+    {
+      "name": "manifest_full.csv",
+      "path": "manifest_full.csv",
+      "sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+      "size_bytes": 31236,
+      "committed": true
+    },
+    {
+      "name": "pairs_full.json",
+      "path": "pairs_full.json",
+      "sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+      "size_bytes": 64847,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "4e6faa476426c1c411da381f99512937f18662244a84ac45930f474368507bd9",
+      "size_bytes": 5314,
+      "committed": true
+    },
+    {
+      "name": "per_case.json",
+      "path": "metrics/per_case.json",
+      "sha256": "0cb507e8c4c99e01fd9ce26dc1c967613efe65dfb93387e9df9952089eeb42e3",
+      "size_bytes": 125025,
+      "committed": true
+    },
+    {
+      "name": "source_readout_cache",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "size_bytes": 97129880,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 186,
+    "max_new_tokens": 96,
+    "n_mapped": 111,
+    "accuracy_mapped": 0.7747747748,
+    "unmapped_rate": 0.4032258065,
+    "hit_token_cap_rate": 0.5806451613,
+    "agreement_with_greedy": 0.8918918919,
+    "position0_floor_abstention_rate": 1.0,
+    "generation_git_commit": "49e8f5694447332cbeb5d9e4d47af6f792b14389",
+    "summary_rescored_at": "2026-09-05T22:52:59Z",
+    "summary_rescore_command": "python scripts/run_slake_exp_s36_open_ended.py --per-case results/slake/20260904T114000Z-slake-exp-s36-open-ended-rerun-49e8f56-seed0/metrics/per_case.json --out results/slake/20260904T114000Z-slake-exp-s36-open-ended-rerun-49e8f56-seed0/metrics/summary.json",
+    "n_hit_token_cap": 108,
+    "n_mapped_cap_hit": 45,
+    "n_unmapped_cap_hit": 63,
+    "n_mapped_completed": 66,
+    "n_unmapped_completed": 12,
+    "unmapped_rate_cap_hit": 0.5833333333,
+    "unmapped_rate_completed": 0.1538461538,
+    "n_correct_mapped_cap_hit": 28,
+    "accuracy_mapped_cap_hit": 0.6222222222,
+    "accuracy_mapped_cap_hit_ci95_low": 0.4888888889,
+    "accuracy_mapped_cap_hit_ci95_high": 0.7555555556,
+    "n_correct_mapped_completed": 58,
+    "accuracy_mapped_completed": 0.8787878788,
+    "accuracy_mapped_completed_ci95_low": 0.7878787879,
+    "accuracy_mapped_completed_ci95_high": 0.9545454545,
+    "mapped_yes_cap_hit": 7,
+    "mapped_no_cap_hit": 38,
+    "mapped_yes_completed": 37,
+    "mapped_no_completed": 29,
+    "gt_yes": 93,
+    "gt_no": 93,
+    "n_unmapped_with_standalone_yes_no": 6,
+    "comparable_to_full_cohort_lanes": false
+  },
+  "limitations": [
+    "The frozen keyword rule is a proxy for free-text evaluation; it does not score clinical correctness beyond the mapped binary label.",
+    "58.1% of generations (108/186) hit the 96-token cap and are flagged per row; the primary metric is limited to the mapped subset and does not establish complete prose quality.",
+    "Mapping is selected on the token cap. Mapped/unmapped is 45/63 among the 108 cap-hit rows and 66/12 among the 78 completed rows (unmapped rate 0.583 against 0.154). Inside the mapped subset, accuracy is 0.622 (28/45) on cap-hit rows against 0.879 (58/66) on completed rows, so accuracy_mapped 0.775 is a mixture of two halves that differ by 26 points, and which half a case lands in is decided by whether the generation ran out of tokens. The cell is not comparable to lanes scored on a whole cohort; comparable_to_full_cohort_lanes is false here and in matrix_row.",
+    "The frozen rule interacts with truncation: mapped labels are 7 yes / 38 no on cap-hit rows against 37 yes / 29 no on completed rows, while the ground truth is 93 / 93, because the 'not anywhere' clause gives longer text more chances to map to no. At 96 tokens, 6 of the 75 unmapped texts contain a standalone yes or no the leading-token rule cannot read (slake-4303-b41730372a7a ends 'So, yes, the picture contains the organ' with ground truth yes; slake-3233-fb89e41502ec says 'there is no femoral head visible' with ground truth no). The rule is frozen and is not changed here.",
+    "The position-0 probability floor abstains on all mapped free-prose responses and is diagnostic only.",
+    "Provenance: metrics/per_case.json is the output of command at generation_git_commit (49e8f569, as the original record stated), and started_at and finished_at are that GPU run's. metrics/summary.json was re-scored from the committed per_case.json on CPU at git_commit with summary_rescore_command at summary_rescored_at, after checking that every stored mapped_label, hit_token_cap and abstained flag reproduces from its row; the re-score reproduces every previously committed value, bootstrap intervals included, and adds the selection split. The driver's generation path is byte identical from 49e8f569 through git_commit; only the summary reporting changed. environment.txt describes the GPU generation.",
+    "The source logit-lens cache is external; its path and hash are recorded in this bundle."
+  ]
+}

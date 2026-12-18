@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "20260826T113716Z-mimic-pairing-tiers-b7e82475-seed0",
+  "status": "completed",
+  "task": "#453: pairing tier breakdown and decisive vs non-decisive image-ignoring rate, MIMIC-CXR test, 14 findings, decisiveness scored on the asked finding",
+  "started_at": "2026-08-26T07:37:16-04:00",
+  "finished_at": "2026-08-26T07:37:16-04:00",
+  "git_commit": "b7e82475ca7cc30882a01876d9b274b5292ac7fc",
+  "command": [
+    "python3",
+    "scripts/summarize_pairing_tiers.py",
+    "--split",
+    "test",
+    "--model",
+    "27b",
+    "--limit",
+    "3199",
+    "--out",
+    "summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-perfinding-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "official MIMIC-CXR test split, 3199 cases per finding; this record's hashed manifest and pairs file are the atelectasis pair of the 14, and all 42 input files are in inputs.sha256",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "MIT ORCD login node, CPU only, no SLURM allocation",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "97f00c81b0b598189044d316341f265d4fe6ab8e20d108dc77ef612e4eaaf0a5"
+  },
+  "artifacts": [
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20260826T113716Z-mimic-pairing-tiers-b7e82475-seed0/inputs.sha256",
+      "sha256": "8343dd017208e7e90668cff859cac91a95a612bfe1381e181583b55814e16669",
+      "size_bytes": 6105,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/20260826T113716Z-mimic-pairing-tiers-b7e82475-seed0/summary.json",
+      "sha256": "7361b09683be45178296d5570612e65ccdec3f49d58a1ed39774cca9f3e8a101",
+      "size_bytes": 32920,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_pairs_pooled": 44786,
+    "image_ignoring_overall": 0.953,
+    "image_ignoring_decisive": 0.9561,
+    "image_ignoring_non_decisive": 0.9514,
+    "n_decisive": 8933,
+    "n_non_decisive": 33459,
+    "superseded_n_decisive": 21283,
+    "superseded_image_ignoring_decisive": 0.9553
+  },
+  "limitations": [
+    "CPU-only analysis run outside SLURM, so started_at is the wall-clock launch time rather than an sacct record.",
+    "Decisiveness is scored on the ASKED finding: the swapped image's answer for the question actually asked, looked up in that finding's own manifest by image id. The first version of this analysis used the pairs record's discordant_answer, which @maximinl showed is not finding specific (the same case reads yes in both the fracture and atelectasis pairs files, and fracture reported 1319 decisive pairs against 93 gold-yes cases). Those superseded numbers are kept in the record as superseded_pairs_record_* so the size of the correction is visible.",
+    "n_cases here is the 3199-case per-finding cohort that this record's hashed manifest and pairs file describe. The pooled figure over all 14 findings is 44786 and is in metrics. dataset.pairing_tiers likewise counts the hashed atelectasis pairs file; the pooled tiers (44520 same_patient, 266 different_label, 0 random) are in summary.json.",
+    "171 cases per finding carry no usable gold for the swapped image and are counted as unscorable rather than folded into either subset."
+  ]
+}

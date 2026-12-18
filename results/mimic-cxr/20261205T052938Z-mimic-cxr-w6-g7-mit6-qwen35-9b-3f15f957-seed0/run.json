@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_id": "20261205T052938Z-mimic-cxr-w6-g7-mit6-qwen35-9b-3f15f957-seed0",
+  "status": "completed",
+  "task": "Wave 6 G7 Cross-Architecture MIT-6 Counterfactual Contrastive LoRA on Qwen3.5-9B (Hopper only, exact 4,643/516/293 patient-disjoint split, 2,000 balanced pairs), evaluated on MIMIC-CXR 6f (3,618 trials) and zero-shot IU X-Ray (3,900 trials).",
+  "started_at": "2026-12-05T05:29:38Z",
+  "finished_at": "2026-12-05T05:29:38Z",
+  "git_commit": "3f15f957bd6ac53d5e990ab959b2b7b642f6bffd",
+  "command": [
+    "python scripts/run_wave6_gpu_g7_qwen9b_mit6.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "method": {
+    "readout": "generated_and_forced_choice",
+    "prompt_version": "Cross-architecture MIT-6 bf16 LoRA (r=16, alpha=32, enable_thinking=False) on Qwen3.5-9B",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr+iu-xray",
+    "source": "Patient-disjoint MIMIC-CXR train (4,643) / val (516) / test (293; 6f 3,618 trials) + zero-shot IU X-Ray (3,900 trials)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 603,
+    "seed": 0,
+    "split_policy": "Hard-asserted 0 patient overlap across 4,643 train / 516 val / 293 test patients; zero IU X-Ray training."
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA H100 80GB HBM3 (mit_preemptable, Hopper bf16 LoRA r=16 alpha=32)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "81c0da3e610e0031fcbb9b97e3b19580e8a372d196dc944f4be3f0343e915933"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "0863347064b27c9e6c95eab120ab09dae496bd5c8d5011667b099f9fee7879bf",
+      "size_bytes": 15072,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "6e984f22ffabf5c30a048eecbaf13740a0a1d3f78f09c0285ec033ee719316e0",
+      "size_bytes": 265,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "c7367ad0c536d88c30046e8b9a2e2ca0561a5260a1ce04ead491d83af2a25cb4",
+      "size_bytes": 250,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "81c0da3e610e0031fcbb9b97e3b19580e8a372d196dc944f4be3f0343e915933",
+      "size_bytes": 264,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "base_full_flip": 0.07545605306799337,
+    "mit6_full_flip": 0.3800442233278054,
+    "base_chg_disc_acc": 0.2791712104689204,
+    "mit6_chg_disc_acc": 0.5316248636859324,
+    "base_conc_bal_acc": 0.770863791423002,
+    "mit6_conc_bal_acc": 0.7546296296296297,
+    "base_iuxray_full_flip": 0.031538461538461536,
+    "mit6_iuxray_full_flip": 0.15461538461538463
+  },
+  "limitations": [
+    "Trained and evaluated exclusively on Hopper GPUs with enable_thinking=False matching Qwen3.5 Wave 3/4 protocol.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123222Z-mimic-cxr-rv5-asked-label-sixfinding-b379b469-seed0 (models.qwen35_9b). The adapter was also trained with that field as the target for the swapped image; --swap-target pair-flag reproduces that training."
+  ]
+}

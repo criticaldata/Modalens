@@ -1,0 +1,192 @@
+{
+  "experiment": "RV5 (h): centred layer-41 divergence between original and swapped image against a between-patient reference",
+  "n_boot": 2000,
+  "seed": 0,
+  "why_the_two_existing_records_differ": "Both drivers hook the output of decoder layer index 41 at the last prompt position, on the same 400 cases, and average 1 - cosine the same way. They differ in the prompt and the attention path: scripts/run_nla_l41.py renders the report and question (or the question alone) with no answer instruction, while scripts/run_wave6_gpu_g8_mech_mit6.py appends the Yes/No answer instruction and loads the model with eager attention to capture attention maps. The last-position vector therefore follows different text in the two runs, which is enough to move a distance of order 1e-4 to 1e-3 (0.00024 and 0.0021 against 0.00030 and 0.0039). The per-case comparison below shows how far the two sets of raw distances agree.",
+  "cross_check_against_g8_scalars": {
+    "n_cases_nla": 400,
+    "n_rows_g8_base": 400,
+    "n_rows_g8_lora": 400,
+    "pseudonyms_unique": true,
+    "n_matched": 400,
+    "nla_prompt_mean_distance_present": 0.00023853056037078936,
+    "g8_prompt_mean_distance_present": 0.00030431121587753295,
+    "nla_prompt_mean_distance_absent": 0.0021026036097525173,
+    "g8_prompt_mean_distance_absent": 0.003915522247552872,
+    "pearson_r_present": 0.8044671949731121,
+    "pearson_r_absent": 0.9429898402210336,
+    "g8_lora_mean_distance_present_raw": 0.005034136474132538,
+    "g8_lora_mean_distance_absent_raw": 0.006673635393381119
+  },
+  "cohort": "400-case stratified MIMIC-CXR test subsample (300 label-changed), MedGemma-27B base, layer-41 last-position residual from the stored NLA extraction",
+  "n_cases": 400,
+  "n_patients": 282,
+  "n_label_changed": 300,
+  "prompt_of_stored_vectors": "NLA extraction prompt: report plus question, or question alone, without the Yes/No answer instruction",
+  "centring": "the mean of the 800 vectors (original and swapped image) of the same report condition is subtracted before the cosine",
+  "reference": "mean centred cosine distance between a case's original-image vector and the original-image vectors of 20 cases from other patients (fixed by seed); with the report present the reference pair differs in report, question and image, without the report in question and image",
+  "interval": "patient-clustered bootstrap over the 400 cases; the reference partners are held fixed",
+  "conditions": {
+    "report_present": {
+      "raw": {
+        "swap_distance_original_vs_swapped": {
+          "point": 0.00023853056037078936,
+          "low": 0.00021419234946598714,
+          "high": 0.0002633422910900349,
+          "n": 400
+        },
+        "between_patient_reference_distance": {
+          "point": 0.01021283913342717,
+          "low": 0.009830711096306096,
+          "high": 0.010610704553384523,
+          "n": 400
+        },
+        "ratio_swap_over_reference": {
+          "point": 0.02335595002079941,
+          "low": 0.021042997937007275,
+          "high": 0.02573025374194278
+        },
+        "swap_distance_label_changed_cases": {
+          "point": 0.00024969738939787154,
+          "low": 0.00022060806420398912,
+          "high": 0.0002805934866718167,
+          "n": 300
+        },
+        "swap_distance_label_unchanged_cases": {
+          "point": 0.0002050300732895427,
+          "low": 0.00017301522341914557,
+          "high": 0.0002427010345204942,
+          "n": 100
+        }
+      },
+      "centred": {
+        "swap_distance_original_vs_swapped": {
+          "point": 0.030233938199932576,
+          "low": 0.02751108849277555,
+          "high": 0.033113099010853374,
+          "n": 400
+        },
+        "between_patient_reference_distance": {
+          "point": 0.9625552959397805,
+          "low": 0.947386456670973,
+          "high": 0.9777660633930697,
+          "n": 400
+        },
+        "ratio_swap_over_reference": {
+          "point": 0.031410079324756084,
+          "low": 0.028420297326977713,
+          "high": 0.03471755382448316
+        },
+        "swap_distance_label_changed_cases": {
+          "point": 0.029638230353966802,
+          "low": 0.02660036574469672,
+          "high": 0.03295785606037252,
+          "n": 300
+        },
+        "swap_distance_label_unchanged_cases": {
+          "point": 0.0320210617378299,
+          "low": 0.026835665877806475,
+          "high": 0.03801015660692185,
+          "n": 100
+        }
+      },
+      "mean_vector_norm": 64799.219525318076,
+      "mean_row_norm": 65134.3646533944,
+      "share_of_squared_norm_in_mean_vector": 0.9893883626904123
+    },
+    "report_absent": {
+      "raw": {
+        "swap_distance_original_vs_swapped": {
+          "point": 0.0021026036097525173,
+          "low": 0.0018555879637553359,
+          "high": 0.0023920309498659284,
+          "n": 400
+        },
+        "between_patient_reference_distance": {
+          "point": 0.011143809249551766,
+          "low": 0.010873132347490839,
+          "high": 0.011431848517956427,
+          "n": 400
+        },
+        "ratio_swap_over_reference": {
+          "point": 0.1886790739743764,
+          "low": 0.16598115627370122,
+          "high": 0.2157123881349406
+        },
+        "swap_distance_label_changed_cases": {
+          "point": 0.0021536998570179672,
+          "low": 0.0018582653494241817,
+          "high": 0.0024820935943252282,
+          "n": 300
+        },
+        "swap_distance_label_unchanged_cases": {
+          "point": 0.0019493148679561678,
+          "low": 0.0014854121068094597,
+          "high": 0.002513788557718626,
+          "n": 100
+        }
+      },
+      "centred": {
+        "swap_distance_original_vs_swapped": {
+          "point": 0.20422804360165217,
+          "low": 0.17916319222821597,
+          "high": 0.23201954549876194,
+          "n": 400
+        },
+        "between_patient_reference_distance": {
+          "point": 0.9912806722514724,
+          "low": 0.979503099562745,
+          "high": 1.0027555153456889,
+          "n": 400
+        },
+        "ratio_swap_over_reference": {
+          "point": 0.20602443820254643,
+          "low": 0.18015745885839954,
+          "high": 0.23458921053471382
+        },
+        "swap_distance_label_changed_cases": {
+          "point": 0.20607555522418575,
+          "low": 0.17715124218324227,
+          "high": 0.23808048307551383,
+          "n": 300
+        },
+        "swap_distance_label_unchanged_cases": {
+          "point": 0.19868550873405127,
+          "low": 0.1535276050126832,
+          "high": 0.25251775971454393,
+          "n": 100
+        }
+      },
+      "mean_vector_norm": 63559.818674950475,
+      "mean_row_norm": 63916.600389419815,
+      "share_of_squared_norm_in_mean_vector": 0.9879348836826233
+    }
+  },
+  "present_vs_absent": {
+    "raw": {
+      "absent_over_present_swap_distance": {
+        "point": 8.814818556096444,
+        "low": 7.661646269166816,
+        "high": 10.08222563200745
+      },
+      "absent_over_present_normalised_ratio": {
+        "point": 8.078415727313601,
+        "low": 7.06335093814046,
+        "high": 9.242107215494762
+      }
+    },
+    "centred": {
+      "absent_over_present_swap_distance": {
+        "point": 6.754926938433301,
+        "low": 5.93355996567211,
+        "high": 7.695941001883382
+      },
+      "absent_over_present_normalised_ratio": {
+        "point": 6.559182359025969,
+        "low": 5.757479388828746,
+        "high": 7.47834695041552
+      }
+    }
+  },
+  "lora": "not possible: scripts/run_wave6_gpu_g8_mech_mit6.py stores only the per-case cosine and vector norms for the LoRA model, not the layer-41 vectors, so no centred distance can be computed without a new GPU run that saves them"
+}

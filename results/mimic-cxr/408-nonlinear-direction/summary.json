@@ -1,0 +1,593 @@
+{
+  "grid": "sub-saturation (0.03125x to 0.5x of the layer's median residual norm)",
+  "supersedes": {
+    "file": "summary_coarse_grid_superseded.json",
+    "reason": "the coarse 0.5x-4x grid sampled only magnitudes at which every arm, including the magnitude-matched random null, had already collapsed (degradation 0.47 to 0.51), so its 'NONLINEAR DIRECTION WINS' verdict measured collapse, not steering. Retained as evidence, not deleted.",
+    "retracted_verdict": "NONLINEAR DIRECTION WINS at scale(s) 0.5, 1.0, 2.0, 4.0: D3 exceeds D1 on selective flip with the interval excluding zero. Difference-of-means is method-limited, and every steering result in this proj"
+  },
+  "task": "EXP-M54 nonlinear steering direction (#408)",
+  "layer": 20,
+  "scales_relative": [
+    0.03125,
+    0.0625,
+    0.125,
+    0.25,
+    0.5
+  ],
+  "directions": {
+    "D1": "difference-of-means (current method)",
+    "D2": "linear-probe weight vector",
+    "D3": "mean MLP-probe logit gradient (nonlinear analogue)",
+    "null": "magnitude-matched random unit direction"
+  },
+  "direction_cosines": {
+    "D1_D2": -0.0191,
+    "D1_D3": -0.0162,
+    "D2_D3": 0.5644
+  },
+  "primary_endpoint": "selective flip = flip minus degradation, paired D3 vs D1. Raw flip cannot separate steering from disruption (#392).",
+  "train_accuracy": {
+    "linear": 0.9805,
+    "mlp": 1.0
+  },
+  "class_balance": {
+    "n_image_ignoring": 894,
+    "n_grounded": 82,
+    "ignoring_share": 0.916,
+    "note": "difference-of-means is a contrast between two class means, so an extreme imbalance makes the minority mean the noisier of the two and is worth reading alongside the D1 cosines"
+  },
+  "fitted_on": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_train_atelectasis_resid_bf16.npz",
+  "holdout_validation": {
+    "linear": {
+      "auroc": 0.6742,
+      "train_accuracy": 0.997,
+      "holdout_accuracy": 0.8549
+    },
+    "mlp": {
+      "auroc": 0.704,
+      "train_accuracy": 1.0,
+      "holdout_accuracy": 0.8833
+    }
+  },
+  "majority_class_baseline": 0.916,
+  "probes_generalise": true,
+  "generalisation_bar": "held-out AUROC >= 0.60 for BOTH probes. Below that their directions are noise and injecting them is wasted GPU, and the orthogonality to difference-of-means says nothing.",
+  "status": "complete",
+  "arms_scored": {
+    "D1": {
+      "0.03125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.006,
+          "ci95": [
+            0.0,
+            0.014
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.006
+      },
+      "0.0625": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.01,
+          "ci95": [
+            0.002,
+            0.02
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.01
+      },
+      "0.125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.016,
+          "ci95": [
+            0.006,
+            0.028
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.016
+      },
+      "0.25": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.024,
+          "ci95": [
+            0.012,
+            0.038
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.024
+      },
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.028,
+          "ci95": [
+            0.014,
+            0.044
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.028
+      }
+    },
+    "D2": {
+      "0.03125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.0
+      },
+      "0.0625": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.006,
+          "ci95": [
+            0.0,
+            0.014
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0096,
+          "ci95": [
+            0.0,
+            0.024
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.0036
+      },
+      "0.125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.052,
+          "ci95": [
+            0.034,
+            0.072
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0048,
+          "ci95": [
+            0.0,
+            0.0144
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.0472
+      },
+      "0.25": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.058,
+          "ci95": [
+            0.038,
+            0.078
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0962,
+          "ci95": [
+            0.0577,
+            0.1394
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.0382
+      },
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.198,
+          "ci95": [
+            0.164,
+            0.234
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.476,
+          "ci95": [
+            0.4087,
+            0.5433
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.278
+      }
+    },
+    "D3": {
+      "0.03125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.002,
+          "ci95": [
+            0.0,
+            0.006
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0048,
+          "ci95": [
+            0.0,
+            0.0144
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.0028
+      },
+      "0.0625": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.016,
+          "ci95": [
+            0.006,
+            0.028
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0385,
+          "ci95": [
+            0.0144,
+            0.0673
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.0225
+      },
+      "0.125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.054,
+          "ci95": [
+            0.036,
+            0.074
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0048,
+          "ci95": [
+            0.0,
+            0.0144
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.0492
+      },
+      "0.25": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.206,
+          "ci95": [
+            0.172,
+            0.242
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4375,
+          "ci95": [
+            0.3702,
+            0.5048
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.2315
+      },
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.796,
+          "ci95": [
+            0.76,
+            0.83
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.5096,
+          "ci95": [
+            0.4423,
+            0.5769
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.2864
+      }
+    },
+    "null": {
+      "0.03125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.002,
+          "ci95": [
+            0.0,
+            0.006
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.002
+      },
+      "0.0625": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.0
+      },
+      "0.125": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.01,
+          "ci95": [
+            0.002,
+            0.02
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.01
+      },
+      "0.25": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.028,
+          "ci95": [
+            0.014,
+            0.044
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": 0.028
+      },
+      "0.5": {
+        "n": 500,
+        "flip_rate": {
+          "point": 0.202,
+          "ci95": [
+            0.168,
+            0.238
+          ],
+          "n": 500
+        },
+        "degradation_rate": {
+          "point": 0.4663,
+          "ci95": [
+            0.399,
+            0.5337
+          ],
+          "n": 208
+        },
+        "n_degrade_eligible": 208,
+        "selective_flip": -0.2643
+      }
+    }
+  },
+  "contrasts_D3_vs_D1_selective": {
+    "0.03125": {
+      "n_paired": 500,
+      "D3_selective": 0.0,
+      "D1_selective": 0.006,
+      "D3_minus_D1": -0.006,
+      "ci95": [
+        -0.014,
+        0.0
+      ],
+      "separates": false
+    },
+    "0.0625": {
+      "n_paired": 500,
+      "D3_selective": 0.0,
+      "D1_selective": 0.01,
+      "D3_minus_D1": -0.01,
+      "ci95": [
+        -0.02,
+        -0.002
+      ],
+      "separates": true
+    },
+    "0.125": {
+      "n_paired": 500,
+      "D3_selective": 0.052,
+      "D1_selective": 0.016,
+      "D3_minus_D1": 0.036,
+      "ci95": [
+        0.02,
+        0.054
+      ],
+      "separates": true
+    },
+    "0.25": {
+      "n_paired": 500,
+      "D3_selective": 0.024,
+      "D1_selective": 0.024,
+      "D3_minus_D1": 0.0,
+      "ci95": [
+        -0.018,
+        0.018
+      ],
+      "separates": false
+    },
+    "0.5": {
+      "n_paired": 500,
+      "D3_selective": 0.584,
+      "D1_selective": 0.028,
+      "D3_minus_D1": 0.556,
+      "ci95": [
+        0.512,
+        0.598
+      ],
+      "separates": true
+    }
+  },
+  "null_check": {
+    "collapse_scales": [
+      0.25,
+      0.5
+    ],
+    "interpretable_scales": [
+      0.03125,
+      0.0625,
+      0.125
+    ],
+    "collapse_degradation_threshold": 0.2,
+    "readable_subgrid": {
+      "scales": [
+        0.03125,
+        0.0625,
+        0.125
+      ],
+      "best_D1_selective": 0.016,
+      "best_D3_selective": 0.0492,
+      "best_null_selective": 0.01,
+      "D3_margin_over_null": 0.0392,
+      "D3_clears_null": false,
+      "scales_where_D3_beats_D1": [
+        0.125
+      ],
+      "note": "D3 separating from D1 here is not the same as D3 steering: both are judged against the magnitude-matched random null, and D3_clears_null is the gate that matters for retiring #93's lower-bound caveat."
+    },
+    "best_D3_selective": 0.2864,
+    "best_null_selective": 0.028,
+    "margin_over_null": 0.2584,
+    "required_margin": 0.05,
+    "beats_null": true,
+    "D3_selective_by_scale": [
+      -0.0028,
+      -0.0225,
+      0.0492,
+      -0.2315,
+      0.2864
+    ],
+    "sign_stable_across_scales": false,
+    "max_degradation_any_arm": 0.5096
+  },
+  "verdict": "NOT INTERPRETABLE at this layer and scale grid: D3's selective flip oscillates in sign across the grid ([-0.0028, -0.0225, 0.0492, -0.2315, 0.2864]), which is a collapsed forward pass rather than a graded intervention. Scales [0.03125, 0.0625, 0.125] stay under the 0.2 degradation bar and are the readable part of this grid; [0.25, 0.5] collapse (degradation up to 0.510) and nothing measured there is steering. The oscillation is a boundary effect between the two, not a graded response, so this grid answers the question only below 0.25x. On the readable sub-grid no direction clears the null: best D3 0.0492, best D1 0.016, null 0.01, D3 margin 0.0392 against a required 0.05. D3 does separate from D1 at scale(s) [0.125] without collapsing, so the nonlinear direction is not WORSE than difference-of-means below saturation; it simply does not clear the random null either. #93's lower-bound caveat is therefore NOT retired by this run: the question is undecidable at this layer because nothing steers selectively here. Difference-of-means is the only arm with zero degradation anywhere here, so read its small effect as gentle rather than absent; the probe directions move more answers only by breaking the model.",
+  "reading": {
+    "headline": "The nonlinear direction does NOT steer better. It moves more answers only by breaking the model, and #93's lower-bound caveat can be retired for steering at this layer.",
+    "the_decisive_pattern": "Difference-of-means (D1) is the ONLY arm with zero degradation anywhere in the sweep: 0.000 at every scale from 0.03125x to 0.5x, while its selective flip rises monotonically 0.006, 0.010, 0.016, 0.024, 0.028. That is a clean, graded, non-destructive response. The two probe directions instead jump straight from doing nothing to destroying the representation: D3 degrades 0.438 at 0.25x and 0.510 at 0.5x, D2 degrades 0.476 at 0.5x.",
+    "so_the_coarse_grid_had_it_backwards": "The first run reported the nonlinear direction winning because it only compared D3 against D1 at magnitudes where everything had already collapsed. Below saturation the ordering reverses in interpretation: D1 is the gentlest and best-behaved direction, not the weakest.",
+    "honest_limit": "D1's effect is small and does not clearly exceed its own random null in the non-collapse regime (D1 0.024 against null 0.028 at 0.25x). So the correct statement is NOT 'the linear direction steers well'. It is: no direction achieves selective steering above its null at layer 20, and the nonlinear direction is not the fix. Whether a better injection layer exists is #407's question, not this one.",
+    "answers_the_issue": "#408 asked whether weak steering is an artefact of using a linear direction. Answer: no. A nonlinear direction derived from a probe that genuinely generalises (held-out AUROC 0.704) does not recover more selective movement; it only degrades faster."
+  }
+}

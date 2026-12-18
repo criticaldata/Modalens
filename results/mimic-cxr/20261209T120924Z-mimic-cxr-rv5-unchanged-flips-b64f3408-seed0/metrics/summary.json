@@ -1,0 +1,765 @@
+{
+  "experiment": "RV5 (c): flip rate on label-unchanged trials next to label-changed trials for every arm",
+  "n_boot": 2000,
+  "seed": 0,
+  "primary_label": "asked_finding_label",
+  "labels": {
+    "asked_finding_label": "primary here: the swapped image is labelled yes when the asked finding is in that image's own CheXpert positive set (manifest label column), the same rule that labels the original image; this is the label of results/mimic-cxr/20260905T235737Z-mimic-cxr-asked-finding-rescoring-38b117a6-seed0",
+    "pairs_record_flag": "the discordant_answer field stored with the per-trial outputs. In the per-finding pairs files it is not recomputed for the asked finding: it is the same value for all 13 questions of a pair. The Wave 5 to Wave 7 drivers (decision curve, 13-question LoRA, subgroups) read this field, so manuscript numbers such as report-absent changed accuracy 41.6% are on this flag. Reported for reconciliation only."
+  },
+  "label_comparison": {
+    "n_trials": 41587,
+    "n_trials_where_the_two_swapped_image_labels_differ": 15872,
+    "n_label_changed_asked_finding_label": 8416,
+    "n_label_changed_pairs_record_flag": 18962,
+    "n_changed_under_flag_but_unchanged_under_asked_label": 13209,
+    "n_changed_under_asked_label_but_unchanged_under_flag": 2663,
+    "swapped_positive_share_asked_finding_label": 0.1536537860389064,
+    "swapped_positive_share_pairs_record_flag": 0.39637386683338544,
+    "original_positive_share": 0.15423088946064875,
+    "n_pairs_whose_flag_is_identical_across_all_13_questions": 3199,
+    "n_pairs": 3199
+  },
+  "asked_finding_label": {
+    "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+    "n_trials": 41587,
+    "n_patients": 293,
+    "n_changed": 8416,
+    "n_unchanged": 33171,
+    "definition": "a flip is a different generated answer for the original and the swapped image; on label-unchanged trials both images carry the same label for the asked finding, so every flip there makes exactly one of the two answers wrong",
+    "arms": {
+      "no_report": {
+        "label": "report absent",
+        "n_unchanged": 33171,
+        "n_changed": 8416,
+        "flip_rate_all": {
+          "point": 0.19931709428427152,
+          "low": 0.18758124539522344,
+          "high": 0.2107085944133376,
+          "n": 41587,
+          "num": 8289.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.19480871845889483,
+          "low": 0.18184191706410066,
+          "high": 0.20712472420640776,
+          "n": 33171,
+          "num": 6462.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.21708650190114068,
+          "low": 0.20040357265801978,
+          "high": 0.23492619417420577,
+          "n": 8416,
+          "num": 1827.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.022277783442245847,
+          "low": 0.005081709973742856,
+          "high": 0.04215556664561845
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.1143572198332927,
+          "low": 1.025575513770145,
+          "high": 1.2257534734063529
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5413463567574086,
+          "low": 0.5207895936368908,
+          "high": 0.5631594546979067,
+          "n": 33171,
+          "num": 17957.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.15197009435953093,
+          "low": 0.14014410298512048,
+          "high": 0.1627948570974878
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.1671815589353612,
+          "low": 0.1505021555725718,
+          "high": 0.18453824671207286
+        }
+      },
+      "full": {
+        "label": "report present",
+        "n_unchanged": 33171,
+        "n_changed": 8416,
+        "flip_rate_all": {
+          "point": 0.04426864164282107,
+          "low": 0.04095886128260229,
+          "high": 0.0479193187801064,
+          "n": 41587,
+          "num": 1841.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.042838624099363905,
+          "low": 0.039339635455601,
+          "high": 0.04656613006205651,
+          "n": 33171,
+          "num": 1421.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.04990494296577947,
+          "low": 0.043935446966364235,
+          "high": 0.05641753158611249,
+          "n": 8416,
+          "num": 420.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.007066318866415566,
+          "low": 0.0007800924164294013,
+          "high": 0.01348731607305841
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.1649520500477626,
+          "low": 1.017857208967325,
+          "high": 1.3277898042360132
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.7101082270658104,
+          "low": 0.6953271309621566,
+          "high": 0.7256980766699358,
+          "n": 33171,
+          "num": 23555.0
+        }
+      },
+      "mit2": {
+        "label": "indication-only (trials with an indication section)",
+        "n_unchanged": 31600,
+        "n_changed": 7998,
+        "flip_rate_all": {
+          "point": 0.1458406990252033,
+          "low": 0.13776985995517174,
+          "high": 0.1537248148039033,
+          "n": 39598,
+          "num": 5775.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13873417721518988,
+          "low": 0.12994383764975717,
+          "high": 0.14663046805490904,
+          "n": 31600,
+          "num": 4384.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.17391847961990498,
+          "low": 0.16074396824110654,
+          "high": 0.1875916019431753,
+          "n": 7998,
+          "num": 1391.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.035184302404715095,
+          "low": 0.022591380216389047,
+          "high": 0.049234344427711955
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.2536094790120886,
+          "low": 1.160290867887822,
+          "high": 1.3633771806050476
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5944303797468354,
+          "low": 0.578006438648059,
+          "high": 0.6117596735426514,
+          "n": 31600,
+          "num": 18784.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.09589555311582598,
+          "low": 0.0883379721718274,
+          "high": 0.10311001443395848
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.12401353665412551,
+          "low": 0.11025338024367183,
+          "high": 0.13727338035718334
+        }
+      },
+      "mit2_fallback": {
+        "label": "indication-only (report present where no indication section)",
+        "n_unchanged": 33171,
+        "n_changed": 8416,
+        "flip_rate_all": {
+          "point": 0.1405006372183615,
+          "low": 0.1328084017914066,
+          "high": 0.14788136289579054,
+          "n": 41587,
+          "num": 5843.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13385185855114407,
+          "low": 0.12556889361394546,
+          "high": 0.1413891685518995,
+          "n": 33171,
+          "num": 4440.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.16670627376425856,
+          "low": 0.1539702020409438,
+          "high": 0.18008146102335948,
+          "n": 8416,
+          "num": 1403.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.032854415213114496,
+          "low": 0.02065769545522829,
+          "high": 0.04614168066014068
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.2454535601428425,
+          "low": 1.1524770908781328,
+          "high": 1.3526604166082599
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5998613246510506,
+          "low": 0.5837190354582694,
+          "high": 0.6170635017104718,
+          "n": 33171,
+          "num": 19898.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.09101323445178017,
+          "low": 0.08407021909604231,
+          "high": 0.09773373805315398
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.1168013307984791,
+          "low": 0.10404463028435848,
+          "high": 0.12939862826615559
+        }
+      },
+      "mit3b": {
+        "label": "describe-first",
+        "n_unchanged": 33171,
+        "n_changed": 8416,
+        "flip_rate_all": {
+          "point": 0.18573111789741986,
+          "low": 0.17418857265389562,
+          "high": 0.1973757794070465,
+          "n": 41587,
+          "num": 7724.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.18091103674896747,
+          "low": 0.16889837932665178,
+          "high": 0.19251673221393426,
+          "n": 33171,
+          "num": 6001.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.20472908745247148,
+          "low": 0.18780380445818592,
+          "high": 0.22173297494652697,
+          "n": 8416,
+          "num": 1723.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.023818050703504012,
+          "low": 0.010398344315146383,
+          "high": 0.03840234471492932
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.1316561506225515,
+          "low": 1.05628603048462,
+          "high": 1.2178539071329673
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5689306924723403,
+          "low": 0.5513523471941331,
+          "high": 0.5879780668240898,
+          "n": 33171,
+          "num": 18872.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.13807241264960357,
+          "low": 0.1265514580392332,
+          "high": 0.14932206127482428
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.15482414448669202,
+          "low": 0.138885216755579,
+          "high": 0.17111043096291334
+        }
+      },
+      "lora_full": {
+        "label": "counterfactual LoRA, report present",
+        "n_unchanged": 33171,
+        "n_changed": 8416,
+        "flip_rate_all": {
+          "point": 0.27975088368961454,
+          "low": 0.2620008263880439,
+          "high": 0.29865489197863604,
+          "n": 41587,
+          "num": 11634.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.27264779476048356,
+          "low": 0.25408205706936654,
+          "high": 0.2912055180959897,
+          "n": 33171,
+          "num": 9044.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.30774714828897337,
+          "low": 0.2805724843933418,
+          "high": 0.33749497091576247,
+          "n": 8416,
+          "num": 2590.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.03509935352848981,
+          "low": 0.010427064315418122,
+          "high": 0.06143969999389941
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.128735145499064,
+          "low": 1.0376255581860279,
+          "high": 1.2308905192261717
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5260016279280094,
+          "low": 0.4932440541500386,
+          "high": 0.5624563166476275,
+          "n": 33171,
+          "num": 17448.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.22980917066111967,
+          "low": 0.21230970472320268,
+          "high": 0.2475517356021422
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.2578422053231939,
+          "low": 0.23221995642570797,
+          "high": 0.2868433065769683
+        }
+      },
+      "lora_no_report": {
+        "label": "counterfactual LoRA, report absent",
+        "n_unchanged": 33171,
+        "n_changed": 8416,
+        "flip_rate_all": {
+          "point": 0.2734267920263544,
+          "low": 0.2522561270151599,
+          "high": 0.2961944990915061,
+          "n": 41587,
+          "num": 11371.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.27355219921015345,
+          "low": 0.2532008683435965,
+          "high": 0.2961242457722479,
+          "n": 33171,
+          "num": 9074.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2729325095057034,
+          "low": 0.24465105870613568,
+          "high": 0.30453411213976433,
+          "n": 8416,
+          "num": 2297.0
+        },
+        "changed_minus_unchanged": {
+          "point": -0.0006196897044500327,
+          "low": -0.019093208971128907,
+          "high": 0.02018979531683544
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 0.9977346564705409,
+          "low": 0.9299893924497794,
+          "high": 1.0741755358240819
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.32826866841518193,
+          "low": 0.29234178577024955,
+          "high": 0.3710875051583666,
+          "n": 33171,
+          "num": 10889.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.23071357511078955,
+          "low": 0.2101115533852001,
+          "high": 0.2523752169425039
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.22302756653992395,
+          "low": 0.1956761865099558,
+          "high": 0.2531773776865168
+        }
+      }
+    }
+  },
+  "pairs_record_flag": {
+    "cohort": "MedGemma-27B, MIMIC-CXR test, 13 finding questions",
+    "n_trials": 41587,
+    "n_patients": 293,
+    "n_changed": 18962,
+    "n_unchanged": 22625,
+    "definition": "a flip is a different generated answer for the original and the swapped image; on label-unchanged trials both images carry the same label for the asked finding, so every flip there makes exactly one of the two answers wrong",
+    "arms": {
+      "no_report": {
+        "label": "report absent",
+        "n_unchanged": 22625,
+        "n_changed": 18962,
+        "flip_rate_all": {
+          "point": 0.19931709428427152,
+          "low": 0.18758124539522344,
+          "high": 0.2107085944133376,
+          "n": 41587,
+          "num": 8289.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.20194475138121548,
+          "low": 0.18964248445632884,
+          "high": 0.21402164536014193,
+          "n": 22625,
+          "num": 4569.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.19618183735892838,
+          "low": 0.18277046221031953,
+          "high": 0.2092971930653757,
+          "n": 18962,
+          "num": 3720.0
+        },
+        "changed_minus_unchanged": {
+          "point": -0.005762914022287097,
+          "low": -0.01638247870244447,
+          "high": 0.004658656549523596
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 0.9714629175412025,
+          "low": 0.9208228721564515,
+          "high": 1.0234104515772684
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5069613259668508,
+          "low": 0.4865089522218192,
+          "high": 0.5282121706217792,
+          "n": 22625,
+          "num": 11470.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.15787845303867404,
+          "low": 0.14708362434719793,
+          "high": 0.16862395772619326
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.15167176458179515,
+          "low": 0.14004360422612178,
+          "high": 0.16302949401514213
+        }
+      },
+      "full": {
+        "label": "report present",
+        "n_unchanged": 22625,
+        "n_changed": 18962,
+        "flip_rate_all": {
+          "point": 0.04426864164282107,
+          "low": 0.04095886128260229,
+          "high": 0.0479193187801064,
+          "n": 41587,
+          "num": 1841.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.044066298342541436,
+          "low": 0.039639364343264386,
+          "high": 0.04882916732248766,
+          "n": 22625,
+          "num": 997.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.04451007277713322,
+          "low": 0.04049744901951578,
+          "high": 0.04882703915095697,
+          "n": 18962,
+          "num": 844.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.0004437744345917802,
+          "low": -0.005366794804031945,
+          "high": 0.005994054935331746
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.0100706084078626,
+          "low": 0.8870079366707275,
+          "high": 1.1482319482611996
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.6694806629834255,
+          "low": 0.6536264946667333,
+          "high": 0.6859776213946648,
+          "n": 22625,
+          "num": 15147.0
+        }
+      },
+      "mit2": {
+        "label": "indication-only (trials with an indication section)",
+        "n_unchanged": 21491,
+        "n_changed": 18107,
+        "flip_rate_all": {
+          "point": 0.1458406990252033,
+          "low": 0.13776985995517174,
+          "high": 0.1537248148039033,
+          "n": 39598,
+          "num": 5775.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.14429295984365548,
+          "low": 0.1353629348322229,
+          "high": 0.15303943374270865,
+          "n": 21491,
+          "num": 3101.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.14767769370961506,
+          "low": 0.1387062467882176,
+          "high": 0.15739436196765713,
+          "n": 18107,
+          "num": 2674.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.0033847338659595827,
+          "low": -0.00551642198199084,
+          "high": 0.012237314931467853
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.0234573735934658,
+          "low": 0.96263161899833,
+          "high": 1.0880773182594952
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5554418128518915,
+          "low": 0.5382494886362971,
+          "high": 0.5737772558578353,
+          "n": 21491,
+          "num": 11937.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.10022666150111403,
+          "low": 0.09223156784388857,
+          "high": 0.10787674413915656
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.10316762093248184,
+          "low": 0.09492970191894773,
+          "high": 0.11185890380853879
+        }
+      },
+      "mit2_fallback": {
+        "label": "indication-only (report present where no indication section)",
+        "n_unchanged": 22625,
+        "n_changed": 18962,
+        "flip_rate_all": {
+          "point": 0.1405006372183615,
+          "low": 0.1328084017914066,
+          "high": 0.14788136289579054,
+          "n": 41587,
+          "num": 5843.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.13900552486187845,
+          "low": 0.13038190020510282,
+          "high": 0.14715838318642935,
+          "n": 22625,
+          "num": 3145.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.14228456913827656,
+          "low": 0.13358957884464157,
+          "high": 0.1515745968523785,
+          "n": 18962,
+          "num": 2698.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.0032790442763981076,
+          "low": -0.005382685701335849,
+          "high": 0.01231142223114429
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.023589308983627,
+          "low": 0.9622887524732731,
+          "high": 1.0905226501231358
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5616795580110497,
+          "low": 0.5450061920495478,
+          "high": 0.5796339670529563,
+          "n": 22625,
+          "num": 12708.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.094939226519337,
+          "low": 0.08750177252097972,
+          "high": 0.10225012294472739
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.09777449636114334,
+          "low": 0.0897480131782212,
+          "high": 0.10614947901697024
+        }
+      },
+      "mit3b": {
+        "label": "describe-first",
+        "n_unchanged": 22625,
+        "n_changed": 18962,
+        "flip_rate_all": {
+          "point": 0.18573111789741986,
+          "low": 0.17418857265389562,
+          "high": 0.1973757794070465,
+          "n": 41587,
+          "num": 7724.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.19045303867403315,
+          "low": 0.17799244564042033,
+          "high": 0.20306920028797668,
+          "n": 22625,
+          "num": 4309.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.1800970361776184,
+          "low": 0.16775667040436074,
+          "high": 0.19312105590452255,
+          "n": 18962,
+          "num": 3415.0
+        },
+        "changed_minus_unchanged": {
+          "point": -0.010356002496414746,
+          "low": -0.020893082543771525,
+          "high": -0.00041084107736642485
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 0.9456243777021621,
+          "low": 0.8932195380506739,
+          "high": 0.9978269260471806
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5271160220994475,
+          "low": 0.5090676349293206,
+          "high": 0.5468170190399629,
+          "n": 22625,
+          "num": 11926.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.1463867403314917,
+          "low": 0.13377291904726224,
+          "high": 0.15891963492800584
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.1355869634004852,
+          "low": 0.12373502343411351,
+          "high": 0.14749510878629168
+        }
+      },
+      "lora_full": {
+        "label": "counterfactual LoRA, report present",
+        "n_unchanged": 22625,
+        "n_changed": 18962,
+        "flip_rate_all": {
+          "point": 0.27975088368961454,
+          "low": 0.2620008263880439,
+          "high": 0.29865489197863604,
+          "n": 41587,
+          "num": 11634.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.27266298342541434,
+          "low": 0.2547067396216786,
+          "high": 0.29109923951144795,
+          "n": 22625,
+          "num": 6169.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.2882079949372429,
+          "low": 0.26635401846845774,
+          "high": 0.31237443236676266,
+          "n": 18962,
+          "num": 5465.0
+        },
+        "changed_minus_unchanged": {
+          "point": 0.015545011511828577,
+          "low": -0.004188366342005027,
+          "high": 0.03542484547257533
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 1.0570118147925307,
+          "low": 0.9851197413263335,
+          "high": 1.1329758876443017
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.5160662983425415,
+          "low": 0.4853429149155204,
+          "high": 0.5507491010472426,
+          "n": 22625,
+          "num": 11676.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.2285966850828729,
+          "low": 0.21187584412482155,
+          "high": 0.24564401091030713
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.24369792216010971,
+          "low": 0.22274762647680682,
+          "high": 0.26623685628280236
+        }
+      },
+      "lora_no_report": {
+        "label": "counterfactual LoRA, report absent",
+        "n_unchanged": 22625,
+        "n_changed": 18962,
+        "flip_rate_all": {
+          "point": 0.2734267920263544,
+          "low": 0.2522561270151599,
+          "high": 0.2961944990915061,
+          "n": 41587,
+          "num": 11371.0
+        },
+        "flip_rate_label_unchanged": {
+          "point": 0.279646408839779,
+          "low": 0.258224214918236,
+          "high": 0.3032802609097198,
+          "n": 22625,
+          "num": 6327.0
+        },
+        "flip_rate_label_changed": {
+          "point": 0.26600569560172976,
+          "low": 0.2423517434043345,
+          "high": 0.29191496184814375,
+          "n": 18962,
+          "num": 5044.0
+        },
+        "changed_minus_unchanged": {
+          "point": -0.013640713238049218,
+          "low": -0.029882683583244942,
+          "high": 0.0038695594311518883
+        },
+        "changed_over_unchanged_ratio": {
+          "point": 0.9512215683561145,
+          "low": 0.894374650476175,
+          "high": 1.0142341114597546
+        },
+        "unchanged_both_answers_correct": {
+          "point": 0.309171270718232,
+          "low": 0.2759864142216043,
+          "high": 0.34870294301685384,
+          "n": 22625,
+          "num": 6995.0
+        },
+        "unchanged_flip_minus_report_present": {
+          "point": 0.23558011049723754,
+          "low": 0.21457673358176982,
+          "high": 0.25820821275634215
+        },
+        "changed_flip_minus_report_present": {
+          "point": 0.22149562282459656,
+          "low": 0.19815282467946824,
+          "high": 0.24708974195220415
+        }
+      }
+    }
+  }
+}

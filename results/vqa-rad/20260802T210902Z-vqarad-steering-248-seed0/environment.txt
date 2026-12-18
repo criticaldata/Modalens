@@ -1,0 +1,4 @@
+# VQA-RAD steering (1x H100, offline forward-pass intervention)
+Python 3.12.3
+torch==2.13.0
+transformers==5.14.1

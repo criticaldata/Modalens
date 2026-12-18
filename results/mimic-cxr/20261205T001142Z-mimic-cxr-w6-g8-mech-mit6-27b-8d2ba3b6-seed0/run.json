@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "run_id": "20261205T001142Z-mimic-cxr-w6-g8-mech-mit6-27b-8d2ba3b6-seed0",
+  "status": "completed",
+  "task": "Wave 6 G8 Constructive Mechanistic Loop-Closing: R_L (L=0..61) report-to-image attention mass and Layer-41 visual divergence (1 - cos) on MedGemma-27B Base vs MIT-6 (n=400, 282 patients).",
+  "started_at": "2026-12-04T23:56:16Z",
+  "finished_at": "2026-12-05T00:11:42Z",
+  "git_commit": "8d2ba3b6e6ba3604a8b7e205c971317c878b56b9",
+  "command": [
+    "python scripts/run_wave6_gpu_g8_mech_mit6.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "Instructed Yes/No prompt; Base vs MIT-6 LoRA (r=16, alpha=32) eager attention R_L and Layer-41 hidden cosine divergence",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "Stratified 400-case MIMIC-CXR test subsample (282 patients, 300 decisive)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Patient-disjoint held-out MIMIC-CXR test split (zero overlap with MIT-6 train/val patients)"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B200, 183359 MiB (mit_normal_gpu), eager attn bf16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "b573c71a0ceb84128f2fb17e71d521902978be79e6205bf6f5e6eea4c33dc576"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "43b99490e6620ffee79183ae2baf4cf8575e3e2220eb5c00f63645c83af00c02",
+      "size_bytes": 55228,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "5732fe9e0952f9bc5217f2d473fcbb590c7c6289c52f77722311610911cc48bc",
+      "size_bytes": 437,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "057c13fe4d5320ab9d855361245cb6bb0a1db6fdd4c18cbc7236da6d6c266f22",
+      "size_bytes": 249,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "b573c71a0ceb84128f2fb17e71d521902978be79e6205bf6f5e6eea4c33dc576",
+      "size_bytes": 250,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "base_present_flip": 0.005,
+    "mit6_present_flip": 0.3225,
+    "base_l41_div_present": 0.00030431121587753295,
+    "mit6_l41_div_present": 0.005034136474132538,
+    "l41_div_ratio_mit6_over_base": 16.542724064953546,
+    "base_early_rep_share": 0.8342856262444434,
+    "mit6_early_rep_share": 0.8058174423762489,
+    "delta_early_rep_share": -0.028468183868194587,
+    "base_early_rl": 19.508259746151026,
+    "mit6_early_rl": 14.925841912709434
+  },
+  "limitations": [
+    "Measured under eager attention on the 400-case stratified MIMIC-CXR test subsample matching MIT-5a and NLA L41."
+  ]
+}

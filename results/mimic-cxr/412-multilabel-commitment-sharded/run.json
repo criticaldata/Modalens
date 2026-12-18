@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "run_id": "20260825T210203Z-mimic-multilabel-sharded-80cb0ad9-seed0",
+  "status": "completed",
+  "task": "#412 / #440: multi-label commitment via the #269 open-ended lexicon readout, 600 cases, run as six shards across the full GPU quota and aggregated once on CPU",
+  "started_at": "2026-08-25T17:02:03-04:00",
+  "finished_at": "2026-08-25T17:37:35-04:00",
+  "git_commit": "80cb0ad9c8fc4c73c0782a81ab4a64769f95eba5",
+  "command": [
+    "python3",
+    "scripts/mimic_multilabel_commitment_412.py",
+    "--pairs",
+    "mimic_test.json",
+    "--sample",
+    "600",
+    "--seed",
+    "0",
+    "--max-new-tokens",
+    "96",
+    "--shard",
+    "I",
+    "--num-shards",
+    "6",
+    "--out",
+    "summary.json;",
+    "then",
+    "--from-per-case",
+    "over",
+    "the",
+    "six",
+    "dumps"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit lens off generate()'s own hidden states, output_hidden_states=True, no second forward pass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-open-ended-v1, #269's lexicon, max_new_tokens=96",
+    "answer_labels": [
+      "free-text"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, read in place under DUA",
+    "manifest_sha256": "c8faf48d38e2c62b7ac631d4022ce4c1103b7a5bd240eabc4ef6d6861fdb1885",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 600,
+    "seed": 0,
+    "split_policy": "600 cases sampled at seed 0 from the 3199-pair test cohort, split into 6 shards by stride"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1; billing=8,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "2daaf32d2ab70f05619ec0f63db590853cd96debf3f251c9abbd35f8eacf9167"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary.json",
+      "sha256": "f61f54c9057e5afc4b8f1babec7d6c47f1600f6d15d5409f37c38ceb69a12f9b",
+      "size_bytes": 24580,
+      "committed": true
+    },
+    {
+      "name": "summary_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_per_case.json",
+      "sha256": "b1441a6cda840049783206bbf76f995aea9cc63051e96f5741b40c8126ff30d0",
+      "size_bytes": 7126653,
+      "committed": true
+    },
+    {
+      "name": "summary_shard0of6_meta.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard0of6_meta.json",
+      "sha256": "964f9b79d2415123a7d77ceff01af5341f0a71366824880a2764ed962bde9425",
+      "size_bytes": 289,
+      "committed": true
+    },
+    {
+      "name": "summary_shard0of6_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard0of6_per_case.json",
+      "sha256": "51ae72998ed1b5575f799f5317ed165383de36fea0819dccb35c4628a0f3bd40",
+      "size_bytes": 1188164,
+      "committed": true
+    },
+    {
+      "name": "summary_shard1of6_meta.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard1of6_meta.json",
+      "sha256": "df2a428bb69393bf3334330ba0f652bc0e70da9e3468cd27538ddbb5fef0fbad",
+      "size_bytes": 289,
+      "committed": true
+    },
+    {
+      "name": "summary_shard1of6_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard1of6_per_case.json",
+      "sha256": "a4c29fc843acf9a522b1e249717aa94dff1566b8e1929ce067888027ee70d703",
+      "size_bytes": 1188382,
+      "committed": true
+    },
+    {
+      "name": "summary_shard2of6_meta.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard2of6_meta.json",
+      "sha256": "3a677a4e7e99dee335c59262408b1c2b155ff6676890937defecdce6b492afaf",
+      "size_bytes": 289,
+      "committed": true
+    },
+    {
+      "name": "summary_shard2of6_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard2of6_per_case.json",
+      "sha256": "193e2ef83f24ff7c9b5b06b7429a20bb3706e24ec2d8ddbf6a13dd07a8a2b2ab",
+      "size_bytes": 1188248,
+      "committed": true
+    },
+    {
+      "name": "summary_shard3of6_meta.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard3of6_meta.json",
+      "sha256": "0b6d90e55e688a31cc51bf9970534147c50961308a0c08dfff5a4d4cd26266c8",
+      "size_bytes": 289,
+      "committed": true
+    },
+    {
+      "name": "summary_shard3of6_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard3of6_per_case.json",
+      "sha256": "59b9db6a37d12342975fe625cc1cea8633f583f3d94f669653f70c7f8ee19448",
+      "size_bytes": 1187840,
+      "committed": true
+    },
+    {
+      "name": "summary_shard4of6_meta.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard4of6_meta.json",
+      "sha256": "bb426cdade1d8016d4e98b26791485042531ab0daf4742e74e24575657c6fc01",
+      "size_bytes": 289,
+      "committed": true
+    },
+    {
+      "name": "summary_shard4of6_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard4of6_per_case.json",
+      "sha256": "8d2eaed840217a7e32f0156ac42156ad1eca91380f1d34d47de5713a4eac0dd6",
+      "size_bytes": 1188123,
+      "committed": true
+    },
+    {
+      "name": "summary_shard5of6_meta.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard5of6_meta.json",
+      "sha256": "41663fada796369e0f7557efbffffdf5f404f33df2b3f7f6061454a1fddaf025",
+      "size_bytes": 289,
+      "committed": true
+    },
+    {
+      "name": "summary_shard5of6_per_case.json",
+      "path": "results/mimic-cxr/412-multilabel-commitment-sharded/summary_shard5of6_per_case.json",
+      "sha256": "170bdc109665b4f9eeaa86dae267b3bf17a25b8dac2061faa97267f856b8cc74",
+      "size_bytes": 1187616,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_scored": 600,
+    "n_skipped": 0,
+    "auroc_multilabel_wins": 10,
+    "auroc_binary_wins": 0,
+    "depth_pearson_r": 0.0111,
+    "binary_median_auroc": 0.4674,
+    "binary_at_chance": true,
+    "leakage_sweep_signal_holds": true,
+    "median_auroc_exclude_trailing_1": 0.9899,
+    "median_auroc_exclude_trailing_10": 0.9171,
+    "n_shards": 6
+  },
+  "limitations": [
+    "Six shards ran across two GPU architectures (h200 on mit_normal_gpu, h100 on mit_preemptable) while the superseded single run used one h200. Free generation in bf16 is not bit-identical across architectures, so this is a re-run rather than a reproduction: the headline is unchanged (multi-label wins 10 of 14, binary 0, 600 of 600 scored) but depth_pearson_r moves from -0.0455 to 0.0111. Both are essentially zero and the conclusion is the same; the number itself should not be quoted as stable to three decimals.",
+    "The leakage sweep is a re-analysis of this run's own per-case trajectories, not an independent test set. It shows the signal is not carried by the trailing layers; it cannot show the readout is unbiased in some other way.",
+    "Aggregated once over the union of the six shards' per-case records. No shard aggregated its own slice."
+  ],
+  "supersedes": [
+    "20260816T202919Z-mimic-multilabel-commitment-9d4d4b23-seed0"
+  ]
+}

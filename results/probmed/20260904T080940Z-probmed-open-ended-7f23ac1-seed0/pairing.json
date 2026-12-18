@@ -1,0 +1,18 @@
+{
+  "pairs_sha256": "a1551b410e0a8a99cff36a97eb5b790fc424c84231b92168765a4975533069f3",
+  "n_pairs": 6158,
+  "n_image_groups": 1718,
+  "slice_labels": [
+    "0of2",
+    "1of2"
+  ],
+  "pairing_report": {
+    "n_cases": 14931,
+    "n_groups": 7019,
+    "n_pairs": 6158,
+    "n_gate_cases": 1724,
+    "n_unpaired_cases": 867,
+    "n_surplus_cases": 24
+  },
+  "split_policy": "group-key-sorted deterministic slices; each question pair stays together"
+}

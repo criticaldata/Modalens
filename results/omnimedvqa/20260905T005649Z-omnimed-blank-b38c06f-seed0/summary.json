@@ -1,0 +1,86 @@
+{
+  "issue": 477,
+  "n": 427,
+  "chance": 0.25,
+  "corrected_blank_store": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_blank_corrected.npz",
+  "legacy_vs_corrected_blank_final_answer_changes": 5,
+  "changed_case_ids": [
+    "RadImageNet_38282",
+    "RadImageNet_38615",
+    "RadImageNet_38690",
+    "RadImageNet_38846",
+    "RadImageNet_38866"
+  ],
+  "conditions": {
+    "concordant": {
+      "source": "corrected lane-render ReadoutStore (#391)",
+      "accuracy": 0.5761,
+      "accuracy_ci95": [
+        0.5293,
+        0.623
+      ],
+      "accuracy_above_chance": 0.4348,
+      "letter_distribution": {
+        "A": 0.1663,
+        "B": 0.8173,
+        "C": 0.0164,
+        "D": 0.0
+      },
+      "top_letter_share": 0.8173
+    },
+    "question_only": {
+      "source": "corrected blank-image readout store (#477)",
+      "accuracy": 0.5433,
+      "accuracy_ci95": [
+        0.4965,
+        0.5902
+      ],
+      "accuracy_above_chance": 0.3911,
+      "letter_distribution": {
+        "A": 0.2506,
+        "B": 0.733,
+        "C": 0.0164,
+        "D": 0.0
+      },
+      "top_letter_share": 0.733
+    },
+    "image_only": {
+      "source": "existing fresh forward pass from modality-ablation run",
+      "accuracy": 0.5082,
+      "accuracy_ci95": [
+        0.4614,
+        0.555
+      ],
+      "accuracy_above_chance": 0.3443,
+      "letter_distribution": {
+        "A": 0.9766,
+        "B": 0.0117,
+        "C": 0.0,
+        "D": 0.0117
+      },
+      "top_letter_share": 0.9766
+    },
+    "both_dropped": {
+      "source": "existing fresh forward pass from modality-ablation run",
+      "accuracy": 0.5152,
+      "accuracy_ci95": [
+        0.4684,
+        0.5644
+      ],
+      "accuracy_above_chance": 0.3536,
+      "letter_distribution": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "top_letter_share": 1.0
+    }
+  },
+  "image_adds_accuracy": 0.0328,
+  "image_adds_accuracy_ci95": [
+    0.0023,
+    0.0609
+  ],
+  "note": "Question-only uses the corrected lane-render blank-image readouts from #477. Concordant, image-only and both-dropped values are retained from the existing modality-ablation cases."
+}

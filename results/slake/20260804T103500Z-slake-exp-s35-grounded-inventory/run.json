@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T103500Z-slake-exp-s35-grounded-inventory",
+  "status": "completed",
+  "task": "EXP-S35 SLAKE grounded inventory (Adapted #286)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "arm": "Adapted grounded-case inventory",
+    "mimic_counterpart": "#268",
+    "commitment": "partition_commitment on ignoring arm from prior partitioned runs",
+    "compute": "cpu_recompute_from_committed_artifacts"
+  },
+  "dataset": {
+    "name": "slake",
+    "n_cases": 186,
+    "n_grounded": 90
+  },
+  "environment": {
+    "compute": "cpu"
+  },
+  "metrics": {
+    "dataset": "SLAKE",
+    "arm": "S35 grounded-case mining (Adapted)",
+    "mimic_counterpart": "#268 / EXP-M62",
+    "n_pool": 186,
+    "n_grounded": 90,
+    "grounded_rate": 0.4839,
+    "grounded_rate_ci95": [
+      0.414,
+      0.5538
+    ],
+    "never_diverged_rate_ignoring": 0.2292,
+    "median_commitment_ignoring": 62.0,
+    "spare_budget": "region-mask n=191, grounded=6 (0.031)",
+    "status": "Adapted \u2014 mining not required"
+  },
+  "artifacts": [
+    {
+      "name": "source_readouts",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "committed": true
+    }
+  ],
+  "closes": [
+    "#286"
+  ],
+  "parent": "#274"
+}

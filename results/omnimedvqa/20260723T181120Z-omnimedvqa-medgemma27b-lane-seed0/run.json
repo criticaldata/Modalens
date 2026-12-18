@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "20260723T181120Z-omnimedvqa-medgemma27b-lane-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA MedGemma-27B experiment lane (#186-#197): full 427-pair counterfactual pool, logit-lens, seed 0",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "seed": 0,
+    "note": "Drivers ran ad-hoc on the H100 box and were not committed; this directory is the committed record of their outputs. The cache.npz (223 MB) stays on the box (sha256 below)."
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n_pairs": 427,
+    "cache_sha256": "de52f6b1b3199d0bdd200d644e1b7fe18660fb4e9ffe1a062770e8bea397ca2a"
+  },
+  "environment": {
+    "hardware": "1x H100 80GB per GPU (mit-critical-data-1, brev 8xH100)",
+    "capture_file": "environment.txt"
+  },
+  "artifacts": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha256": "4390cca0cf884c62c9beb0b68ae4469ce278afcc78261ed028c4339f1a4f1835",
+      "size_bytes": 4953,
+      "committed": true
+    },
+    {
+      "name": "analysis.json",
+      "path": "analysis.json",
+      "sha256": "0063abfe1328b6febd4308f0d7d21fe55982a46006bcce94006ed540495d3351",
+      "size_bytes": 2701,
+      "committed": true
+    },
+    {
+      "name": "flip_audit.json",
+      "path": "flip_audit.json",
+      "sha256": "bda73b815814d0b3d5b9c86a8db30782b4d0fcfa8299d4decfc670dd4b816a82",
+      "size_bytes": 4518,
+      "committed": true
+    },
+    {
+      "name": "judge_proxy.json",
+      "path": "judge_proxy.json",
+      "sha256": "0f8bc83f9887111fa30ade9164e0e80a250e9b39710e746166b57ea54088af2b",
+      "size_bytes": 487,
+      "committed": true
+    },
+    {
+      "name": "prompt_robust.json",
+      "path": "prompt_robust.json",
+      "sha256": "9fe35fa2bff693915577d2bddd7ad9f557c20e75f7757cffd75e79e159707a83",
+      "size_bytes": 488,
+      "committed": true
+    },
+    {
+      "name": "steering.json",
+      "path": "steering.json",
+      "sha256": "b94232f9fc87b4ada47c4e43db2c98d4cd5d61cf3c4515c8b367a8191cca0121",
+      "size_bytes": 691,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "8598dd6eb560b0ba6d162da3c726d650ed99275220b0f068d0fb2fe3c249adb5",
+      "size_bytes": 247,
+      "committed": true
+    }
+  ],
+  "limitations": [
+    "Logit-lens, not the tuned lens (GL-03 #50).",
+    "Small grounded n (29/427) caps probe/steering/abstention power (OM-02 #154 pool ceiling).",
+    "Original per-issue drivers ran on the box and are not in the repo; outputs are committed here."
+  ]
+}

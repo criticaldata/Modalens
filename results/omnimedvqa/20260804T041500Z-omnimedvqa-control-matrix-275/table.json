@@ -1,0 +1,124 @@
+{
+  "n": 427,
+  "chance": 0.25,
+  "pool_ceiling": {
+    "raw_qa_rows": 127995,
+    "unusable_rows": 5,
+    "rows_without_image_on_disk": 38994,
+    "usable_cases": 88996,
+    "swap_groups": 66408,
+    "swap_groups_with_more_than_one_row": 8288,
+    "swap_groups_yielding_a_counterfactual": 40,
+    "admissible_counterfactual_cases": 427,
+    "admissible_per_modality": {
+      "Fundus Photography": 336,
+      "CT(Computed Tomography)": 54,
+      "MR (Mag-netic Resonance Imaging)": 27,
+      "X-Ray": 10
+    },
+    "currently_cached": 427,
+    "headroom_multiple": 1.0,
+    "expected_grounded_at_full_pool": 33,
+    "expected_grounded_currently": 33,
+    "dataset_capped": true,
+    "verdict": "HARD CEILING, same shape as VQA-RAD #268. Only 427 admissible counterfactual cases exist in the entire release against 427 already cached (1.0x headroom), so the lane is NOT under-sampled -- the cache already is the whole admissible pool, and the ~9-grounded-test-case ceiling is a property of OmniMedVQA, not of how much we ran. The collapse is structural: 88996 usable rows fall into 66408 swap groups (mean 1.34 rows/group), only 8288 groups hold more than one row, and just 40 contain the needed different-answer + different-image partner. At the measured 7.73% grounded rate that is about 33 grounded cases in total, which is the hard ceiling on every grounded statistic in this lane. Mining more GPU at it cannot help; report n as a ceiling with a CI in every cell, exactly as VQA-RAD does."
+  },
+  "rows": [
+    {
+      "arm": "base: concordant accuracy",
+      "mimic_ref": "-",
+      "metric": "vs own ground truth (chance 0.25)",
+      "value": "0.578 [0.532, 0.625]",
+      "n": 427,
+      "status": "run"
+    },
+    {
+      "arm": "base: image-ignoring rate",
+      "mimic_ref": "-",
+      "metric": "readout image-ignoring",
+      "value": "0.9227",
+      "n": 427,
+      "status": "run (text-dominant regime)"
+    },
+    {
+      "arm": "#264 steering positive control",
+      "mimic_ref": "#264",
+      "metric": "answer-axis flip @scale4.0/L45 (magnitude-matched random null 0.83)",
+      "value": "0.185 [0.150, 0.222]",
+      "n": 427,
+      "status": "run \u2014 CONTROL FAILS: the random null flips MORE than the answer axis, i.e. disruption not steering, so no ceiling is established"
+    },
+    {
+      "arm": "#265 text-side symmetry",
+      "mimic_ref": "#265",
+      "metric": "question-swap / option-swap answer-change vs image-swap flip 0.0773; paired text-minus-image 0.1546 [0.1124, 0.1991]",
+      "value": "0.232 [0.192, 0.272] / 0.044 [0.026, 0.066]",
+      "n": 427,
+      "status": "adapted (no report exists; question + option-set swap) \u2014 text moves answers 3x more than the image"
+    },
+    {
+      "arm": "#266 modality ablation",
+      "mimic_ref": "#266",
+      "metric": "image adds accuracy (concordant - text-only), paired",
+      "value": "0.042 [0.012, 0.073]",
+      "n": 427,
+      "status": "run (blank condition reused from the #194 cache)"
+    },
+    {
+      "arm": "#267 attention knockout",
+      "mimic_ref": "#267",
+      "metric": "all-layers image-attn knockout (peak layer 8 0.077); count-matched random-key control 0.829",
+      "value": "0.082 [0.0562, 0.1101]",
+      "n": 427,
+      "status": "run \u2014 blocking every image token barely moves the answer while blocking a comparable mass of text moves almost all of it; the control is conservative (image tokens are 79% of the prompt)"
+    },
+    {
+      "arm": "#268 grounded-case mining",
+      "mimic_ref": "#268",
+      "metric": "admissible pool (40 of 66408 swap groups yield a counterfactual)",
+      "value": "427 cases = the whole release (1.0x headroom); ~33 grounded",
+      "n": 427,
+      "status": "run \u2014 HARD CEILING, mining cannot add power"
+    },
+    {
+      "arm": "#269 open-ended generation",
+      "mimic_ref": "#269",
+      "metric": "free-gen accuracy over 426 answered (chance 0.25); agreement with the constrained greedy letter 1.000",
+      "value": "0.575 [0.528, 0.622]",
+      "n": 427,
+      "status": "run (frozen rule + option-text match + prob floor; all 427 mapped)"
+    },
+    {
+      "arm": "#270 clinical consequence",
+      "mimic_ref": "#270",
+      "metric": "concordant - discordant accuracy drop (chance 0.25)",
+      "value": "0.122 [0.030, 0.208]",
+      "n": 427,
+      "status": "adapted (accuracy vs each condition's own ground truth, by modality + question type)"
+    },
+    {
+      "arm": "#271 abstention / AURC",
+      "mimic_ref": "#271",
+      "metric": "AURC max-softmax 0.4258 vs probe 0.3432 (lower better; probe CV grouped on 40 swap groups, layer pinned 45)",
+      "value": "n_grounded 33",
+      "n": 427,
+      "status": "run"
+    },
+    {
+      "arm": "#272 corruption dose-response",
+      "mimic_ref": "#272",
+      "metric": "accuracy clean -> max corruption",
+      "value": "blur 0.58->0.56 noise 0.58->0.57 occlusion 0.58->0.54",
+      "n": 427,
+      "status": "run (blur/noise/occlusion ladders); a flat curve is the expected result in a 92%-ignoring lane"
+    },
+    {
+      "arm": "#273 frozen replication",
+      "mimic_ref": "#273",
+      "metric": "pre-registered 50/50 swap-group split, dev vs held-out",
+      "value": "1/3 headline statistics replicate (dev point inside the replication half's 95% CI), and 2/2 of the per-modality commitment medians that clear n>=5 on both sides. Read that against ",
+      "n": 427,
+      "status": "run \u2014 read against the ceiling: ~16 grounded cases per side"
+    }
+  ]
+}

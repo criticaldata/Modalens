@@ -1,0 +1,7 @@
+{
+  "schema": "probmed-question-swap-condition-accuracy-v1",
+  "pairs_sha256": "a1551b410e0a8a99cff36a97eb5b790fc424c84231b92168765a4975533069f3",
+  "n_pairs": 6158,
+  "split_policy": "full ProbMed test split; each gt question is paired with its same-image hallucinated question",
+  "store_sha256": "496f72afd04aa0e59419c8e6d9b76e27a10ab8f9945129aa2719db0074793378"
+}

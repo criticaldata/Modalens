@@ -1,0 +1,4 @@
+# ProbMed #307 open-ended generation; two H100 slices
+# Python 3.12.3
+# Hardware: NVIDIA H100 80GB HBM3; GPU IDs 3,4
+# Finished: 2026-09-04T08:09:53Z

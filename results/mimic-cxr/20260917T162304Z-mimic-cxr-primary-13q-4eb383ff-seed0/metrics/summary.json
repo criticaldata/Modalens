@@ -1,0 +1,251 @@
+{
+  "source_record": "20260906T112617Z-mimic-cxr-all14-instructed-eb299666-seed0",
+  "n_boot": 2000,
+  "seed": 0,
+  "n_patients": 293,
+  "sets": {
+    "real13": {
+      "label": "13 finding-specific questions",
+      "n_trials": 41587,
+      "readouts": {
+        "readout": {
+          "label": "lowercase first token",
+          "n_flips_present": 1984,
+          "n_flips_absent": 8355,
+          "flip_present": {
+            "point": 0.04770721619736937,
+            "low": 0.044004000385579334,
+            "high": 0.05155375803236637
+          },
+          "flip_absent": {
+            "point": 0.20090412869406304,
+            "low": 0.18808247680703047,
+            "high": 0.21267231557251304
+          },
+          "difference": {
+            "point": 0.15319691249669368,
+            "low": 0.14217391776389654,
+            "high": 0.16402627835040898
+          },
+          "ratio": {
+            "point": 4.211189516129032,
+            "low": 3.9126008526040525,
+            "high": 4.547462495952289
+          }
+        },
+        "family": {
+          "label": "token family",
+          "n_flips_present": 1855,
+          "n_flips_absent": 8316,
+          "flip_present": {
+            "point": 0.04460528530550412,
+            "low": 0.041416286094635324,
+            "high": 0.048247894470182975
+          },
+          "flip_absent": {
+            "point": 0.1999663356337317,
+            "low": 0.18827914167107904,
+            "high": 0.21158929750339836
+          },
+          "difference": {
+            "point": 0.15536105032822758,
+            "low": 0.14507981450185345,
+            "high": 0.16525198444310968
+          },
+          "ratio": {
+            "point": 4.483018867924528,
+            "low": 4.2023084868846645,
+            "high": 4.77679480386366
+          }
+        },
+        "generated": {
+          "label": "generated answer",
+          "n_flips_present": 1842,
+          "n_flips_absent": 8289,
+          "flip_present": {
+            "point": 0.044292687618727004,
+            "low": 0.0409943099748169,
+            "high": 0.04795565156137791
+          },
+          "flip_absent": {
+            "point": 0.19931709428427152,
+            "low": 0.18758124539522344,
+            "high": 0.2107085944133376
+          },
+          "difference": {
+            "point": 0.1550244066655445,
+            "low": 0.144723593967311,
+            "high": 0.16472789333211985
+          },
+          "ratio": {
+            "point": 4.5,
+            "low": 4.207913168276475,
+            "high": 4.806516940528568
+          }
+        }
+      }
+    },
+    "composite": {
+      "label": "composite question alone",
+      "n_trials": 3199,
+      "readouts": {
+        "readout": {
+          "label": "lowercase first token",
+          "n_flips_present": 93,
+          "n_flips_absent": 925,
+          "flip_present": {
+            "point": 0.02907158487027196,
+            "low": 0.021955373916290356,
+            "high": 0.03681983005713704
+          },
+          "flip_absent": {
+            "point": 0.289152860268834,
+            "low": 0.2548197011780481,
+            "high": 0.3235584053873529
+          },
+          "difference": {
+            "point": 0.2600812753985621,
+            "low": 0.22297218921231832,
+            "high": 0.2975963869288509
+          },
+          "ratio": {
+            "point": 9.946236559139786,
+            "low": 7.386475495307613,
+            "high": 13.798188405797097
+          }
+        },
+        "family": {
+          "label": "token family",
+          "n_flips_present": 69,
+          "n_flips_absent": 1102,
+          "flip_present": {
+            "point": 0.021569240387621133,
+            "low": 0.016205866877137598,
+            "high": 0.02708219796474691
+          },
+          "flip_absent": {
+            "point": 0.34448265082838386,
+            "low": 0.31270587812954775,
+            "high": 0.37516721427505056
+          },
+          "difference": {
+            "point": 0.3229134104407627,
+            "low": 0.29312309586530216,
+            "high": 0.35185208755946623
+          },
+          "ratio": {
+            "point": 15.971014492753621,
+            "low": 12.755132575757576,
+            "high": 21.02008928571428
+          }
+        },
+        "generated": {
+          "label": "generated answer",
+          "n_flips_present": 68,
+          "n_flips_absent": 1091,
+          "flip_present": {
+            "point": 0.021256642700844014,
+            "low": 0.015752721261891783,
+            "high": 0.027056746335855916
+          },
+          "flip_absent": {
+            "point": 0.3410440762738356,
+            "low": 0.3097237913367698,
+            "high": 0.37159602816498727
+          },
+          "difference": {
+            "point": 0.31978743357299155,
+            "low": 0.28967117669975695,
+            "high": 0.3483789467763988
+          },
+          "ratio": {
+            "point": 16.044117647058826,
+            "low": 12.702321428571429,
+            "high": 21.348314108251994
+          }
+        }
+      }
+    },
+    "all14": {
+      "label": "all 14 questions",
+      "n_trials": 44786,
+      "readouts": {
+        "readout": {
+          "label": "lowercase first token",
+          "n_flips_present": 2077,
+          "n_flips_absent": 9280,
+          "flip_present": {
+            "point": 0.04637609967400527,
+            "low": 0.04286157141227426,
+            "high": 0.05009903815732781
+          },
+          "flip_absent": {
+            "point": 0.2072076095208324,
+            "low": 0.19457209643435505,
+            "high": 0.21932663508169786
+          },
+          "difference": {
+            "point": 0.16083150984682712,
+            "low": 0.14932774403048443,
+            "high": 0.1722366362113564
+          },
+          "ratio": {
+            "point": 4.467982667308617,
+            "low": 4.1322255133853805,
+            "high": 4.840906999538251
+          }
+        },
+        "family": {
+          "label": "token family",
+          "n_flips_present": 1924,
+          "n_flips_absent": 9418,
+          "flip_present": {
+            "point": 0.04295985352565534,
+            "low": 0.03986086440910004,
+            "high": 0.04638169992627179
+          },
+          "flip_absent": {
+            "point": 0.21028892957620685,
+            "low": 0.19790068566327887,
+            "high": 0.22266517109355247
+          },
+          "difference": {
+            "point": 0.1673290760505515,
+            "low": 0.1565267815098976,
+            "high": 0.1781084319351164
+          },
+          "ratio": {
+            "point": 4.895010395010395,
+            "low": 4.5912287916039265,
+            "high": 5.213003427011418
+          }
+        },
+        "generated": {
+          "label": "generated answer",
+          "n_flips_present": 1910,
+          "n_flips_absent": 9380,
+          "flip_present": {
+            "point": 0.04264725583887822,
+            "low": 0.03957735110003036,
+            "high": 0.04607927731676961
+          },
+          "flip_absent": {
+            "point": 0.20944045014066895,
+            "low": 0.19697706462081585,
+            "high": 0.22131173967519388
+          },
+          "difference": {
+            "point": 0.16679319430179074,
+            "low": 0.15590977798673794,
+            "high": 0.17716322359152628
+          },
+          "ratio": {
+            "point": 4.9109947643979055,
+            "low": 4.606187175656203,
+            "high": 5.2331283317185395
+          }
+        }
+      }
+    }
+  }
+}

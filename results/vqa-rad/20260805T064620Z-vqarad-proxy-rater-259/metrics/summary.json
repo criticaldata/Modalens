@@ -1,0 +1,36 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "seed": 0,
+  "n_rows": 266,
+  "n_questions": 92,
+  "proxy_rater": "VQA-RAD's own answer key: a closed yes/no question asked of several images is image-decisive iff the recorded answers differ across those images",
+  "auto_label": "model answer unchanged when the image is swapped for another image of the same question = image-ignoring",
+  "raw_agreement": 0.7256,
+  "cohens_kappa": 0.4303,
+  "cohens_kappa_ci95_question_clustered": [
+    0.2467,
+    0.5803
+  ],
+  "contingency": {
+    "proxy_ignoring_auto_ignoring": 124,
+    "proxy_ignoring_auto_grounded": 26,
+    "proxy_grounded_auto_ignoring": 47,
+    "proxy_grounded_auto_grounded": 69
+  },
+  "by_stratum": {
+    "image_decisive": {
+      "n_rows": 116,
+      "n_questions": 32,
+      "accuracy_on_own_image": 0.75,
+      "auto_image_ignoring_rate": 0.4052
+    },
+    "image_non_decisive": {
+      "n_rows": 150,
+      "n_questions": 60,
+      "accuracy_on_own_image": 0.7667,
+      "auto_image_ignoring_rate": 0.8267
+    }
+  },
+  "measures": "construct alignment between the automatic image-swap label and a dataset-derived judgement of whether the image is needed. On decisive questions the swap partner carries the opposite answer, so a grounded model must change its answer; on non-decisive questions the partner carries the same answer, so it must not. Kappa 1 = perfectly grounded, 0 = no better than chance alignment."
+}

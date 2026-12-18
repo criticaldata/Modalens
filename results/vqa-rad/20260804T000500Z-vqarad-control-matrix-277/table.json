@@ -1,0 +1,135 @@
+{
+  "n": 52,
+  "pool_ceiling": {
+    "decisive_questions": 32,
+    "current_pairs": 26,
+    "current_cases": 52,
+    "leakage_safe_max_pairs": 33,
+    "leakage_safe_max_cases": 66,
+    "unsafe_upper_bound_pairs": 42,
+    "unsafe_upper_bound_cases": 84,
+    "verdict": "HARD CEILING. VQA-RAD holds only 32 image-decisive yes/no questions, so the leakage-safe pool tops out at 66 cases (52 currently cached): +14 cases, negligible for power. Report n as a hard ceiling with a CI in every cell (#277 DoD item 1); no probe/steering point estimate without one."
+  },
+  "rows": [
+    {
+      "arm": "base: prediction flip rate",
+      "mimic_ref": "-",
+      "metric": "flip rate (grounded signal)",
+      "value": "0.615 [0.481, 0.750]",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "base: image-ignoring rate",
+      "mimic_ref": "-",
+      "metric": "auto image-ignoring rate",
+      "value": "0.385 [0.250, 0.519]",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "base: commitment layer",
+      "mimic_ref": "-",
+      "metric": "median depth, diverged-only (partition_commitment)",
+      "value": "62.0 [62.0, 62.0]",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "base: image-ignoring probe",
+      "mimic_ref": "-",
+      "metric": "OOF balanced acc (stability IQR); null 0.444",
+      "value": "0.52 [0.5, 0.55]",
+      "n": 52,
+      "status": "run (at chance)"
+    },
+    {
+      "arm": "#264 steering positive control",
+      "mimic_ref": "#264",
+      "metric": "answer-axis DOM flip @scale4/L40 (random null 0.12)",
+      "value": "0.500 [0.365, 0.635]",
+      "n": 52,
+      "status": "run; answer axis flips 50% against a 12% random null \u2014 ceiling established (degradation not measured in this arm)"
+    },
+    {
+      "arm": "#265 report-swap symmetry",
+      "mimic_ref": "#265",
+      "metric": "question-swap answer-change (image-swap flip 0.6154)",
+      "value": "0.269 [0.154, 0.385]",
+      "n": 52,
+      "status": "run (image-anchored: text swap moves answers less than the image swap)"
+    },
+    {
+      "arm": "#266 modality ablation",
+      "mimic_ref": "#266",
+      "metric": "image adds accuracy (concordant - text-only), paired",
+      "value": "0.192 [0.038, 0.346]",
+      "n": 52,
+      "status": "run (4 conditions)"
+    },
+    {
+      "arm": "#266 modality ablation",
+      "mimic_ref": "#266",
+      "metric": "accuracy concordant / text-only / image-only / both-dropped",
+      "value": "0.73 / 0.54 / 0.50 / 0.50",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "#267 attention knockout",
+      "mimic_ref": "#267",
+      "metric": "image-attn knockout answer-change: peak layer 23, all-layers 0.4808 vs random-key 0.5192",
+      "value": "0.346",
+      "n": 52,
+      "status": "run; image knockout 0.9x the control, which saturates by masking nearly all text \u2014 the arm bounds image reliance from below rather than separating image vs text at n=52"
+    },
+    {
+      "arm": "#268 grounded-case mining",
+      "mimic_ref": "#268",
+      "metric": "leakage-safe pool ceiling (32 image-decisive questions)",
+      "value": "66 cases max (52 cached)",
+      "n": 52,
+      "status": "run"
+    },
+    {
+      "arm": "#269 open-ended generation",
+      "mimic_ref": "#269",
+      "metric": "unmapped 0.9231, abstain 1.0",
+      "value": "no mappable yes/no",
+      "n": 52,
+      "status": "run; MedGemma answers in prose, so the strict leading-token rule + 0.5 floor yields no yes/no \u2014 the constrained readout is the proxy (full-text-scan rule is the follow-up)"
+    },
+    {
+      "arm": "#270 clinical consequence",
+      "mimic_ref": "#270",
+      "metric": "accuracy by question type (>=3 cases)",
+      "value": "ABN 0.833 [0.500, 1.000], MODALITY 1.000 [1.000, 1.000], PRES 0.593 [0.407, 0.778], SIZE 0.818 [0.545, 1.000]",
+      "n": 52,
+      "status": "adapted (per-category accuracy on the blank-ablation real-image answers)"
+    },
+    {
+      "arm": "#271 abstention / AURC",
+      "mimic_ref": "#271",
+      "metric": "AURC probe 0.1989 vs max-prob 0.1336 (lower=better)",
+      "value": "probe worse than baseline; concordant acc 0.7308 (CI pending per-case)",
+      "n": 52,
+      "status": "run (#249); CI pending per-case re-run"
+    },
+    {
+      "arm": "#272 corruption dose-response",
+      "mimic_ref": "#272",
+      "metric": "occlusion full-cover answer-change; accuracy clean->max (blur/noise/occlusion)",
+      "value": "0.385 [0.250, 0.519]; blur 0.73->0.67 noise 0.73->0.58 occlusion 0.73->0.54",
+      "n": 52,
+      "status": "run (blur/noise/occlusion ladders); monotone, grounded"
+    },
+    {
+      "arm": "#273 frozen replication",
+      "mimic_ref": "#273",
+      "metric": "held-out replication",
+      "value": "-",
+      "n": 52,
+      "status": "BLOCKED: leakage-safe pool caps at 66; a frozen protocol replicates nothing at this n (#268)"
+    }
+  ]
+}

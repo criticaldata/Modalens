@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T092121Z-omnimedvqa-modality-order-333-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA modality-order ablation (#333; mirrors VQA-RAD #347 / MIMIC EXP-M43)",
+  "started_at": "2026-08-26T19:40:37Z",
+  "finished_at": "2026-08-26T19:44:07Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_modality_order.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_modality_order.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "8daafd395a70f1d75fa14f33c36b2d6cd344dec492ac0d354ab15e2dd1aa97d0"
+  },
+  "artifacts": [],
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "chance": 0.25,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "orders": "[\"question_first\", \"image_first\"]",
+    "baseline_order": "question_first",
+    "per_order.question_first.accuracy.point": 0.5761,
+    "per_order.question_first.accuracy.ci95[0]": 0.5293,
+    "per_order.question_first.accuracy.ci95[1]": 0.623,
+    "per_order.question_first.image_ignoring_rate.point": 0.9321,
+    "per_order.question_first.image_ignoring_rate.ci95[0]": 0.9063,
+    "per_order.question_first.image_ignoring_rate.ci95[1]": 0.9555,
+    "per_order.question_first.flip_rate.point": 0.0679,
+    "per_order.question_first.flip_rate.ci95[0]": 0.0445,
+    "per_order.question_first.flip_rate.ci95[1]": 0.0937,
+    "per_order.image_first.accuracy.point": 0.5574,
+    "per_order.image_first.accuracy.ci95[0]": 0.5105,
+    "per_order.image_first.accuracy.ci95[1]": 0.6042,
+    "per_order.image_first.image_ignoring_rate.point": 0.8595,
+    "per_order.image_first.image_ignoring_rate.ci95[0]": 0.8267,
+    "per_order.image_first.image_ignoring_rate.ci95[1]": 0.8923,
+    "per_order.image_first.flip_rate.point": 0.1405,
+    "per_order.image_first.flip_rate.ci95[0]": 0.1077,
+    "per_order.image_first.flip_rate.ci95[1]": 0.1733,
+    "answer_change_rate_between_orders.point": 0.1499,
+    "answer_change_rate_between_orders.ci95[0]": 0.1171,
+    "answer_change_rate_between_orders.ci95[1]": 0.185,
+    "image_ignoring_delta_image_first_minus_question_first.point": -0.0726,
+    "image_ignoring_delta_image_first_minus_question_first.ci95[0]": -0.1124,
+    "image_ignoring_delta_image_first_minus_question_first.ci95[1]": -0.0328,
+    "verdict": "order-sensitive: image-ignoring falls 0.073, 0.932 (question_first) -> 0.859 (image_first) -- the lane's question_first rendering inflates its own ignoring rate, so the number is at least partly a rendering artifact"
+  },
+  "limitations": [
+    "The 7.3pp fall under image_first is measured at n=427 with a paired bootstrap; the lane's committed numbers all use question_first, which per-dataset convention #391 makes explicit.",
+    "Baseline cells reproduce the corrected lane exactly (acc 0.5761, ignoring 0.9321), tying this arm to the #397 re-run set.",
+    "Chance framing caveat (#432): 390/427 admissible pairs carry two options, so per-case chance is 1/k (pooled 0.478), not the flat 0.25 this record's chance field states. Rates here are unaffected; chance-referenced readings should use the per-case k recorded in the #432 evidence bundle.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T092121Z-omnimedvqa-modality-order-333-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

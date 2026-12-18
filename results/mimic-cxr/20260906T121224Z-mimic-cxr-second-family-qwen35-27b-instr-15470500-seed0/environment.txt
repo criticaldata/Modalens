@@ -1,0 +1,12 @@
+# Captured from inside the job, 2026-09-06.
+scheduler: SLURM job 22112603, restarts 0
+partition: mit_preemptable   gres: gpu:h100:1   mem: 100G   time: 04:00:00
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB
+node: node2642
+window: 2026-09-06T12:08:09Z to 2026-09-06T14:19:04Z (this job; per-cell windows in the cell JSONs)
+repo HEAD at run time: 15470500eacad7542bc9077cadfe3aeac93443d9 (worktree /orcd/scratch/orcd/011/sebasmos/modalens-wt/family3, branch exp/mimic-third-family)
+launcher: slurm/72-generalization-families.sh (ARM=qwen27)
+driver flags: --arch qwen3vl --answer-instruction --generate 8 --max-pixels 802816
+model cache: /home/sebasmos/orcd/pool/.huggingface/hub/models--Qwen--Qwen3.5-27B/snapshots/b7ca741b86de18df552fd2cc952861e04621a4bd
+python 3.11.15 torch 2.10.0+cu128 transformers 5.3.0 fla False torchvision False
+sacct: 2026-09-06T08:08:07 2026-09-06T10:19:10 02:11:03 COMPLETED node2642 (job 22112603, no requeue)

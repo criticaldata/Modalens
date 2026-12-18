@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T210902Z-vqarad-steering-248-seed0",
+  "status": "completed",
+  "task": "VQA-RAD DOM steering (#248) + random-direction null (CT-01 #251 part 2)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "intervention": "real forward-pass hook adds scale*direction to the last-token residual at the layer",
+    "layer": 40,
+    "recipe_layer_degenerate": 61,
+    "direction": "difference_of_means(grounded - ignoring); random null magnitude-matched",
+    "note": "the ignoring-commitment recipe clamps to layer 61 (grounded cases never reconverge) where the direction is negligible; cached float16 residuals also overflow at ~50-56. Steer at layer 40 (deepest reliable strong direction, dom_norm 3483 ~ OmniMedVQA's 3800 at layer 45)."
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_pairs": 52,
+    "n_ignoring": 20
+  },
+  "environment": {
+    "hardware": "1x H100 (mit-critical-data-1, brev, offline)",
+    "driver": "scripts/vqarad_steering.py"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "layer": 40,
+    "recipe_layer_degenerate": 61,
+    "n": 52,
+    "n_ignoring": 20,
+    "n_correct_baseline": 34,
+    "dom_norm": 3482.91,
+    "baseline_accuracy": 0.6538,
+    "steering_diff_of_means": [
+      {
+        "scale": 1.0,
+        "flip_among_ignoring": 0.1,
+        "degradation": 0.0588
+      },
+      {
+        "scale": 2.0,
+        "flip_among_ignoring": 0.1,
+        "degradation": 0.0588
+      },
+      {
+        "scale": 4.0,
+        "flip_among_ignoring": 0.1,
+        "degradation": 0.0588
+      }
+    ],
+    "null_random_direction": [
+      {
+        "scale": 1.0,
+        "flip_among_ignoring": 0.0,
+        "degradation": 0.0
+      },
+      {
+        "scale": 2.0,
+        "flip_among_ignoring": 0.0,
+        "degradation": 0.0
+      },
+      {
+        "scale": 4.0,
+        "flip_among_ignoring": 0.05,
+        "degradation": 0.0
+      }
+    ]
+  },
+  "headline": "Weak-but-real IV result: the 'look at image' direction flips 10%% of ignoring cases (2/20) at all scales vs the random null's 0-5%%, at 5.9%% degradation on already-correct cases. The random null (CT-01 #251) stays below DOM, so the steering control holds. Small effect, flat in scale.",
+  "limitations": [
+    "SUPERSEDED by 20260805T170451Z-vqa-rad-steering-81f0673-seed0. The metrics in this record were computed with the double-normed final readout (#382/#388): Gemma3 returns hidden_states[-1] with the decoder norm already applied, so head(norm(...)) normed twice. This record is kept unchanged so the supersedes pointer resolves and the before/after is auditable -- do not cite these numbers.",
+    "52-case pool, only 20 ignoring cases (2-case flips). Logit-lens (#252). The commitment-layer steering recipe degenerates on this grounded dataset; layer 40 chosen a priori by direction strength."
+  ],
+  "superseded_by": "20260805T170451Z-vqa-rad-steering-81f0673-seed0"
+}

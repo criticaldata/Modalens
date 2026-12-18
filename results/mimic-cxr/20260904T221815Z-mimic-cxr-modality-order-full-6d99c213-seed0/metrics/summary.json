@@ -1,0 +1,20 @@
+{
+  "experiment": "EXP-M43 #98 modality order, full test cohort",
+  "n_cases": 3199,
+  "n_patients": 293,
+  "image_first_flip_rate": 0.014066895904970303,
+  "text_first_flip_rate": 0.028446389496717725,
+  "paired_difference": 0.014379493591747422,
+  "difference_ci95": [
+    0.0058591397647109415,
+    0.022833274724529055
+  ],
+  "ratio": 2.022222222222222,
+  "n_boot": 10000,
+  "prior_subset_n200": {
+    "image_first": 0.03,
+    "text_first": 0.165,
+    "ratio": 5.5
+  },
+  "note": "The 200-case subset put the gap at 5.5x. On the full cohort it is 2.0x; the direction replicates and the magnitude does not."
+}

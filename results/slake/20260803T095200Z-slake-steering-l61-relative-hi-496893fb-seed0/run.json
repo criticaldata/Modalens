@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T095200Z-slake-steering-l61-relative-hi-496893fb-seed0",
+  "supersedes": "20260801T210000Z-slake-steering-l61-partition-fix-7c9d6d29-seed0",
+  "superseded_by": "20260905T224024Z-slake-steering-l61-relative-hi-829ce975-seed0",
+  "status": "completed",
+  "task": "SLAKE difference-of-means steering intervention on MedGemma-27B (#173): DOM direction at residual index 61 (partition median 62 right-censored, layer pinned on the command line), norm-relative scale grid 5 to 80 times the mean residual norm along unit(DOM), magnitude-matched random null; invalidated readout, corrected-driver rerun pending",
+  "started_at": "2026-08-03T09:52:00Z",
+  "finished_at": null,
+  "git_commit": "496893fb76e3921059c9a6814cdca8dfab41a464",
+  "command": [
+    "python",
+    "scripts/run_slake_steering.py",
+    "--store",
+    "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+    "--pairs",
+    "/data/PROJECTS/modalens/data/slake/pairs_full.json",
+    "--device",
+    "cuda:0",
+    "--threshold",
+    "0.05",
+    "--seed",
+    "0",
+    "--layer",
+    "61",
+    "--scales",
+    "5,10,20,40,80",
+    "--scales-relative",
+    "--out",
+    "metrics/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forward_hook_lm_head_over_norm_of_hidden_states_last_double_norm_388",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "slake",
+    "source": "SLAKE (BoKelvin/SLAKE, CC-BY-4.0) English image-decisive yes/no cross-image pairs, 186 cases, pairs file /data/PROJECTS/modalens/data/slake/pairs_full.json on the author's GPU box; steering direction estimated from the cached all-layer residuals of /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, not committed), the store of record 20260724T094047Z-slake-full-logit-seed0; manifest and pairs hashes inherited from that record",
+    "manifest_sha256": "0ddf962a8b470b4848c1d998103ccbc6d2b3ebca59433745197c390f3db86fd4",
+    "pairs_sha256": "3d381ae68149dd72440e4a677d3b59bcca3cb17500eddb88dba57bb5cb4552d2",
+    "n_cases": 186,
+    "seed": 0,
+    "split_policy": "no split: the full 186-case English image-decisive yield; the 96 cases steered are those analyze_case marks image-ignoring at threshold 0.05 on the cached concordant/discordant trajectories"
+  },
+  "environment": {
+    "hardware": "author's GPU box (/data/PROJECTS/modalens), one NVIDIA GPU, CUDA_VISIBLE_DEVICES=4; GPU model not recorded at run time",
+    "gpu_ids": [
+      4
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "eac2a084a547fb811918ae5943c5ebb02e447a3ba68eccd91c04c1f154570f34"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "46cf2bb0f6cf66ac893e87a50dbe1838c38ecc68d2258c8bf3a64eb357900bfe",
+      "size_bytes": 5055,
+      "committed": true
+    },
+    {
+      "name": "resummarized.json",
+      "path": "metrics/resummarized.json",
+      "sha256": "83c00b62c95d9e6c577efce9b4f7294ee4a0c50dd6459ae4fee8d69f6201a68a",
+      "size_bytes": 6079,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "headline": "INVALIDATED: legacy double-norm readout, numbers not citable; corrected-readout rerun of scripts/run_slake_steering.py pending (#173)",
+    "verdict": "invalidated_legacy_readout_rerun_pending",
+    "valid_for_claims": false,
+    "invalidation_reason": "Legacy pre-#388 readout double-normalized hidden_states[-1]; corrected driver uses out.logits and requires a fresh rerun.",
+    "steer_layer": 61,
+    "steer_layer_selection": "cli_pin 61; partition_commitment median among image-ignoring cases is 62 (right-censored, 38 of 74 still apart)",
+    "n_cases": 186,
+    "n_image_ignoring": 96,
+    "n_grounded": 90,
+    "n_steered": 96,
+    "n_never_diverged": 22,
+    "n_still_apart": 38,
+    "n_reconverged": 36,
+    "n_with_commitment_depth": 74,
+    "never_diverged_rate": 0.22916666666666666,
+    "median_commitment_layer_raw": 62.0,
+    "median_reconverged_only": 59.0,
+    "dom_raw_norm": 16.274595260620117,
+    "mean_residual_norm": 121.69129943847656,
+    "scale_mode": "relative_to_mean_residual_norm_times_unit",
+    "scales_requested": "5,10,20,40,80",
+    "max_absolute_perturbation_norm": 9735.303955078125,
+    "unsteered_agrees_with_cache": 0.7604166666666666,
+    "protocol_can_detect": true,
+    "max_observed_flip_rate": 0.25,
+    "dom_flip_rate_at_40x": 0.1146,
+    "dom_flip_rate_at_80x": 0.25,
+    "dom_flip_toward_gold_rate_at_80x": 0.1515,
+    "dom_degradation_at_80x": 0.3016,
+    "random_flip_rate_max": 0.0,
+    "n_eligible_toward_gold": 33,
+    "n_correct_before": 63,
+    "selection_rule_as_run": "best cell by net utility (toward-gold minus degradation), which picks an inert cell when every active scale is net-negative",
+    "beats_random_null_as_run": false,
+    "verdict_as_run": "null_or_negative",
+    "selection_rule_resummarized": "max_flip_toward_gold_rate_tie_break_min_degradation",
+    "beats_random_null_resummarized": true,
+    "verdict_resummarized": "dom_beats_random_null_net_negative",
+    "dom_minus_random_toward_gold_resummarized": 0.1515,
+    "dom_minus_random_net_resummarized": -0.15009999999999998
+  },
+  "limitations": [
+    "invalidated: the fresh-forward decoder at commit 496893fb re-applied inner.norm to hidden_states[-1], which Gemma3 returns post-final-norm (#388), so every flip, toward-gold and degradation number here must not be cited for or against steering; the corrected driver at 38c8a1d9db1a198bc63253befb1304b219ac3663 reads out.logits directly and a fresh on-model rerun is required before any #173 steering claim",
+    "the corrected-readout S31 bundle 20260807T120500Z-slake-exp-s31-steering-positive-logits (different direction estimator, same L61 and relative grid) flips 0.5% at 80x on its probe-direction arm where this readout claimed 25% for DOM, so the corrected number may collapse rather than reproduce",
+    "the rerun needs the SLAKE residual store, pairs_full.json and the SLAKE images, which exist on the author's GPU box (/data/PROJECTS/modalens) and not on the MIT ORCD cluster as of 2026-09-05; the clean bf16 store from #400 (20260904T233748Z-slake-full-logit-bf16store-seed0) is the input to use since the original store is non-finite from layer 50",
+    "the selection fields written at run time in metrics/summary.json (dom_best_flip, random_best_flip, beats_random_null=false, verdict=null_or_negative) come from selecting the best cell by net utility, which returns an inert cell whenever every active scale is net-negative (review of 2026-08-26); metrics/resummarized.json re-derives them from the same committed cells on CPU with the merged driver's --resummarize (toward-gold selection, control_gap and passes_null_control at margin 0.05) and is a re-summary of invalidated cells, not a rerun; neither reading is citable",
+    "git_commit 496893fb was authored 2026-08-03T11:36:10Z, after started_at; the run was launched from the working tree that became that commit, which is the first commit carrying the --scales-relative driver that produced it",
+    "provenance backfilled on 2026-09-05 (PR #213) to schemas/run.schema.json from the committed metrics/summary.json and the PR history; the run was launched from the author's working tree on the GPU box, not from a SLURM job, so started_at is the run-id timestamp, finished_at was not recorded, and command is reconstructed from the arguments the summary records plus the driver defaults at that commit; the --out path used on the GPU box was not recorded and the committed metrics/summary.json is that output",
+    "environment.txt is a backfilled note, not a live capture: package versions and the GPU model were not recorded at run time",
+    "manifest_sha256 and pairs_sha256 are inherited from the parent store record 20260724T094047Z-slake-full-logit-seed0, whose all_layer_residual the direction was estimated from and whose pairs_full.json the driver reads; they were not rehashed for this run",
+    "the readout store slake_full.npz is not committed (sha256 4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e, byte size not recorded), so it is cited in dataset.source rather than listed under artifacts, which require a size"
+  ]
+}

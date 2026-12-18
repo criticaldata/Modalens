@@ -1,0 +1,265 @@
+{
+  "source_cache": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+  "model": "google/medgemma-27b-it",
+  "readout": "logit-lens (probabilities), final-layer argmax over A/B/C/D",
+  "n": 427,
+  "answer_space": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "chance": 0.25,
+  "n_swap_changes_answer": 427,
+  "case_ids_unmatched_question_type": 0,
+  "pooled": {
+    "n": 427,
+    "concordant_accuracy": {
+      "point": 0.5785,
+      "ci95": [
+        0.5316,
+        0.6253
+      ],
+      "above_chance": 0.3285,
+      "above_chance_ci95": [
+        0.2816,
+        0.3753
+      ]
+    },
+    "discordant_accuracy": {
+      "point": 0.4567,
+      "ci95": [
+        0.4098,
+        0.5035
+      ],
+      "above_chance": 0.2067,
+      "above_chance_ci95": [
+        0.1598,
+        0.2535
+      ]
+    },
+    "accuracy_drop": {
+      "point": 0.1218,
+      "ci95": [
+        0.0304,
+        0.2084
+      ]
+    },
+    "underpowered_group": false
+  },
+  "per_modality": {
+    "CT(Computed Tomography)": {
+      "n": 54,
+      "concordant_accuracy": {
+        "point": 0.8704,
+        "ci95": [
+          0.7778,
+          0.9444
+        ],
+        "above_chance": 0.6204,
+        "above_chance_ci95": [
+          0.5278,
+          0.6944
+        ]
+      },
+      "discordant_accuracy": {
+        "point": 0.1667,
+        "ci95": [
+          0.0741,
+          0.2778
+        ],
+        "above_chance": -0.0833,
+        "above_chance_ci95": [
+          -0.1759,
+          0.0278
+        ]
+      },
+      "accuracy_drop": {
+        "point": 0.7037,
+        "ci95": [
+          0.5185,
+          0.8704
+        ]
+      },
+      "underpowered_group": false
+    },
+    "Fundus Photography": {
+      "n": 336,
+      "concordant_accuracy": {
+        "point": 0.5238,
+        "ci95": [
+          0.4702,
+          0.5774
+        ],
+        "above_chance": 0.2738,
+        "above_chance_ci95": [
+          0.2202,
+          0.3274
+        ]
+      },
+      "discordant_accuracy": {
+        "point": 0.5268,
+        "ci95": [
+          0.4732,
+          0.5804
+        ],
+        "above_chance": 0.2768,
+        "above_chance_ci95": [
+          0.2232,
+          0.3304
+        ]
+      },
+      "accuracy_drop": {
+        "point": -0.003,
+        "ci95": [
+          -0.1071,
+          0.0982
+        ]
+      },
+      "underpowered_group": false
+    },
+    "MR (Mag-netic Resonance Imaging)": {
+      "n": 27,
+      "concordant_accuracy": {
+        "point": 0.7407,
+        "ci95": [
+          0.5556,
+          0.8889
+        ],
+        "above_chance": 0.4907,
+        "above_chance_ci95": [
+          0.3056,
+          0.6389
+        ]
+      },
+      "discordant_accuracy": {
+        "point": 0.1852,
+        "ci95": [
+          0.037,
+          0.3333
+        ],
+        "above_chance": -0.0648,
+        "above_chance_ci95": [
+          -0.213,
+          0.0833
+        ]
+      },
+      "accuracy_drop": {
+        "point": 0.5556,
+        "ci95": [
+          0.2593,
+          0.8148
+        ]
+      },
+      "underpowered_group": false
+    },
+    "X-Ray": {
+      "n": 10,
+      "concordant_accuracy": {
+        "point": 0.4,
+        "ci95": [
+          0.1,
+          0.7
+        ],
+        "above_chance": 0.15,
+        "above_chance_ci95": [
+          -0.15,
+          0.45
+        ]
+      },
+      "discordant_accuracy": {
+        "point": 0.4,
+        "ci95": [
+          0.1,
+          0.7
+        ],
+        "above_chance": 0.15,
+        "above_chance_ci95": [
+          -0.15,
+          0.45
+        ]
+      },
+      "accuracy_drop": {
+        "point": 0.0,
+        "ci95": [
+          -0.5,
+          0.5
+        ]
+      },
+      "underpowered_group": true
+    }
+  },
+  "per_question_type": {
+    "Anatomy Identification": {
+      "n": 346,
+      "concordant_accuracy": {
+        "point": 0.5202,
+        "ci95": [
+          0.4682,
+          0.5751
+        ],
+        "above_chance": 0.2702,
+        "above_chance_ci95": [
+          0.2182,
+          0.3251
+        ]
+      },
+      "discordant_accuracy": {
+        "point": 0.5231,
+        "ci95": [
+          0.4711,
+          0.578
+        ],
+        "above_chance": 0.2731,
+        "above_chance_ci95": [
+          0.2211,
+          0.328
+        ]
+      },
+      "accuracy_drop": {
+        "point": -0.0029,
+        "ci95": [
+          -0.104,
+          0.0983
+        ]
+      },
+      "underpowered_group": false
+    },
+    "Disease Diagnosis": {
+      "n": 81,
+      "concordant_accuracy": {
+        "point": 0.8272,
+        "ci95": [
+          0.7407,
+          0.9012
+        ],
+        "above_chance": 0.5772,
+        "above_chance_ci95": [
+          0.4907,
+          0.6512
+        ]
+      },
+      "discordant_accuracy": {
+        "point": 0.1728,
+        "ci95": [
+          0.0988,
+          0.2593
+        ],
+        "above_chance": -0.0772,
+        "above_chance_ci95": [
+          -0.1512,
+          0.0093
+        ]
+      },
+      "accuracy_drop": {
+        "point": 0.6543,
+        "ci95": [
+          0.4938,
+          0.8025
+        ]
+      },
+      "underpowered_group": false
+    }
+  },
+  "verdict": "Concordant 0.579 -> discordant 0.457 against each condition's own ground truth, a drop of 0.122 (chance 0.25). Discordant sits at or above chance: the readout partly tracks the swapped image's own answer."
+}

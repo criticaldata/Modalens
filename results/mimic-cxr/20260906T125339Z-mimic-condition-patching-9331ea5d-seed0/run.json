@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "run_id": "20260906T125339Z-mimic-condition-patching-9331ea5d-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR cross-condition residual patching (report-absent state into the report-present run), layer swept, with a wrong-donor control. The paired report-presence effect is behavioural: on the one-question design the answer moves between the two images 1.4 percent of the time with the report and 10.3 percent without it, which says the report suppresses image sensitivity but not where in the decoder that happens. This run asks whether that suppression is carried by the residual stream at a particular depth. For each case the same two images are run twice, once with the report and once without, and at decoder layer L the report-present run's residual is overwritten with the report-absent run's residual, side for side, at the answer position and separately over the two prompts' longest common token suffix (the shared question plus template tail, since the two prompts have different lengths and only that span is a well-defined correspondence). Swap-and-continue patching on the raw decoder-layer output, pre-final-norm, the same hook point as scripts/run_activation_patching.py. Two readouts: flip_to_absent, the fraction of eligible cases whose patched answer becomes the report-absent answer, and the paper's own statistic, the flip rate between the two images under patching. Mandatory control: the identical patch sourced from a DIFFERENT case's report-absent run, drawn from a ring of recently processed cases belonging to a different patient, so it is format matched and magnitude matched but semantically wrong. Mandatory no-op control: source equals the run's own captured residual, which must reproduce the unhooked forward pass. Grid: every 4th of 62 layers, 16 points, 400 cases, 282 patients, 97 eligible, 2,000-draw patient-clustered percentile bootstrap, seed 0. Result: no depth shows content-specific restoration of image sensitivity. On the paper's own image-flip statistic the wrong-donor control's maximum (0.1407) exceeds the true patch's maximum (0.1225). On flip_to_absent the true patch clears the control only at the last two layers at the answer position and from layer 28 upward over the suffix, where the control itself already moves 46 to 61 percent of eligible answers. Reported as a null.",
+  "started_at": "2026-09-06T08:53:39-04:00",
+  "finished_at": "2026-09-06T09:39:54-04:00",
+  "git_commit": "9331ea5d35f6fe16667a38c312e29e4b20650a2d",
+  "command": [
+    "sbatch",
+    "--array=0-1",
+    "--time=5:30:00",
+    "--partition=mit_normal_gpu",
+    "--gres=gpu:h200:1",
+    "slurm/61-report-condition-patching.sh",
+    "#",
+    "N_TASKS=2",
+    "LIMIT=400",
+    "LAYERS=0:62:4",
+    "NBOOT=2000",
+    "SEED=0;",
+    "then",
+    "python",
+    "scripts/summarize_report_patching.py",
+    "--shards",
+    "out/repatch_coarse_t0of2_n400.json",
+    "out/repatch_coarse_t1of2_n400.json",
+    "--out",
+    "patching_summary.json",
+    "--curve-csv",
+    "patching_curve.csv",
+    "--n-boot",
+    "2000",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax over the exact yes/no answer tokens on the patched forward pass's OWN final logits; no lens and no projection anywhere in this run",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-report-question-v1 baseline container 'Report: <report> / Question: <question>', patched from the report-absent prompt 'Question: <question>' on the identical image",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split via $WORK/pairs/mimic_test.json, 400-case stratified subsample over 282 patients",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Held-out test split. 400 of 3,199 pairs, stratified 300/100 between cases whose asked-finding label changes between the two images and cases where it does not, each stratum subsampled by round-robin across patients; 282 of 293 patients represented. Sharded by case across 2 array tasks and pooled with one patient-clustered bootstrap over the union.",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "NVIDIA H200 143771 MiB, mit_normal_gpu, one GPU per array task, node3301, 2 array tasks; weights verified resident on the GPU at 53.4 GB by srun --overlap nvidia-smi during the run",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "0990784adb924aea0ef66492adb18829562c755e756f92e05e9987e6271b2f08"
+  },
+  "artifacts": [
+    {
+      "name": "patching_curve.csv",
+      "path": "patching_curve.csv",
+      "sha256": "9205bd98545d549d77d15b4ac6e90b85083f628d7d68609efe9100feafd749cf",
+      "size_bytes": 4432,
+      "committed": true
+    },
+    {
+      "name": "patching_shard_t0of2_n400.json",
+      "path": "patching_shard_t0of2_n400.json",
+      "sha256": "a3f03802b42cdc31e5a88409a818b0a2968334e1661bcb801a673a9ea3fb9a46",
+      "size_bytes": 82426,
+      "committed": true
+    },
+    {
+      "name": "patching_shard_t1of2_n400.json",
+      "path": "patching_shard_t1of2_n400.json",
+      "sha256": "d1cf2be578c0a23b5a78ae23ee49e559b0fb5db7319210e12152ac02615b3e16",
+      "size_bytes": 83493,
+      "committed": true
+    },
+    {
+      "name": "patching_summary.json",
+      "path": "patching_summary.json",
+      "sha256": "f82e2dccd15b18ccb6fd0bd3f6aca996c005822c398c660c9fb7493f78f945f2",
+      "size_bytes": 32520,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "n_eligible": 97,
+    "n_layers_total": 62,
+    "n_layers_swept": 16,
+    "layer_grid_step": 4,
+    "n_position_variants": 2,
+    "n_boot": 2000,
+    "baseline_report_present_image_flip_rate": 0.0175,
+    "baseline_report_absent_image_flip_rate": 0.1175,
+    "noop_control_max_abs_logit_diff": 0.0,
+    "max_image_flip_rate_true_patch": 0.1225,
+    "max_image_flip_rate_wrong_donor_control": 0.1407035175879397,
+    "wrong_donor_control_flip_to_absent_at_layer0_suffix": 0.30526315789473685,
+    "answer_position_deepest_layer_without_separation": 52,
+    "n_points_separating_from_control": 11,
+    "peak_true_flip_to_absent": 1.0,
+    "localizes_report_override": false
+  },
+  "limitations": [
+    "This is a NULL result and is recorded as one. No depth shows the true report-absent patch restoring image sensitivity in a way a semantically wrong donor does not. On the paper's own statistic, the flip rate between the two images, the wrong-donor control's maximum over the grid (0.1407 [0.1078, 0.1765], layer 60, answer position) is higher than the true patch's maximum (0.1225 [0.0907, 0.1582], layer 40, suffix), so the intervention does not separate from its control anywhere.",
+    "The points where flip_to_absent does clear the control are not a locus. At the answer position that is layers 56 and 60 only, the last two of 62, where the residual already encodes the decision and any transplant sets the answer. Over the suffix it is layers 28 and above, but the control there already moves 0.60 [0.49, 0.70] of eligible answers, and even at layer 0 the wrong-donor suffix patch moves 0.305 [0.211, 0.396]: pasting any real residual over the shared question span destroys the answer regardless of its content.",
+    "400-case stratified subsample, not the 3,199-case cohort, and it deliberately oversamples the decisive stratum (300 of 400 cases have an asked-finding label that changes between the two images). Both endpoints are therefore measured in-run on this subsample rather than quoted: report present 0.0175 [0.0051, 0.0325] and report absent 0.1175 [0.0860, 0.1490]. They are close to but not identical with the paper's cohort-wide 1.4 and 10.3 percent, and the subsample's numbers are the only ones this record's curve may be read against.",
+    "Coarse layer grid only: every 4th of 62 layers, 16 points. The staged plan refined around a coarse peak only if one separated from control; none did, so no refinement was run and no claim is made about the 46 unswept layers.",
+    "flip_to_absent is defined only on the 97 of 400 cases whose report-present and report-absent predictions differ on the substituted image. The remaining 303 have no distinguishable target to patch toward, exactly as in scripts/run_activation_patching.py's grounded-case eligibility.",
+    "'All text positions' is operationalised as the longest common TOKEN suffix of the report-present and report-absent prompts, which is the shared question plus template tail. The two prompts have different lengths, so a position-by-position correspondence over all text does not exist and was not invented.",
+    "The wrong-donor control is drawn from a ring of the 24 most recently processed cases, restricted to a different patient, not uniformly from the whole subsample. The first case of each shard has an empty ring and therefore no control, so control counts are 2 lower than intervention counts.",
+    "The readout is the model's own output distribution over yes and no, never a lens projection. This is deliberate: the project's tuned lens failed its convergence and non-inferiority criteria, so no depth claim here rests on a calibrated projection.",
+    "One model, one dataset, one seed, one prompt container. Nothing here generalises beyond MedGemma-27B on the MIMIC-CXR one-question design under the 'Report: ... / Question: ...' container without the answer-format instruction."
+  ]
+}

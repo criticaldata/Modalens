@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T034752Z-vqarad-saliency-baselines-346",
+  "status": "completed",
+  "task": "VQA-RAD attention + saliency baselines vs the probe (#346; mirrors MIMIC EXP-M40 #95)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "fresh forward pass, final-token yes/no logits; binary answer space, chance 0.5",
+    "mimic_counterpart": "#95",
+    "sharding": "device_map=auto with max_memory sized from real free GPU memory; the box is shared"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool; ceiling 64-66 whichever dedup is loosened (#268/#338)"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1, model sharded across free cards",
+    "driver": "scripts/vqarad_saliency_baselines.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "cache_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "probe_layer": 20,
+    "concordant_accuracy": 0.7308,
+    "grounded_rate": 0.6154,
+    "readout_forward_agreement": 1.0,
+    "mean_image_tokens": 256,
+    "aurc": {
+      "attention_image_mass": {
+        "aurc": 0.2097,
+        "ci95": [
+          0.0861,
+          0.3698
+        ]
+      },
+      "input_gradient": {
+        "aurc": 0.3203,
+        "ci95": [
+          0.1365,
+          0.4915
+        ]
+      },
+      "probe_p_grounded": {
+        "aurc": 0.1989,
+        "ci95": [
+          0.0916,
+          0.3431
+        ]
+      }
+    },
+    "probe_vs_baseline": {
+      "attention_image_mass": {
+        "aurc_gain_over_baseline": 0.0108,
+        "ci95": [
+          -0.1035,
+          0.1311
+        ]
+      },
+      "input_gradient": {
+        "aurc_gain_over_baseline": 0.1214,
+        "ci95": [
+          -0.0117,
+          0.2317
+        ]
+      }
+    },
+    "probe_beats_baselines": true,
+    "probe_beats_baselines_95ci": false,
+    "verdict": "probe beats both cheap baselines; the paired 95% CIs include zero, so the lane cannot separate them at n=52",
+    "note": "lower AURC is better; AURC is tie-averaged and every interval is a percentile bootstrap over cases. Probe confidence = OOF P(grounded) at the pinned layer (MIMIC #161's, same model), CV grouped on the swap group, never layer-selected on this data."
+  },
+  "headline": "probe beats both cheap baselines; the paired 95% CIs include zero, so the lane cannot separate them at n=52",
+  "limitations": [
+    "SUPERSEDED by 20260805T044657Z-vqa-rad-saliency-baselines-cbed86d-seed0. These metrics were computed with the double-normed final readout (#382/#388). Kept unchanged so the supersedes pointer resolves and the before/after is auditable -- do not cite these numbers.",
+    "RE-RUN 2026-08-05 after #382: readout_forward_agreement was 0.654 and is now 1.000 (52/52). The root cause was this driver's own head(norm(hidden_states[-1])) projection, which double-norms; the committed cache was correct throughout. Absolute rates here are now directly comparable to cached lane figures -- verified bit-identical per layer by scripts/vqarad_readout_divergence.py.",
+    "n=52 hard ceiling (#268/#338): read every cell at its CI width; no subgroup split is powered."
+  ],
+  "superseded_by": "20260805T044657Z-vqa-rad-saliency-baselines-cbed86d-seed0"
+}

@@ -1,0 +1,15 @@
+f9d0ab455aaa6afb6cfa3c94cde4df9b9bfd73e6d729ebd977c8fffec8102229  /orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed0.npz
+f9d0ab455aaa6afb6cfa3c94cde4df9b9bfd73e6d729ebd977c8fffec8102229  /orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed1.npz
+f9d0ab455aaa6afb6cfa3c94cde4df9b9bfd73e6d729ebd977c8fffec8102229  /orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed2.npz
+f9d0ab455aaa6afb6cfa3c94cde4df9b9bfd73e6d729ebd977c8fffec8102229  /orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed3.npz
+f9d0ab455aaa6afb6cfa3c94cde4df9b9bfd73e6d729ebd977c8fffec8102229  /orcd/pool/005/sebasmos/modalens-runs/stores/mimic_tunedlens_test_seed4.npz
+2d697b1fd158d964b9ff7566b4066b5633df3cfac836791029ebaf70a5931169  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed0/checkpoints/best/params.pt
+5027434fdf100b407dc43750882fee0024b5c52ed7834fd83600cb74cbe93b66  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed0/checkpoints/best/config.json
+2d697b1fd158d964b9ff7566b4066b5633df3cfac836791029ebaf70a5931169  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed1/checkpoints/best/params.pt
+5027434fdf100b407dc43750882fee0024b5c52ed7834fd83600cb74cbe93b66  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed1/checkpoints/best/config.json
+2d697b1fd158d964b9ff7566b4066b5633df3cfac836791029ebaf70a5931169  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed2/checkpoints/best/params.pt
+5027434fdf100b407dc43750882fee0024b5c52ed7834fd83600cb74cbe93b66  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed2/checkpoints/best/config.json
+2d697b1fd158d964b9ff7566b4066b5633df3cfac836791029ebaf70a5931169  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed3/checkpoints/best/params.pt
+5027434fdf100b407dc43750882fee0024b5c52ed7834fd83600cb74cbe93b66  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed3/checkpoints/best/config.json
+2d697b1fd158d964b9ff7566b4066b5633df3cfac836791029ebaf70a5931169  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed4/checkpoints/best/params.pt
+5027434fdf100b407dc43750882fee0024b5c52ed7834fd83600cb74cbe93b66  /orcd/pool/005/sebasmos/modalens-runs/lens/mimic_tunedlens_seed4/checkpoints/best/config.json

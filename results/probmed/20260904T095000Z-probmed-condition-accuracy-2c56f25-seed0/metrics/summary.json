@@ -1,0 +1,140 @@
+{
+  "experiment": "ProbMed #308 adapted clinical consequence",
+  "schema": "probmed-question-swap-condition-accuracy-v1",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout": "logit_lens final-layer argmax over yes/no",
+  "pairs_sha256": "a1551b410e0a8a99cff36a97eb5b790fc424c84231b92168765a4975533069f3",
+  "pairing_report": {
+    "n_cases": 14931,
+    "n_groups": 7019,
+    "n_pairs": 6158,
+    "n_gate_cases": 1724,
+    "n_unpaired_cases": 867,
+    "n_surplus_cases": 24
+  },
+  "ci": "image-grouped percentile bootstrap",
+  "n_pairs": 6158,
+  "n_image_groups": 1718,
+  "n_gt_answered_yes": 5669,
+  "n_adversarial_answered_yes": 1754,
+  "gt_accuracy": {
+    "estimate": 0.9205911010068204,
+    "low": 0.9121879762171935,
+    "high": 0.9289509576715087,
+    "n": 6158,
+    "n_groups": 1718
+  },
+  "false_premise_acceptance": {
+    "estimate": 0.2848327379019162,
+    "low": 0.2734551455738593,
+    "high": 0.2959251659863976,
+    "n": 6158,
+    "n_groups": 1718
+  },
+  "question_side_flip_rate": {
+    "estimate": 0.6886976291003573,
+    "low": 0.6771625334398181,
+    "high": 0.700560575036019,
+    "n": 6158,
+    "n_groups": 1718
+  },
+  "per_family": {
+    "body_part": {
+      "n_pairs": 1718,
+      "gt_accuracy": {
+        "estimate": 0.9982537834691502,
+        "low": 0.9959254947613504,
+        "high": 1.0,
+        "n": 1718,
+        "n_groups": 1718
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.24912689173457508,
+        "low": 0.22875436554132714,
+        "high": 0.26949941792782306,
+        "n": 1718,
+        "n_groups": 1718
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.7502910360884749,
+        "low": 0.729918509895227,
+        "high": 0.7712456344586729,
+        "n": 1718,
+        "n_groups": 1718
+      }
+    },
+    "entity": {
+      "n_pairs": 1865,
+      "gt_accuracy": {
+        "estimate": 0.8777479892761394,
+        "low": 0.8606636366489736,
+        "high": 0.8942873525982331,
+        "n": 1865,
+        "n_groups": 857
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.4949061662198391,
+        "low": 0.4709051724137931,
+        "high": 0.5176850129320008,
+        "n": 1865,
+        "n_groups": 857
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.47828418230563,
+        "low": 0.45454545454545453,
+        "high": 0.5018453613904168,
+        "n": 1865,
+        "n_groups": 857
+      }
+    },
+    "grounding": {
+      "n_pairs": 857,
+      "gt_accuracy": {
+        "estimate": 0.7001166861143524,
+        "low": 0.6697782963827305,
+        "high": 0.7304550758459744,
+        "n": 857,
+        "n_groups": 857
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.441073512252042,
+        "low": 0.40840140023337224,
+        "high": 0.47374562427071176,
+        "n": 857,
+        "n_groups": 857
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.4294049008168028,
+        "low": 0.39670361726954495,
+        "high": 0.4632438739789965,
+        "n": 857,
+        "n_groups": 857
+      }
+    },
+    "modality": {
+      "n_pairs": 1718,
+      "gt_accuracy": {
+        "estimate": 0.9994179278230501,
+        "low": 0.9982537834691502,
+        "high": 1.0,
+        "n": 1718,
+        "n_groups": 1718
+      },
+      "false_premise_acceptance": {
+        "estimate": 0.014551804423748545,
+        "low": 0.009313154831199068,
+        "high": 0.02037252619324796,
+        "n": 1718,
+        "n_groups": 1718
+      },
+      "question_side_flip_rate": {
+        "estimate": 0.9848661233993015,
+        "low": 0.9784633294528522,
+        "high": 0.990104772991851,
+        "n": 1718,
+        "n_groups": 1718
+      }
+    }
+  }
+}

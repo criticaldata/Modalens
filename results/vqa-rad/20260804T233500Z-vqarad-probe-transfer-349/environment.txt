@@ -1,0 +1,3 @@
+# VQA-RAD leave-one-category-out probe transfer (#349; adapts MIMIC EXP-M47 #102) (mit-critical-data-1; CPU-only, cache-based)
+Python 3.12.3
+numpy==2.5.1

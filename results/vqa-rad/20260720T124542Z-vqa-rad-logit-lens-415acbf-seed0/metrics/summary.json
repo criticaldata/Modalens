@@ -1,0 +1,22 @@
+{
+  "cases": 52,
+  "readout_shape": [
+    52,
+    62,
+    2
+  ],
+  "residual_shape": [
+    52,
+    62,
+    5376
+  ],
+  "readout_method": "logit_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "concordant_accuracy": 0.7307692307692307,
+  "discordant_accuracy": 0.7307692307692307,
+  "prediction_flip_rate": 0.6153846153846154,
+  "mean_final_tv_divergence": 0.5242314587264432,
+  "median_final_tv_divergence": 0.5432873757909888,
+  "mean_peak_divergence_layer": 50
+}

@@ -1,0 +1,25 @@
+{
+  "task": "EXP-M42 #97 prompt-template/answer-order sensitivity",
+  "variant": "direct_noyes",
+  "cases": 185,
+  "readout_shape": [
+    185,
+    62,
+    2
+  ],
+  "readout_method": "logit_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": [
+    "yes",
+    "no"
+  ],
+  "prediction_flip_rate": 0.043243243243243246,
+  "flip_rate_ci95_wilson": [
+    0.022072326950170185,
+    0.08299707330019374
+  ],
+  "n_flips": 8,
+  "median_commitment_layer": 62.0,
+  "never_diverged_rate": 0.6486486486486487
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T221815Z-mimic-cxr-modality-order-full-6d99c213-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR modality-order ablation on the FULL 3,199-case test cohort (EXP-M43 #98). The committed record was n=200; an external review flagged the order effect as the paper's most protocol-sensitive result, so both orders were rerun at full scale.",
+  "started_at": "2026-09-04T22:18:15Z",
+  "finished_at": "2026-09-04T23:31:05Z",
+  "git_commit": "6d99c2136e1a259181e681b5c15b86f614efe422",
+  "command": [
+    "sbatch --partition=mit_normal_gpu --gres=gpu:h200:1 --array=0 slurm/37-modality-order-full-cohort.sh",
+    "sbatch --partition=mit_preemptable --gres=gpu:h100:1 --array=1 slurm/37-modality-order-full-cohort.sh"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "mimic-report-question-v1, rendered image_first and text_first",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via /pairs/mimic_test.json",
+    "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "pairs_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set in both orders."
+  },
+  "environment": {
+    "hardware": "NVIDIA H200 (image_first) and NVIDIA H100 80GB (text_first), one GPU each",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "0aa7ed8a925425843c620073d9a3063160b60bfe4edeab7d98fb4a30d80dfa06"
+  },
+  "artifacts": [
+    {
+      "name": "store_image_first.npz",
+      "path": "metrics/store_image_first.npz",
+      "sha256": "4a1a565e82b9d3ea8782f14fa5c8cde550fe86268ccfe1551d58d0fbfc2f57df",
+      "size_bytes": 1444302,
+      "committed": true
+    },
+    {
+      "name": "store_text_first.npz",
+      "path": "metrics/store_text_first.npz",
+      "sha256": "22ef0c9fb96fb45bd94d723ebe329683f07e43ad16feb9ffb96d406a51997cbb",
+      "size_bytes": 1443364,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "201bf7a083f6c37e6317e5ee2fd9e7b254a1da77146dd130cb550dc33373feb4",
+      "size_bytes": 613,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "0aa7ed8a925425843c620073d9a3063160b60bfe4edeab7d98fb4a30d80dfa06",
+      "size_bytes": 701,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "experiment": "EXP-M43 #98 modality order, full test cohort",
+    "n_cases": 3199,
+    "n_patients": 293,
+    "image_first_flip_rate": 0.014066895904970303,
+    "text_first_flip_rate": 0.028446389496717725,
+    "paired_difference": 0.014379493591747422,
+    "ratio": 2.022222222222222,
+    "n_boot": 10000,
+    "note": "The 200-case subset put the gap at 5.5x. On the full cohort it is 2.0x; the direction replicates and the magnitude does not.",
+    "difference_ci95_low": 0.0058591397647109415,
+    "difference_ci95_high": 0.022833274724529055,
+    "prior_subset_n200_image_first": 0.03,
+    "prior_subset_n200_text_first": 0.165,
+    "prior_subset_n200_ratio": 5.5
+  },
+  "limitations": [
+    "The two orders ran on different GPU models, an H200 and an H100, because the second was moved to a preemptable queue to meet a deadline. The readout is a forced-choice argmax and the earlier cell-D replication showed this readout is bit-identical across those two architectures on 3 of 4 arms, but this pairing was not itself re-run on one card.",
+    "One question per case, the case's own labelled finding, so these rates are not comparable to the 44,786-trial headline which asks all 14 findings per case.",
+    "manifest_sha256 and pairs_sha256 are placeholder zeros: this run consumed the pair file directly and no committed hash exists for it. Do not read them as real hashes."
+  ]
+}

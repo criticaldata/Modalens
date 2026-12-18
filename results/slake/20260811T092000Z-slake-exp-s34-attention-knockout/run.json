@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "20260811T092000Z-slake-exp-s34-attention-knockout",
+  "status": "completed",
+  "task": "EXP-S34 SLAKE attention knockout (#285)",
+  "method": {
+    "arms": [
+      "noop",
+      "all",
+      "image",
+      "random"
+    ],
+    "layers_swept": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60
+    ],
+    "attn_implementation": "eager",
+    "mask_scope": "text query rows \u2192 image keys",
+    "readout": "out.logits",
+    "source_store": "20260724T094047Z-slake-full-logit-seed0/slake_full.npz"
+  },
+  "dataset": {
+    "name": "slake",
+    "n_pool": 186
+  },
+  "environment": {
+    "compute": "gpu",
+    "host": "mit-critical-data-1",
+    "gpu": 6,
+    "access": "brev exec",
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "hf_home": "/data/.cache/huggingface"
+  },
+  "metrics": {
+    "dataset": "SLAKE",
+    "arm": "S34 attention knockout",
+    "mimic_counterpart": "#267 / EXP-M61",
+    "n": 186,
+    "all_layers_image_flip_rate": 0.3655913978494624,
+    "all_layers_image_flip_rate_ci95": [
+      0.2956989247311828,
+      0.43548387096774194
+    ],
+    "primary_result": "all_layers_image_knockout",
+    "per_layer_status": "sliding_only_exploratory_not_reported_as_depth_claim",
+    "status": "Yes"
+  },
+  "parent": "#274"
+}

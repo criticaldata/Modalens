@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T092914Z-omnimedvqa-preprocessing-334-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA image preprocessing / resolution ablation, per modality (#334; mirrors VQA-RAD #348)",
+  "started_at": "2026-08-26T19:44:07Z",
+  "finished_at": "2026-08-26T19:52:25Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_preprocessing_ablation.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_preprocessing_ablation.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "8daafd395a70f1d75fa14f33c36b2d6cd344dec492ac0d354ab15e2dd1aa97d0"
+  },
+  "artifacts": [],
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "chance": 0.25,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "sizes_px[0]": 896,
+    "sizes_px[1]": 448,
+    "sizes_px[2]": 224,
+    "sizes_px[3]": 112,
+    "sizes_px[4]": 56,
+    "reference_px": 896,
+    "pooled_ladder": "[{\"px\": 896, \"n\": 427, \"accuracy\": {\"point\": 0.5761, \"lo\": 0.5293, \"hi\": 0.623}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.9321, \"lo\": 0.9063, \"hi\": 0.9555}}, {\"px\": 448, \"n\": 427, \"accuracy\": {\"point\": 0.5878, \"lo\": 0.541, \"hi\": 0.6347}, \"answer_change_vs_reference\": {\"point\": 0.0585, \"lo\": 0.0375, \"hi\": 0.082}, \"image_ignoring_rate\": {",
+    "pooled_accuracy_drop_native_to_coarsest.point": 0.0117,
+    "pooled_accuracy_drop_native_to_coarsest.lo": -0.0141,
+    "pooled_accuracy_drop_native_to_coarsest.hi": 0.0375,
+    "per_modality.CT(Computed Tomography).n": 54,
+    "per_modality.CT(Computed Tomography).ladder": "[{\"px\": 896, \"n\": 54, \"accuracy\": {\"point\": 0.8704, \"lo\": 0.7778, \"hi\": 0.9444}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.963, \"lo\": 0.9074, \"hi\": 1.0}}, {\"px\": 448, \"n\": 54, \"accuracy\": {\"point\": 0.8704, \"lo\": 0.7778, \"hi\": 0.9444}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.9",
+    "per_modality.CT(Computed Tomography).accuracy_drop_native_to_coarsest.point": 0.0185,
+    "per_modality.CT(Computed Tomography).accuracy_drop_native_to_coarsest.lo": 0.0,
+    "per_modality.CT(Computed Tomography).accuracy_drop_native_to_coarsest.hi": 0.0556,
+    "per_modality.Fundus Photography.n": 336,
+    "per_modality.Fundus Photography.ladder": "[{\"px\": 896, \"n\": 336, \"accuracy\": {\"point\": 0.5208, \"lo\": 0.4673, \"hi\": 0.5744}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.9315, \"lo\": 0.9018, \"hi\": 0.9583}}, {\"px\": 448, \"n\": 336, \"accuracy\": {\"point\": 0.5357, \"lo\": 0.4821, \"hi\": 0.5893}, \"answer_change_vs_reference\": {\"point\": 0.0744, \"lo\": 0.0476, \"hi\": 0.1042}, \"image_ignoring_rate\"",
+    "per_modality.Fundus Photography.accuracy_drop_native_to_coarsest.point": 0.0149,
+    "per_modality.Fundus Photography.accuracy_drop_native_to_coarsest.lo": -0.0179,
+    "per_modality.Fundus Photography.accuracy_drop_native_to_coarsest.hi": 0.0476,
+    "per_modality.MR (Mag-netic Resonance Imaging).n": 27,
+    "per_modality.MR (Mag-netic Resonance Imaging).ladder": "[{\"px\": 896, \"n\": 27, \"accuracy\": {\"point\": 0.7407, \"lo\": 0.5556, \"hi\": 0.8889}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.9259, \"lo\": 0.8148, \"hi\": 1.0}}, {\"px\": 448, \"n\": 27, \"accuracy\": {\"point\": 0.7407, \"lo\": 0.5556, \"hi\": 0.8889}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.",
+    "per_modality.MR (Mag-netic Resonance Imaging).accuracy_drop_native_to_coarsest.point": 0.0,
+    "per_modality.MR (Mag-netic Resonance Imaging).accuracy_drop_native_to_coarsest.lo": 0.0,
+    "per_modality.MR (Mag-netic Resonance Imaging).accuracy_drop_native_to_coarsest.hi": 0.0,
+    "per_modality.X-Ray.n": 10,
+    "per_modality.X-Ray.ladder": "[{\"px\": 896, \"n\": 10, \"accuracy\": {\"point\": 0.4, \"lo\": 0.1, \"hi\": 0.7}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.8, \"lo\": 0.5, \"hi\": 1.0}}, {\"px\": 448, \"n\": 10, \"accuracy\": {\"point\": 0.4, \"lo\": 0.1, \"hi\": 0.7}, \"answer_change_vs_reference\": {\"point\": 0.0, \"lo\": 0.0, \"hi\": 0.0}, \"image_ignoring_rate\": {\"point\": 0.8, \"lo\": 0.5, \"hi\": 1.0}",
+    "per_modality.X-Ray.accuracy_drop_native_to_coarsest.point": -0.1,
+    "per_modality.X-Ray.accuracy_drop_native_to_coarsest.lo": -0.4,
+    "per_modality.X-Ray.accuracy_drop_native_to_coarsest.hi": 0.2,
+    "verdict": "inconclusive: drop 0.012 [-0.014, 0.037] -- the band spans zero but the point is more than one case, so neither reading is supported at this n"
+  },
+  "limitations": [
+    "The pooled native-to-56px accuracy drop is 0.012 [-0.014, 0.037]: inconclusive by the pre-registered three-way rule, and recorded as such rather than rounded to flat.",
+    "Image-ignoring stays between 0.90 and 0.95 at every resolution step, so preprocessing starvation does not explain the lane's ignoring rate.",
+    "Chance framing caveat (#432): 390/427 admissible pairs carry two options, so per-case chance is 1/k (pooled 0.478), not the flat 0.25 this record's chance field states. Rates here are unaffected; chance-referenced readings should use the per-case k recorded in the #432 evidence bundle.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T092914Z-omnimedvqa-preprocessing-334-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

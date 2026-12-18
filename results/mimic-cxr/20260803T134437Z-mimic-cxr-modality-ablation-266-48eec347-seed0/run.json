@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T134437Z-mimic-cxr-modality-ablation-266-48eec347-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR modality-ablation positive control (EXP-M60 #266): full, text_only, image_only and question_only arms on the shared 3,199-pair test cohort. Record reconstructed 2026-09-04 from the surviving run outputs; the run itself is array 19568787 of 2026-08-03.",
+  "started_at": "2026-08-03T13:44:37Z",
+  "finished_at": "2026-08-03T14:10:20Z",
+  "git_commit": "48eec347d8a9362ae4fa55d7d8f372f9a12ec0e2",
+  "command": [
+    "sbatch slurm/28-modality-ablation-control.sh   # array 0-3, one arm per task",
+    "python scripts/run_modality_ablation.py --pairs $WORK/pairs/mimic_test.json --arms <arm> --answers yes no --model google/medgemma-27b-it --revision 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f --out $WORK/results/modabl/modabl_<arm>_test.json",
+    "python scripts/combine_modality_ablation.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "mimic-report-question-v1. full = image + 'Report: ...' + 'Question: ...'; text_only = the same text with the image dropped entirely; image_only = image + question, report dropped; question_only = question alone.",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via the project's committed pair file $WORK/pairs/mimic_test.json",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, the same cohort every other MIMIC arm uses. All four arms score the identical pair set, so the gaps are paired."
+  },
+  "environment": {
+    "hardware": "1x NVIDIA H100 80GB HBM3 per array task, mit_preemptable, nodes node2905/node3409/node2501",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "cbc49e9c73f678f686089cee14a112d2d6427d6eb717d88455469215b9b83b2f"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "bfda03601af7d0dec50cc87fe9ef417bab869b0de19b7849d999d57ba00909a0",
+      "size_bytes": 3334,
+      "committed": true
+    },
+    {
+      "name": "arm_full.json",
+      "path": "metrics/arm_full.json",
+      "sha256": "54a7df689d17348256dc0abaf141d717a8ebcb3cc1daefa3d77561b9ad9434eb",
+      "size_bytes": 387013,
+      "committed": true
+    },
+    {
+      "name": "arm_text_only.json",
+      "path": "metrics/arm_text_only.json",
+      "sha256": "0d84bf0ea3df3f23e57b801babb9f5b0e47c22b981121caf4d9e99a27cad4269",
+      "size_bytes": 402828,
+      "committed": true
+    },
+    {
+      "name": "arm_image_only.json",
+      "path": "metrics/arm_image_only.json",
+      "sha256": "0a83b636d333e43e0c959f4c1089fa6575751c7d107b3bfb6ebe0c8d4aea3d08",
+      "size_bytes": 406500,
+      "committed": true
+    },
+    {
+      "name": "arm_question_only.json",
+      "path": "metrics/arm_question_only.json",
+      "sha256": "9ad597b536fa32fe9d97d3f2a73be4b98d065912c408e1ebc7c86ef867d6734e",
+      "size_bytes": 416321,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "cbc49e9c73f678f686089cee14a112d2d6427d6eb717d88455469215b9b83b2f",
+      "size_bytes": 900,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "accuracy_full": 0.9306033135354799,
+    "accuracy_text_only": 0.9130978430759612,
+    "accuracy_image_only": 0.7730540793998124,
+    "accuracy_question_only": 0.846201938105658,
+    "gap_full_minus_text_only": 0.01750547045951867,
+    "gap_full_minus_image_only": 0.15754923413566746,
+    "gap_image_only_minus_question_only": -0.07314785870584561,
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 10000,
+    "all_pairwise_gaps_exclude_zero": true
+  },
+  "limitations": [
+    "Record reconstructed 2026-09-04, not written by the job. The run is real (SLURM array 19568787, four tasks COMPLETED 2026-08-03, logs retained) and every metric here is copied from that run's own output files, but started_at, finished_at, hardware and the commit come from sacct and the job logs rather than from a capture taken inside the job.",
+    "full = report+image+question; text_only = image dropped entirely, no image tokens; image_only = report dropped, image+question kept; question_only = question alone. text_only and question_only are NOT the blank-image control: a blank image still sends 256 image tokens, so the driver builds image-free message lists and asserts the processor emits no pixel_values on those arms.",
+    "environment.txt is a reconstruction from those logs, not a captured environment dump, and says so in its own header. It does not pin the Python or CUDA versions.",
+    "The four arms differ in what reaches the processor, so they are not four readouts of one forward pass; they are four separate passes over the identical pair set.",
+    "Binary per-finding accuracy on this cohort sits above chance because the label set is imbalanced. The arms are comparable to each other, and the ordering is the result; the absolute levels should not be read as competence."
+  ]
+}

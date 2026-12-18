@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T165740Z-omnimedvqa-attention-knockout-81f0673-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA attention knockout to the image tokens (#295, arm 4 of 10; mirrors MIMIC #267) -- layer-swept masking of attention to image-token keys, eager attention",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens over the 4-way MCQ letters; chance 0.25",
+    "knockout": "forward pre-hook per decoder layer clones the 4D additive mask and drives image-token key columns to dtype min",
+    "controls": "no-op baseline, all-layers-masked, and a random-key control masking an equal COUNT of non-image keys",
+    "mimic_counterpart": "#267"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296)"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1; the re-run was sharded across free cards before the GPU-7 lease convention landed",
+    "driver": "scripts/omnimedvqa_attention_knockout.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "n_layers": 62,
+    "answer_space": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "chance": 0.25,
+    "baseline_accuracy": {
+      "rate": 0.5785,
+      "ci95": [
+        0.5316,
+        0.6253
+      ],
+      "above_chance": 0.3285
+    },
+    "per_layer_answer_change": [
+      {
+        "layer": 0,
+        "rate": 0.0515,
+        "ci95": [
+          0.0327,
+          0.0726
+        ],
+        "share_of_guessing_ceiling": 0.0687
+      },
+      {
+        "layer": 1,
+        "rate": 0.0515,
+        "ci95": [
+          0.0328,
+          0.0749
+        ],
+        "share_of_guessing_ceiling": 0.0687
+      },
+      {
+        "layer": 2,
+        "rate": 0.0258,
+        "ci95": [
+          0.0117,
+          0.0422
+        ],
+        "share_of_guessing_ceiling": 0.0344
+      },
+      {
+        "layer": 3,
+        "rate": 0.0468,
+        "ci95": [
+          0.0281,
+          0.0679
+        ],
+        "share_of_guessing_ceiling": 0.0624
+      },
+      {
+        "layer": 4,
+        "rate": 0.0328,
+        "ci95": [
+          0.0164,
+          0.0515
+        ],
+        "share_of_guessing_ceiling": 0.0437
+      },
+      {
+        "layer": 5,
+        "rate": 0.0562,
+        "ci95": [
+          0.0351,
+          0.0796
+        ],
+        "share_of_guessing_ceiling": 0.0749
+      },
+      {
+        "layer": 6,
+        "rate": 0.0468,
+        "ci95": [
+          0.0281,
+          0.0679
+        ],
+        "share_of_guessing_ceiling": 0.0624
+      },
+      {
+        "layer": 7,
+        "rate": 0.0445,
+        "ci95": [
+          0.0258,
+          0.0656
+        ],
+        "share_of_guessing_ceiling": 0.0593
+      },
+      {
+        "layer": 8,
+        "rate": 0.082,
+        "ci95": [
+          0.0562,
+          0.1101
+        ],
+        "share_of_guessing_ceiling": 0.1093
+      },
+      {
+        "layer": 9,
+        "rate": 0.0445,
+        "ci95": [
+          0.0258,
+          0.0656
+        ],
+        "share_of_guessing_ceiling": 0.0593
+      },
+      {
+        "layer": 10,
+        "rate": 0.0492,
+        "ci95": [
+          0.0304,
+          0.0703
+        ],
+        "share_of_guessing_ceiling": 0.0656
+      },
+      {
+        "layer": 11,
+        "rate": 0.0351,
+        "ci95": [
+          0.0187,
+          0.0539
+        ],
+        "share_of_guessing_ceiling": 0.0468
+      },
+      {
+        "layer": 12,
+        "rate": 0.0562,
+        "ci95": [
+          0.0351,
+          0.0796
+        ],
+        "share_of_guessing_ceiling": 0.0749
+      },
+      {
+        "layer": 13,
+        "rate": 0.0492,
+        "ci95": [
+          0.0304,
+          0.0703
+        ],
+        "share_of_guessing_ceiling": 0.0656
+      },
+      {
+        "layer": 14,
+        "rate": 0.0515,
+        "ci95": [
+          0.0328,
+          0.0726
+        ],
+        "share_of_guessing_ceiling": 0.0687
+      },
+      {
+        "layer": 15,
+        "rate": 0.0609,
+        "ci95": [
+          0.0398,
+          0.0843
+        ],
+        "share_of_guessing_ceiling": 0.0812
+      },
+      {
+        "layer": 16,
+        "rate": 0.0539,
+        "ci95": [
+          0.0328,
+          0.0773
+        ],
+        "share_of_guessing_ceiling": 0.0719
+      },
+      {
+        "layer": 17,
+        "rate": 0.0515,
+        "ci95": [
+          0.0304,
+          0.0726
+        ],
+        "share_of_guessing_ceiling": 0.0687
+      },
+      {
+        "layer": 18,
+        "rate": 0.0445,
+        "ci95": [
+          0.0258,
+          0.0656
+        ],
+        "share_of_guessing_ceiling": 0.0593
+      },
+      {
+        "layer": 19,
+        "rate": 0.0422,
+        "ci95": [
+          0.0234,
+          0.0609
+        ],
+        "share_of_guessing_ceiling": 0.0563
+      },
+      {
+        "layer": 20,
+        "rate": 0.0562,
+        "ci95": [
+          0.0351,
+          0.0796
+        ],
+        "share_of_guessing_ceiling": 0.0749
+      },
+      {
+        "layer": 21,
+        "rate": 0.0656,
+        "ci95": [
+          0.0422,
+          0.089
+        ],
+        "share_of_guessing_ceiling": 0.0875
+      },
+      {
+        "layer": 22,
+        "rate": 0.0468,
+        "ci95": [
+          0.0281,
+          0.0679
+        ],
+        "share_of_guessing_ceiling": 0.0624
+      },
+      {
+        "layer": 23,
+        "rate": 0.0515,
+        "ci95": [
+          0.0328,
+          0.0726
+        ],
+        "share_of_guessing_ceiling": 0.0687
+      },
+      {
+        "layer": 24,
+        "rate": 0.0703,
+        "ci95": [
+          0.0468,
+          0.096
+        ],
+        "share_of_guessing_ceiling": 0.0937
+      },
+      {
+        "layer": 25,
+        "rate": 0.0749,
+        "ci95": [
+          0.0515,
+          0.1007
+        ],
+        "share_of_guessing_ceiling": 0.0999
+      },
+      {
+        "layer": 26,
+        "rate": 0.0375,
+        "ci95": [
+          0.0211,
+          0.0562
+        ],
+        "share_of_guessing_ceiling": 0.05
+      },
+      {
+        "layer": 27,
+        "rate": 0.0422,
+        "ci95": [
+          0.0234,
+          0.0609
+        ],
+        "share_of_guessing_ceiling": 0.0563
+      },
+      {
+        "layer": 28,
+        "rate": 0.0468,
+        "ci95": [
+          0.0281,
+          0.0679
+        ],
+        "share_of_guessing_ceiling": 0.0624
+      },
+      {
+        "layer": 29,
+        "rate": 0.0351,
+        "ci95": [
+          0.0187,
+          0.0539
+        ],
+        "share_of_guessing_ceiling": 0.0468
+      },
+      {
+        "layer": 30,
+        "rate": 0.0375,
+        "ci95": [
+          0.0211,
+          0.0562
+        ],
+        "share_of_guessing_ceiling": 0.05
+      },
+      {
+        "layer": 31,
+        "rate": 0.0375,
+        "ci95": [
+          0.0211,
+          0.0562
+        ],
+        "share_of_guessing_ceiling": 0.05
+      },
+      {
+        "layer": 32,
+        "rate": 0.0234,
+        "ci95": [
+          0.0094,
+          0.0398
+        ],
+        "share_of_guessing_ceiling": 0.0312
+      },
+      {
+        "layer": 33,
+        "rate": 0.0187,
+        "ci95": [
+          0.007,
+          0.0328
+        ],
+        "share_of_guessing_ceiling": 0.0249
+      },
+      {
+        "layer": 34,
+        "rate": 0.0375,
+        "ci95": [
+          0.0211,
+          0.0562
+        ],
+        "share_of_guessing_ceiling": 0.05
+      },
+      {
+        "layer": 35,
+        "rate": 0.0281,
+        "ci95": [
+          0.0141,
+          0.0445
+        ],
+        "share_of_guessing_ceiling": 0.0375
+      },
+      {
+        "layer": 36,
+        "rate": 0.0234,
+        "ci95": [
+          0.0094,
+          0.0398
+        ],
+        "share_of_guessing_ceiling": 0.0312
+      },
+      {
+        "layer": 37,
+        "rate": 0.0679,
+        "ci95": [
+          0.0445,
+          0.0937
+        ],
+        "share_of_guessing_ceiling": 0.0905
+      },
+      {
+        "layer": 38,
+        "rate": 0.0211,
+        "ci95": [
+          0.0094,
+          0.0351
+        ],
+        "share_of_guessing_ceiling": 0.0281
+      },
+      {
+        "layer": 39,
+        "rate": 0.0094,
+        "ci95": [
+          0.0023,
+          0.0187
+        ],
+        "share_of_guessing_ceiling": 0.0125
+      },
+      {
+        "layer": 40,
+        "rate": 0.0258,
+        "ci95": [
+          0.0117,
+          0.0422
+        ],
+        "share_of_guessing_ceiling": 0.0344
+      },
+      {
+        "layer": 41,
+        "rate": 0.0164,
+        "ci95": [
+          0.0047,
+          0.0281
+        ],
+        "share_of_guessing_ceiling": 0.0219
+      },
+      {
+        "layer": 42,
+        "rate": 0.0281,
+        "ci95": [
+          0.0141,
+          0.0445
+        ],
+        "share_of_guessing_ceiling": 0.0375
+      },
+      {
+        "layer": 43,
+        "rate": 0.0117,
+        "ci95": [
+          0.0023,
+          0.0234
+        ],
+        "share_of_guessing_ceiling": 0.0156
+      },
+      {
+        "layer": 44,
+        "rate": 0.0094,
+        "ci95": [
+          0.0023,
+          0.0187
+        ],
+        "share_of_guessing_ceiling": 0.0125
+      },
+      {
+        "layer": 45,
+        "rate": 0.007,
+        "ci95": [
+          0.0,
+          0.0164
+        ],
+        "share_of_guessing_ceiling": 0.0093
+      },
+      {
+        "layer": 46,
+        "rate": 0.0117,
+        "ci95": [
+          0.0023,
+          0.0234
+        ],
+        "share_of_guessing_ceiling": 0.0156
+      },
+      {
+        "layer": 47,
+        "rate": 0.0164,
+        "ci95": [
+          0.0047,
+          0.0304
+        ],
+        "share_of_guessing_ceiling": 0.0219
+      },
+      {
+        "layer": 48,
+        "rate": 0.0141,
+        "ci95": [
+          0.0047,
+          0.0258
+        ],
+        "share_of_guessing_ceiling": 0.0188
+      },
+      {
+        "layer": 49,
+        "rate": 0.0094,
+        "ci95": [
+          0.0023,
+          0.0187
+        ],
+        "share_of_guessing_ceiling": 0.0125
+      },
+      {
+        "layer": 50,
+        "rate": 0.0023,
+        "ci95": [
+          0.0,
+          0.007
+        ],
+        "share_of_guessing_ceiling": 0.0031
+      },
+      {
+        "layer": 51,
+        "rate": 0.0164,
+        "ci95": [
+          0.0047,
+          0.0304
+        ],
+        "share_of_guessing_ceiling": 0.0219
+      },
+      {
+        "layer": 52,
+        "rate": 0.0164,
+        "ci95": [
+          0.0047,
+          0.0304
+        ],
+        "share_of_guessing_ceiling": 0.0219
+      },
+      {
+        "layer": 53,
+        "rate": 0.0094,
+        "ci95": [
+          0.0023,
+          0.0187
+        ],
+        "share_of_guessing_ceiling": 0.0125
+      },
+      {
+        "layer": 54,
+        "rate": 0.0187,
+        "ci95": [
+          0.007,
+          0.0328
+        ],
+        "share_of_guessing_ceiling": 0.0249
+      },
+      {
+        "layer": 55,
+        "rate": 0.0515,
+        "ci95": [
+          0.0328,
+          0.0726
+        ],
+        "share_of_guessing_ceiling": 0.0687
+      },
+      {
+        "layer": 56,
+        "rate": 0.007,
+        "ci95": [
+          0.0,
+          0.0164
+        ],
+        "share_of_guessing_ceiling": 0.0093
+      },
+      {
+        "layer": 57,
+        "rate": 0.0094,
+        "ci95": [
+          0.0023,
+          0.0187
+        ],
+        "share_of_guessing_ceiling": 0.0125
+      },
+      {
+        "layer": 58,
+        "rate": 0.0141,
+        "ci95": [
+          0.0047,
+          0.0258
+        ],
+        "share_of_guessing_ceiling": 0.0188
+      },
+      {
+        "layer": 59,
+        "rate": 0.007,
+        "ci95": [
+          0.0,
+          0.0164
+        ],
+        "share_of_guessing_ceiling": 0.0093
+      },
+      {
+        "layer": 60,
+        "rate": 0.007,
+        "ci95": [
+          0.0,
+          0.0164
+        ],
+        "share_of_guessing_ceiling": 0.0093
+      },
+      {
+        "layer": 61,
+        "rate": 0.0047,
+        "ci95": [
+          0.0,
+          0.0117
+        ],
+        "share_of_guessing_ceiling": 0.0063
+      }
+    ],
+    "peak_layer": 8,
+    "peak_layer_answer_change": {
+      "layer": 8,
+      "rate": 0.082,
+      "ci95": [
+        0.0562,
+        0.1101
+      ],
+      "share_of_guessing_ceiling": 0.1093
+    },
+    "all_layers_image_answer_change": {
+      "rate": 0.0796,
+      "ci95": [
+        0.0562,
+        0.1077
+      ],
+      "share_of_guessing_ceiling": 0.1061
+    },
+    "random_key_answer_change": {
+      "rate": 0.8361,
+      "ci95": [
+        0.8009,
+        0.8689
+      ],
+      "share_of_guessing_ceiling": 1.1148
+    },
+    "image_token_share_of_sequence": 0.7929,
+    "note": "image tokens are 79% of the prompt, so matching their count forces the random-key control to mask essentially the whole text remainder. It is a conservative control: it deletes more text than the image knockout deletes image, so the image rate exceeding it is a floor on image specificity, not an estimate of it. Rates are 4-way (chance 0.25); a uniform guess changes the letter on 0.75 of cases, which is what the guessing-ceiling share divides by. n is the whole admissible release (#296) and cannot be grown, so read every cell through its CI."
+  },
+  "headline": "Blocking the image is nearly free; blocking the text is not. Masking attention to EVERY image token at every layer changes only 8.0% [5.6, 10.8] of answers, and the best single layer (8) changes 8.2% [5.6, 11.0] -- while the count-matched random-key control, which necessarily deletes essentially the whole text remainder, changes 83.6% [80.1, 86.9]. The answer is carried by the text, not the picture, which is the same conclusion the 93% image-ignoring rate, the flat corruption curve (#300) and the 3x text-swap dominance (#293) reach independently.",
+  "limitations": [
+    "RE-RUN under a NEW run_id per CONTRIBUTING's immutable-run-ID rule; supersedes 20260804T225355Z-omnimedvqa-attention-knockout-295, whose metrics were produced by the pre-#388 double-normed readout. started_at is null because this record was reconstructed after the fact -- the run predates scripts/run_record.py, which now writes the record before the work.",
+    "RE-RUN 2026-08-05/06 on the fixed readout (#382/#388/PR #390). Conclusion unchanged: the peak layer is still 8 and the image-knockout rate still exceeds its random-key control. Numbers shift slightly -- peak answer-change 0.0773 -> 0.0820, baseline accuracy 0.5761 -> 0.5785, and most per-layer rates move by about one case.",
+    "This arm loads with attn_implementation='eager' (it has to, to mask attention keys), while the other OmniMedVQA arms use the default. That is why its baseline accuracy differs by a case from theirs on the same pool -- eager and SDPA are not bitwise identical. Not caused by the #388 fix, but worth knowing before comparing baselines across arms.",
+    "The control is not symmetric: image tokens are 79% of the prompt, so matching their count forces the random control to mask nearly all remaining text. It bounds image specificity rather than estimating it, and the run record says so.",
+    "n=427 is the whole admissible release (#296); read every cell at its CI width.",
+    "4-way answer space: a uniform re-guess would change 75% of letters, which is the ceiling the share_of_guessing_ceiling column divides by.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ],
+  "supersedes": "20260804T225355Z-omnimedvqa-attention-knockout-295",
+  "finished_at": "2026-08-05T16:57:40Z",
+  "started_at": null,
+  "git_commit": "81f0673d1d73d52214d00944046840892245c2b6"
+}

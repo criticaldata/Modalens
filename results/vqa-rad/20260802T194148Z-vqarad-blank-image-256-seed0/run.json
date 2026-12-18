@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T194148Z-vqarad-blank-image-256-seed0",
+  "status": "completed",
+  "task": "VQA-RAD blank-image ablation (#256; mirrors OmniMedVQA #194 / MIMIC #82)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "note": "gated repo; resolved from box cache with HF_HUB_OFFLINE=1"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "conditions": "real image vs blank grey image (blank_image_for), final-layer yes/no readout"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_pairs": 52,
+    "note": "full 52-case counterfactual pool (#254 is capped at 52)"
+  },
+  "environment": {
+    "hardware": "1x H100 80GB (mit-critical-data-1, brev)",
+    "driver": "scripts/vqarad_blank.py"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "blank_matches_real_rate": 0.6154,
+    "real_accuracy": 0.7308,
+    "blank_accuracy": 0.5385,
+    "image_adds_accuracy_points": 0.1923
+  },
+  "headline": "VQA-RAD is grounded: the image adds 19.2 accuracy points (real 73% vs blank 54%), and with a blank image the model repeats its real answer only 62% of the time (vs ~88% on OmniMedVQA). Blank accuracy ~54% is near the yes/no base rate.",
+  "limitations": [
+    "52-case pool (dataset-capped, #254). Logit-lens, not tuned lens (#252)."
+  ]
+}

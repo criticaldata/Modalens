@@ -1,0 +1,5 @@
+python=3.11.15
+numpy=2.4.6
+git_commit=b64f3408376ca0ac6b1a219eb2dac2cb887d8b99
+slurm_job_id=32374995
+partition=mit_quicktest

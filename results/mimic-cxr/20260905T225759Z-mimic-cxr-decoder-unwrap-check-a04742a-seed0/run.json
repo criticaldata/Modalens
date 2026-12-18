@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T225759Z-mimic-cxr-decoder-unwrap-check-a04742a-seed0",
+  "status": "completed",
+  "task": "GL-05 #65: verify the multimodal MedGemma loader's inner-decoder unwrap and the hidden_states convention on the real pinned checkpoint. One forward pass of one MIMIC-CXR image and one yes/no question through google/medgemma-27b-it with output_hidden_states on the multimodal wrapper and a forward hook on each of the 62 blocks of the unwrapped decoder, on the same pass. Reported: that TunedLensReadout._unwrap_text_decoder resolves to the Gemma3TextModel with 62 blocks and width 5376 (not the wrapper, not the text-only checkpoint); that hidden_states[i+1] is bit-identical to block i's own output for i in 0..60; and that hidden_states[62] is not block 61's output but the decoder's final norm applied to it (bit-identical to norm(hook capture), 835583.4375 max abs from the raw output), which is transformers' capture_outputs tying the last entry to last_hidden_state. A loader convention check, not an experimental result.",
+  "started_at": "2026-09-05T22:57:59Z",
+  "finished_at": "2026-09-05T22:58:43Z",
+  "git_commit": "a04742a5b869f5d56f13c42920ca671f16342f6b",
+  "command": [
+    "WT=/orcd/scratch/orcd/011/sebasmos/modalens-wt/65 sbatch slurm/45-verify-decoder-unwrap.sh",
+    "python scripts/verify_decoder_unwrap_and_residual_convention.py --out results/mimic-cxr/20260905T225759Z-mimic-cxr-decoder-unwrap-check-a04742a-seed0/unwrap_check.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "none; no answer is read out. Each output_hidden_states entry is compared with a forward hook's capture of the corresponding decoder block's own output by torch.equal after casting both to float32, with the max absolute difference recorded; the last entry is also compared with the decoder's final RMSNorm applied to the hook's capture of block 61",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "image + 'Does this chest X-ray show cardiomegaly?' through the processor's chat template with the generation prompt, no report; one forward pass with output_hidden_states=True, use_cache=False, logits_to_keep=1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "one MIMIC-CXR-JPG image, p10/p_000003/s_000025/img_000059.jpg, read in place under the PhysioNet DUA; no manifest and no pairs file is read, so manifest_sha256 and pairs_sha256 are both the sha256 of that image file",
+    "manifest_sha256": "3f721831529e9604c99e3bd999483321e0e0648c5987351570fe45e48c190948",
+    "pairs_sha256": "3f721831529e9604c99e3bd999483321e0e0648c5987351570fe45e48c190948",
+    "n_cases": 1,
+    "seed": 0,
+    "split_policy": "no split: the driver's default image and question, one case; the property checked is the transformers forward path of the pinned checkpoint, not the case"
+  },
+  "environment": {
+    "hardware": "H100 (SLURM gres/gpu:h100=1), mit_preemptable, one GPU, node1702, 8 CPUs, 100G; weights in bf16 with device_map auto",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "9b9ef8cd5e52610b5971f4e8355a0f4058a913010cbee14e74bc65b1814855f0"
+  },
+  "artifacts": [
+    {
+      "name": "unwrap_check.json",
+      "path": "unwrap_check.json",
+      "sha256": "e06812590d7c4be66552a0041723026f1c72e30ab27fa285cedb80567db0b586",
+      "size_bytes": 6670,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "9b9ef8cd5e52610b5971f4e8355a0f4058a913010cbee14e74bc65b1814855f0",
+      "size_bytes": 2057,
+      "committed": true
+    },
+    {
+      "name": "unwrap_check_a04742a_22063190.log",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/logs/unwrap_check_a04742a_22063190.log",
+      "sha256": "500e0c933a8c8e666db0863bee0926dd896045415906bce04b52c0fcd5b8f91b",
+      "size_bytes": 4878,
+      "committed": false
+    },
+    {
+      "name": "unwrap_check_22063190.out",
+      "path": "/orcd/pool/005/sebasmos/modalens-runs/logs/unwrap_check_22063190.out",
+      "sha256": "271efefcda7d72d9df2ec0709fe6df0ab3de728ae63af30cd55d41f7ac114fdc",
+      "size_bytes": 5156,
+      "committed": false
+    }
+  ],
+  "metrics": {
+    "n_cases": 1,
+    "decoder_module": "Gemma3TextModel",
+    "n_layers": 62,
+    "d_model": 5376,
+    "expected_n_layers": 62,
+    "expected_d_model": 5376,
+    "unwrap_ok": true,
+    "n_hidden_states_entries": 63,
+    "n_layers_match": 61,
+    "n_layers_total": 62,
+    "max_abs_diff_blocks_0_to_60": 0.0,
+    "mismatching_block": 61,
+    "last_block_max_abs_diff": 835583.4375,
+    "last_entry_vs_post_norm_max_abs_diff": 0.0,
+    "last_entry_is_post_final_norm": true,
+    "exactly_the_known_last_layer_trap": true,
+    "dtype": "torch.bfloat16",
+    "transformers_version": "5.3.0",
+    "torch_version": "2.10.0+cu128",
+    "elapsed_seconds": 44,
+    "slurm_job_id": 22063190
+  },
+  "limitations": [
+    "What the check establishes: on transformers 5.3.0 the unwrap returns model.model.language_model, a Gemma3TextModel of 62 blocks and width 5376 read from text_config; output_hidden_states on the multimodal wrapper has 63 entries, and entries 1 to 61 are bit-identical (torch.equal in float32) to a forward hook's capture of blocks 0 to 60 on the same pass; entry 62 differs from block 61's output by 835583.4375 max abs and is bit-identical to the decoder's final norm applied to that output, so the last entry is the post-norm last_hidden_state, the tie made by transformers' capture_outputs with tie_last_hidden_states=True.",
+    "What it does not establish: one image, one question, one forward pass, bf16, one library version. The last-entry tie is a property of the transformers forward path and can change with the library version; the check records the versions and says nothing about others. No answer, accuracy or flip rate is measured; the metrics are layer counts, the width, match counts and max absolute differences.",
+    "Every entry in the wrapper's tuple was compared with a hook on the unwrapped decoder's own blocks; the inner decoder's own output_hidden_states tuple was not called separately on this pass. tests/test_decoder_unwrap.py exercises that on a 4-block random-init model of the same classes and shows the wrapper and the inner decoder return the same tuple.",
+    "The same driver ran once before on 2026-08-05 (SLURM 19725331, hub revision 2d3e00ea) with the same verdict, reported in the issue thread and never committed; this record is the first committed measurement and supersedes nothing.",
+    "git_commit is the launcher and driver commit the worker printed (a04742a, on fix/65-loader-unwrap-check); the record itself is bundled in a later commit on the same branch. No manifest or pairs file exists for this run; both dataset hashes are the image file's sha256. answer_labels lists the yes/no form of the question; no readout uses them.",
+    "The SLURM stdout and the tee'd driver log stay under $WORK/logs and are listed as uncommitted artifacts with their sha256; unwrap_check.json is the driver's own output, unchanged."
+  ]
+}

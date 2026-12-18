@@ -1,0 +1,3 @@
+# OmniMedVQA abstention regime sweep (#299, arm 8 of 10; mirrors MIMIC #271) (mit-critical-data-1; CPU-only, cache-based)
+Python 3.12.3
+numpy==2.5.1

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T184406Z-vqarad-report-swap-265-seed0",
+  "status": "completed",
+  "task": "VQA-RAD report-swap symmetry (#265): question-swap on a fixed image, text-side analogue of the image swap",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool (hard ceiling 66, #268). Real forward passes, GPU."
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 4) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/vqarad_report_swap.py",
+    "capture_file": "environment.txt"
+  },
+  "headline": "#265 report-swap symmetry. Deterministic roll-by-1 question derangement, image held fixed.",
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "answer_change_rate": 0.1731,
+    "image_swap_flip_rate": 0.3077,
+    "baseline_yes_fraction": 0.1538,
+    "finding": "question-swap answer_change_rate vs image-swap flip_rate on the same cases; a text perturbation moving answers comparably is the symmetry result, a near-zero change means the model is image-anchored."
+  },
+  "limitations": [
+    "n=52 hard ceiling (#268); every conclusion bounded by the CI width."
+  ],
+  "superseded_by": "20260904T234522Z-vqarad-report-swap-265-dba9de0a-seed0"
+}

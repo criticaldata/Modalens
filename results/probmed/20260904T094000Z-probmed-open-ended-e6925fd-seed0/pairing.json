@@ -1,0 +1,32 @@
+{
+  "pairs_sha256": "a1551b410e0a8a99cff36a97eb5b790fc424c84231b92168765a4975533069f3",
+  "n_pairs": 6158,
+  "n_image_groups": 1718,
+  "slice_labels": [
+    "0of2",
+    "1of2"
+  ],
+  "pairing_report": {
+    "n_cases": 14931,
+    "n_groups": 7019,
+    "n_pairs": 6158,
+    "n_gate_cases": 1724,
+    "n_unpaired_cases": 867,
+    "n_surplus_cases": 24
+  },
+  "split_policy": "group-key-sorted deterministic slices; each question pair stays together",
+  "generation_command": "CUDA_VISIBLE_DEVICES=3 /data/PROJECTS/modalens/.venv/bin/python scripts/run_probmed_open_ended.py --manifest /data/PROJECTS/modalens/probmed_manifest_full.csv --model google/medgemma-27b-it --revision 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f --slice 0of2 --out /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/slices/slice-0of2.json --generations-out /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/raw/slice-0of2.json --seed 0 --max-new-tokens 96 && CUDA_VISIBLE_DEVICES=4 /data/PROJECTS/modalens/.venv/bin/python scripts/run_probmed_open_ended.py --manifest /data/PROJECTS/modalens/probmed_manifest_full.csv --model google/medgemma-27b-it --revision 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f --slice 1of2 --out /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/slices/slice-1of2.json --generations-out /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/raw/slice-1of2.json --seed 0 --max-new-tokens 96",
+  "aggregate_command": "python scripts/summarize_probmed_open_ended.py --manifest /data/PROJECTS/modalens/probmed_manifest_full.csv --slice /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/slices/slice-0of2.json /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/slices/slice-1of2.json --results-dir results/probmed/20260904T094000Z-probmed-open-ended-e6925fd-seed0 --run-id 20260904T094000Z-probmed-open-ended-e6925fd-seed0 --git-commit e6925fd5cea03e3224afcd2adb3e2c0235c335b5",
+  "input_slices": [
+    {
+      "path": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/slices/slice-0of2.json",
+      "sha256": "b0c3aaa455fbca03343f3dad035e2c96502f2bf62d62f30c4f355b4c32630a7e",
+      "size_bytes": 1424263
+    },
+    {
+      "path": "/data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/open-ended/slices/slice-1of2.json",
+      "sha256": "6e10ac6539a5da6f9e367870971dec959bed47490dd4b2e21cbf2b4fec4469f1",
+      "size_bytes": 1422104
+    }
+  ]
+}

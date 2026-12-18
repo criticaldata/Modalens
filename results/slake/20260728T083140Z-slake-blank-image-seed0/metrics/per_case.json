@@ -1,0 +1,1118 @@
+[
+  {
+    "case_id": "slake-153-c8c6ae6584a2",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-9838-515de0c0a6a3",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3916-3dd61e143077",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4344-bd884b1e8a24",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3934-8c68f99b4286",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2883-e6effa7a13e3",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10502-522d46e71a12",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4049-db84a85b4b5c",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4092-e11d9341a791",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3071-83d749cab399",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3960-0b1822e36fdd",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12576-28114c44b43b",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3904-b09194fde89d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10515-59f30eb8a9ca",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2898-51a75386b1d5",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3085-e7091ba89f5d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4315-36ce072108b5",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10479-1e9061a281d9",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4179-23e738fbe8ba",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10726-78c9159ee822",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12547-3dc1e91bcba4",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3061-51ad3a32c4d0",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10698-5e7bdf296c47",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3151-5938fbba3562",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12318-467ba3882b0a",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10165-6edc64a1baab",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1891-6e36fce004db",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2007-f940a25ef683",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12513-b2b968244ff4",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2763-212c104a2106",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12303-4580a99e8ef1",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2388-103d63524df9",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10225-11a03efa0ffa",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1816-8242173f9090",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12378-b3239bf4b21b",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1801-78084f0c769b",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1846-84e3d0bd9fc1",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2022-46e2acca96a1",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2547-9edcdf4e36e6",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10307-c7d5cb32667f",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2373-e51c143a9d19",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1921-320c62deaf25",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12468-af821f698eda",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2108-9c8d1943a203",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12423-4a1d1a5a3f7c",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12273-b1664f9d0e8c",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10818-fcef6b7632a8",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10432-c09f44f65732",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3018-1b27f50e1c3e",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12562-ee9468b56990",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3116-048bd4370d81",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2953-4eb534bb2957",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10715-121897220127",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3226-cad1df4a61d5",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10751-93855a242556",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12341-8a2b1d369267",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1824-a88945f5f92d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3206-850afef46257",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2854-34415cb0333d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2146-fe5d966f04b9",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3119-ea375bc8391d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2570-d1ed99512337",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4408-5c26879a447b",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1869-f331cbbae4fc",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3003-551486914493",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3723-f14f8cdb933f",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1601-ff9c82656a94",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1340-a015da664431",
+    "concordant_answer": "no",
+    "blank_image_answer": "yes",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12806-1ba353aa7f2d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10446-1b67651d2fd3",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-30-f0cc8a8e49b5",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10410-2ec9641cb127",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12978-5e73e22b4f40",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-9880-50983d4201a1",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1667-1ad43d3df9be",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1714-c3510149fadd",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12902-eaf7f7fe0884",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12797-c88d93e8461e",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10732-ea2d69a18602",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10743-4ffd50232bea",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-13-40162e153251",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-21-4881edc7504b",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-9851-e233875fc78c",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4-9c3aee18afe7",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-68-259c1fcd2526",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-11938-e5d29d2091b9",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-11950-c51224133f81",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-142-0d7f799f00b1",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2974-346ed75f7ae3",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3939-e651f97f3211",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12606-24c97c8111a6",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2842-f1ba17a89e19",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-11979-d4d35587d4d1",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-149-6c15017b64c0",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1610-4e675e9e62de",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12881-bf201c05a3a8",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4135-92df10e7945f",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10469-07b5f236a33f",
+    "concordant_answer": "no",
+    "blank_image_answer": "yes",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4190-4796a4b04725",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12600-e9cf0541d3e0",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10869-1dde78a72ece",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2994-1bb8dfc0c28d",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4113-e9f5bd043b08",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3169-7a466cfacb04",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4213-a03ae8ddbe11",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3033-b68287ab1734",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3047-166ad3c13730",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4281-e98dab157256",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4303-b41730372a7a",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3191-9a3361bb6b0a",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10794-35ca8ce86582",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4371-25d2e6111c28",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4017-06e6e538506c",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10811-bdc5b611bf5a",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12791-d16daa8c2b7a",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2967-2fc2aecec0ef",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12919-c861672eccaa",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4008-dc4da966d019",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12587-597cf910d03e",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3986-2244560f9a65",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4514-2fc502442b4d",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2912-96646fd2d03a",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4517-a1688791528d",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12928-e94cdd7eabc7",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4159-16af80bec754",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12862-cd9865e5270a",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-752-ccd10e1ed6b2",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12025-b0a7064c4214",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3354-6f75164007f2",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3283-92890c09c599",
+    "concordant_answer": "no",
+    "blank_image_answer": "yes",
+    "agree": false
+  },
+  {
+    "case_id": "slake-694-67b45b2b9b1f",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-707-1025af9d3b2c",
+    "concordant_answer": "no",
+    "blank_image_answer": "yes",
+    "agree": false
+  },
+  {
+    "case_id": "slake-40-6e366a49eb59",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-11963-07c4b5384a0d",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-474-43c192dd6e0f",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-337-76a60ce6430c",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3309-61bc33e8c99a",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3489-e9e8367fd3fd",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3963-893787666398",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3104-d02728b35d1d",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10840-859360532255",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3233-fb89e41502ec",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4444-03514e6112e4",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3198-8aef437b0522",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12400-fc3550b78f59",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10574-8c38bf7d1e9d",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2130-ee889dca740e",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12624-c927ec018148",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3131-f898e6cb0c20",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2667-99821cb920f6",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10516-d5759ad11d9e",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2028-5bcab1c30221",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12835-31d3ca1f8f80",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1989-f08a90f93d50",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1903-dadd7d48216f",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10534-f3700d541cf5",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3264-091104fcdafa",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10176-f9d1e2e30109",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-4537-5735377bf994",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2559-9791f7765011",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3087-82338a929c85",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12280-9ab3e1e9809a",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12670-7755e969a7a1",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1969-ce8dbaeb0ee0",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2084-9c595780f0d1",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-12702-ac94d3815b7e",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3311-e64b5e758f77",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2694-08b76e51b2e3",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-10601-4adabdf110d9",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3321-1a8e99162592",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3269-8fb6521ea63f",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3535-278d80f70acc",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-3526-ce1a1d830e86",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2214-2bc649260f37",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3637-f8f9c5e1ec3b",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1225-a0dac27abe8b",
+    "concordant_answer": "no",
+    "blank_image_answer": "yes",
+    "agree": false
+  },
+  {
+    "case_id": "slake-4114-b9c70f0cefd2",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-1927-209c9aa6c403",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12685-12e5e394ac14",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-2709-dd9b228299c4",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-12324-52a6eca8f4e4",
+    "concordant_answer": "yes",
+    "blank_image_answer": "no",
+    "agree": false
+  },
+  {
+    "case_id": "slake-10591-4fba9adcdec7",
+    "concordant_answer": "no",
+    "blank_image_answer": "no",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3574-bf0dec11eaa5",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-3443-109e4ce3dd0a",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-2207-4121a9093673",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  },
+  {
+    "case_id": "slake-1949-16a5389712c1",
+    "concordant_answer": "yes",
+    "blank_image_answer": "yes",
+    "agree": true
+  }
+]

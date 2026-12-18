@@ -1,0 +1,7 @@
+# OmniMedVQA model-scale ablation: MedGemma-4B vs 27B commitment depth in relative depth (#327; mirrors #342 / MIMIC #89)
+NVIDIA H100 80GB HBM3
+Linux-6.17.0-1020-gcp-x86_64-with-glibc2.39
+Python 3.12.3
+numpy==2.5.1
+torch==2.13.0+cu130
+transformers==5.14.1

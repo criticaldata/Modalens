@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "20261124T194537Z-mimic-cxr-mit1-disagreement-3a198ec3-seed0",
+  "status": "completed",
+  "task": "P1.1 MIT-1: Two-pass image-first disagreement flag on 41,587 paired MedGemma-27B 13q trials",
+  "started_at": "2026-11-24T19:45:37.613162+00:00",
+  "finished_at": "2026-11-24T19:46:23.952861+00:00",
+  "git_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "command": [
+    "python3",
+    "scripts/run_mit1_disagreement.py",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated_answer",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "all14-instructed-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "ORCD CPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "2de659ac33f75e640613d325d4a0b6d8c2c1cc9c88fc67c3f6deaa7258710279"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261124T194537Z-mimic-cxr-mit1-disagreement-3a198ec3-seed0/metrics/summary.json",
+      "sha256": "e7b7f47f60eec6f902244f6266d9004fa156b263bdc86aef0b8ba81dfe732559",
+      "size_bytes": 42648,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261124T194537Z-mimic-cxr-mit1-disagreement-3a198ec3-seed0/inputs.sha256",
+      "sha256": "e18f617bb02c91f762477ac406601ebacda715f1e90b01b460208a8c6ade11bd",
+      "size_bytes": 7804,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_trials_13q": 41587.0,
+    "flag_rate_discordant_13q": 0.2555125399764349,
+    "flag_rate_concordant_fa_13q": 0.2200928174669969,
+    "flag_rate_changed_sensitivity_13q": 0.2610484126147031,
+    "anchored_error_capture_13q": 0.28233707227033933,
+    "silent_error_rel_reduction_13q": 0.2823370722703393
+  },
+  "limitations": [
+    "Evaluated on report-derived CheXpert labels; clinical ground-truth validation awaits reader study.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123223Z-mimic-cxr-rv5-asked-label-strata-b379b469-seed0 (two_pass_disagreement_flag)."
+  ]
+}

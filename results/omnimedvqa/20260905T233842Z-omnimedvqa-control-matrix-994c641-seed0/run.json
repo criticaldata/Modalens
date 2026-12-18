@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T233842Z-omnimedvqa-control-matrix-994c641-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA control matrix (#275): ten-arm table with the MIMIC #264-#273 columns, regenerated from each arm's current record after the #388 readout, #391 store and #477 blank-image corrections",
+  "started_at": "2026-09-05T23:38:42Z",
+  "finished_at": "2026-09-05T23:38:46Z",
+  "git_commit": "994c6411e63c80828a6064a8b1e38545bd461804",
+  "command": [
+    "python",
+    "scripts/omnimedvqa_control_matrix.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "control_matrix_assembly",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "committed OmniMedVQA arm records under results/omnimedvqa; manifest and pairs hashes carried forward from 20260905T005649Z-omnimed-blank-b38c06f-seed0",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "356a0cdcfdd561a2878385693e457e4d1154d38a7215520f3ade734692858a04",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "the entire 427-case admissible counterfactual release (#296), no split; per-arm splits are stated in the arm records",
+    "pairing_tiers": {
+      "same_patient": 427,
+      "different_label": 0,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "CPU-only control-matrix assembly from committed records; no model inference and no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "770d49da739ad911b956616355ee95961d50295d3234962c9c3712bcadff8baa"
+  },
+  "artifacts": [
+    {
+      "name": "table.json",
+      "path": "results/omnimedvqa/20260905T233842Z-omnimedvqa-control-matrix-994c641-seed0/table.json",
+      "sha256": "7de0b38c8a630aa54b01097adf66e9cdd93d856b806b9b87df80095ed54d991d",
+      "size_bytes": 13182,
+      "committed": true
+    },
+    {
+      "name": "table.md",
+      "path": "results/omnimedvqa/20260905T233842Z-omnimedvqa-control-matrix-994c641-seed0/table.md",
+      "sha256": "9bd7a0694df61086a67855d01f8fe882fb5e9cc2f5ca5156df4063c406e0030e",
+      "size_bytes": 5967,
+      "committed": true
+    },
+    {
+      "name": "input:abstention:summary.json",
+      "path": "results/omnimedvqa/20260812T023351Z-omnimedvqa-abstention-299/metrics/summary.json",
+      "sha256": "ecc41182ad5716cdf72065c126f76b96c59cb3e077b0843c2839bee425bb9057",
+      "size_bytes": 4668,
+      "committed": true
+    },
+    {
+      "name": "input:abstention:per_case.json",
+      "path": "results/omnimedvqa/20260812T023351Z-omnimedvqa-abstention-299/metrics/per_case.json",
+      "sha256": "b2e8914e2a92736911d80bc4895427f5ce09a4af3ed306d85b42ee118ffb1447",
+      "size_bytes": 112074,
+      "committed": true
+    },
+    {
+      "name": "input:steering:summary.json",
+      "path": "results/omnimedvqa/20260812T030913Z-omnimedvqa-steering-poscontrol-292/metrics/summary.json",
+      "sha256": "796530e44f82d3d9039683ac757f8148db49cef978d16e8793158a6766a42214",
+      "size_bytes": 2020,
+      "committed": true
+    },
+    {
+      "name": "input:steering:per_case.json",
+      "path": "results/omnimedvqa/20260812T030913Z-omnimedvqa-steering-poscontrol-292/metrics/per_case.json",
+      "sha256": "0fa2df5e9ba6f60027dfc700bd730a74106e6f76a05f52272117a5cd0b040a1e",
+      "size_bytes": 145694,
+      "committed": true
+    },
+    {
+      "name": "input:text_swap:summary.json",
+      "path": "results/omnimedvqa/20260812T024810Z-omnimedvqa-text-swap-293/metrics/summary.json",
+      "sha256": "e0c49521906d85e747514907d65f7241ef4e6f0a0b2d52403d846d8a19f13bfc",
+      "size_bytes": 2200,
+      "committed": true
+    },
+    {
+      "name": "input:text_swap:per_case.json",
+      "path": "results/omnimedvqa/20260812T024810Z-omnimedvqa-text-swap-293/metrics/per_case.json",
+      "sha256": "1872b9babe692dbf398dbd247ba2ea9515ad0e6d3381e814d2f92f870effd172",
+      "size_bytes": 147612,
+      "committed": true
+    },
+    {
+      "name": "input:modality_ablation:summary.json",
+      "path": "results/omnimedvqa/20260905T005649Z-omnimed-blank-b38c06f-seed0/summary.json",
+      "sha256": "b5fb12182271a7896b8f165225e3f8a66b016d5ef0b4b9b10a967a4e14db2f0b",
+      "size_bytes": 2161,
+      "committed": true
+    },
+    {
+      "name": "input:modality_ablation:per_case.json",
+      "path": "results/omnimedvqa/20260905T005649Z-omnimed-blank-b38c06f-seed0/per_case.json",
+      "sha256": "16c35f5c6def8c6e3d1eb7c3bd1e8eae735b496ae998576140642061c4ddd300",
+      "size_bytes": 81617,
+      "committed": true
+    },
+    {
+      "name": "input:knockout:summary.json",
+      "path": "results/omnimedvqa/20260805T165740Z-omnimedvqa-attention-knockout-81f0673-seed0/metrics/summary.json",
+      "sha256": "eb4397959a05e976cbdc7aa845d6456b1c1006bcab740581e2184fa02d3709d3",
+      "size_bytes": 10822,
+      "committed": true
+    },
+    {
+      "name": "input:mining:summary.json",
+      "path": "results/omnimedvqa/20260804T033000Z-omnimedvqa-grounded-mining-296/metrics/summary.json",
+      "sha256": "736c287ca0b3e00a5e1c7731134c4654fd5623cd236125a7ea65196cc31d7f81",
+      "size_bytes": 1406,
+      "committed": true
+    },
+    {
+      "name": "input:open_ended:summary.json",
+      "path": "results/omnimedvqa/20260804T205835Z-omnimedvqa-open-ended-297/metrics/summary.json",
+      "sha256": "e6e54b6d8f99192779e773e2465a7590729fb77cdc384c6e5a36e97c5951bd5e",
+      "size_bytes": 771,
+      "committed": true
+    },
+    {
+      "name": "input:open_ended:per_case.json",
+      "path": "results/omnimedvqa/20260804T205835Z-omnimedvqa-open-ended-297/metrics/per_case.json",
+      "sha256": "ec53c900cd71491a6bd1414106814c1123b5eb827865012d9b51ac3b8f68d30a",
+      "size_bytes": 84568,
+      "committed": true
+    },
+    {
+      "name": "input:consequence:per_case.json",
+      "path": "results/omnimedvqa/20260804T035500Z-omnimedvqa-clinical-consequence-298/metrics/per_case.json",
+      "sha256": "4bba870b186cb64b95d2e9a5a7eac275f74bb0b10d6432d6613b229b06152a73",
+      "size_bytes": 91443,
+      "committed": true
+    },
+    {
+      "name": "input:corruption:summary.json",
+      "path": "results/omnimedvqa/20260812T025908Z-omnimedvqa-corruption-300/metrics/summary.json",
+      "sha256": "d2d10c27f87028bc5564d4c9a0e533c9b68d80ef1a6030221198f49de14cc25e",
+      "size_bytes": 6878,
+      "committed": true
+    },
+    {
+      "name": "input:corruption:per_case.json",
+      "path": "results/omnimedvqa/20260812T025908Z-omnimedvqa-corruption-300/metrics/per_case.json",
+      "sha256": "95b6f98cb9c4bbb2c63f9f0501a2213d80c6a5bc4e22536f2f81c785c69b816b",
+      "size_bytes": 88020,
+      "committed": true
+    },
+    {
+      "name": "input:frozen:summary.json",
+      "path": "results/omnimedvqa/20260812T023344Z-omnimedvqa-frozen-replication-301/metrics/summary.json",
+      "sha256": "610de3aee5d2605cd7d662be833c1dfb7ea74243a697fb3e4ac37d9c1db358e1",
+      "size_bytes": 6613,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "option_count_two": 390,
+    "option_count_four": 37,
+    "chance_pooled_one_over_k": 0.478337,
+    "n_cases": 427,
+    "concordant_accuracy": 0.5761,
+    "image_ignoring_rate": 0.9321,
+    "steering_top_scale": 4.0,
+    "steering_answer_axis_flip_top_scale": 0.1827,
+    "steering_random_null_flip_top_scale": 0.1616,
+    "steering_probe_direction_flip_top_scale": 0.8337,
+    "steering_answer_axis_beats_null": true,
+    "question_swap_change_rate": 0.2319,
+    "option_swap_change_rate": 0.0211,
+    "image_swap_flip_rate": 0.0679,
+    "question_minus_image_paired": 0.1639,
+    "question_only_accuracy": 0.5433,
+    "image_adds_accuracy": 0.0328,
+    "knockout_all_layers_answer_change": 0.0796,
+    "knockout_random_key_answer_change": 0.8361,
+    "knockout_peak_layer": 8,
+    "admissible_counterfactual_cases": 427,
+    "n_grounded_readout": 29,
+    "open_ended_accuracy_answered": 0.5751,
+    "open_ended_agreement_with_greedy": 1.0,
+    "clinical_paired_accuracy_drop": 0.1218,
+    "discordant_accuracy": 0.4567,
+    "clinical_record_predates_store_fix": true,
+    "aurc_max_softmax": 0.304,
+    "aurc_probe_p_grounded": 0.3536,
+    "aurc_probe_shuffled_null": 0.3818,
+    "corruption_clean_accuracy": 0.5761,
+    "corruption_blur_max_accuracy": 0.5621,
+    "corruption_blur_max_answer_change": 0.0749,
+    "corruption_noise_max_accuracy": 0.5644,
+    "corruption_noise_max_answer_change": 0.0679,
+    "corruption_occlusion_max_accuracy": 0.5433,
+    "corruption_occlusion_max_answer_change": 0.0984,
+    "frozen_headline_checks_replicated": "1/3",
+    "frozen_modality_checks_replicated": "2/2",
+    "n_rows": 12,
+    "n_run_rows": 10,
+    "n_adapted_rows": 2
+  },
+  "limitations": [
+    "CPU-only synthesis: no forward pass was run. Every cell is recomputed from the committed per-case or summary files of the arm records named in the Record column (hashed in environment.txt and listed under artifacts) and checked against the scalar each record states for itself, so this table changes only when an arm record is superseded.",
+    "Dataset manifest and pairs hashes are carried forward from 20260905T005649Z-omnimed-blank-b38c06f-seed0, the only current arm record that states them; the OmniMedVQA release is not on this cluster, so they were not recomputed here.",
+    "Chance framing (#432): every rate is read against the per-case 1/k chance pooled over the committed option counts (390 two-option and 37 four-option pairs, pooled 0.478337), not the 4-way 0.25 the arm records were written against; the raw rates are unchanged.",
+    "n=427 is the entire admissible pool and only 29 cases are readout-grounded (20260812T023351Z-omnimedvqa-abstention-299), so every grounded statistic is power-limited and the #301 replication is read through that.",
+    "Three arms still rest on their 2026-08-04 records: #296 mining (20260804T033000Z-omnimedvqa-grounded-mining-296, a pool count the readout fixes do not touch), #297 open-ended generation (20260804T205835Z-omnimedvqa-open-ended-297, its own generation pass) and #298 clinical consequence (20260804T035500Z-omnimedvqa-clinical-consequence-298).",
+    "No arm record states a SHA256 for the shared lane-render store the corrected arms read, so the per-arm store hash the #275 definition of done asked for cannot be supplied by this bundle; the corrected blank-image store hash is stated in 20260905T005649Z-omnimed-blank-b38c06f-seed0.",
+    "The #267 knockout cell carries the interval its record states rather than a bootstrap recomputed here, because that record commits no per-case flag for the all-layers knockout.",
+    "The headline string of 20260812T030913Z-omnimedvqa-steering-poscontrol-292 still quotes the random-null flip rates of the run it superseded; this table uses that record's own summary and per-case files, which is why its #264 cell does not match its headline.",
+    "There is no committed MIMIC control-matrix table under results/mimic-cxr to check the columns against; the columns here are those of the 2026-08-04 table plus Chance-adjusted and Record.",
+    "20260804T035500Z-omnimedvqa-clinical-consequence-298 is a cache-only analysis that predates the #391 store correction, so its concordant accuracy differs from the corrected store's on the cases the double-normed readout moved; the #270 cell says so."
+  ],
+  "supersedes": "20260804T041500Z-omnimedvqa-control-matrix-275"
+}

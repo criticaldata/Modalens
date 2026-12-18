@@ -1,0 +1,32 @@
+# Captured from the jobs, 2026-09-06. Quoted from $WORK/logs/all14instr_22066885_*.out,
+# $WORK/logs/all14instr_22066886_*.out and sacct.
+scheduler: two SLURM job arrays over the 14 findings, worker style with mkdir locks and done flags
+  22066885 (mit_preemptable, gpu:h100:1, array 0-13%4): tasks 0 and 4 FAILED at model load
+    ("CUDA error: CUDA-capable device(s) is/are busy or unavailable", node1702) before claiming
+    any unit; the other 12 tasks (1,2,3,5-13) COMPLETED. Not a SLURM preemption or requeue: no
+    task in this array was PREEMPTED or resubmitted under the same array id in sacct.
+  22066886 (mit_normal_gpu, gpu:h200:1, array 0-13%2): all 14 tasks COMPLETED
+partition/gres: mit_preemptable gpu:h100:1 (22066885); mit_normal_gpu gpu:h200:1 (22066886);
+  cpus-per-task 8, mem 100G on both
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB (22066885 tasks); NVIDIA H200, 143771 MiB (22066886 tasks)
+nodes (22066885): node3409, node4109, node4508, node2702, node2642, node1709, node2640
+  (node1702 hosted the two failed tasks 0 and 4)
+nodes (22066886): node3400, node3101, node3301, node2434
+window: 2026-09-05T19:49:37 to 2026-09-06T02:20:17 (sacct Start/End, full array window)
+findings recovered from the two failed tasks: task 0 claimed Atelectasis, task 4 claimed
+  Enlarged Cardiomediastinum; both findings' four units exist under all14-instructed/ with
+  completed timestamps well after 19:50, picked up by other workers through the atomic mkdir
+  lock and stale-lock reclaim in slurm/38-all14-instructed.sh, not by a SLURM-level requeue.
+repo HEAD at run time: eb29966 (slurm/38-all14-instructed.sh, the driver and modalens/render.py
+  unchanged from the readout-validation record's commit)
+launcher: slurm/38-all14-instructed.sh, 56 (finding, arm, side) units claimed through mkdir
+  locks, 5-pair smoke of both arms per worker first, device pinned to cuda
+driver: scripts/run_modality_ablation.py --answer-instruction --generate 8, model
+  google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, device_map cuda
+summarizer: scripts/summarize_all14_instructed.py --n-boot 2000 --seed 0, run on the login node
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

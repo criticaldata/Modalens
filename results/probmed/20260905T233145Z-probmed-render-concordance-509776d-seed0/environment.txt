@@ -1,0 +1,10 @@
+# ProbMed #311 render_batch concordance; scalar versus right-padded batched on one GPU
+# Python 3.11.15; torch 2.10.0+cu128; transformers 5.3.0
+# Hardware: NVIDIA H100 80GB HBM3; CUDA_VISIBLE_DEVICES='0'; SLURM_JOB_ID=22065764; node=node2501
+# Finished: 2026-09-05T23:33:52Z
+# Scheduler window and launcher, appended after the run from sacct -j 22065764 -X and the job log; run.json environment.capture_sha256 and checksums.sha256 refreshed to match.
+scheduler: SLURM job 22065764 (mdl-pm-concord) COMPLETED, 19:31:43 to 19:33:54 EDT (23:31:43Z to 23:33:54Z), elapsed 00:02:11; submitted 19:31:19 EDT
+partition: mit_preemptable   gres: gpu:h100:1   cpus: 8   mem: 100G   node: node2501
+launcher: slurm/68-probmed-render-concordance.sh with WT set to the worktree /orcd/scratch/orcd/011/sebasmos/modalens-wt/fix473; job log /orcd/pool/005/sebasmos/modalens-runs/logs/pm_concord_22065764.out ends with DONE
+repo HEAD at run time: 509776d on codex/probmed-control-matrix-complete, printed by the launcher; modalens imported from the worktree
+driver: scripts/probmed_render_concordance.py; the driver's own clock gives started_at 23:31:45Z and finished_at 23:33:52Z in run.json, inside the scheduler window

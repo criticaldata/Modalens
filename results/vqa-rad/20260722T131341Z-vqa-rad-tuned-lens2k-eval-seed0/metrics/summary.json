@@ -1,0 +1,31 @@
+{
+  "cases": 52,
+  "readout_shape": [52, 62, 2],
+  "residual_shape": [52, 62, 5376],
+  "readout_method": "tuned_lens",
+  "model": "google/medgemma-27b-it",
+  "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "answer_labels": ["yes", "no"],
+  "prediction_flip_rate": 0.34615384615384615,
+  "n_flips": 18,
+  "mean_final_tv_divergence": 0.27864891290664673,
+  "median_final_tv_divergence": 0.004811904393136501,
+  "mean_peak_divergence_layer": 47.40384615384615,
+  "concordant_accuracy": 0.6730769230769231,
+  "discordant_accuracy": 0.6730769230769231,
+  "flipped_correct_both": 18,
+  "flipped_wrong_both": 0,
+  "no_flip": 34,
+  "logit_lens_comparison": {
+    "logit_prediction_flip_rate": 0.6153846153846154,
+    "tuned_prediction_flip_rate": 0.34615384615384615,
+    "logit_concordant_accuracy": 0.7307692307692307,
+    "tuned_concordant_accuracy": 0.6730769230769231,
+    "logit_mean_final_tv_divergence": 0.5242314587264432,
+    "tuned_mean_final_tv_divergence": 0.27864891290664673
+  },
+  "prior_tuned_1k_comparison": {
+    "prediction_flip_rate": 0.3076923076923077,
+    "concordant_accuracy": 0.6538461538461539
+  }
+}

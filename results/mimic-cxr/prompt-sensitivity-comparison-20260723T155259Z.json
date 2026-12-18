@@ -1,0 +1,43 @@
+{
+  "run_ids": {
+    "direct_yesno": "20260723T155259Z-mimic-cxr-prompt-sensitivity-direct-yesno-9575436-seed0",
+    "clinical_yesno": "20260723T155259Z-mimic-cxr-prompt-sensitivity-clinical-yesno-9575436-seed0",
+    "impression_yesno": "20260723T155259Z-mimic-cxr-prompt-sensitivity-impression-yesno-9575436-seed0",
+    "direct_noyes": "20260723T155259Z-mimic-cxr-prompt-sensitivity-direct-noyes-9575436-seed0"
+  },
+  "per_variant": {
+    "direct_yesno": {
+      "n_cases": 200,
+      "n_flips": 6,
+      "flip_rate": 0.03,
+      "n_no_commitment": 48,
+      "mean_commitment_layer": 37.51973684210526
+    },
+    "clinical_yesno": {
+      "n_cases": 200,
+      "n_flips": 2,
+      "flip_rate": 0.01,
+      "n_no_commitment": 49,
+      "mean_commitment_layer": 43.5364238410596
+    },
+    "impression_yesno": {
+      "n_cases": 200,
+      "n_flips": 24,
+      "flip_rate": 0.12,
+      "n_no_commitment": 68,
+      "mean_commitment_layer": 37.97727272727273
+    },
+    "direct_noyes": {
+      "n_cases": 200,
+      "n_flips": 2,
+      "flip_rate": 0.01,
+      "n_no_commitment": 30,
+      "mean_commitment_layer": 41.088235294117645
+    }
+  },
+  "flip_rate_min": 0.01,
+  "flip_rate_max": 0.12,
+  "flip_rate_range": 0.11,
+  "flip_rate_mean": 0.0425,
+  "conclusion": "The flip rate is NOT stable across benign rephrasings: it ranges from 0.01 (clinical phrasing, and reversed answer order) to 0.12 (impression-style phrasing), a 12x spread relative to the low end, on the identical 200-case pool. Per EXP-M42's own framing, this means part of any single-prompt flip-rate headline is prompt brittleness, not pure modality grounding, and the spread should be reported as an uncertainty band alongside the headline number rather than treating one prompt's number as definitive. Reversing the stated answer order (direct_noyes vs direct_yesno) alone dropped the flip rate from 0.03 to 0.01, showing the model is sensitive to how the options are stated even though the same two logit-lens token candidates are read either way."
+}

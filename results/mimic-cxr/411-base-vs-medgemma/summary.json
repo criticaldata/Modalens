@@ -1,0 +1,130 @@
+{
+  "task": "EXP-M57 base Gemma-3-27B vs MedGemma-27B on MIMIC (#411)",
+  "n_shared_cases": 3199,
+  "cases_only_in_base": 0,
+  "cases_only_in_medical": 0,
+  "models": {
+    "base": {
+      "name": "google/gemma-3-27b-it",
+      "revision": "005ad3404e59d6023443cb575daa05336842228a",
+      "n_layers": 62,
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/mimic_basegemma27b_test_merged.npz",
+      "prompt_version": "vqa-image-question-v1",
+      "read_layer": 41
+    },
+    "medical": {
+      "name": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "n_layers": 62,
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+      "prompt_version": "vqa-image-question-v1",
+      "read_layer": 41
+    }
+  },
+  "store_comparability": {
+    "checked": [
+      "prompt_version",
+      "read_layer"
+    ],
+    "mismatches": [],
+    "unchecked_because_absent": [],
+    "override_used": false
+  },
+  "image_ignoring_rate": {
+    "base": {
+      "point": 0.9378,
+      "ci95": [
+        0.9294,
+        0.9459
+      ],
+      "n": 3199
+    },
+    "medical": {
+      "point": 0.9512,
+      "ci95": [
+        0.9434,
+        0.9587
+      ],
+      "n": 3199
+    }
+  },
+  "answer_bias": {
+    "base": {
+      "answer_share": {
+        "yes": 0.7906,
+        "no": 0.2094
+      },
+      "modal_answer": "yes",
+      "modal_share": 0.7906,
+      "agreement_expected_from_bias_alone": 0.6688
+    },
+    "medical": {
+      "answer_share": {
+        "yes": 0.8074,
+        "no": 0.1926
+      },
+      "modal_answer": "yes",
+      "modal_share": 0.8074,
+      "agreement_expected_from_bias_alone": 0.689
+    }
+  },
+  "image_ignoring_paired_difference": {
+    "point": 0.0134,
+    "ci95": [
+      0.0034,
+      0.0234
+    ],
+    "direction": "medical minus base"
+  },
+  "relative_commitment_depth": {
+    "base": {
+      "point": 0.9839,
+      "ci95": [
+        0.9839,
+        1.0
+      ],
+      "n": 1100
+    },
+    "medical": {
+      "point": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 1230
+    }
+  },
+  "never_diverged_rate": {
+    "base": 0.6561,
+    "medical": 0.6155
+  },
+  "accuracy": {
+    "base": {
+      "point": 0.4326,
+      "ci95": [
+        0.4154,
+        0.4498
+      ],
+      "n": 3199
+    },
+    "medical": {
+      "point": 0.4151,
+      "ci95": [
+        0.3979,
+        0.432
+      ],
+      "n": 3199
+    },
+    "n_scored": 3199,
+    "majority_baseline": 0.7768,
+    "majority_label": "no",
+    "n_unlabeled_rows_outside_denominator": 147,
+    "note": null,
+    "arms_below_majority_baseline": [
+      "base",
+      "medical"
+    ]
+  },
+  "accuracy_confounded": true,
+  "verdict": "NOT INTERPRETABLE: base 0.4326, medical 0.4151 below this cohort's own majority baseline of 0.7768 (always answering 'no'; chance is 0.5). A model that cannot do the task trivially uses the image differently, so the image-ignoring comparison is confounded and is not reported as a finding in either direction. Accuracy is scored on 3199 labelled cases; the 147 manifest rows with no ground-truth answer are outside that denominator, not subtracted from it."
+}

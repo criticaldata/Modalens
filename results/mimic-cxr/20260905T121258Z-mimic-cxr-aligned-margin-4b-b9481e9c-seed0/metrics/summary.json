@@ -1,0 +1,281 @@
+{
+  "config": {
+    "split": "test",
+    "model": "4b",
+    "limit": 3199,
+    "n_boot": 2000,
+    "seed": 0,
+    "blank_gold": "negative",
+    "readout_layer": "last cached layer (output), logits[:, -1, :]",
+    "margin": "log p(yes) - log p(no) = logit_yes - logit_no over the two-way answer space",
+    "delta_aligned": "y_d * (m_d - m_c) on trials with y_d != y_c, y in {-1,+1}, +1 = yes",
+    "y_c_source": "pairs record answer, cross-checked against the finding's manifest",
+    "y_d_source": "finding-specific manifest answer looked up by discordant image id; uncertain and absent CheXpert labels are negative",
+    "bootstrap": "percentile, patient-clustered (MIMIC subject id from the image path), all statistics of a population share the same draws",
+    "findings": [
+      "atelectasis",
+      "cardiomegaly",
+      "consolidation",
+      "edema",
+      "enlarged_cardiomediastinum",
+      "fracture",
+      "lung_lesion",
+      "lung_opacity",
+      "pleural_effusion",
+      "pleural_other",
+      "pneumonia",
+      "pneumothorax",
+      "support_devices",
+      "no_finding"
+    ]
+  },
+  "pooled": {
+    "counts": {
+      "n_trials": 44786,
+      "n_changed_label": 9347,
+      "n_same_label": 35439,
+      "n_changed_no_to_yes": 4637,
+      "n_changed_yes_to_no": 4710,
+      "n_patients": 293,
+      "n_yes_labels_concordant": 9121,
+      "n_no_labels_concordant": 35665,
+      "majority_baseline": 0.7963426070647077,
+      "baseline_macro_accuracy_concordant": 0.6730004912249363,
+      "n_blank_gold_swapped": 2394,
+      "n_flips_hard_argmax": 3323,
+      "n_flips_changed_label": 680,
+      "n_flips_same_label": 2643,
+      "n_changed_by_pairs_record_field": 21283,
+      "n_same_by_pairs_record_field": 23503,
+      "n_flips_pairsfield_changed_label": 1519,
+      "n_flips_pairsfield_same_label": 1804,
+      "swap_source": {
+        "same_patient": 44520,
+        "different_label": 266
+      }
+    },
+    "stats": {
+      "changed_mean_delta_aligned": {
+        "point": 0.9739756071466781,
+        "low": 0.8175343726830832,
+        "high": 1.1290106194716838
+      },
+      "changed_median_delta_aligned": {
+        "point": 0.125,
+        "low": 0.125,
+        "high": 0.1875
+      },
+      "changed_frac_delta_aligned_positive": {
+        "point": 0.5618915159944368,
+        "low": 0.5463387267002366,
+        "high": 0.5759556531468196
+      },
+      "changed_mean_abs_delta": {
+        "point": 1.9777803038408046,
+        "low": 1.83779842219797,
+        "high": 2.1207042052505414
+      },
+      "changed_frac_orig_correct_sub_correct": {
+        "point": 0.055632823365785816,
+        "low": 0.049072598891394315,
+        "high": 0.06262196037877067
+      },
+      "changed_frac_orig_correct_sub_wrong": {
+        "point": 0.5966620305980529,
+        "low": 0.5863186869477995,
+        "high": 0.607471875391329
+      },
+      "changed_frac_orig_wrong_sub_correct": {
+        "point": 0.33058735423130414,
+        "low": 0.31836785025410635,
+        "high": 0.34234957163988344
+      },
+      "changed_frac_orig_wrong_sub_wrong": {
+        "point": 0.017117791804857174,
+        "low": 0.014161662337926038,
+        "high": 0.020256357711768317
+      },
+      "same_mean_abs_delta": {
+        "point": 1.9615016295606535,
+        "low": 1.8660898156497487,
+        "high": 2.0616782620850396
+      },
+      "same_frac_abs_delta_gt_0p5": {
+        "point": 0.5625440898445215,
+        "low": 0.5482351881230153,
+        "high": 0.5753272260211357
+      },
+      "flip_rate_hard_argmax": {
+        "point": 0.07419729379716876,
+        "low": 0.0693560694028427,
+        "high": 0.07881029820023008
+      },
+      "flip_rate_changed_label": {
+        "point": 0.07275061517064299,
+        "low": 0.0659321854602313,
+        "high": 0.07983279160624511
+      },
+      "flip_rate_same_label": {
+        "point": 0.07457885380512994,
+        "low": 0.06932307004077297,
+        "high": 0.07967969123169315
+      },
+      "flip_rate_diff_changed_minus_same": {
+        "point": -0.001828238634486945,
+        "low": -0.009387809627040918,
+        "high": 0.006051694178630996
+      },
+      "pairsfield_flip_rate_changed_label": {
+        "point": 0.07137151717333083,
+        "low": 0.06554502906093342,
+        "high": 0.07715517680285118
+      },
+      "pairsfield_flip_rate_same_label": {
+        "point": 0.0767561587882398,
+        "low": 0.07114363064385894,
+        "high": 0.08246716269234995
+      },
+      "pairsfield_flip_rate_diff_changed_minus_same": {
+        "point": -0.0053846416149089665,
+        "low": -0.01226078225659997,
+        "high": 0.0011315392971187035
+      },
+      "baseline_micro_accuracy_concordant": {
+        "point": 0.6730004912249363,
+        "low": 0.6612701244893723,
+        "high": 0.6855625348107252
+      },
+      "baseline_balanced_accuracy_concordant": {
+        "point": 0.7078251625001519,
+        "low": 0.7013305891549523,
+        "high": 0.713855430484718
+      },
+      "_n_patients": 293
+    }
+  },
+  "sensitivity": {
+    "blank_gold": "drop",
+    "counts": {
+      "n_trials": 42392,
+      "n_changed_label": 8933,
+      "n_same_label": 33459,
+      "n_changed_no_to_yes": 4637,
+      "n_changed_yes_to_no": 4296,
+      "n_patients": 289,
+      "n_yes_labels_concordant": 8707,
+      "n_no_labels_concordant": 33685,
+      "majority_baseline": 0.7946074731081336,
+      "baseline_macro_accuracy_concordant": 0.6720135874693339,
+      "n_blank_gold_swapped": 2394,
+      "n_flips_hard_argmax": 3177,
+      "n_flips_changed_label": 673,
+      "n_flips_same_label": 2504,
+      "n_changed_by_pairs_record_field": 20869,
+      "n_same_by_pairs_record_field": 21523,
+      "n_flips_pairsfield_changed_label": 1512,
+      "n_flips_pairsfield_same_label": 1665,
+      "swap_source": {
+        "same_patient": 42126,
+        "different_label": 266
+      }
+    },
+    "stats": {
+      "changed_mean_delta_aligned": {
+        "point": 1.0047506436807343,
+        "low": 0.850408750151467,
+        "high": 1.1631841997838825
+      },
+      "changed_median_delta_aligned": {
+        "point": 0.125,
+        "low": 0.125,
+        "high": 0.1875
+      },
+      "changed_frac_delta_aligned_positive": {
+        "point": 0.5600582111272808,
+        "low": 0.5452110380844648,
+        "high": 0.5739352382765153
+      },
+      "changed_mean_abs_delta": {
+        "point": 2.0323309638419342,
+        "low": 1.8869760981377477,
+        "high": 2.1772458506615435
+      },
+      "changed_frac_orig_correct_sub_correct": {
+        "point": 0.0575394604276279,
+        "low": 0.050634299835078514,
+        "high": 0.0645701545599652
+      },
+      "changed_frac_orig_correct_sub_wrong": {
+        "point": 0.5901712750475764,
+        "low": 0.578807503950303,
+        "high": 0.6011879943248706
+      },
+      "changed_frac_orig_wrong_sub_correct": {
+        "point": 0.3344900929139147,
+        "low": 0.3226210557446253,
+        "high": 0.3472646491819986
+      },
+      "changed_frac_orig_wrong_sub_wrong": {
+        "point": 0.017799171610881005,
+        "low": 0.014713618884590798,
+        "high": 0.021215237518300123
+      },
+      "same_mean_abs_delta": {
+        "point": 1.9694103230819808,
+        "low": 1.8642566686973296,
+        "high": 2.075559291095101
+      },
+      "same_frac_abs_delta_gt_0p5": {
+        "point": 0.5640037060282734,
+        "low": 0.5492986780550877,
+        "high": 0.5771574196282178
+      },
+      "flip_rate_hard_argmax": {
+        "point": 0.07494338554444235,
+        "low": 0.07010513700135979,
+        "high": 0.07979300471381104
+      },
+      "flip_rate_changed_label": {
+        "point": 0.0753386320385089,
+        "low": 0.06790079083959569,
+        "high": 0.08311240537560577
+      },
+      "flip_rate_same_label": {
+        "point": 0.07483786126303835,
+        "low": 0.06941569774766307,
+        "high": 0.0801493229374587
+      },
+      "flip_rate_diff_changed_minus_same": {
+        "point": 0.0005007707754705465,
+        "low": -0.0073405022648218915,
+        "high": 0.009154957067293884
+      },
+      "pairsfield_flip_rate_changed_label": {
+        "point": 0.07245196224064401,
+        "low": 0.06652388412374567,
+        "high": 0.07860120093187477
+      },
+      "pairsfield_flip_rate_same_label": {
+        "point": 0.07735910421409654,
+        "low": 0.07156329751465806,
+        "high": 0.08336753471990853
+      },
+      "pairsfield_flip_rate_diff_changed_minus_same": {
+        "point": -0.004907141973452531,
+        "low": -0.012337818080067862,
+        "high": 0.0020195755080256936
+      },
+      "baseline_micro_accuracy_concordant": {
+        "point": 0.6720135874693338,
+        "low": 0.6598427796724639,
+        "high": 0.6847585866194458
+      },
+      "baseline_balanced_accuracy_concordant": {
+        "point": 0.7073468976036592,
+        "low": 0.7009736705087233,
+        "high": 0.7136855615952835
+      },
+      "_n_patients": 289
+    }
+  }
+}

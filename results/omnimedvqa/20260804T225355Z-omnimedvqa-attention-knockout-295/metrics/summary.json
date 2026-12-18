@@ -1,0 +1,609 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 427,
+  "n_layers": 62,
+  "answer_space": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "chance": 0.25,
+  "baseline_accuracy": {
+    "rate": 0.5761,
+    "ci95": [
+      0.5293,
+      0.6206
+    ],
+    "above_chance": 0.3261
+  },
+  "per_layer_answer_change": [
+    {
+      "layer": 0,
+      "rate": 0.0539,
+      "ci95": [
+        0.0328,
+        0.0773
+      ],
+      "share_of_guessing_ceiling": 0.0719
+    },
+    {
+      "layer": 1,
+      "rate": 0.0609,
+      "ci95": [
+        0.0398,
+        0.0843
+      ],
+      "share_of_guessing_ceiling": 0.0812
+    },
+    {
+      "layer": 2,
+      "rate": 0.0258,
+      "ci95": [
+        0.0117,
+        0.0422
+      ],
+      "share_of_guessing_ceiling": 0.0344
+    },
+    {
+      "layer": 3,
+      "rate": 0.0539,
+      "ci95": [
+        0.0328,
+        0.0749
+      ],
+      "share_of_guessing_ceiling": 0.0719
+    },
+    {
+      "layer": 4,
+      "rate": 0.0398,
+      "ci95": [
+        0.0234,
+        0.0585
+      ],
+      "share_of_guessing_ceiling": 0.0531
+    },
+    {
+      "layer": 5,
+      "rate": 0.0562,
+      "ci95": [
+        0.0351,
+        0.0796
+      ],
+      "share_of_guessing_ceiling": 0.0749
+    },
+    {
+      "layer": 6,
+      "rate": 0.0492,
+      "ci95": [
+        0.0304,
+        0.0703
+      ],
+      "share_of_guessing_ceiling": 0.0656
+    },
+    {
+      "layer": 7,
+      "rate": 0.0398,
+      "ci95": [
+        0.0234,
+        0.0585
+      ],
+      "share_of_guessing_ceiling": 0.0531
+    },
+    {
+      "layer": 8,
+      "rate": 0.0773,
+      "ci95": [
+        0.0539,
+        0.103
+      ],
+      "share_of_guessing_ceiling": 0.1031
+    },
+    {
+      "layer": 9,
+      "rate": 0.0492,
+      "ci95": [
+        0.0304,
+        0.0703
+      ],
+      "share_of_guessing_ceiling": 0.0656
+    },
+    {
+      "layer": 10,
+      "rate": 0.0422,
+      "ci95": [
+        0.0234,
+        0.0632
+      ],
+      "share_of_guessing_ceiling": 0.0563
+    },
+    {
+      "layer": 11,
+      "rate": 0.0398,
+      "ci95": [
+        0.0234,
+        0.0585
+      ],
+      "share_of_guessing_ceiling": 0.0531
+    },
+    {
+      "layer": 12,
+      "rate": 0.0609,
+      "ci95": [
+        0.0398,
+        0.0843
+      ],
+      "share_of_guessing_ceiling": 0.0812
+    },
+    {
+      "layer": 13,
+      "rate": 0.0539,
+      "ci95": [
+        0.0328,
+        0.0749
+      ],
+      "share_of_guessing_ceiling": 0.0719
+    },
+    {
+      "layer": 14,
+      "rate": 0.0468,
+      "ci95": [
+        0.0281,
+        0.0679
+      ],
+      "share_of_guessing_ceiling": 0.0624
+    },
+    {
+      "layer": 15,
+      "rate": 0.0656,
+      "ci95": [
+        0.0422,
+        0.089
+      ],
+      "share_of_guessing_ceiling": 0.0875
+    },
+    {
+      "layer": 16,
+      "rate": 0.0515,
+      "ci95": [
+        0.0304,
+        0.0726
+      ],
+      "share_of_guessing_ceiling": 0.0687
+    },
+    {
+      "layer": 17,
+      "rate": 0.0492,
+      "ci95": [
+        0.0304,
+        0.0703
+      ],
+      "share_of_guessing_ceiling": 0.0656
+    },
+    {
+      "layer": 18,
+      "rate": 0.0422,
+      "ci95": [
+        0.0234,
+        0.0609
+      ],
+      "share_of_guessing_ceiling": 0.0563
+    },
+    {
+      "layer": 19,
+      "rate": 0.0445,
+      "ci95": [
+        0.0258,
+        0.0656
+      ],
+      "share_of_guessing_ceiling": 0.0593
+    },
+    {
+      "layer": 20,
+      "rate": 0.0539,
+      "ci95": [
+        0.0328,
+        0.0773
+      ],
+      "share_of_guessing_ceiling": 0.0719
+    },
+    {
+      "layer": 21,
+      "rate": 0.0656,
+      "ci95": [
+        0.0422,
+        0.089
+      ],
+      "share_of_guessing_ceiling": 0.0875
+    },
+    {
+      "layer": 22,
+      "rate": 0.0515,
+      "ci95": [
+        0.0328,
+        0.0726
+      ],
+      "share_of_guessing_ceiling": 0.0687
+    },
+    {
+      "layer": 23,
+      "rate": 0.0585,
+      "ci95": [
+        0.0375,
+        0.082
+      ],
+      "share_of_guessing_ceiling": 0.078
+    },
+    {
+      "layer": 24,
+      "rate": 0.0679,
+      "ci95": [
+        0.0445,
+        0.0937
+      ],
+      "share_of_guessing_ceiling": 0.0905
+    },
+    {
+      "layer": 25,
+      "rate": 0.0609,
+      "ci95": [
+        0.0398,
+        0.0843
+      ],
+      "share_of_guessing_ceiling": 0.0812
+    },
+    {
+      "layer": 26,
+      "rate": 0.0422,
+      "ci95": [
+        0.0234,
+        0.0609
+      ],
+      "share_of_guessing_ceiling": 0.0563
+    },
+    {
+      "layer": 27,
+      "rate": 0.0445,
+      "ci95": [
+        0.0258,
+        0.0656
+      ],
+      "share_of_guessing_ceiling": 0.0593
+    },
+    {
+      "layer": 28,
+      "rate": 0.0515,
+      "ci95": [
+        0.0328,
+        0.0726
+      ],
+      "share_of_guessing_ceiling": 0.0687
+    },
+    {
+      "layer": 29,
+      "rate": 0.0422,
+      "ci95": [
+        0.0234,
+        0.0609
+      ],
+      "share_of_guessing_ceiling": 0.0563
+    },
+    {
+      "layer": 30,
+      "rate": 0.0351,
+      "ci95": [
+        0.0187,
+        0.0539
+      ],
+      "share_of_guessing_ceiling": 0.0468
+    },
+    {
+      "layer": 31,
+      "rate": 0.0468,
+      "ci95": [
+        0.0281,
+        0.0679
+      ],
+      "share_of_guessing_ceiling": 0.0624
+    },
+    {
+      "layer": 32,
+      "rate": 0.0211,
+      "ci95": [
+        0.0094,
+        0.0351
+      ],
+      "share_of_guessing_ceiling": 0.0281
+    },
+    {
+      "layer": 33,
+      "rate": 0.0328,
+      "ci95": [
+        0.0164,
+        0.0515
+      ],
+      "share_of_guessing_ceiling": 0.0437
+    },
+    {
+      "layer": 34,
+      "rate": 0.0398,
+      "ci95": [
+        0.0211,
+        0.0585
+      ],
+      "share_of_guessing_ceiling": 0.0531
+    },
+    {
+      "layer": 35,
+      "rate": 0.0351,
+      "ci95": [
+        0.0187,
+        0.0539
+      ],
+      "share_of_guessing_ceiling": 0.0468
+    },
+    {
+      "layer": 36,
+      "rate": 0.0258,
+      "ci95": [
+        0.0117,
+        0.0422
+      ],
+      "share_of_guessing_ceiling": 0.0344
+    },
+    {
+      "layer": 37,
+      "rate": 0.0703,
+      "ci95": [
+        0.0468,
+        0.096
+      ],
+      "share_of_guessing_ceiling": 0.0937
+    },
+    {
+      "layer": 38,
+      "rate": 0.0187,
+      "ci95": [
+        0.007,
+        0.0328
+      ],
+      "share_of_guessing_ceiling": 0.0249
+    },
+    {
+      "layer": 39,
+      "rate": 0.007,
+      "ci95": [
+        0.0,
+        0.0164
+      ],
+      "share_of_guessing_ceiling": 0.0093
+    },
+    {
+      "layer": 40,
+      "rate": 0.0187,
+      "ci95": [
+        0.007,
+        0.0328
+      ],
+      "share_of_guessing_ceiling": 0.0249
+    },
+    {
+      "layer": 41,
+      "rate": 0.0141,
+      "ci95": [
+        0.0047,
+        0.0258
+      ],
+      "share_of_guessing_ceiling": 0.0188
+    },
+    {
+      "layer": 42,
+      "rate": 0.0141,
+      "ci95": [
+        0.0047,
+        0.0258
+      ],
+      "share_of_guessing_ceiling": 0.0188
+    },
+    {
+      "layer": 43,
+      "rate": 0.0094,
+      "ci95": [
+        0.0023,
+        0.0187
+      ],
+      "share_of_guessing_ceiling": 0.0125
+    },
+    {
+      "layer": 44,
+      "rate": 0.007,
+      "ci95": [
+        0.0,
+        0.0164
+      ],
+      "share_of_guessing_ceiling": 0.0093
+    },
+    {
+      "layer": 45,
+      "rate": 0.0094,
+      "ci95": [
+        0.0023,
+        0.0187
+      ],
+      "share_of_guessing_ceiling": 0.0125
+    },
+    {
+      "layer": 46,
+      "rate": 0.0047,
+      "ci95": [
+        0.0,
+        0.0117
+      ],
+      "share_of_guessing_ceiling": 0.0063
+    },
+    {
+      "layer": 47,
+      "rate": 0.0117,
+      "ci95": [
+        0.0023,
+        0.0234
+      ],
+      "share_of_guessing_ceiling": 0.0156
+    },
+    {
+      "layer": 48,
+      "rate": 0.0094,
+      "ci95": [
+        0.0023,
+        0.0187
+      ],
+      "share_of_guessing_ceiling": 0.0125
+    },
+    {
+      "layer": 49,
+      "rate": 0.0047,
+      "ci95": [
+        0.0,
+        0.0117
+      ],
+      "share_of_guessing_ceiling": 0.0063
+    },
+    {
+      "layer": 50,
+      "rate": 0.0047,
+      "ci95": [
+        0.0,
+        0.0117
+      ],
+      "share_of_guessing_ceiling": 0.0063
+    },
+    {
+      "layer": 51,
+      "rate": 0.0141,
+      "ci95": [
+        0.0047,
+        0.0258
+      ],
+      "share_of_guessing_ceiling": 0.0188
+    },
+    {
+      "layer": 52,
+      "rate": 0.0141,
+      "ci95": [
+        0.0047,
+        0.0258
+      ],
+      "share_of_guessing_ceiling": 0.0188
+    },
+    {
+      "layer": 53,
+      "rate": 0.0141,
+      "ci95": [
+        0.0047,
+        0.0258
+      ],
+      "share_of_guessing_ceiling": 0.0188
+    },
+    {
+      "layer": 54,
+      "rate": 0.0187,
+      "ci95": [
+        0.007,
+        0.0328
+      ],
+      "share_of_guessing_ceiling": 0.0249
+    },
+    {
+      "layer": 55,
+      "rate": 0.0468,
+      "ci95": [
+        0.0281,
+        0.0679
+      ],
+      "share_of_guessing_ceiling": 0.0624
+    },
+    {
+      "layer": 56,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "share_of_guessing_ceiling": 0.0
+    },
+    {
+      "layer": 57,
+      "rate": 0.007,
+      "ci95": [
+        0.0,
+        0.0164
+      ],
+      "share_of_guessing_ceiling": 0.0093
+    },
+    {
+      "layer": 58,
+      "rate": 0.0023,
+      "ci95": [
+        0.0,
+        0.007
+      ],
+      "share_of_guessing_ceiling": 0.0031
+    },
+    {
+      "layer": 59,
+      "rate": 0.0047,
+      "ci95": [
+        0.0,
+        0.0117
+      ],
+      "share_of_guessing_ceiling": 0.0063
+    },
+    {
+      "layer": 60,
+      "rate": 0.007,
+      "ci95": [
+        0.0,
+        0.0164
+      ],
+      "share_of_guessing_ceiling": 0.0093
+    },
+    {
+      "layer": 61,
+      "rate": 0.007,
+      "ci95": [
+        0.0,
+        0.0164
+      ],
+      "share_of_guessing_ceiling": 0.0093
+    }
+  ],
+  "peak_layer": 8,
+  "peak_layer_answer_change": {
+    "layer": 8,
+    "rate": 0.0773,
+    "ci95": [
+      0.0539,
+      0.103
+    ],
+    "share_of_guessing_ceiling": 0.1031
+  },
+  "all_layers_image_answer_change": {
+    "rate": 0.082,
+    "ci95": [
+      0.0562,
+      0.1101
+    ],
+    "share_of_guessing_ceiling": 0.1093
+  },
+  "random_key_answer_change": {
+    "rate": 0.829,
+    "ci95": [
+      0.7939,
+      0.8642
+    ],
+    "share_of_guessing_ceiling": 1.1053
+  },
+  "image_token_share_of_sequence": 0.7929,
+  "note": "image tokens are 79% of the prompt, so matching their count forces the random-key control to mask essentially the whole text remainder. It is a conservative control: it deletes more text than the image knockout deletes image, so the image rate exceeding it is a floor on image specificity, not an estimate of it. Rates are 4-way (chance 0.25); a uniform guess changes the letter on 0.75 of cases, which is what the guessing-ceiling share divides by. n is the whole admissible release (#296) and cannot be grown, so read every cell through its CI."
+}

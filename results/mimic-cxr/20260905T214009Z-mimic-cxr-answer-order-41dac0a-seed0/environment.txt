@@ -1,0 +1,23 @@
+# Captured from the jobs, 2026-09-05. Quoted from $WORK/logs/ansorder_22053701_{0,1}.out, the per-unit driver logs $WORK/logs/ansorder_*_noyes_{22053948,22053701}.log and sacct -D.
+scheduler: SLURM array 22053701, task 0 (job 22053948) COMPLETED; task 1 (job 22053701) PREEMPTED at 17:04:40 EDT, requeued, COMPLETED at 17:37:42 EDT with every unit already done
+partition: mit_preemptable   gres: gpu:h100:1 per task   cpus: 8   mem: 100G
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB (one per task)
+nodes: node2501 (task 0, wrote all four retained outputs), node2803 (task 1, first attempt), node2501 (task 1, second attempt)
+window: 2026-09-05T16:23:25 to 2026-09-05T17:37:42 EDT (20:23:25Z to 21:37:42Z); task 0 ran 16:23:25 to 17:37:31 EDT and wrote the last output at 17:37:31 EDT; task 1 ran 16:31:13 to 17:04:40 EDT (preempted) and 17:37:40 to 17:37:42 EDT
+unit timeline, task 0: smoke concordant 16:23:27 to 16:23:54; full_concordant 16:23:54 to 16:41:57; full_discordant 16:41:57 to 16:59:43 (task 1's lock read as stale, squeue empty); image_only_concordant 16:59:43 to 17:17:49 (same); image_only_discordant 17:17:49 to 17:37:31
+unit timeline, task 1 first attempt: smoke discordant 16:31:13 to 16:31:46; full_discordant done at 16:52 (file overwritten by task 0 at 16:59, identical driver statistics); image_only_concordant preempted at 1,750 of 3,199 cases
+repo HEAD at run time: 41dac0a on exp/mimic-answer-order (the recorded commit; launcher, driver and summarizer unchanged since), printed by both workers
+launcher: slurm/41-answer-order.sh, four (arm, side) units under the reversed instruction claimed through mkdir locks, 5-case smoke per worker first
+driver: scripts/run_modality_ablation.py --arms <full|image_only> --image-side <concordant|discordant> --generate 8 --answer-instruction-text 'Answer with exactly No or Yes.' --n-boot 2000 --seed 0, model google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, device_map auto
+default order passes: the readout validation's with-instruction passes under $WORK/readout-validation (SLURM 22041881 and 22041896, record 20260905T164404Z-mimic-cxr-readout-validation-f0743a6e-seed0), instruction 'Answer with exactly Yes or No.', same driver, cohort, revision and case order, not rerun
+default order input sha256: 51a4fab0bb7497a449bee33cf16d10b7dc652e573b36278096eb22624bd8286e  full_concordant_instr.json
+default order input sha256: 54ccc5aa132e67ddb25cf43d6ba889fe44b55524f1b44f467f5ff8ee368afb17  full_discordant_instr.json
+default order input sha256: 4c2b20bea41bab703f65d9de93afed9e8f02a41953320cbe43994c634477abc9  image_only_concordant_instr.json
+default order input sha256: eaf63c316d3b5249f2eb6e84fc9551ee51454710dc65ace4d528ae252704581b  image_only_discordant_instr.json
+summarizer: scripts/summarize_answer_order.py --n-boot 2000 --seed 0, run on the login node
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

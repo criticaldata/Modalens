@@ -1,0 +1,67 @@
+{
+  "task": "EXP-M42 #97 prompt-template/answer-order sensitivity -- comparison (real labels, #171)",
+  "per_variant": {
+    "direct_yesno": {
+      "n_cases": 185,
+      "n_flips": 3,
+      "flip_rate": 0.016216216216216217,
+      "flip_rate_ci95": [
+        0.0055300416798543875,
+        0.046584885212542886
+      ],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.6324324324324324,
+      "n_never_diverged": 117,
+      "n_still_apart": 30,
+      "n_reconverged": 38
+    },
+    "direct_noyes": {
+      "n_cases": 185,
+      "n_flips": 8,
+      "flip_rate": 0.043243243243243246,
+      "flip_rate_ci95": [
+        0.022072326950170185,
+        0.08299707330019374
+      ],
+      "median_commitment_layer": 62.0,
+      "never_diverged_rate": 0.6486486486486487,
+      "n_never_diverged": 120,
+      "n_still_apart": 34,
+      "n_reconverged": 31
+    },
+    "clinical_yesno": {
+      "n_cases": 185,
+      "n_flips": 3,
+      "flip_rate": 0.016216216216216217,
+      "flip_rate_ci95": [
+        0.0055300416798543875,
+        0.046584885212542886
+      ],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.6432432432432432,
+      "n_never_diverged": 119,
+      "n_still_apart": 28,
+      "n_reconverged": 38
+    },
+    "impression_yesno": {
+      "n_cases": 185,
+      "n_flips": 2,
+      "flip_rate": 0.010810810810810811,
+      "flip_rate_ci95": [
+        0.00296973816864389,
+        0.03855429405216006
+      ],
+      "median_commitment_layer": 59.0,
+      "never_diverged_rate": 0.6108108108108108,
+      "n_never_diverged": 113,
+      "n_still_apart": 29,
+      "n_reconverged": 43
+    }
+  },
+  "ci_overlap_vs_direct_yesno": {
+    "direct_yesno_vs_direct_noyes": true,
+    "direct_yesno_vs_clinical_yesno": true,
+    "direct_yesno_vs_impression_yesno": true
+  },
+  "conclusion": "Re-run under the official PhysioNet label source (#171) after superseding the deprecated all-'No Finding' gemma pool (#170). Flip rates dropped and compressed across all 4 variants (direct_yesno=1.6%, direct_noyes=4.3%, clinical_yesno=1.6%, impression_yesno=1.1%, n=185 each) versus the original gemma-label version of this experiment (3.0%/1.0%/1.0%/12.0%). Every pairwise Wilson 95% CI against direct_yesno overlaps -- none of the prompt-template or answer-order variants shows a statistically distinguishable flip-rate difference at this sample size, including the 'impression' variant, which DID look like a real, non-overlapping effect under the old confounded label pool (24/200=12.0%, CI [0.082,0.172]) but is now indistinguishable from baseline (2/185=1.1%, CI [0.003,0.039]). This directly illustrates the #170 confound's practical cost: an apparent large prompt-sensitivity effect was, at least in large part, an artifact of the deprecated all-normal label cohort, not a genuine property of the model. Median commitment layer is flat at 59-62 across variants (partition_commitment, #241), consistent with no real order/template effect at the representation level either."
+}

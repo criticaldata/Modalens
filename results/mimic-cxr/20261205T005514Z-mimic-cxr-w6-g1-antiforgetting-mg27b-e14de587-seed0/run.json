@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "20261205T005514Z-mimic-cxr-w6-g1-antiforgetting-mg27b-e14de587-seed0",
+  "status": "completed",
+  "task": "Wave 6 G1 MIT-6 Anti-Forgetting and Non-Binary Transfer (MedGemma-27B): P4.1 open-ended report generation, P4.2a 4-way laterality, P4.2b contradiction localization, VQA-RAD test, and SLAKE English test (Base vs MIT-6).",
+  "started_at": "2026-12-05T00:11:43Z",
+  "finished_at": "2026-12-05T00:55:14Z",
+  "git_commit": "e14de587488390515d55ebec63adb948a09f2055",
+  "command": [
+    "python scripts/run_wave6_gpu_g1_antiforgetting.py --model 27b --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated_free_text",
+    "prompt_version": "Zero-shot transfer of binary MIT-6 LoRA (r=16, alpha=32) to open-ended radiology generation, 4-way laterality, contradiction localization, VQA-RAD, and SLAKE",
+    "answer_labels": [
+      "free_text",
+      "laterality_4way",
+      "sentence_idx",
+      "vqa_closed_open"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr+vqa-rad+slake",
+    "source": "MIMIC-CXR held-out test (P4.1 n=400, P4.2a n=400, P4.2b n=369) + VQA-RAD official test (n=451) + SLAKE English test (n=1,061)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 1912,
+    "seed": 0,
+    "split_policy": "Zero overlap with MIT-6 train/val patients; VQA-RAD and SLAKE are external multi-organ medical VQA benchmarks."
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B200, 183359 MiB (mit_normal_gpu), bf16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "af823d992d62a0f7965fbbe7cb8da3fb18bf574e54503d4827bf6a63786e144d"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "5e22d306160be13bd044f9c6f45ab4a4b422329f33d634fbc78b30b4dcbbd45a",
+      "size_bytes": 15312,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "b20fe45e771e1d7e1d8e0b58efd2e71819b0f3386a5463c10ed8bff25e5d39a2",
+      "size_bytes": 776,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "04fa203b8b90ee17f4ddcb1eae6aacd27ee862320b4c528d21fda7a8e856ef61",
+      "size_bytes": 419,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "af823d992d62a0f7965fbbe7cb8da3fb18bf574e54503d4827bf6a63786e144d",
+      "size_bytes": 239,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "p41_base_prior_disc_acc": 0.27137546468401486,
+    "p41_mit6_prior_disc_acc": 0.40055762081784385,
+    "p42a_base_prior_disc_acc": 0.045,
+    "p42a_mit6_prior_disc_acc": 0.255,
+    "p42b_base_det_sens": 0.834319526627219,
+    "p42b_mit6_det_sens": 0.8461538461538461,
+    "vqarad_base_closed_acc": 0.7426470588235294,
+    "vqarad_mit6_closed_acc": 0.6507352941176471,
+    "vqarad_base_open_f1": 0.27491571315342117,
+    "vqarad_mit6_open_f1": 0.24987791806955034,
+    "slake_base_closed_acc": 0.8125,
+    "slake_mit6_closed_acc": 0.6826923076923077,
+    "slake_base_open_f1": 0.37150785786211066,
+    "slake_mit6_open_f1": 0.30401561725575155
+  },
+  "limitations": [
+    "MIT-6 LoRA was trained solely on binary MIMIC-CXR counterfactual pairs; P4.1, P4.2a/b, VQA-RAD, and SLAKE measure zero-shot non-binary transfer and general medical VQA retention."
+  ]
+}

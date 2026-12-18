@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T043000Z-vqarad-readout-divergence-382",
+  "status": "completed",
+  "task": "Diagnose the fresh-vs-cache readout disagreement on VQA-RAD (#382); definition of done from the issue",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "driver": "scripts/vqarad_readout_divergence.py",
+    "design": "four axes on one forward pass per case: (a) pair provenance cache-pairs vs rebuilt manifest, (b) answer-id resolution in-context vs bare, (c) builder path vs the stored npz rows, (d) full per-layer trajectory recomputed through MedGemmaLogitLens -- the cache builder's own renderer -- and compared against the cached commitment statistic",
+    "note": "the old head(norm(hidden_states[-1])) convention is still computed alongside on purpose, which is why driver_vs_stored stays at 0.6538: that column is the preserved evidence of the defect, not a live failure"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "the full 52-case cached counterfactual pool"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1, model sharded across free cards",
+    "driver": "scripts/vqarad_readout_divergence.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "cache_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "answer_ids": {
+      "context": [
+        4443,
+        1904
+      ],
+      "bare": [
+        4443,
+        1904
+      ]
+    },
+    "provenance_mismatches": 0,
+    "agreement": {
+      "cache_vs_stored": 1.0,
+      "driver_vs_stored": 0.6538,
+      "cache_vs_driver": 0.6538,
+      "tokens_identical": 1.0,
+      "pixels_identical": 1.0
+    },
+    "trajectory_fresh_vs_cached": {
+      "fresh_commitment_layer_median": 62.0,
+      "cached_commitment_layer_median": 62.0,
+      "fresh_never_diverged_rate": 0.0385,
+      "cached_never_diverged_rate": 0.0385,
+      "per_case_commitment_layer_agreement": 1.0,
+      "image_ignoring_agreement": 1.0,
+      "max_abs_logit_delta_over_all_layers": 0.0
+    },
+    "verdict": "CONVENTION DIVERGENCE: builder path reproduces the cache but the driver convention reads a different answer -- reconcile ids/projection",
+    "first_disagreeing_case": null
+  },
+  "headline": "The committed cache is correct and the four arm drivers were not. Same forward pass, identical tokens (52/52), identical pixel_values (52/52), identical answer ids, zero pair-provenance mismatches -- and the builder path reproduces the stored rows 52/52 while the drivers' head(norm(hidden_states[-1])) AGREES on only 34/52 (0.654), i.e. it disagrees on 18/52 (0.346). Gemma3 returns hidden_states[-1] with the decoder norm already applied, so that projection norms twice and flips near-tie answers. At the trajectory level the fresh per-layer logits are bit-identical to the cache (max abs delta 0.0), commitment layer agrees 52/52 with both medians at 62.0, so #343's fresh-vs-cached cross-reference is sound.",
+  "limitations": [
+    "driver_vs_stored is an AGREEMENT counter (vqarad_readout_divergence.py: agree['driver_vs_stored'] += int(a_driver == a_stored)). 0.654 is therefore the fraction where the buggy convention still matched the cache; the disagreement -- the number that describes the damage -- is 18/52 = 0.346. An earlier version of this headline read '0.654' as the disagreement, which overstates the count of broken cases by roughly double.",
+    "Measured on VQA-RAD's binary yes/no answer space. The 34.6% figure does NOT transfer to the 4-way OmniMedVQA lane or to MIMIC/SLAKE -- those need their own measurement (#388).",
+    "n=52; this is a determinism/parity check rather than a powered statistical comparison."
+  ]
+}

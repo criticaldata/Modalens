@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "run_id": "20260906T125323Z-mimic-report-knockout-6d151be2-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR report-token attention knockout, layer swept, with matched image and text controls: at which depth does the report override the image. On the one-question design the answer moves between the two images 1.4 percent of the time with the report and 10.3 percent without it. That contrast is behavioural. This run cuts the answer stream's attention to the REPORT token span at a chosen depth and measures whether image sensitivity comes back, on the paper's own statistic, the flip rate between the concordant and the substituted image read off the model's own final logits. Two variants, single layer and cumulative from L upward, and two query scopes, the answer position alone and every non-image position outside the blocked span. Five key spans: the full report, an equally sized contiguous image block, the whole non-report text, a report block size-matched to that text, and the full 256-token image span, plus a no-op that must be bit-identical. 400 cases over 282 patients, 300 of them decisive, every 4th of 62 layers plus a refinement at 22, 23, 25, 26 and 27 around the transition, 2,000-draw patient-clustered percentile bootstrap, seed 0. Both baselines measured in-run: report present 0.0150 [0.0048, 0.0278], report absent 0.1200 [0.0892, 0.1538]. Result: the cumulative knockout under the text query scope restores image sensitivity, rising from 0.0775 [0.0525, 0.1035] at layer 0 to 0.1400 [0.1077, 0.1748] at layer 22, then collapsing to 0.0200 [0.0074, 0.0345] at layer 28 and to baseline from layer 32. The effect is report-specific over layers 0 to 20: a paired patient-clustered bootstrap of the per-case difference clears zero against both controls, the two arms flip disjoint case sets, and only the report arm lands the model at the measured no-report operating point. Single-layer knockout and answer-position-only blocking do nothing at any depth.",
+  "started_at": "2026-09-06T08:53:23-04:00",
+  "finished_at": "2026-09-06T13:32:14-04:00",
+  "git_commit": "6d151be226f53524a1139619c623a30fcf3621ad",
+  "command": [
+    "sbatch",
+    "--array=0-7%4",
+    "--time=8:00:00",
+    "slurm/60-report-knockout-sweep.sh",
+    "#",
+    "N_TASKS=8",
+    "LAYER_STEP=4",
+    "LIMIT=400",
+    "NBOOT=2000",
+    "SEED=0,",
+    "tasks",
+    "6",
+    "and",
+    "7",
+    "rerouted",
+    "to",
+    "--partition=mit_normal_gpu",
+    "--gres=gpu:h200:1;",
+    "then",
+    "sbatch",
+    "--array=0-1",
+    "--partition=mit_normal_gpu",
+    "--gres=gpu:h200:1",
+    "slurm/60-report-knockout-sweep.sh",
+    "with",
+    "N_TASKS=2",
+    "LAYERS_OVERRIDE=22,23,25,26,27",
+    "TAG_PREFIX=repko_refine;",
+    "then",
+    "python",
+    "scripts/summarize_report_knockout.py",
+    "--shards",
+    "out/repko_coarse_t*of8_n400.json",
+    "out/repko_refine_t*of2_n400.json",
+    "--out",
+    "knockout_summary.json",
+    "--curve-csv",
+    "knockout_curve.csv;",
+    "then",
+    "python",
+    "scripts/analyze_report_knockout_confound.py",
+    "--shards",
+    "out/repko_coarse_t*of8_n400.json",
+    "out/repko_refine_t*of2_n400.json",
+    "--out",
+    "knockout_confound.json",
+    "--n-boot",
+    "2000",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax over the exact yes/no answer tokens on the intervened forward pass's OWN final logits; no lens and no projection anywhere in this run",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-report-question-v1 baseline container 'Report: <report> / Question: <question>', no answer-format instruction; report-absent comparison prompt 'Question: <question>'",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split via $WORK/pairs/mimic_test.json, 400-case stratified subsample over 282 patients, both image sides",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 400,
+    "seed": 0,
+    "split_policy": "Held-out test split. 400 of 3,199 pairs, stratified 300/100 between cases whose asked-finding label changes between the two images and cases where it does not, each stratum subsampled by round-robin across patients; 282 of 293 patients represented. Sharded by layer, so every shard measures the identical 400 cases and recomputes the same baselines, which the pooling step uses as a consistency gate.",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3 on mit_preemptable (coarse tasks 0 to 5) and NVIDIA H200 143771 MiB on mit_normal_gpu (coarse tasks 6 and 7, both refinement tasks), one GPU per array task, attn_implementation=eager; weights verified resident on the GPU at 59.4 GB (H100) and 53.4 GB (H200) by srun --overlap nvidia-smi during the run",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "7187ef86b03ca35c60fc11c40e5af6570f469fc2307e20c365cfd752bf28ea93"
+  },
+  "artifacts": [
+    {
+      "name": "knockout_coarse_t0of8_n400.json",
+      "path": "knockout_coarse_t0of8_n400.json",
+      "sha256": "5db40ba234a961697eda1bca80e071f5260577e22f0bcc486685e9ea864da8d3",
+      "size_bytes": 72704,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t1of8_n400.json",
+      "path": "knockout_coarse_t1of8_n400.json",
+      "sha256": "8ca138053e61fde53033664ba2dc64754887bde8fa79ff41e6143a8eedb2109c",
+      "size_bytes": 72003,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t2of8_n400.json",
+      "path": "knockout_coarse_t2of8_n400.json",
+      "sha256": "fc3c3e2d58ba93614adce79d9e28c82e313d4cb5196678fb9a46db092153487d",
+      "size_bytes": 72155,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t3of8_n400.json",
+      "path": "knockout_coarse_t3of8_n400.json",
+      "sha256": "8147cb3a2cf1d6e2b14bd4c029463548510483d04dc9c2f1a8420c4992c90f32",
+      "size_bytes": 72002,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t4of8_n400.json",
+      "path": "knockout_coarse_t4of8_n400.json",
+      "sha256": "a12d021264a715ba7523efb11094cd67d9a27aeffea1e67f46f55f4bf16a3f86",
+      "size_bytes": 72099,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t5of8_n400.json",
+      "path": "knockout_coarse_t5of8_n400.json",
+      "sha256": "5d4cd4ca76139fc615a11598ee89a7b470a7fdc5b49a99d2d7e6eb51d377560f",
+      "size_bytes": 72109,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t6of8_n400.json",
+      "path": "knockout_coarse_t6of8_n400.json",
+      "sha256": "bd0216bb98aceb3fa7f3df3ab40078269701e97e0bb352a34222f393a87fa527",
+      "size_bytes": 72172,
+      "committed": true
+    },
+    {
+      "name": "knockout_coarse_t7of8_n400.json",
+      "path": "knockout_coarse_t7of8_n400.json",
+      "sha256": "621aecee8edb9f8107b606e15bb09026c2a0f0f5fb3da547dfc94cfabd9a0a06",
+      "size_bytes": 71561,
+      "committed": true
+    },
+    {
+      "name": "knockout_confound.json",
+      "path": "knockout_confound.json",
+      "sha256": "e5429d691a79ae4eef2745d34cde80cdc20a53278018d5b87a9882ad3b10a7c9",
+      "size_bytes": 44122,
+      "committed": true
+    },
+    {
+      "name": "knockout_curve.csv",
+      "path": "knockout_curve.csv",
+      "sha256": "35159cb616a1925115f13a165da4a96364038d076be813c4b7f410089c1e7896",
+      "size_bytes": 61315,
+      "committed": true
+    },
+    {
+      "name": "knockout_refine_t0of2_n400.json",
+      "path": "knockout_refine_t0of2_n400.json",
+      "sha256": "a9397e5b1ed6080f9f97a2c5f906e33bd59d8f04c8aa8956a161f21b255b5858",
+      "size_bytes": 94691,
+      "committed": true
+    },
+    {
+      "name": "knockout_refine_t1of2_n400.json",
+      "path": "knockout_refine_t1of2_n400.json",
+      "sha256": "f1ae1e6d83f3552d247934cae49b8e8c7f378d6f096746c41b43fa776e42c458",
+      "size_bytes": 71930,
+      "committed": true
+    },
+    {
+      "name": "knockout_summary.json",
+      "path": "knockout_summary.json",
+      "sha256": "31936c4f8c625df42915bd27e9027d14e4a91e1707ef8a234dc923e114a8a20a",
+      "size_bytes": 8874,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases": 400,
+    "n_patients": 282,
+    "n_decisive": 300,
+    "n_layers_total": 62,
+    "n_layers_swept": 21,
+    "n_conditions": 20,
+    "n_boot": 2000,
+    "noop_identical_logit_rate": 1.0,
+    "baseline_report_present_flip_rate": 0.015,
+    "baseline_report_absent_flip_rate": 0.12,
+    "baseline_report_present_agreement_report_label_substituted": 0.9175,
+    "baseline_report_absent_agreement_report_label_substituted": 0.71,
+    "report_flip_rate_layer0_cumulative_text": 0.0775,
+    "report_flip_rate_layer22_cumulative_text": 0.14,
+    "report_flip_rate_layer28_cumulative_text": 0.02,
+    "peak_report_flip_rate_layer": 22,
+    "peak_restoration_fraction": 1.19,
+    "deepest_layer_report_beats_both_controls_paired": 22,
+    "deepest_layer_report_beats_both_controls_paired_decisive": 20,
+    "report_agreement_report_label_substituted_layer16": 0.6875,
+    "text_all_agreement_report_label_substituted_layer16": 0.1925,
+    "max_jaccard_report_vs_text_all_layers_0_to_27": 0.069,
+    "max_phi_report_vs_text_all_layers_0_to_27": 0.0786,
+    "min_jaccard_report_vs_text_all_layers_32_to_60": 0.25,
+    "min_phi_report_vs_text_all_layers_32_to_60": 0.3868,
+    "image_span_positive_control_flip_rate_layer0": 0.0,
+    "image_matched_control_max_flip_rate": 0.025,
+    "single_layer_variant_max_flip_rate_any_arm": 0.025,
+    "answer_query_scope_report_arm_max_flip_rate": 0.02,
+    "report_span_median_tokens": 87,
+    "non_report_text_median_tokens": 26
+  },
+  "limitations": [
+    "**The complementary text control also restores, and only in one depth window.** text_all, which blocks the question and the instruction from the same positions over the same depth window, is at baseline (0.0025 to 0.0350) for cumulative blocks starting at layers 0 to 20, then spikes to 0.0925 at layer 22, 0.1200 at 23, 0.1000 at 24, 0.0950 at 25, 0.1400 at 26 and 0.0875 at 27. In that window a flip rate alone cannot tell a restored image answer from an answer destroyed by the model no longer knowing what was asked, and the report arm's own flips at layers 24 to 27 are disruption too, since its agreement with the report label has climbed back to 0.8700 to 0.9100 against a report-present baseline of 0.9175. No claim in this record rests on the flip rate in the layer 22 to 27 window.",
+    "**The report-specific claim is confined to layers 0 to 20, and rests on three readings, not on the flip rate alone.** (1) A paired patient-clustered bootstrap of the per-case difference, which is available because the arms are measured on the identical 400 cases: the report arm exceeds BOTH controls with the interval clearing zero at layers 0, 4, 8, 12, 16 and 20 on all cases and on the decisive subset, and at layer 22 on all cases only (+0.0475 [+0.0050, +0.0945] against text_all, decisive +0.0500 [-0.0033, +0.1038]). At layer 23 and above it does not. (2) The two arms flip disjoint case sets in this window: Jaccard 0.000 to 0.069, phi -0.076 to +0.079, observed overlap 0.0 to 3.2 times the independence expectation. The statistic is not blind to a shared effect, because in the inert region at layers 32 to 60, where every arm sits at baseline, the same cases flip: Jaccard 0.250 to 0.500, phi +0.387 to +0.662, observed overlap 16 to 48 times independence. (3) The answer goes somewhere different. Agreement with the report-derived label on the substituted image is 0.9175 with the report and 0.7100 without it; the report arm lands at 0.6875 to 0.7400 across layers 0 to 22, at the no-report operating point, while text_all drives it to 0.1725 to 0.2125, which is not an operating point at all, and image_matched leaves it at 0.9175.",
+    "**The knockout is not equivalent to deleting the report, and the instrument's ceiling is real.** At layer 0 no non-report position may read the report at any layer, yet the flip rate reaches only 0.0775 [0.0525, 0.1035] against a measured report-absent 0.1200 [0.0892, 0.1538], and agreement lands at 0.7575 against 0.7300. The report's 87 median tokens still occupy sequence positions, so every later token's rotary position differs from the report-absent prompt. That residual gap is a property of the instrument, not a measurement of the report's remaining influence.",
+    "**Layer 22 slightly over-restores and that is disruption, not more removal.** Its flip rate 0.1400 [0.1077, 0.1748] sits above the report-absent baseline 0.1200, but its agreement with the report label is 0.7525 concordant and 0.7075 substituted, the same destination as layers 0 to 20 and not below the report-absent 0.7300 and 0.7100. Same removal with more flips means the excess flips are added disruption, consistent with text_all having started to move at the same layer.",
+    "**There is no single critical layer, and none is claimed.** The curve is a plateau across layers 0 to 22 followed by a cliff: 0.0700 at 24, 0.0650 at 25, 0.0525 at 26, 0.0375 at 27, 0.0200 at 28, baseline from 32. Read on the agreement axis the same transition runs 0.7525 at layer 22, 0.8025 at 23, 0.8700 at 24, 0.9000 at 25 and 26, 0.9100 at 27, 0.9200 at 28. What the data support is a boundary near layer 24 of 62: a cumulative block beginning at or below it removes the report's influence, one beginning at or above layer 28 does not.",
+    "**Single-layer knockout is a flat null and the answer-position query scope is a flat null.** No single swept layer, in any arm, at either query scope, exceeded 0.0250 against a 0.0150 baseline. Blocking only the answer position's query from the report changed nothing at any depth (0.0125 to 0.0200), because the report reaches the answer position through the other text positions. The design's literal primary intervention therefore produced no effect; the reported result comes from the wider query scope.",
+    "**400-case stratified subsample, not the 3,199-case cohort, and it deliberately oversamples the decisive stratum (300 of 400).** Both endpoints are measured in-run on this subsample rather than quoted: 0.0150 [0.0048, 0.0278] and 0.1200 [0.0892, 0.1538] against the paper's cohort-wide 1.4 and 10.3 percent. Only the in-run endpoints may be used to read this curve.",
+    "**Layer grid is 21 of 62 layers**: every 4th layer plus a refinement at 22, 23, 25, 26 and 27 around the transition, at the full 400 cases. Layers 1 to 3, 5 to 7, 9 to 11, 13 to 15, 17 to 19, 21, 29 to 31, and the rest above 32 were not swept, and no claim is made about them. The refinement was launched off completed shards showing the cliff between 24 and 28, before the last four coarse shards had finished.",
+    "**Magnitude matching runs in both directions because the literal control does not exist.** The report is 87 tokens at the median while the entire non-report, non-image text is 26, so an equally sized contiguous non-report text span is not available. image_matched blocks exactly as many contiguous image tokens as that case's report span, and report_matched blocks exactly as many contiguous report tokens as text_all has. report_matched peaks at only 0.0475 at layer 0 and is back to 0.0200 by layer 22, which reads as dose dependence on how much of the report is blocked but is not an isolated test of it.",
+    "The readout is the model's own output distribution over yes and no, never a lens projection. This is deliberate: the project's tuned lens failed its convergence and non-inferiority criteria, so no depth claim here rests on a calibrated projection.",
+    "**git_commit names a commit two after the one the jobs printed.** Every job log records worktree HEAD as 9331ea5 at run time. 6d151be is its descendant by two commits, which add only the cross-condition patching record and the regenerated results index; git diff 9331ea5 6d151be over scripts/, modalens/ and slurm/ is empty, so the drivers, the launchers and the library are byte-identical between them. 6d151be is recorded because it is the newest committed tree authored before this run finished whose code could have produced it. The two analysis scripts named in the command, summarize_report_knockout.py and analyze_report_knockout_confound.py, ran after the shards; the first is present at 9331ea5, the second is committed alongside this record.",
+    "One model, one dataset, one seed, one prompt container. Nothing here generalises beyond MedGemma-27B on the MIMIC-CXR one-question design under the 'Report: ... / Question: ...' container without the answer-format instruction."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T175135Z-mimic-cxr-p42-nonbinary-b9571c8a-seed0",
+  "status": "completed",
+  "task": "P4.2 non-binary visual tasks on real MIMIC-CXR test cases: 4-way laterality (n=400) and multi-sentence contradiction localization (n=369)",
+  "started_at": "2026-11-25T17:51:35Z",
+  "finished_at": "2026-11-25T17:51:41Z",
+  "git_commit": "b9571c8a2834c4a7cdea6bcb0deaa37cb5bfcb46",
+  "command": [
+    "python scripts/run_wave3_p42_nonbinary.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "non_binary_4way_laterality_and_sentence_localization",
+    "prompt_version": "P4.2a 4-way laterality (-R/+R/MIT-2/MIT-3b) and P4.2b sentence contradiction localization (+R vs MIT-3b)",
+    "answer_labels": [
+      "left",
+      "right",
+      "bilateral",
+      "none",
+      "0..K"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "NVIDIA B200 183GB (node5600-c1, SLURM 30486386)",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "9fea2dcaea28c8c322f4179d7b1fad09a13d673ef90a1772ab756d32f1125f45"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "89f4847944fb98ae22f6941b03e5242fa92cbf6ca40df8e5102da4eea4e67e42",
+      "size_bytes": 3307,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "44cb497aaa7e8c3d4f1589c60ccfb3593f1fbd96f0d4da6c112b67e1bfb04b36",
+      "size_bytes": 579,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "d84590f4a309d3b7d76d3e1996f83d27af7591c7e5b01c8714cc1f67e55aeda4",
+      "size_bytes": 712,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "9fea2dcaea28c8c322f4179d7b1fad09a13d673ef90a1772ab756d32f1125f45",
+      "size_bytes": 328,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "p42a_n_cases": 400,
+    "p42b_n_cases": 369,
+    "p42a_prior_flip": 0.0225,
+    "p42a_mit3b_flip": 0.3775,
+    "p42b_prior_exact_acc": 0.1598,
+    "p42b_mit3b_exact_acc": 0.213
+  },
+  "limitations": [
+    "All pairs derived strictly from real MIMIC-CXR test studies and images with pseudonymized IDs."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "layer": 45,
+  "n_grounded": 29,
+  "n_ignoring": 398,
+  "direction_norm": 3800.144,
+  "steering_diff_of_means": [
+    {
+      "scale": 1.0,
+      "flip_rate": 0.042,
+      "degradation": 0.043
+    },
+    {
+      "scale": 2.0,
+      "flip_rate": 0.067,
+      "degradation": 0.069
+    },
+    {
+      "scale": 4.0,
+      "flip_rate": 0.267,
+      "degradation": 0.276
+    }
+  ],
+  "null_random_direction": [
+    {
+      "scale": 1.0,
+      "flip_rate": 0.008,
+      "degradation": 0.009
+    },
+    {
+      "scale": 2.0,
+      "flip_rate": 0.008,
+      "degradation": 0.009
+    },
+    {
+      "scale": 4.0,
+      "flip_rate": 0.558,
+      "degradation": 0.578
+    }
+  ],
+  "n_steered": 120
+}

@@ -1,0 +1,4 @@
+# ProbMed #311 frozen replication aggregate; GPU inference on two H100 slices
+# Python 3.12.3
+# Hardware: NVIDIA H100 80GB HBM3; GPU IDs 3,4
+# Finished: 2026-09-04T20:14:51Z

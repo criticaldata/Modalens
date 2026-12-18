@@ -1,0 +1,5 @@
+# VQA-RAD modality ablation (#266): concordant / question-only / image-only / both-dropped accuracy + bias (mit-critical-data-1, brev H100 GPU 4; offline HF cache)
+Python 3.12.3
+numpy==2.5.1
+torch==2.13.0
+transformers==5.14.1

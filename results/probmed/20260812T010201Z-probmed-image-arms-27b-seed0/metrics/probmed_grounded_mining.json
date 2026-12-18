@@ -1,0 +1,39 @@
+{
+  "arm": "#306 grounded-case mining (adapted)",
+  "definition": "grounded = the answer changes when this patient's scan is replaced by another patient's (real != mismatched), i.e. the answer depended on image CONTENT",
+  "why_adapted": "the image-swap lanes mine grounded cases to escape a small-n pool ceiling; ProbMed has 6158 pairs over 1718 images and no ceiling, so this is an inventory of which cases are grounded rather than a search for enough of them",
+  "n_scored": 6158,
+  "n_grounded": 1360,
+  "grounded_rate": 0.2209,
+  "ungrounded_rate": 0.7791,
+  "fpa_all_cases": 0.2848,
+  "fpa_grounded_subset": 0.5853,
+  "fpa_ungrounded_subset": 0.1997,
+  "per_family": {
+    "body_part": {
+      "n": 1718,
+      "n_grounded": 337,
+      "grounded_rate": 0.1962,
+      "fpa": 0.2491
+    },
+    "entity": {
+      "n": 1865,
+      "n_grounded": 687,
+      "grounded_rate": 0.3684,
+      "fpa": 0.4949
+    },
+    "grounding": {
+      "n": 857,
+      "n_grounded": 291,
+      "grounded_rate": 0.3396,
+      "fpa": 0.4411
+    },
+    "modality": {
+      "n": 1718,
+      "n_grounded": 45,
+      "grounded_rate": 0.0262,
+      "fpa": 0.0146
+    }
+  },
+  "reading": "A high grounded_rate would mean image content drives the answer. It is low, and concentrated in one family, which is the mismatched-image finding restated at the case level rather than the rate level."
+}

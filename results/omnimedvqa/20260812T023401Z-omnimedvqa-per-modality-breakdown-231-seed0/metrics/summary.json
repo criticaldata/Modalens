@@ -1,0 +1,117 @@
+{
+  "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+  "source_metadata": "/data/PROJECTS/modalens/outputs/omnimedvqa_cache/cache.npz",
+  "model": "google/medgemma-27b-it",
+  "readout": "corrected lane-render logit-lens store (#391); GL-03 tuned lens not trained (#50/#190)",
+  "readout_is_logits": true,
+  "n_pairs": 427,
+  "n_modalities": 4,
+  "commitment_convention": "partition_commitment (#241): never-diverged layer-0 sentinels excluded, still-apart mapped to n_layers",
+  "pooled": {
+    "gen_flip_rate": 0.0679,
+    "readout_image_ignoring_rate": 0.9321,
+    "never_diverged_rate": 0.0468,
+    "median_commitment_layer_diverged_only": 45.0,
+    "probe_best_layer": 32,
+    "probe_best_test_balanced_acc": 0.979,
+    "probe_test_split": {
+      "train": 299,
+      "test": 128,
+      "test_grounded": 9
+    }
+  },
+  "per_modality": {
+    "CT(Computed Tomography)": {
+      "n": 54,
+      "n_grounded_gen": 2,
+      "gen_flip_rate": 0.037,
+      "readout_image_ignoring_rate": 0.963,
+      "never_diverged_rate": 0.1852,
+      "n_never_diverged": 10,
+      "n_with_commitment_depth": 44,
+      "median_commitment_layer_diverged_only": 40.0,
+      "commitment_layer_iqr": 3.25,
+      "probe_balanced_acc_testfold": null,
+      "probe_underpowered": true,
+      "underpowered_group": false
+    },
+    "Fundus Photography": {
+      "n": 336,
+      "n_grounded_gen": 23,
+      "gen_flip_rate": 0.0685,
+      "readout_image_ignoring_rate": 0.9286,
+      "never_diverged_rate": 0.0298,
+      "n_never_diverged": 10,
+      "n_with_commitment_depth": 326,
+      "median_commitment_layer_diverged_only": 45.0,
+      "commitment_layer_iqr": 15.0,
+      "probe_balanced_acc_testfold": 0.983,
+      "probe_underpowered": false,
+      "underpowered_group": false
+    },
+    "MR (Mag-netic Resonance Imaging)": {
+      "n": 27,
+      "n_grounded_gen": 2,
+      "gen_flip_rate": 0.0741,
+      "readout_image_ignoring_rate": 0.963,
+      "never_diverged_rate": 0.0,
+      "n_never_diverged": 0,
+      "n_with_commitment_depth": 27,
+      "median_commitment_layer_diverged_only": 47.0,
+      "commitment_layer_iqr": 16.0,
+      "probe_balanced_acc_testfold": null,
+      "probe_underpowered": true,
+      "underpowered_group": false
+    },
+    "X-Ray": {
+      "n": 10,
+      "n_grounded_gen": 2,
+      "gen_flip_rate": 0.2,
+      "readout_image_ignoring_rate": 0.8,
+      "never_diverged_rate": 0.0,
+      "n_never_diverged": 0,
+      "n_with_commitment_depth": 10,
+      "median_commitment_layer_diverged_only": 53.0,
+      "commitment_layer_iqr": 16.0,
+      "probe_balanced_acc_testfold": null,
+      "probe_underpowered": true,
+      "underpowered_group": true
+    }
+  },
+  "per_modality_median_spread": 13.0,
+  "question_type_join": {
+    "raw_json_files": 73,
+    "case_ids_unmatched": 0
+  },
+  "per_question_type": {
+    "Anatomy Identification": {
+      "n": 346,
+      "n_grounded_gen": 25,
+      "gen_flip_rate": 0.0723,
+      "readout_image_ignoring_rate": 0.9249,
+      "never_diverged_rate": 0.0289,
+      "n_never_diverged": 10,
+      "n_with_commitment_depth": 336,
+      "median_commitment_layer_diverged_only": 45.0,
+      "commitment_layer_iqr": 15.0,
+      "probe_balanced_acc_testfold": 0.978,
+      "probe_underpowered": false,
+      "underpowered_group": false
+    },
+    "Disease Diagnosis": {
+      "n": 81,
+      "n_grounded_gen": 4,
+      "gen_flip_rate": 0.0494,
+      "readout_image_ignoring_rate": 0.963,
+      "never_diverged_rate": 0.1235,
+      "n_never_diverged": 10,
+      "n_with_commitment_depth": 71,
+      "median_commitment_layer_diverged_only": 42.0,
+      "commitment_layer_iqr": 8.0,
+      "probe_balanced_acc_testfold": null,
+      "probe_underpowered": true,
+      "underpowered_group": false
+    }
+  },
+  "per_question_type_median_spread": 3.0
+}

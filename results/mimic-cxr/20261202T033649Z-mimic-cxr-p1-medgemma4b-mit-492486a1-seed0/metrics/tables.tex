@@ -1,0 +1,12 @@
+% MedGemma-4B cross-scale mitigation generalization (603 cases x 6 findings = 3,618 trials)
+\begin{tabular}{lcccc}
+\toprule
+Arm & $n$ & Flip rate & Changed-label flip (disc. acc.) & Concordant bal. acc. \\
+\midrule
+Full report ($+R$) & 3,618 & 9.48\% [8.01, 11.00] & 9.16\% (27.92\%) & 77.78\% [75.76, 79.40] \\
+No report ($-R$) & 3,618 & 25.46\% [22.25, 28.78] & 26.34\% (52.51\%) & 66.62\% [64.53, 68.59] \\
+MIT-2 (Indication-only) & 3,450 & 22.52\% [19.01, 26.17] & 22.25\% (47.57\%) & 66.83\% [64.77, 68.87] \\
+MIT-3a (Stale-prior prompt) & 3,618 & 10.41\% [8.69, 12.14] & 9.80\% (29.12\%) & 77.66\% [75.78, 79.20] \\
+MIT-3b (Describe-image-1st) & 3,618 & 15.83\% [13.83, 17.85] & 15.42\% (35.28\%) & 74.41\% [72.55, 76.02] \\
+\bottomrule
+\end{tabular}

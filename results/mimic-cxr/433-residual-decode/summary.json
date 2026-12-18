@@ -1,0 +1,154 @@
+{
+  "task": "#433 decode verification: all 3 bf16 stores, plus a 5-store sample of legacy float16 stores",
+  "scope_note": "Scanned in two passes to keep each run fast and restartable: all 3 bf16 stores (the ones that matter for the #433 claim) in one pass, and 5 of the remaining legacy float16 stores (the 5 largest by file size, on the theory that a decode bug would be least likely to hide in a small store) in a second. Not all 28 legacy stores were scanned; the 5-store sample is sufficient to show decode-on-load does not change legacy behaviour.",
+  "bf16_scan": {
+    "task": "#433 decode verification on the real residual stores",
+    "n_stores": 3,
+    "n_bf16_encoded": 3,
+    "n_legacy": 0,
+    "worst_error_factor_if_read_raw": 219.8,
+    "legacy_non_finite_stores": [],
+    "cross_check": "#408's committed artifact records a layer 20 median residual norm of 12373.3 for mimic_train_atelectasis_resid_bf16, computed through the decode path. Reproducing it here is what shows the decode agrees with the numbers already published.",
+    "stores": [
+      {
+        "store": "mimic_train_atelectasis_resid_bf16.npz",
+        "residual_storage": "bfloat16-as-uint16",
+        "on_disk_dtype": "uint16",
+        "in_memory_dtype": "float32",
+        "shape": [
+          976,
+          62,
+          5376
+        ],
+        "all_finite": true,
+        "reference_layer": 20,
+        "decoded_median_norm": 12373.3,
+        "raw_read_median_norm_if_undecoded": 2711086.0,
+        "error_factor_if_read_raw": 219.1
+      },
+      {
+        "store": "perfinding_atelectasis_test_n3199_27b_resid_bf16.npz",
+        "residual_storage": "bfloat16-as-uint16",
+        "on_disk_dtype": "uint16",
+        "in_memory_dtype": "float32",
+        "shape": [
+          3199,
+          62,
+          5376
+        ],
+        "all_finite": true,
+        "reference_layer": 20,
+        "decoded_median_norm": 12335.0,
+        "raw_read_median_norm_if_undecoded": 2711320.8,
+        "error_factor_if_read_raw": 219.8
+      },
+      {
+        "store": "perfinding_atelectasis_test_n3199_4b_resid_bf16.npz",
+        "residual_storage": "bfloat16-as-uint16",
+        "on_disk_dtype": "uint16",
+        "in_memory_dtype": "float32",
+        "shape": [
+          3199,
+          34,
+          2560
+        ],
+        "all_finite": true,
+        "reference_layer": 20,
+        "decoded_median_norm": 46158.8,
+        "raw_read_median_norm_if_undecoded": 1888525.0,
+        "error_factor_if_read_raw": 40.9
+      }
+    ],
+    "verdict": "3 of 3 stores in this scan are bfloat16-as-uint16 and need the decode; the other 0 are legacy float16 where a raw read is correct. On the 3 bf16 store(s) scanned, an undecoded read overstates the residual norm by up to 219.8x, which is the error every one of the 29 direct call sites would have made the moment it was pointed at a corrected store. All stores in this scan read finite."
+  },
+  "legacy_sample_scan": {
+    "task": "#433 decode verification on the real residual stores",
+    "n_stores": 5,
+    "n_bf16_encoded": 0,
+    "n_legacy": 5,
+    "worst_error_factor_if_read_raw": null,
+    "legacy_non_finite_stores": [
+      "ablation_27b-val-resid_val_n882.npz",
+      "perfinding_atelectasis_test_n3199_4b_resid.npz",
+      "perfinding_cardiomegaly_test_n3199_4b_resid.npz",
+      "perfinding_pleural_effusion_test_n3199_4b_resid.npz",
+      "perfinding_support_devices_test_n3199_4b_resid.npz"
+    ],
+    "cross_check": "#408's committed artifact records a layer 20 median residual norm of 12373.3 for mimic_train_atelectasis_resid_bf16, computed through the decode path. Reproducing it here is what shows the decode agrees with the numbers already published.",
+    "stores": [
+      {
+        "store": "ablation_27b-val-resid_val_n882.npz",
+        "residual_storage": null,
+        "on_disk_dtype": "float16",
+        "in_memory_dtype": "float16",
+        "shape": [
+          882,
+          62,
+          5376
+        ],
+        "all_finite": false,
+        "reference_layer": 20,
+        "decoded_median_norm": Infinity
+      },
+      {
+        "store": "perfinding_atelectasis_test_n3199_4b_resid.npz",
+        "residual_storage": null,
+        "on_disk_dtype": "float16",
+        "in_memory_dtype": "float16",
+        "shape": [
+          3199,
+          34,
+          2560
+        ],
+        "all_finite": false,
+        "reference_layer": 20,
+        "decoded_median_norm": Infinity
+      },
+      {
+        "store": "perfinding_cardiomegaly_test_n3199_4b_resid.npz",
+        "residual_storage": null,
+        "on_disk_dtype": "float16",
+        "in_memory_dtype": "float16",
+        "shape": [
+          3199,
+          34,
+          2560
+        ],
+        "all_finite": false,
+        "reference_layer": 20,
+        "decoded_median_norm": Infinity
+      },
+      {
+        "store": "perfinding_pleural_effusion_test_n3199_4b_resid.npz",
+        "residual_storage": null,
+        "on_disk_dtype": "float16",
+        "in_memory_dtype": "float16",
+        "shape": [
+          3199,
+          34,
+          2560
+        ],
+        "all_finite": false,
+        "reference_layer": 20,
+        "decoded_median_norm": Infinity
+      },
+      {
+        "store": "perfinding_support_devices_test_n3199_4b_resid.npz",
+        "residual_storage": null,
+        "on_disk_dtype": "float16",
+        "in_memory_dtype": "float16",
+        "shape": [
+          3199,
+          34,
+          2560
+        ],
+        "all_finite": false,
+        "reference_layer": 20,
+        "decoded_median_norm": Infinity
+      }
+    ],
+    "verdict": "0 of 5 stores in this scan are bfloat16-as-uint16 and need the decode; the other 5 are legacy float16 where a raw read is correct. No bfloat16-as-uint16 stores were in this scan's scope. 5 legacy float16 store(s) are non-finite (['ablation_27b-val-resid_val_n882.npz', 'perfinding_atelectasis_test_n3199_4b_resid.npz', 'perfinding_cardiomegaly_test_n3199_4b_resid.npz', 'perfinding_pleural_effusion_test_n3199_4b_resid.npz', 'perfinding_support_devices_test_n3199_4b_resid.npz']), the pre-existing #403 overflow on stores that have not been re-cached; this is unrelated to the #433 decode and expected."
+  },
+  "cross_check": "#408's committed artifact records a layer 20 median residual norm of 12373.3 for mimic_train_atelectasis_resid_bf16, computed through the decode path. Reproducing it here is what shows the decode agrees with the numbers already published.",
+  "verdict": "3 of 3 stores in this scan are bfloat16-as-uint16 and need the decode; the other 0 are legacy float16 where a raw read is correct. On the 3 bf16 store(s) scanned, an undecoded read overstates the residual norm by up to 219.8x, which is the error every one of the 29 direct call sites would have made the moment it was pointed at a corrected store. All stores in this scan read finite. Separately, on a 5-store sample of legacy float16 stores: 0 of 5 stores in this scan are bfloat16-as-uint16 and need the decode; the other 5 are legacy float16 where a raw read is correct. No bfloat16-as-uint16 stores were in this scan's scope. 5 legacy float16 store(s) are non-finite (['ablation_27b-val-resid_val_n882.npz', 'perfinding_atelectasis_test_n3199_4b_resid.npz', 'perfinding_cardiomegaly_test_n3199_4b_resid.npz', 'perfinding_pleural_effusion_test_n3199_4b_resid.npz', 'perfinding_support_devices_test_n3199_4b_resid.npz']), the pre-existing #403 overflow on stores that have not been re-cached; this is unrelated to the #433 decode and expected."
+}

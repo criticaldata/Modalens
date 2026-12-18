@@ -1,0 +1,57 @@
+{
+  "issue": 182,
+  "task": "SLAKE commitment-layer + probe seed/subsample stability",
+  "source_store": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+  "n_cases": 186,
+  "n_resamples": 200,
+  "n_probe_resamples": 50,
+  "threshold": 0.05,
+  "seed": 0,
+  "full_pool_point_estimates": {
+    "flip_rate": 0.4838709677419355,
+    "median_commitment_layer_ignoring": 62.0,
+    "median_commitment_layer_grounded_sentinel": 62.0,
+    "median_gap_ignoring_minus_grounded": 0.0,
+    "ev01_mannwhitney_z": -7.394313305977938,
+    "ev01_p_less": 7.105427357601002e-14,
+    "n_ignoring_with_commitment": 74,
+    "n_grounded": 90,
+    "n_grounded_with_commitment": 90,
+    "n_never_diverged": 22,
+    "never_diverged_rate": 0.11827956989247312
+  },
+  "stability_bands": {
+    "flip_rate": {
+      "point": 0.489247311827957,
+      "low": 0.40860215053763443,
+      "high": 0.548521505376344,
+      "sign_stable": true
+    },
+    "median_commitment_layer_ignoring": {
+      "point": 62.0,
+      "low": 61.0,
+      "high": 62.0,
+      "sign_stable": true
+    },
+    "median_gap_ignoring_minus_grounded": {
+      "point": 0.0,
+      "low": -1.0,
+      "high": 0.0,
+      "sign_stable": true
+    },
+    "ev01_mannwhitney_z": {
+      "point": -7.415870679644902,
+      "low": -8.598230306205382,
+      "high": -6.264004216016963,
+      "sign_stable": true
+    },
+    "best_layer_probe_auroc": {
+      "point": 0.8641780137617807,
+      "low": 0.7212626048258476,
+      "high": 0.9664514033264033,
+      "sign_stable": true
+    }
+  },
+  "sign_unstable_headlines": [],
+  "any_sign_unstable": false
+}

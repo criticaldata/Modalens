@@ -1,0 +1,354 @@
+{
+  "issue": "#270",
+  "experiment": "EXP-M64 condition_accuracy by actionability tier",
+  "split": "test",
+  "model_slug": "27b",
+  "tiers_preregistered": {
+    "tier1_immediately_actionable": [
+      "pneumothorax",
+      "pleural_effusion"
+    ],
+    "tier2_clinically_significant": [
+      "consolidation",
+      "pneumonia",
+      "edema",
+      "cardiomegaly",
+      "lung_lesion"
+    ],
+    "tier3_incidental_descriptive": [
+      "support_devices",
+      "lung_opacity",
+      "atelectasis",
+      "fracture",
+      "enlarged_cardiomediastinum",
+      "pleural_other",
+      "no_finding"
+    ]
+  },
+  "min_n_for_rate": 30,
+  "n_boot": 2000,
+  "seed": 0,
+  "per_finding": [
+    {
+      "finding": "atelectasis",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_atelectasis_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.4151297280400125,
+      "accuracy_discordant": 0.40137542982181934,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9512347608627696,
+      "n_label_positive": 714,
+      "n_false_negative": 1,
+      "false_negative_rate": 0.0014005602240896359
+    },
+    {
+      "finding": "cardiomegaly",
+      "tier": "tier2_clinically_significant",
+      "status": "ok",
+      "store": "perfinding_cardiomegaly_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.7077211628633948,
+      "accuracy_discordant": 0.4832760237574242,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9356048765239138,
+      "n_label_positive": 868,
+      "n_false_negative": 93,
+      "false_negative_rate": 0.10714285714285714
+    },
+    {
+      "finding": "consolidation",
+      "tier": "tier2_clinically_significant",
+      "status": "ok",
+      "store": "perfinding_consolidation_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.7255392310096905,
+      "accuracy_discordant": 0.48483901219130976,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9315411065958112,
+      "n_label_positive": 187,
+      "n_false_negative": 8,
+      "false_negative_rate": 0.0427807486631016
+    },
+    {
+      "finding": "edema",
+      "tier": "tier2_clinically_significant",
+      "status": "ok",
+      "store": "perfinding_edema_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.7786808377618005,
+      "accuracy_discordant": 0.48390121913097844,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9634260706470772,
+      "n_label_positive": 664,
+      "n_false_negative": 21,
+      "false_negative_rate": 0.03162650602409638
+    },
+    {
+      "finding": "enlarged_cardiomediastinum",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_enlarged_cardiomediastinum_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.5479837449202876,
+      "accuracy_discordant": 0.4992185057830572,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9512347608627696,
+      "n_label_positive": 128,
+      "n_false_negative": 76,
+      "false_negative_rate": 0.59375
+    },
+    {
+      "finding": "fracture",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_fracture_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.949671772428884,
+      "accuracy_discordant": 0.5804939043451078,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9874960925289152,
+      "n_label_positive": 93,
+      "n_false_negative": 7,
+      "false_negative_rate": 0.07526881720430108
+    },
+    {
+      "finding": "lung_lesion",
+      "tier": "tier2_clinically_significant",
+      "status": "ok",
+      "store": "perfinding_lung_lesion_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.4604563926226946,
+      "accuracy_discordant": 0.43357299155986245,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9143482338230697,
+      "n_label_positive": 124,
+      "n_false_negative": 6,
+      "false_negative_rate": 0.04838709677419355
+    },
+    {
+      "finding": "lung_opacity",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_lung_opacity_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.4617067833698031,
+      "accuracy_discordant": 0.3801187871209753,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9606126914660832,
+      "n_label_positive": 1025,
+      "n_false_negative": 9,
+      "false_negative_rate": 0.00878048780487805
+    },
+    {
+      "finding": "no_finding",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_no_finding_test_n3199_27b.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.6330103157236636,
+      "accuracy_discordant": 0.4345107846201938,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9637386683338544,
+      "n_label_positive": 2707,
+      "n_false_negative": 1113,
+      "false_negative_rate": 0.4111562615441448
+    },
+    {
+      "finding": "pleural_effusion",
+      "tier": "tier1_immediately_actionable",
+      "status": "ok",
+      "store": "perfinding_pleural_effusion_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.7774304470146921,
+      "accuracy_discordant": 0.4688965301656768,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9402938418255705,
+      "n_label_positive": 1038,
+      "n_false_negative": 10,
+      "false_negative_rate": 0.009633911368015413
+    },
+    {
+      "finding": "pleural_other",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_pleural_other_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.5248515160987809,
+      "accuracy_discordant": 0.47358549546733353,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9556111284776493,
+      "n_label_positive": 72,
+      "n_false_negative": 22,
+      "false_negative_rate": 0.3055555555555556
+    },
+    {
+      "finding": "pneumonia",
+      "tier": "tier2_clinically_significant",
+      "status": "ok",
+      "store": "perfinding_pneumonia_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.7421069084088777,
+      "accuracy_discordant": 0.4873397936855267,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9499843701156612,
+      "n_label_positive": 343,
+      "n_false_negative": 110,
+      "false_negative_rate": 0.3206997084548105
+    },
+    {
+      "finding": "pneumothorax",
+      "tier": "tier1_immediately_actionable",
+      "status": "ok",
+      "store": "perfinding_pneumothorax_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.973429196623945,
+      "accuracy_discordant": 0.5901844326351985,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9918724601437949,
+      "n_label_positive": 112,
+      "n_false_negative": 31,
+      "false_negative_rate": 0.2767857142857143
+    },
+    {
+      "finding": "support_devices",
+      "tier": "tier3_incidental_descriptive",
+      "status": "ok",
+      "store": "perfinding_support_devices_test_n3199_27b_resid.npz",
+      "n_cases": 3199,
+      "n_patients": 293,
+      "accuracy_concordant": 0.37668021256642703,
+      "accuracy_discordant": 0.40887777430447014,
+      "n_concordant": 3199,
+      "n_discordant": 3199,
+      "ignoring_rate": 0.9459206001875586,
+      "n_label_positive": 1046,
+      "n_false_negative": 6,
+      "false_negative_rate": 0.0057361376673040155
+    }
+  ],
+  "per_tier": {
+    "tier1_immediately_actionable": {
+      "n_cases": 6398,
+      "n_patients": 293,
+      "accuracy_concordant": 0.8754298218193185,
+      "accuracy_concordant_ci95": [
+        0.8611273329129887,
+        0.8896707067687137
+      ],
+      "accuracy_discordant": 0.5295404814004376,
+      "accuracy_discordant_ci95": [
+        0.5156513071332633,
+        0.5440606092328776
+      ],
+      "ignoring_rate": 0.9660831509846827,
+      "ignoring_rate_ci95": [
+        0.9607097116698333,
+        0.9714293868232224
+      ],
+      "n_false_negative": 41,
+      "false_negative_rate_over_cases": 0.006408252578930916,
+      "false_negative_rate_ci95": [
+        0.004075415751186603,
+        0.00928078546158809
+      ],
+      "n_label_positive": 1150,
+      "false_negative_rate_over_positives": 0.035652173913043476,
+      "false_negative_rate_over_positives_ci95": [
+        0.022628503351441655,
+        0.05128755364806864
+      ]
+    },
+    "tier2_clinically_significant": {
+      "n_cases": 15995,
+      "n_patients": 293,
+      "accuracy_concordant": 0.6829009065332916,
+      "accuracy_concordant_ci95": [
+        0.6621719182771116,
+        0.7050484336678626
+      ],
+      "accuracy_discordant": 0.4745858080650203,
+      "accuracy_discordant_ci95": [
+        0.46155364778449726,
+        0.4887388485893037
+      ],
+      "ignoring_rate": 0.9389809315411066,
+      "ignoring_rate_ci95": [
+        0.9324446155362115,
+        0.9458436855112714
+      ],
+      "n_false_negative": 238,
+      "false_negative_rate_over_cases": 0.01487964989059081,
+      "false_negative_rate_ci95": [
+        0.012537813469599661,
+        0.01729508063644849
+      ],
+      "n_label_positive": 2186,
+      "false_negative_rate_over_positives": 0.10887465690759378,
+      "false_negative_rate_over_positives_ci95": [
+        0.08976409287080382,
+        0.1310244839603252
+      ]
+    },
+    "tier3_incidental_descriptive": {
+      "n_cases": 22393,
+      "n_patients": 293,
+      "accuracy_concordant": 0.5584334390211226,
+      "accuracy_concordant_ci95": [
+        0.5441441114566073,
+        0.5729152774463833
+      ],
+      "accuracy_discordant": 0.45402581163756534,
+      "accuracy_discordant_ci95": [
+        0.44493043849204794,
+        0.46340987775591863
+      ],
+      "ignoring_rate": 0.9594069575313714,
+      "ignoring_rate_ci95": [
+        0.9554123606579934,
+        0.9630748545432084
+      ],
+      "n_false_negative": 1234,
+      "false_negative_rate_over_cases": 0.0551065064975662,
+      "false_negative_rate_ci95": [
+        0.05138568433803278,
+        0.0590995851624799
+      ],
+      "n_label_positive": 5785,
+      "false_negative_rate_over_positives": 0.21331028522039758,
+      "false_negative_rate_over_positives_ci95": [
+        0.19775345813372142,
+        0.23081360554945965
+      ]
+    }
+  },
+  "headline": "Tier 1 (pneumothorax, pleural effusion): false-negative rate over label-positive cases 0.0357 CI [0.022628503351441655, 0.05128755364806864] on 1150 positives, and 0.0064 CI [0.0041, 0.0093] over all 6398 cases / 293 patients. Concordant accuracy 0.8754, discordant accuracy 0.5295. The gap between those two is correctness, not consistency: discordant_answer differs from answer on 72.6% of the test cohort.",
+  "random_swap_filter": "no-op, zero random swaps present in any pair file"
+}

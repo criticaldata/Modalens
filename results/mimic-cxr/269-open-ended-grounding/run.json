@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T145455Z-mimic-openend-grounding-3291ce49-seed0",
+  "status": "completed",
+  "task": "#269: does the image-ignoring result survive OPEN-ENDED generation? Same 3199-pair test cohort, greedy free generation instead of a forced binary answer, scored against a pre-registered 14-finding lexicon committed before any output was read.",
+  "started_at": "2026-08-03T10:54:55-04:00",
+  "finished_at": "2026-08-03T15:05:47-04:00",
+  "git_commit": "3291ce49d7ee3418d40b4d43531a063152d97f16",
+  "command": [
+    "python3",
+    "scripts/run_open_ended_grounding.py",
+    "--pairs",
+    "<half>",
+    "--out",
+    "results/mimic-cxr/269-open-ended-grounding/openend_test_half<N>of2.json",
+    "--slice",
+    "<N>of2",
+    "--cohort-sha256",
+    "<full",
+    "cohort",
+    "hash>"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "free generation, greedy do_sample=False, max_new_tokens=96, scored by the pre-registered FINDING_TERMS lexicon",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "open-ended MIMIC prompt (report held in context, per this project's own question_for design)",
+    "answer_labels": [
+      "free-text"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, full 3199-pair test cohort, read in place under DUA",
+    "manifest_sha256": "073590c2edef8e2f006b2da355bceecdeebdbc2ff3fbf69ba8c40b15f3ca77b2",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "full test cohort, run as two halves for wall-clock reasons, pooled here"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=8,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "cafbc4a5cc832e3b72f2fb26e4b602aedcf6e92d89f93d6949d6972f04349f89"
+  },
+  "artifacts": [
+    {
+      "name": "openend_test_half0of2.json",
+      "path": "results/mimic-cxr/269-open-ended-grounding/openend_test_half0of2.json",
+      "sha256": "ed3558ff055565aed73ddfe3f65d2276fcb19ce02dc60fc69188560fdde15095",
+      "size_bytes": 3482,
+      "committed": true
+    },
+    {
+      "name": "openend_test_half1of2.json",
+      "path": "results/mimic-cxr/269-open-ended-grounding/openend_test_half1of2.json",
+      "sha256": "be476116d5f1aaa0ac1b6452aaf664d3aa60f2e66ff8e6653cdb91e895afd7fa",
+      "size_bytes": 3448,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_cases_total": 3199,
+    "identical_string_rate_half0": 0.3377,
+    "rules_any_finding_changed_rate_half0": 0.1782,
+    "n_unscorable_half0": 0
+  },
+  "limitations": [
+    "This is the real, previously-run #269 evidence, retroactively committed into the repo: the run itself predates this commit by 10 days (2026-08-03) and lived only under modalens-runs/results/openend, uncommitted, until now. No report text, dicom id or study id is in either file, PHI rule per the driver's own docstring.",
+    "Only aggregate per-finding counts survive from this run, not per-case labels or per-layer trajectories; that gap is exactly what #412 (issue) exists to close with a fresh, smaller, per-layer-instrumented run.",
+    "Job 19569849 (array, both halves) is sacct-confirmed COMPLETED; a second referenced log filename (19570948) no longer resolves in sacct, likely aged out of the accounting retention window, so only the one job id is cited as verified."
+  ]
+}

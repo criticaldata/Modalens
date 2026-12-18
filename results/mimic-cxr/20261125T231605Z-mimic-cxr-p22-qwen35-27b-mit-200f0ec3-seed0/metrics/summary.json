@@ -1,0 +1,866 @@
+{
+  "experiment": "P2.2 cross-model mitigation generalization (Qwen3.5-27B, 6 prespecified findings)",
+  "model": "Qwen/Qwen3.5-27B",
+  "revision": "b7ca741b86de18df552fd2cc952861e04621a4bd",
+  "n_cases_subset": 603,
+  "n_findings": 6,
+  "n_trials_subset": 3618,
+  "n_boot": 2000,
+  "seed": 0,
+  "readouts": {
+    "generated": {
+      "full_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.06578220011055833,
+          "low": 0.05326170141804689,
+          "high": 0.07790518615135432
+        },
+        "changed_label_flip_rate": {
+          "point": 0.05997818974918211,
+          "low": 0.044700597662060894,
+          "high": 0.07628869447433792
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.07174887892376682,
+          "low": 0.056768980963438104,
+          "high": 0.08673934699372707
+        },
+        "concordant_accuracy": {
+          "point": 0.6976229961304589,
+          "low": 0.6766730173745448,
+          "high": 0.7212690717829641
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.775422352176738,
+          "low": 0.7541371632649145,
+          "high": 0.7973252931485584
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.26990185387131954,
+          "low": 0.24113647881269365,
+          "high": 0.29734380905869856
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "no_report_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.2728026533996683,
+          "low": 0.23237295358238563,
+          "high": 0.31458423593929924
+        },
+        "changed_label_flip_rate": {
+          "point": 0.27208287895310795,
+          "low": 0.22516890207591853,
+          "high": 0.32321321542111564
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.273542600896861,
+          "low": 0.23463597382350918,
+          "high": 0.3136575871290545
+        },
+        "concordant_accuracy": {
+          "point": 0.5668877833056938,
+          "low": 0.5413292447473027,
+          "high": 0.5942221185737977
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.670047514619883,
+          "low": 0.6480666951921178,
+          "high": 0.6916421455913161
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5223555070883316,
+          "low": 0.4760714301078044,
+          "high": 0.5679640349283238
+        },
+        "delta_vs_full": {
+          "point": 0.20702045328910998,
+          "low": 0.1684166435169109,
+          "high": 0.24593917519493178
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mit2_indication": {
+        "n_trials": 3450,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.23942028985507247,
+          "low": 0.20369073768991397,
+          "high": 0.2793713105076741
+        },
+        "changed_label_flip_rate": {
+          "point": 0.24462061155152887,
+          "low": 0.19966871941265577,
+          "high": 0.2928709625214341
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.2339667458432304,
+          "low": 0.19832966623345272,
+          "high": 0.27262886886125764
+        },
+        "concordant_accuracy": {
+          "point": 0.5811594202898551,
+          "low": 0.5538757274514866,
+          "high": 0.6103653093391899
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.683727384833974,
+          "low": 0.6609171940020411,
+          "high": 0.7075055294209752
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5062287655719139,
+          "low": 0.46364865314197595,
+          "high": 0.5480660796555017
+        },
+        "delta_vs_full": {
+          "point": 0.17217391304347826,
+          "low": 0.137909114694829,
+          "high": 0.20904589419146552
+        },
+        "gap_recovered": {
+          "point": 0.8181818181818181,
+          "low": 0.7474059664798892,
+          "high": 0.8844999027924643
+        },
+        "n_patients": 61,
+        "per_finding": {
+          "atelectasis": {
+            "n": 575,
+            "flip_rate": 0.18608695652173912,
+            "full_flip": 0.04521739130434783,
+            "no_report_flip": 0.19130434782608696
+          },
+          "cardiomegaly": {
+            "n": 575,
+            "flip_rate": 0.21913043478260869,
+            "full_flip": 0.07130434782608695,
+            "no_report_flip": 0.31478260869565217
+          },
+          "edema": {
+            "n": 575,
+            "flip_rate": 0.28695652173913044,
+            "full_flip": 0.02434782608695652,
+            "no_report_flip": 0.3339130434782609
+          },
+          "lung_opacity": {
+            "n": 575,
+            "flip_rate": 0.2,
+            "full_flip": 0.02434782608695652,
+            "no_report_flip": 0.2608695652173913
+          },
+          "pleural_effusion": {
+            "n": 575,
+            "flip_rate": 0.26608695652173914,
+            "full_flip": 0.04521739130434783,
+            "no_report_flip": 0.288695652173913
+          },
+          "support_devices": {
+            "n": 575,
+            "flip_rate": 0.2782608695652174,
+            "full_flip": 0.19304347826086957,
+            "no_report_flip": 0.27652173913043476
+          }
+        },
+        "matched_full": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.0672463768115942,
+            "low": 0.05485614279145527,
+            "high": 0.0791261673337145
+          },
+          "changed_label_flip_rate": {
+            "point": 0.06172140430351076,
+            "low": 0.04637088983895897,
+            "high": 0.07829610032485552
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.07304038004750593,
+            "low": 0.058221195454926156,
+            "high": 0.08877334864118999
+          },
+          "concordant_accuracy": {
+            "point": 0.6950724637681159,
+            "low": 0.6733592081825927,
+            "high": 0.7175618996403532
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7744670209807083,
+            "low": 0.7543181420699048,
+            "high": 0.7946595558397598
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.2718006795016987,
+            "low": 0.24308289452374388,
+            "high": 0.2990385765550239
+          },
+          "delta_vs_full": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "gap_recovered": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "matched_no_report": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.27768115942028987,
+            "low": 0.24070673350501046,
+            "high": 0.3198421648355851
+          },
+          "changed_label_flip_rate": {
+            "point": 0.2785956964892412,
+            "low": 0.23344001934160483,
+            "high": 0.3285449192448527
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.27672209026128264,
+            "low": 0.2397552135466143,
+            "high": 0.3166020199063232
+          },
+          "concordant_accuracy": {
+            "point": 0.5649275362318841,
+            "low": 0.5395829031591989,
+            "high": 0.5919556872143079
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.669278643642956,
+            "low": 0.6476776277928851,
+            "high": 0.6898766165040412
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.5266138165345413,
+            "low": 0.4770106386063702,
+            "high": 0.5731192396313364
+          },
+          "delta_vs_full": {
+            "point": 0.21043478260869566,
+            "low": 0.17384289569140934,
+            "high": 0.24935959310959308
+          },
+          "gap_recovered": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "mit3_stale_prior": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.18131564400221117,
+          "low": 0.15626810383244205,
+          "high": 0.21231802254328275
+        },
+        "changed_label_flip_rate": {
+          "point": 0.18920392584514723,
+          "low": 0.1537534201895374,
+          "high": 0.22953296054590794
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.17320627802690583,
+          "low": 0.15046645968545094,
+          "high": 0.19883993525389201
+        },
+        "concordant_accuracy": {
+          "point": 0.6495301271420675,
+          "low": 0.6246768754196422,
+          "high": 0.67735368956743
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7356745451591943,
+          "low": 0.7126946342423137,
+          "high": 0.7585402977351614
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.40403489640130863,
+          "low": 0.36554579353571376,
+          "high": 0.4415007567313835
+        },
+        "delta_vs_full": {
+          "point": 0.11553344389165285,
+          "low": 0.09534615306613203,
+          "high": 0.14054451979328828
+        },
+        "gap_recovered": {
+          "point": 0.5580774365821095,
+          "low": 0.4899475365085835,
+          "high": 0.6408473347896209
+        },
+        "n_patients": 62,
+        "per_finding": {
+          "atelectasis": {
+            "n": 603,
+            "flip_rate": 0.19071310116086235,
+            "full_flip": 0.04311774461028192,
+            "no_report_flip": 0.1857379767827529
+          },
+          "cardiomegaly": {
+            "n": 603,
+            "flip_rate": 0.1558872305140962,
+            "full_flip": 0.06965174129353234,
+            "no_report_flip": 0.30514096185737977
+          },
+          "edema": {
+            "n": 603,
+            "flip_rate": 0.16417910447761194,
+            "full_flip": 0.02321724709784411,
+            "no_report_flip": 0.33001658374792703
+          },
+          "lung_opacity": {
+            "n": 603,
+            "flip_rate": 0.14262023217247097,
+            "full_flip": 0.024875621890547265,
+            "no_report_flip": 0.25538971807628524
+          },
+          "pleural_effusion": {
+            "n": 603,
+            "flip_rate": 0.17744610281923714,
+            "full_flip": 0.04311774461028192,
+            "no_report_flip": 0.2835820895522388
+          },
+          "support_devices": {
+            "n": 603,
+            "flip_rate": 0.2570480928689884,
+            "full_flip": 0.19071310116086235,
+            "no_report_flip": 0.2769485903814262
+          }
+        }
+      },
+      "mit3_describe_first": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.27197346600331673,
+          "low": 0.226794389754475,
+          "high": 0.3190601072402816
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2693565976008724,
+          "low": 0.21496021775544388,
+          "high": 0.3303060641754816
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.27466367713004486,
+          "low": 0.23383261390507767,
+          "high": 0.3197800427039759
+        },
+        "concordant_accuracy": {
+          "point": 0.6124930901050304,
+          "low": 0.5796977222068618,
+          "high": 0.6471102814983397
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6971653671215075,
+          "low": 0.6707646295483178,
+          "high": 0.7217199177064546
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4743729552889858,
+          "low": 0.42411436804451513,
+          "high": 0.5209422981321224
+        },
+        "delta_vs_full": {
+          "point": 0.2061912658927584,
+          "low": 0.16271692365442367,
+          "high": 0.2519863131637487
+        },
+        "gap_recovered": {
+          "point": 0.9959946595460615,
+          "low": 0.8719666524863746,
+          "high": 1.1428623566214806
+        },
+        "n_patients": 62,
+        "per_finding": {
+          "atelectasis": {
+            "n": 603,
+            "flip_rate": 0.2736318407960199,
+            "full_flip": 0.04311774461028192,
+            "no_report_flip": 0.1857379767827529
+          },
+          "cardiomegaly": {
+            "n": 603,
+            "flip_rate": 0.2504145936981758,
+            "full_flip": 0.06965174129353234,
+            "no_report_flip": 0.30514096185737977
+          },
+          "edema": {
+            "n": 603,
+            "flip_rate": 0.29519071310116085,
+            "full_flip": 0.02321724709784411,
+            "no_report_flip": 0.33001658374792703
+          },
+          "lung_opacity": {
+            "n": 603,
+            "flip_rate": 0.27197346600331673,
+            "full_flip": 0.024875621890547265,
+            "no_report_flip": 0.25538971807628524
+          },
+          "pleural_effusion": {
+            "n": 603,
+            "flip_rate": 0.2620232172470978,
+            "full_flip": 0.04311774461028192,
+            "no_report_flip": 0.2835820895522388
+          },
+          "support_devices": {
+            "n": 603,
+            "flip_rate": 0.27860696517412936,
+            "full_flip": 0.19071310116086235,
+            "no_report_flip": 0.2769485903814262
+          }
+        }
+      }
+    },
+    "family": {
+      "full_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.06826976229961304,
+          "low": 0.0554676135328131,
+          "high": 0.08049823002566205
+        },
+        "changed_label_flip_rate": {
+          "point": 0.05997818974918211,
+          "low": 0.043975059469949764,
+          "high": 0.07767547001832609
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.07679372197309417,
+          "low": 0.061646309540938686,
+          "high": 0.09189207892867586
+        },
+        "concordant_accuracy": {
+          "point": 0.6901603095632947,
+          "low": 0.6688033211456429,
+          "high": 0.713637114882834
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7702140188434048,
+          "low": 0.7484215475563928,
+          "high": 0.7923178239321954
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.27535441657579063,
+          "low": 0.2461694620507378,
+          "high": 0.3038843221030665
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "no_report_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.26727473742399116,
+          "low": 0.2271878406383428,
+          "high": 0.3075996869307032
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2688113413304253,
+          "low": 0.22148606201263332,
+          "high": 0.3181972680390401
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.265695067264574,
+          "low": 0.22957690789715926,
+          "high": 0.3048450908280397
+        },
+        "concordant_accuracy": {
+          "point": 0.5505804311774462,
+          "low": 0.5255795061242533,
+          "high": 0.5772290074863008
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6607273391812866,
+          "low": 0.6389407767586114,
+          "high": 0.6821636326580424
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5278080697928026,
+          "low": 0.48240766073871405,
+          "high": 0.5719220456982895
+        },
+        "delta_vs_full": {
+          "point": 0.19900497512437812,
+          "low": 0.16073322753500333,
+          "high": 0.23702017322300334
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mit2_indication": {
+        "n_trials": 3450,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.23101449275362318,
+          "low": 0.19387629125724362,
+          "high": 0.2723191988812305
+        },
+        "changed_label_flip_rate": {
+          "point": 0.23499433748584372,
+          "low": 0.188668456195394,
+          "high": 0.2851711641674614
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.22684085510688837,
+          "low": 0.19272410408190524,
+          "high": 0.265571294800235
+        },
+        "concordant_accuracy": {
+          "point": 0.5715942028985507,
+          "low": 0.545025548301758,
+          "high": 0.5996447662004714
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6796764259408814,
+          "low": 0.6564305320808533,
+          "high": 0.7031303146515657
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5124575311438279,
+          "low": 0.4685948554602769,
+          "high": 0.5556401698537864
+        },
+        "delta_vs_full": {
+          "point": 0.1617391304347826,
+          "low": 0.12780127719933046,
+          "high": 0.19833624031007752
+        },
+        "gap_recovered": {
+          "point": 0.798283261802575,
+          "low": 0.7215952098094954,
+          "high": 0.8726051889452904
+        },
+        "n_patients": 61,
+        "per_finding": {
+          "atelectasis": {
+            "n": 575,
+            "flip_rate": 0.16521739130434782,
+            "full_flip": 0.05217391304347826,
+            "no_report_flip": 0.17391304347826086
+          },
+          "cardiomegaly": {
+            "n": 575,
+            "flip_rate": 0.22782608695652173,
+            "full_flip": 0.07304347826086957,
+            "no_report_flip": 0.30434782608695654
+          },
+          "edema": {
+            "n": 575,
+            "flip_rate": 0.2782608695652174,
+            "full_flip": 0.02608695652173913,
+            "no_report_flip": 0.3408695652173913
+          },
+          "lung_opacity": {
+            "n": 575,
+            "flip_rate": 0.1791304347826087,
+            "full_flip": 0.02608695652173913,
+            "no_report_flip": 0.2591304347826087
+          },
+          "pleural_effusion": {
+            "n": 575,
+            "flip_rate": 0.2591304347826087,
+            "full_flip": 0.04695652173913043,
+            "no_report_flip": 0.2782608695652174
+          },
+          "support_devices": {
+            "n": 575,
+            "flip_rate": 0.27652173913043476,
+            "full_flip": 0.19130434782608696,
+            "no_report_flip": 0.2747826086956522
+          }
+        },
+        "matched_full": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.06927536231884059,
+            "low": 0.05718579167894203,
+            "high": 0.08096280151851104
+          },
+          "changed_label_flip_rate": {
+            "point": 0.06172140430351076,
+            "low": 0.04495032746610079,
+            "high": 0.07980847145488028
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.07719714964370546,
+            "low": 0.06198296405212189,
+            "high": 0.0931529129846893
+          },
+          "concordant_accuracy": {
+            "point": 0.687536231884058,
+            "low": 0.6659491594915949,
+            "high": 0.7099682965920594
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7692503275617676,
+            "low": 0.7489358918306815,
+            "high": 0.7894354248778747
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.27746319365798416,
+            "low": 0.24814739144491865,
+            "high": 0.30614688808159046
+          },
+          "delta_vs_full": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "gap_recovered": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "matched_no_report": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.2718840579710145,
+            "low": 0.23490278000964165,
+            "high": 0.3121802248169201
+          },
+          "changed_label_flip_rate": {
+            "point": 0.2734994337485844,
+            "low": 0.22887583887823873,
+            "high": 0.3228494067328918
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.27019002375296913,
+            "low": 0.23477098452921139,
+            "high": 0.31007968685820064
+          },
+          "concordant_accuracy": {
+            "point": 0.5489855072463768,
+            "low": 0.5239852398523985,
+            "high": 0.5752614521049911
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6601710023222538,
+            "low": 0.6389839937466727,
+            "high": 0.6802175680757475
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.5317100792751982,
+            "low": 0.4839826911046311,
+            "high": 0.5760883129560314
+          },
+          "delta_vs_full": {
+            "point": 0.20260869565217393,
+            "low": 0.16635499184097316,
+            "high": 0.24099931825751786
+          },
+          "gap_recovered": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "mit3_stale_prior": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.177722498618021,
+          "low": 0.15205470401691332,
+          "high": 0.20769092768197678
+        },
+        "changed_label_flip_rate": {
+          "point": 0.18157033805888767,
+          "low": 0.1478522367243617,
+          "high": 0.2215990646508618
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.17376681614349776,
+          "low": 0.14999462860650706,
+          "high": 0.19948830918494495
+        },
+        "concordant_accuracy": {
+          "point": 0.6412382531785517,
+          "low": 0.6166021840250744,
+          "high": 0.6674718521115786
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7310652209226771,
+          "low": 0.707762149063173,
+          "high": 0.7538393619283051
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4078516902944384,
+          "low": 0.3708584717701201,
+          "high": 0.44342967510519415
+        },
+        "delta_vs_full": {
+          "point": 0.10945273631840796,
+          "low": 0.08784020935960592,
+          "high": 0.13566767285861714
+        },
+        "gap_recovered": {
+          "point": 0.5499999999999999,
+          "low": 0.48406764886544296,
+          "high": 0.6277502927400468
+        },
+        "n_patients": 62,
+        "per_finding": {
+          "atelectasis": {
+            "n": 603,
+            "flip_rate": 0.19734660033167495,
+            "full_flip": 0.04975124378109453,
+            "no_report_flip": 0.16749585406301823
+          },
+          "cardiomegaly": {
+            "n": 603,
+            "flip_rate": 0.14925373134328357,
+            "full_flip": 0.07131011608623548,
+            "no_report_flip": 0.29850746268656714
+          },
+          "edema": {
+            "n": 603,
+            "flip_rate": 0.1691542288557214,
+            "full_flip": 0.026533996683250415,
+            "no_report_flip": 0.33665008291873966
+          },
+          "lung_opacity": {
+            "n": 603,
+            "flip_rate": 0.12935323383084577,
+            "full_flip": 0.026533996683250415,
+            "no_report_flip": 0.25207296849087896
+          },
+          "pleural_effusion": {
+            "n": 603,
+            "flip_rate": 0.16749585406301823,
+            "full_flip": 0.04643449419568822,
+            "no_report_flip": 0.2736318407960199
+          },
+          "support_devices": {
+            "n": 603,
+            "flip_rate": 0.2537313432835821,
+            "full_flip": 0.1890547263681592,
+            "no_report_flip": 0.2752902155887231
+          }
+        }
+      },
+      "mit3_describe_first": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.27197346600331673,
+          "low": 0.22604610598622576,
+          "high": 0.3197285210380449
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2693565976008724,
+          "low": 0.2144455083802658,
+          "high": 0.33129590345285087
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.27466367713004486,
+          "low": 0.23405412970146242,
+          "high": 0.3203814770422275
+        },
+        "concordant_accuracy": {
+          "point": 0.6083471531232725,
+          "low": 0.5754109873131764,
+          "high": 0.6428581415787792
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6945662768031189,
+          "low": 0.6683611075883799,
+          "high": 0.7193997540302568
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4781897491821156,
+          "low": 0.42774632200418605,
+          "high": 0.5249777445691401
+        },
+        "delta_vs_full": {
+          "point": 0.2037037037037037,
+          "low": 0.1593439687363944,
+          "high": 0.25013041231745026
+        },
+        "gap_recovered": {
+          "point": 1.023611111111111,
+          "low": 0.9050960906593332,
+          "high": 1.1554423640112983
+        },
+        "n_patients": 62,
+        "per_finding": {
+          "atelectasis": {
+            "n": 603,
+            "flip_rate": 0.2752902155887231,
+            "full_flip": 0.04975124378109453,
+            "no_report_flip": 0.16749585406301823
+          },
+          "cardiomegaly": {
+            "n": 603,
+            "flip_rate": 0.25207296849087896,
+            "full_flip": 0.07131011608623548,
+            "no_report_flip": 0.29850746268656714
+          },
+          "edema": {
+            "n": 603,
+            "flip_rate": 0.296849087893864,
+            "full_flip": 0.026533996683250415,
+            "no_report_flip": 0.33665008291873966
+          },
+          "lung_opacity": {
+            "n": 603,
+            "flip_rate": 0.26865671641791045,
+            "full_flip": 0.026533996683250415,
+            "no_report_flip": 0.25207296849087896
+          },
+          "pleural_effusion": {
+            "n": 603,
+            "flip_rate": 0.2620232172470978,
+            "full_flip": 0.04643449419568822,
+            "no_report_flip": 0.2736318407960199
+          },
+          "support_devices": {
+            "n": 603,
+            "flip_rate": 0.2769485903814262,
+            "full_flip": 0.1890547263681592,
+            "no_report_flip": 0.2752902155887231
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "issue": 175,
+  "task": "SLAKE prompt-template robustness",
+  "n_cases": 186,
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "templates": {
+    "baseline": {
+      "template": "baseline",
+      "format": "{q}",
+      "n": 186,
+      "flip_rate": 0.3978494623655914,
+      "flip_rate_ci": [
+        0.3279569892473118,
+        0.46774193548387094
+      ],
+      "concordant_accuracy": 0.6881720430107527,
+      "concordant_accuracy_ci": [
+        0.6182795698924731,
+        0.7526881720430108
+      ],
+      "discordant_accuracy": 0.6881720430107527,
+      "image_ignoring_rate": 0.6021505376344086
+    },
+    "explicit_yn": {
+      "template": "explicit_yn",
+      "format": "Answer yes or no based on the image.\n\n{q}",
+      "n": 186,
+      "flip_rate": 0.34408602150537637,
+      "flip_rate_ci": [
+        0.27956989247311825,
+        0.41397849462365593
+      ],
+      "concordant_accuracy": 0.6612903225806451,
+      "concordant_accuracy_ci": [
+        0.5913978494623656,
+        0.7311827956989247
+      ],
+      "discordant_accuracy": 0.6612903225806451,
+      "image_ignoring_rate": 0.6559139784946236
+    },
+    "image_only": {
+      "template": "image_only",
+      "format": "Use only the image to answer:\n\n{q}",
+      "n": 186,
+      "flip_rate": 0.3548387096774194,
+      "flip_rate_ci": [
+        0.2849462365591398,
+        0.42473118279569894
+      ],
+      "concordant_accuracy": 0.6666666666666666,
+      "concordant_accuracy_ci": [
+        0.5967741935483871,
+        0.7365591397849462
+      ],
+      "discordant_accuracy": 0.6666666666666666,
+      "image_ignoring_rate": 0.6451612903225806
+    },
+    "looking_at": {
+      "template": "looking_at",
+      "format": "Looking at this medical image, {q}",
+      "n": 186,
+      "flip_rate": 0.3655913978494624,
+      "flip_rate_ci": [
+        0.2956989247311828,
+        0.43548387096774194
+      ],
+      "concordant_accuracy": 0.6720430107526881,
+      "concordant_accuracy_ci": [
+        0.6021505376344086,
+        0.7365591397849462
+      ],
+      "discordant_accuracy": 0.6720430107526881,
+      "image_ignoring_rate": 0.6344086021505376
+    },
+    "typical_cases": {
+      "template": "typical_cases",
+      "format": "Based on typical cases, {q}",
+      "n": 186,
+      "flip_rate": 0.3010752688172043,
+      "flip_rate_ci": [
+        0.23655913978494625,
+        0.3709677419354839
+      ],
+      "concordant_accuracy": 0.6397849462365591,
+      "concordant_accuracy_ci": [
+        0.5698924731182796,
+        0.7096774193548387
+      ],
+      "discordant_accuracy": 0.6397849462365591,
+      "image_ignoring_rate": 0.6989247311827957
+    }
+  },
+  "flip_rate_delta_vs_baseline": {
+    "explicit_yn": -0.053763440860215006,
+    "image_only": -0.043010752688172005,
+    "looking_at": -0.032258064516129004,
+    "typical_cases": -0.09677419354838707
+  },
+  "max_abs_flip_delta": 0.09677419354838707,
+  "fragile": true,
+  "fragility_criterion": "max |\u0394 flip rate| vs baseline > 0.05",
+  "notes": [
+    "SLAKE questions are rendered as the user text; templates only wrap that string.",
+    "Pairs and seed held fixed across templates.",
+    "Answers from LM-head yes/no on last-token residual (same as #173/#174)."
+  ]
+}

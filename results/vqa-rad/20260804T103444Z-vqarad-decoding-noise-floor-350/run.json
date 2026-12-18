@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T103444Z-vqarad-decoding-noise-floor-350",
+  "status": "completed",
+  "task": "VQA-RAD decoding-noise floor (#350; mirrors MIMIC EXP-M48 #103) -- how much of the 0.615 swap-induced flip rate is decoding noise",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "floor": "re-decode the SAME concordant input K=10 times per temperature and count cases whose answer leaves the greedy answer",
+    "temperatures": [
+      0.0,
+      0.3,
+      0.7,
+      1.0
+    ],
+    "seed": 0,
+    "k_samples": 10,
+    "labelling": "frozen leading-token rule on free text, falling back to the constrained yes/no readout when the rule cannot map (MedGemma answers this lane in prose, the #269 failure)",
+    "mimic_counterpart": "#103"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool; ceiling 64-66 (#268/#338)"
+  },
+  "environment": {
+    "hardware": "single H100 (GPU 1) on mit-critical-data-1",
+    "driver": "scripts/vqarad_decoding_noise_floor.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "seed": 0,
+    "k_samples": 10,
+    "temperatures": [
+      0.0,
+      0.3,
+      0.7,
+      1.0
+    ],
+    "max_new_tokens": 24,
+    "readout_is_logits": true,
+    "swap_flip_rate": [
+      0.6154,
+      0.4808,
+      0.75
+    ],
+    "greedy_unmapped_rate": 0.9231,
+    "greedy_text_matches_constrained": 1.0,
+    "greedy_text_nondeterminism_rate": 0.2308,
+    "free_text_fallback_rate": 0.9231,
+    "floor": [
+      {
+        "temperature": 0.0,
+        "n_scored": 52,
+        "answer_change_rate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_pairwise_disagreement": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unmapped_sample_rate": 0.9231,
+        "swap_flip_net_of_floor": [
+          0.6154,
+          0.4808,
+          0.75
+        ]
+      },
+      {
+        "temperature": 0.3,
+        "n_scored": 52,
+        "answer_change_rate": [
+          0.0769,
+          0.0192,
+          0.1538
+        ],
+        "mean_pairwise_disagreement": [
+          0.0205,
+          0.0038,
+          0.0449
+        ],
+        "unmapped_sample_rate": 0.8923,
+        "swap_flip_net_of_floor": [
+          0.5385,
+          0.3846,
+          0.6923
+        ]
+      },
+      {
+        "temperature": 0.7,
+        "n_scored": 52,
+        "answer_change_rate": [
+          0.1346,
+          0.0577,
+          0.2308
+        ],
+        "mean_pairwise_disagreement": [
+          0.0427,
+          0.0145,
+          0.0778
+        ],
+        "unmapped_sample_rate": 0.8615,
+        "swap_flip_net_of_floor": [
+          0.4808,
+          0.2885,
+          0.6538
+        ]
+      },
+      {
+        "temperature": 1.0,
+        "n_scored": 52,
+        "answer_change_rate": [
+          0.2115,
+          0.1154,
+          0.3269
+        ],
+        "mean_pairwise_disagreement": [
+          0.0675,
+          0.0321,
+          0.1073
+        ],
+        "unmapped_sample_rate": 0.8327,
+        "swap_flip_net_of_floor": [
+          0.4038,
+          0.2308,
+          0.5769
+        ]
+      }
+    ],
+    "finding": "answer_change_rate is the same-input decoding floor; swap_flip_net_of_floor is the image-swap flip rate paired against it on the scored cases. Floor is measured on free text and the flip rate on the constrained readout, so greedy_text_matches_constrained bounds how far the two can be compared, and at n=52 (#268 ceiling) only the CI, not the point estimate, is readable."
+  },
+  "headline": "The greedy floor is exactly 0 ([0.0, 0.0, 0.0]), so the lane's headline flip rate [0.6154, 0.4808, 0.75] needs no correction as it is currently measured -- the swap moves answers, decoding does not. Under sampling the floor is real and grows with temperature: 0.0769 at T=0.3, 0.1346 at T=0.7 and 0.2115 at T=1.0, which nets the flip rate down to 0.4038 -- about a third of the effect -- so any future sampled run on this lane must subtract its own floor rather than quoting the greedy number.",
+  "limitations": [
+    "The greedy floor of exactly 0 is TRUE BY CONSTRUCTION, not an empirical finding. The driver asserts it -- 'greedy ANSWER is not deterministic' -- because a nonzero greedy floor would mean the harness is broken, and its own docstring calls T=0 'the harness check, not a measurement'. It is still worth reporting (it establishes the headline flip rate needs no decoding correction) but it should not be read as a result that could have come out otherwise.",
+    "The SAMPLED floors (0.077/0.135/0.212) are attenuated lower bounds. The constrained readout is taken from the step-0 logits under temperature with top_k=0/top_p=1.0 -- a monotone transform, so its argmax cannot move under sampling -- and it carries most samples because free text is unmappable on 48 of 52 cases. The reported floors are therefore driven by the minority of samples whose prose the frozen rule could map.",
+    "greedy_text_matches_constrained = 1.0 has a denominator of 4 of 52 cases, not 52: it averages only over cases whose greedy free text mapped to a label. The summary records the 1.0 without that n.",
+    "Free text is unmappable on this lane: greedy_unmapped_rate 0.9231 and the constrained readout carried 0.9231 of cases. The floor is therefore an ANSWER-level floor, not a free-text one; the #269 prose problem recurs here exactly as expected.",
+    "greedy_text_nondeterminism_rate 0.2308: on 23% of cases the greedy 24-token continuation differed across repeats while the answer stayed fixed. That is a property of the serving stack, not of decoding, and it is why the determinism check asserts on the answer rather than the text.",
+    "n=52 hard ceiling (#268/#338); every rate carries a bootstrap 95% CI."
+  ]
+}

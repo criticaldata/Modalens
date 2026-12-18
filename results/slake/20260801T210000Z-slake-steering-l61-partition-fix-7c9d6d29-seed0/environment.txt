@@ -1,0 +1,8 @@
+# backfilled provenance note, not a live capture (written 2026-09-05, PR #213)
+# SLAKE difference-of-means steering intervention on MedGemma-27B (#173): DOM direction at the partitioned commitment median among image-ignoring cases (raw 62, clamped to residual index 61), absolute scale grid 0.25 to 4 times the raw DOM vector, magnitude-matched random null; grid below the flip threshold, invalidated readout
+# author's GPU box (/data/PROJECTS/modalens), one NVIDIA GPU, CUDA_VISIBLE_DEVICES=1; GPU model not recorded at run time
+# run 20260801T210000Z-slake-steering-l61-partition-fix-7c9d6d29-seed0 started 2026-08-01T21:00:00Z; no environment capture was taken at run time
+# package versions unknown; the driver at that commit imported torch, transformers, numpy, PIL
+driver=scripts/run_slake_steering.py@7c9d6d29c75cce24b36b10709daed4582a620233
+model=google/medgemma-27b-it@2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+CUDA_VISIBLE_DEVICES=1

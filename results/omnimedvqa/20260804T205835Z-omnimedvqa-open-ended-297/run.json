@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T205835Z-omnimedvqa-open-ended-297",
+  "status": "completed",
+  "task": "OmniMedVQA open-ended generation (#297, arm 6 of 10; mirrors MIMIC #269)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit-lens over the 4-way MCQ letters A/B/C/D; chance 0.25",
+    "prompt": "identical framing to run_omnimedvqa.py so predictions stay comparable to the cached baseline letters",
+    "mimic_counterpart": "#269"
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "n": 427,
+    "note": "427 pairs = the entire admissible release (#296 hard ceiling); ~33 grounded"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 1) on mit-critical-data-1; offline HF cache",
+    "driver": "scripts/omnimedvqa_open_ended.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "floor": 0.5,
+    "chance": 0.25,
+    "max_new_tokens": 16,
+    "n_mapped": 427,
+    "n_answered": 426,
+    "accuracy_answered": [
+      0.5751,
+      0.5282,
+      0.6221
+    ],
+    "accuracy_answered_above_chance": 0.3251,
+    "agreement_with_greedy": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "agreement_with_greedy_above_chance": 0.75,
+    "abstention_rate": [
+      0.0023,
+      0.0,
+      0.007
+    ],
+    "unmapped_rate": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ci_format": "percentile bootstrap 95% CI as [point, low, high], seed 0",
+    "power_note": "n is the entire admissible OmniMedVQA pool (#296), not a sample; read every rate at its CI width and do not treat a subgroup split as powered"
+  },
+  "headline": "Unlike VQA-RAD (where prose answers left everything unmapped), the option-text match maps all 427 cases: 426 answered above the 0.5 floor, accuracy 0.325 above chance, and 0.75-above-chance agreement with the constrained greedy letter readout. Free generation and the constrained readout are telling the same story here.",
+  "limitations": [
+    "n=427 is the whole admissible pool and only ~33 cases are grounded (#296); read every cell at its CI width and treat no subgroup split as powered.",
+    "4-way answer space: rates are read against chance 0.25, and a uniform re-roll of the letter would already change 75% of answers.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

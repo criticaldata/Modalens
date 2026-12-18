@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "20260723T0130Z-mimic-val-commitment-logitlens-fullN-seed0",
+  "task": "TR-03/04/05 + EV-01 commitment analysis on MIMIC-CXR (CPU)",
+  "status": "completed",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "threshold": 0.05,
+    "prompt_version": "vqa-image-question-v1"
+  },
+  "inputs": {
+    "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/ablation_medgemma27b-valfull_val_n880.npz",
+    "store_sha256": "f44143b73019a8030795e549cb0dd4a40715a2c60acfa1864b4dbbbc296819e5",
+    "n_cases": 880
+  },
+  "metrics": {
+    "n_cases": 880,
+    "n_layers": 62,
+    "model": "google/medgemma-27b-it",
+    "readout_method": "logit_lens",
+    "threshold_primary": 0.05,
+    "final_answer_flip_rate": 0.010227272727272727,
+    "peak_divergence_median": 0.07572117921724072,
+    "peak_divergence_max": 0.39506984137945544,
+    "n_cases_peak_div_gt_threshold": 601,
+    "image_ignoring_rate": 0.9897727272727272,
+    "n_image_ignoring": 871,
+    "n_committed_to_text": 734,
+    "median_commitment_layer_all": 59.0,
+    "median_commitment_layer_ignoring": 59.0,
+    "median_commitment_layer_grounded": 62.0,
+    "earlier_commitment_test": {
+      "u": 1523.5,
+      "p_less": 0.0004811933041820593,
+      "n_ignoring": 871,
+      "n_grounded": 9
+    },
+    "threshold_sweep_M92": {
+      "0.02": {
+        "n_committed": 438,
+        "median_commitment_layer": 59.0,
+        "mean_commitment_layer": 52.85616438356164
+      },
+      "0.05": {
+        "n_committed": 734,
+        "median_commitment_layer": 53.5,
+        "mean_commitment_layer": 35.05858310626703
+      },
+      "0.1": {
+        "n_committed": 851,
+        "median_commitment_layer": 0.0,
+        "mean_commitment_layer": 16.212690951821386
+      },
+      "0.2": {
+        "n_committed": 880,
+        "median_commitment_layer": 0.0,
+        "mean_commitment_layer": 3.2920454545454545
+      }
+    }
+  },
+  "limitations": [
+    "Logit-lens readout (not the trained tuned lens, GL-03); a sanity pass, not the final commitment-layer claim.",
+    "Single split subset (n=880); the seed/subsample stability study (EXP-M28 #85) resamples this downstream."
+  ]
+}

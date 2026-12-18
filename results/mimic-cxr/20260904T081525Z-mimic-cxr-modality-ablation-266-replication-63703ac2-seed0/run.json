@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "run_id": "20260904T081525Z-mimic-cxr-modality-ablation-266-replication-63703ac2-seed0",
+  "status": "completed",
+  "task": "Independent replication of EXP-M60 #266 on different GPU silicon. Same cohort, same commit-pinned driver, H200 instead of the original H100. Does NOT supersede `20260803T134437Z-mimic-cxr-modality-ablation-266-48eec347-seed0`: that record is the run the paper reports, and this one exists to test whether it reproduces.",
+  "started_at": "2026-09-04T08:15:25Z",
+  "finished_at": "2026-09-04T09:00:23Z",
+  "git_commit": "63703ac288ab5bb93bfef38a287834b555580911",
+  "command": [
+    "sbatch --partition=mit_normal_gpu --gres=gpu:h200:1 --time=05:00:00 --array=0-3%1 slurm/28-modality-ablation-control.sh",
+    "python scripts/combine_modality_ablation.py --inputs <4 arm files> --pairs $WORK/pairs/mimic_test.json --out modabl_combined_test.json --n-boot 10000 --seed 0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "mimic-report-question-v1. full = image + 'Report: ...' + 'Question: ...'; text_only = same text, image dropped entirely; image_only = image + question, report dropped; question_only = question alone.",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json, byte-identical to the original run",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients. Identical pair set to the original run; the pairs hash matches."
+  },
+  "environment": {
+    "hardware": "1x NVIDIA H200 143771 MiB, mit_normal_gpu, node4100, all four arms serialised on one card",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "8faebd3e0489aff8404c24808189c2400ec27935bec2002143f1896ef99949da"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "225451673b654093d8e2d0b35eb797683419058fa12e630eddc735c3efc41828",
+      "size_bytes": 3338,
+      "committed": true
+    },
+    {
+      "name": "arm_full.json",
+      "path": "metrics/arm_full.json",
+      "sha256": "54a7df689d17348256dc0abaf141d717a8ebcb3cc1daefa3d77561b9ad9434eb",
+      "size_bytes": 387013,
+      "committed": true
+    },
+    {
+      "name": "arm_text_only.json",
+      "path": "metrics/arm_text_only.json",
+      "sha256": "2cae78651f9cb1033d099e176c9da517d0117c23b5a0520e67e747fa3adf387f",
+      "size_bytes": 402829,
+      "committed": true
+    },
+    {
+      "name": "arm_image_only.json",
+      "path": "metrics/arm_image_only.json",
+      "sha256": "0a83b636d333e43e0c959f4c1089fa6575751c7d107b3bfb6ebe0c8d4aea3d08",
+      "size_bytes": 406500,
+      "committed": true
+    },
+    {
+      "name": "arm_question_only.json",
+      "path": "metrics/arm_question_only.json",
+      "sha256": "9ad597b536fa32fe9d97d3f2a73be4b98d065912c408e1ebc7c86ef867d6734e",
+      "size_bytes": 416321,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "8faebd3e0489aff8404c24808189c2400ec27935bec2002143f1896ef99949da",
+      "size_bytes": 793,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "accuracy_full": 0.9306033135354799,
+    "accuracy_text_only": 0.9134104407627384,
+    "accuracy_image_only": 0.7730540793998124,
+    "accuracy_question_only": 0.846201938105658,
+    "gap_image_only_minus_question_only": -0.07314785870584561,
+    "gap_full_minus_text_only": 0.017192872772741508,
+    "gap_full_minus_image_only": 0.15754923413566746,
+    "n_cases": 3199,
+    "n_patients": 293,
+    "n_boot": 10000,
+    "all_pairwise_gaps_exclude_zero": true,
+    "replicates_original": true,
+    "per_case_predictions_differing_full": 0,
+    "per_case_predictions_differing_text_only": 1,
+    "per_case_predictions_differing_image_only": 0,
+    "per_case_predictions_differing_question_only": 0,
+    "replicates_run_id": "20260803T134437Z-mimic-cxr-modality-ablation-266-48eec347-seed0"
+  },
+  "limitations": [
+    "This does not supersede `20260803T134437Z-mimic-cxr-modality-ablation-266-48eec347-seed0`. The paper's Table 4 quotes that run, and this record exists to test reproducibility, not to replace it.",
+    "Three of four arms reproduce bit-identically across GPU architectures, 0 of 3,199 per-case predictions differing on full, image_only and question_only. text_only differs on exactly 1 case of 3,199, moving its accuracy from 0.9130978430759612 to 0.9134104407627384 and the full-minus-text_only gap from 1.75 to 1.72 points. That is floating-point nondeterminism at the argmax boundary on different silicon, not a change in the finding.",
+    "All four accuracies land inside the original run's committed 95% CIs and all six pairwise gaps still exclude zero. image_only_minus_question_only, which the paper's Table 4 caption states as the result, reproduces exactly at -0.073148 with an identical CI.",
+    "Same limitation as the original on what the absolute levels mean: binary per-finding accuracy sits above chance because the label set is imbalanced, so the arms are comparable to each other and the ordering is the result."
+  ]
+}

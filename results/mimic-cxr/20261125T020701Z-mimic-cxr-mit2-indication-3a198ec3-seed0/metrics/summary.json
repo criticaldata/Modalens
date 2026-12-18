@@ -1,0 +1,899 @@
+{
+  "experiment": "MIT-2 section-selective indication-only conditioning (P1.3 / R5)",
+  "r11_prespec_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "baseline_record": "20260906T112617Z-mimic-cxr-all14-instructed-eb299666-seed0",
+  "primary_13q_record": "20260917T162304Z-mimic-cxr-primary-13q-4eb383ff-seed0",
+  "n_findings": 13,
+  "n_cases_total": 3199,
+  "n_cases_kept_with_indication": 3046,
+  "n_cases_dropped_no_indication": 153,
+  "n_trials_kept": 39598,
+  "n_patients_kept": 291,
+  "n_boot": 2000,
+  "seed": 0,
+  "section_extraction": {
+    "n_pairs_input": 3199,
+    "n_unique_studies": 2816,
+    "n_kept": 3046,
+    "n_dropped_no_indication_or_history": 153,
+    "section_source_counts": {
+      "indication_only": 1832,
+      "history_only": 1211,
+      "indication_and_history": 3
+    },
+    "custom_rules_loaded": true,
+    "n_custom_name_rules": 23,
+    "mean_tokens_full_report": 90.39757058437294,
+    "mean_tokens_indication": 17.133289560078794
+  },
+  "readouts": {
+    "generated": {
+      "mit2_indication_only": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39535,
+        "format_compliance_both": 0.9984090105560887,
+        "flip_rate": {
+          "point": 0.14559251296319717,
+          "ci95_low": 0.13766082529811333,
+          "ci95_high": 0.15324745353789254
+        },
+        "flip_rate_changed_label": {
+          "point": 0.14756637168141593,
+          "ci95_low": 0.13832735168300594,
+          "ci95_high": 0.15684897257580838
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.14392915404334655,
+          "ci95_low": 0.13500454044337437,
+          "ci95_high": 0.15264852607223722
+        },
+        "concordant_accuracy": {
+          "point": 0.6451376425086579,
+          "ci95_low": 0.6328262881096893,
+          "ci95_high": 0.6584019499016064
+        },
+        "concordant_sensitivity": {
+          "point": 0.8055972013993004,
+          "ci95_low": 0.7850185932595634,
+          "ci95_high": 0.8231764231011783
+        },
+        "concordant_specificity": {
+          "point": 0.6164322326856598,
+          "ci95_low": 0.5989543076007693,
+          "ci95_high": 0.6350810309696886
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7110147170424801,
+          "ci95_low": 0.7027809494992258,
+          "ci95_high": 0.719385440588129
+        },
+        "discordant_accuracy": {
+          "point": 0.517454940721454,
+          "ci95_low": 0.5099580287813924,
+          "ci95_high": 0.5254703312746647
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.5086739084692691,
+          "ci95_low": 0.5011118294973125,
+          "ci95_high": 0.5165789581796624
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.3848833351763795,
+          "ci95_low": 0.37058735341390614,
+          "ci95_high": 0.39882781732205397
+        }
+      },
+      "full_report_same_subset": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39596,
+        "format_compliance_both": 0.999949492398606,
+        "flip_rate": {
+          "point": 0.044751995151025355,
+          "ci95_low": 0.041422249611133014,
+          "ci95_high": 0.04823852728360987
+        },
+        "flip_rate_changed_label": {
+          "point": 0.045286353344010606,
+          "ci95_low": 0.04074407495623279,
+          "ci95_high": 0.0496952651694632
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.04430173577179022,
+          "ci95_low": 0.0397447146196204,
+          "ci95_high": 0.049398836036906896
+        },
+        "concordant_accuracy": {
+          "point": 0.7210324275179311,
+          "ci95_low": 0.7087379489149226,
+          "ci95_high": 0.7342675514130591
+        },
+        "concordant_sensitivity": {
+          "point": 0.9045636242504996,
+          "ci95_low": 0.8910064832146821,
+          "ci95_high": 0.9156391774611699
+        },
+        "concordant_specificity": {
+          "point": 0.6882293403191236,
+          "ci95_low": 0.6713258104609892,
+          "ci95_high": 0.7061808661347156
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7963964822848116,
+          "ci95_low": 0.7884894347654652,
+          "ci95_high": 0.804109503027262
+        },
+        "discordant_accuracy": {
+          "point": 0.49242385979089853,
+          "ci95_low": 0.4839019802931971,
+          "ci95_high": 0.5011304478338372
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.4727865239765163,
+          "ci95_low": 0.4644880904344799,
+          "ci95_high": 0.4813438225695722
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.25719335063787485,
+          "ci95_low": 0.2430121190344522,
+          "ci95_high": 0.2706505481056782
+        }
+      },
+      "no_report_same_subset": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.19902520329309561,
+          "ci95_low": 0.18720075174536646,
+          "ci95_high": 0.2098926125029047
+        },
+        "flip_rate_changed_label": {
+          "point": 0.19671950074556802,
+          "ci95_low": 0.18340126168472257,
+          "ci95_high": 0.2094802188565374
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.20096784700572332,
+          "ci95_low": 0.18857863634913316,
+          "ci95_high": 0.21281430248832547
+        },
+        "concordant_accuracy": {
+          "point": 0.6194757310975302,
+          "ci95_low": 0.6045765338488935,
+          "ci95_high": 0.6354176044470063
+        },
+        "concordant_sensitivity": {
+          "point": 0.807826810990841,
+          "ci95_low": 0.7873952855895939,
+          "ci95_high": 0.8266753908117829
+        },
+        "concordant_specificity": {
+          "point": 0.585806566844283,
+          "ci95_low": 0.564458910263286,
+          "ci95_high": 0.6078991724933323
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.696816688917562,
+          "ci95_low": 0.6881459754176887,
+          "ci95_high": 0.7055779903682722
+        },
+        "discordant_accuracy": {
+          "point": 0.5262892065255821,
+          "ci95_low": 0.5175193897297671,
+          "ci95_high": 0.5355415470691879
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.5213741236354057,
+          "ci95_low": 0.5123521939901619,
+          "ci95_high": 0.5304320886316398
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4176285414480588,
+          "ci95_low": 0.39959993845783864,
+          "ci95_high": 0.43424396253796627
+        }
+      },
+      "paired_deltas": {
+        "flip_mit2_minus_full": {
+          "point": 0.10084051781217182,
+          "ci95_low": 0.09375478700867272,
+          "ci95_high": 0.10750820634473147
+        },
+        "flip_mit2_minus_no_report": {
+          "point": -0.05343269032989845,
+          "ci95_low": -0.06013578348922783,
+          "ci95_high": -0.04672434362958006
+        },
+        "sensitivity_gap_recovered_fraction": {
+          "point": 0.6536489324789807,
+          "ci95_low": 0.6218169384547766,
+          "ci95_high": 0.6858215062958133
+        },
+        "concordant_bal_acc_mit2_minus_full": {
+          "point": -0.08538176524233154,
+          "ci95_low": -0.09349565792468985,
+          "ci95_high": -0.07820379828826146
+        }
+      }
+    },
+    "family": {
+      "mit2_indication_only": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.1469013586544775,
+          "ci95_low": 0.13885610469610787,
+          "ci95_high": 0.15467192464816235
+        },
+        "flip_rate_changed_label": {
+          "point": 0.14927928425470813,
+          "ci95_low": 0.13946449692044854,
+          "ci95_high": 0.15872132814060522
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.14489786422223255,
+          "ci95_low": 0.13565730695347827,
+          "ci95_high": 0.15361021931529692
+        },
+        "concordant_accuracy": {
+          "point": 0.6426334663366837,
+          "ci95_low": 0.6301168834696378,
+          "ci95_high": 0.6559380306085322
+        },
+        "concordant_sensitivity": {
+          "point": 0.807826810990841,
+          "ci95_low": 0.7876973555675044,
+          "ci95_high": 0.8253258517768588
+        },
+        "concordant_specificity": {
+          "point": 0.6131039204596196,
+          "ci95_low": 0.595549462229561,
+          "ci95_high": 0.6318801899358463
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7104653657252302,
+          "ci95_low": 0.7022444250896213,
+          "ci95_high": 0.7187833023076264
+        },
+        "discordant_accuracy": {
+          "point": 0.5166675084600232,
+          "ci95_low": 0.5091937868651402,
+          "ci95_high": 0.5246189963418876
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.5086087309128359,
+          "ci95_low": 0.5010354471045821,
+          "ci95_high": 0.5165460301961937
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.38719832109129065,
+          "ci95_low": 0.37268136098515176,
+          "ci95_high": 0.401108963914893
+        }
+      },
+      "full_report_same_subset": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.04517904944694177,
+          "ci95_low": 0.041749978746261275,
+          "ci95_high": 0.04869126366366216
+        },
+        "flip_rate_changed_label": {
+          "point": 0.04594908046611808,
+          "ci95_low": 0.04145150507651515,
+          "ci95_high": 0.050380052680311295
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.044530268484481876,
+          "ci95_low": 0.040164865773071864,
+          "ci95_high": 0.049432143280184575
+        },
+        "concordant_accuracy": {
+          "point": 0.7197333198646396,
+          "ci95_low": 0.7073225318149762,
+          "ci95_high": 0.73299469780688
+        },
+        "concordant_sensitivity": {
+          "point": 0.9050791007493755,
+          "ci95_low": 0.8915409031370098,
+          "ci95_high": 0.9160406904653717
+        },
+        "concordant_specificity": {
+          "point": 0.686601375286518,
+          "ci95_low": 0.6694001244836746,
+          "ci95_high": 0.7045423629300784
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7958402380179468,
+          "ci95_low": 0.7878816103652493,
+          "ci95_high": 0.8037052341365121
+        },
+        "discordant_accuracy": {
+          "point": 0.49169149957068536,
+          "ci95_low": 0.48313163829509154,
+          "ci95_high": 0.500375369531574
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.4724128117876814,
+          "ci95_low": 0.4641127659356633,
+          "ci95_high": 0.48091426685672567
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.2582426685812117,
+          "ci95_low": 0.2441406299786056,
+          "ci95_high": 0.27174122921935906
+        }
+      },
+      "no_report_same_subset": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.1995302793070357,
+          "ci95_low": 0.18736465438228367,
+          "ci95_high": 0.2106628236488526
+        },
+        "flip_rate_changed_label": {
+          "point": 0.1969404097862705,
+          "ci95_low": 0.1833150482166798,
+          "ci95_high": 0.21001796573359527
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.20171234470243357,
+          "ci95_low": 0.18893632771576757,
+          "ci95_high": 0.21373500579191218
+        },
+        "concordant_accuracy": {
+          "point": 0.6169503510278297,
+          "ci95_low": 0.6021366073129,
+          "ci95_high": 0.632947816891012
+        },
+        "concordant_sensitivity": {
+          "point": 0.8094920899250625,
+          "ci95_low": 0.7890386614394029,
+          "ci95_high": 0.8284196165127032
+        },
+        "concordant_specificity": {
+          "point": 0.5825320751347007,
+          "ci95_low": 0.5612374663622314,
+          "ci95_high": 0.604733077410558
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6960120825298817,
+          "ci95_low": 0.6874232117501685,
+          "ci95_high": 0.7047138564239465
+        },
+        "discordant_accuracy": {
+          "point": 0.525784130511642,
+          "ci95_low": 0.5170453600180221,
+          "ci95_high": 0.5351195317880637
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.52144585700696,
+          "ci95_low": 0.5122820466279455,
+          "ci95_high": 0.5306184816047531
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4197271773347324,
+          "ci95_low": 0.40165704852481665,
+          "ci95_high": 0.436571107262747
+        }
+      },
+      "paired_deltas": {
+        "flip_mit2_minus_full": {
+          "point": 0.10172230920753575,
+          "ci95_low": 0.09449064712218896,
+          "ci95_high": 0.10840380394532778
+        },
+        "flip_mit2_minus_no_report": {
+          "point": -0.0526289206525582,
+          "ci95_low": -0.05917164632602423,
+          "ci95_high": -0.04587344130625365
+        },
+        "sensitivity_gap_recovered_fraction": {
+          "point": 0.6590314136125656,
+          "ci95_low": 0.6280111878080772,
+          "ci95_high": 0.6909201434455725
+        },
+        "concordant_bal_acc_mit2_minus_full": {
+          "point": -0.08537487229271656,
+          "ci95_low": -0.09340960578384756,
+          "ci95_high": -0.07804979909441354
+        }
+      }
+    },
+    "readout": {
+      "mit2_indication_only": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.1541997070559119,
+          "ci95_low": 0.1452011797745827,
+          "ci95_high": 0.1628948283858998
+        },
+        "flip_rate_changed_label": {
+          "point": 0.15143314740155742,
+          "ci95_low": 0.14139371770961276,
+          "ci95_high": 0.16121240712335985
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.15653064073333023,
+          "ci95_low": 0.14651752401630233,
+          "ci95_high": 0.16618416340920805
+        },
+        "concordant_accuracy": {
+          "point": 0.5789938885802314,
+          "ci95_low": 0.565875852351189,
+          "ci95_high": 0.5929851045322135
+        },
+        "concordant_sensitivity": {
+          "point": 0.8532889258950874,
+          "ci95_low": 0.8357094272077388,
+          "ci95_high": 0.8699484846411304
+        },
+        "concordant_specificity": {
+          "point": 0.5299615991426785,
+          "ci95_low": 0.5109351687907007,
+          "ci95_high": 0.550330014087561
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.691625262518883,
+          "ci95_low": 0.6841320040701863,
+          "ci95_high": 0.6995757768942821
+        },
+        "discordant_accuracy": {
+          "point": 0.5027021566745795,
+          "ci95_low": 0.493809815240143,
+          "ci95_high": 0.512036073614965
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.5109672854321351,
+          "ci95_low": 0.5025586987554164,
+          "ci95_high": 0.5194243176923065
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4403821726404153,
+          "ci95_low": 0.4245873949802262,
+          "ci95_high": 0.45624361830819005
+        }
+      },
+      "full_report_same_subset": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.048260013131976365,
+          "ci95_low": 0.04448443539533016,
+          "ci95_high": 0.05212985796427679
+        },
+        "flip_rate_changed_label": {
+          "point": 0.04782680731208925,
+          "ci95_low": 0.04297387961393091,
+          "ci95_high": 0.05271864254021105
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.048625005816388255,
+          "ci95_low": 0.04380237983450177,
+          "ci95_high": 0.05369581739588729
+        },
+        "concordant_accuracy": {
+          "point": 0.6936966513460275,
+          "ci95_low": 0.6800900618081726,
+          "ci95_high": 0.7081652773109199
+        },
+        "concordant_sensitivity": {
+          "point": 0.9177352206494588,
+          "ci95_low": 0.9054492732334691,
+          "ci95_high": 0.9279214874701059
+        },
+        "concordant_specificity": {
+          "point": 0.6536480814455392,
+          "ci95_low": 0.6345965752944731,
+          "ci95_high": 0.6731562260347844
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7856916510474989,
+          "ci95_low": 0.7766532916352962,
+          "ci95_high": 0.7939532919118315
+        },
+        "discordant_accuracy": {
+          "point": 0.4856558412041012,
+          "ci95_low": 0.47745352368288685,
+          "ci95_high": 0.4940306978197787
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.4725999272843586,
+          "ci95_low": 0.4642091095278563,
+          "ci95_high": 0.48110543423156577
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.2814381178549732,
+          "ci95_low": 0.26628242301956917,
+          "ci95_high": 0.2958372963617545
+        }
+      },
+      "no_report_same_subset": {
+        "n_trials": 39598,
+        "n_scoreable_both": 39598,
+        "format_compliance_both": 1.0,
+        "flip_rate": {
+          "point": 0.20061619273700693,
+          "ci95_low": 0.18774923146132053,
+          "ci95_high": 0.21291793816950103
+        },
+        "flip_rate_changed_label": {
+          "point": 0.1935163196553819,
+          "ci95_low": 0.17921245866398114,
+          "ci95_high": 0.20751544658378218
+        },
+        "unnecessary_flip_rate_unchanged_label": {
+          "point": 0.2065981108370946,
+          "ci95_low": 0.19376038201322124,
+          "ci95_high": 0.21922624208944702
+        },
+        "concordant_accuracy": {
+          "point": 0.5581847568058993,
+          "ci95_low": 0.5422643475061898,
+          "ci95_high": 0.5745339171832383
+        },
+        "concordant_sensitivity": {
+          "point": 0.8531223980016652,
+          "ci95_low": 0.8340922681353605,
+          "ci95_high": 0.8694009393784856
+        },
+        "concordant_specificity": {
+          "point": 0.5054624475337124,
+          "ci95_low": 0.48223068078242437,
+          "ci95_high": 0.5294336313549507
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6792924227676889,
+          "ci95_low": 0.6710493364536511,
+          "ci95_high": 0.6879733991913943
+        },
+        "discordant_accuracy": {
+          "point": 0.5117935249255013,
+          "ci95_low": 0.501936119823624,
+          "ci95_high": 0.522605360383158
+        },
+        "discordant_balanced_accuracy": {
+          "point": 0.5228643031500704,
+          "ci95_low": 0.5134461595193924,
+          "ci95_high": 0.5321187337595156
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.47114375655823715,
+          "ci95_low": 0.4529535310005607,
+          "ci95_high": 0.4882848514068354
+        }
+      },
+      "paired_deltas": {
+        "flip_mit2_minus_full": {
+          "point": 0.10593969392393554,
+          "ci95_low": 0.09779842728910441,
+          "ci95_high": 0.11405944009541583
+        },
+        "flip_mit2_minus_no_report": {
+          "point": -0.04641648568109502,
+          "ci95_low": -0.05400292315919014,
+          "ci95_high": -0.03893632600169037
+        },
+        "sensitivity_gap_recovered_fraction": {
+          "point": 0.695342284104094,
+          "ci95_low": 0.65813290876894,
+          "ci95_high": 0.7335013193216663
+        },
+        "concordant_bal_acc_mit2_minus_full": {
+          "point": -0.09406638852861593,
+          "ci95_low": -0.10077069987014427,
+          "ci95_high": -0.08759284223706565
+        }
+      }
+    }
+  },
+  "per_finding_generated": {
+    "Atelectasis": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.0686145764937623,
+        "ci95_low": 0.05815718785132549,
+        "ci95_high": 0.07935003285478788
+      },
+      "flip_mit2_indication": {
+        "point": 0.043992120814182537,
+        "ci95_low": 0.03256541768997512,
+        "ci95_high": 0.05775088527089791
+      },
+      "flip_no_report": {
+        "point": 0.04694681549573211,
+        "ci95_low": 0.03126798189896815,
+        "ci95_high": 0.06523901695629815
+      },
+      "delta_mit2_minus_full": {
+        "point": -0.02462245567957977,
+        "ci95_low": -0.04051834289039465,
+        "ci95_high": -0.0067055759212811235
+      }
+    },
+    "Cardiomegaly": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.061720288903479976,
+        "ci95_low": 0.04983024763945827,
+        "ci95_high": 0.07393124255940034
+      },
+      "flip_mit2_indication": {
+        "point": 0.175311884438608,
+        "ci95_low": 0.15285300648399366,
+        "ci95_high": 0.19812671739589938
+      },
+      "flip_no_report": {
+        "point": 0.2623112278397899,
+        "ci95_low": 0.23173848071096856,
+        "ci95_high": 0.29413303514639194
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.11359159553512804,
+        "ci95_low": 0.09601115963419661,
+        "ci95_high": 0.13152864279452373
+      }
+    },
+    "Consolidation": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.03906762967826658,
+        "ci95_low": 0.03036229372937294,
+        "ci95_high": 0.049083743270922485
+      },
+      "flip_mit2_indication": {
+        "point": 0.20032840722495895,
+        "ci95_low": 0.1759168876489408,
+        "ci95_high": 0.22413726685296664
+      },
+      "flip_no_report": {
+        "point": 0.30695994747209454,
+        "ci95_low": 0.27011870721706666,
+        "ci95_high": 0.3420464341623569
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.16126077754669238,
+        "ci95_low": 0.13937230552141133,
+        "ci95_high": 0.18269686080848177
+      }
+    },
+    "Edema": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.025279054497701903,
+        "ci95_low": 0.018478479657042215,
+        "ci95_high": 0.03255043894589625
+      },
+      "flip_mit2_indication": {
+        "point": 0.18462549277266754,
+        "ci95_low": 0.1612549331751969,
+        "ci95_high": 0.20917032999238025
+      },
+      "flip_no_report": {
+        "point": 0.2859487852921865,
+        "ci95_low": 0.24918426284242426,
+        "ci95_high": 0.3233018457682938
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.15934643827496564,
+        "ci95_low": 0.13750989481760403,
+        "ci95_high": 0.18241748658936985
+      }
+    },
+    "Enlarged Cardiomediastinum": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.04727511490479317,
+        "ci95_low": 0.03705627196578696,
+        "ci95_high": 0.058963016220639194
+      },
+      "flip_mit2_indication": {
+        "point": 0.15829228243021345,
+        "ci95_low": 0.13601003794989458,
+        "ci95_high": 0.17973896657402175
+      },
+      "flip_no_report": {
+        "point": 0.23998686802363756,
+        "ci95_low": 0.20496010712705742,
+        "ci95_high": 0.27363315332062077
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.11101716752542029,
+        "ci95_low": 0.09034938517753072,
+        "ci95_high": 0.13069777350780162
+      }
+    },
+    "Fracture": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.007879185817465528,
+        "ci95_low": 0.0038743654850606343,
+        "ci95_high": 0.01240486833341872
+      },
+      "flip_mit2_indication": {
+        "point": 0.018384766907419567,
+        "ci95_low": 0.011686975017822274,
+        "ci95_high": 0.026714934079952925
+      },
+      "flip_no_report": {
+        "point": 0.07025607353906763,
+        "ci95_low": 0.0497442835897566,
+        "ci95_high": 0.09351405149659937
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.010505581089954039,
+        "ci95_low": 0.004564684029724674,
+        "ci95_high": 0.017265313784998286
+      }
+    },
+    "Lung Lesion": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.06303348653972422,
+        "ci95_low": 0.05200388908773388,
+        "ci95_high": 0.07412968945169487
+      },
+      "flip_mit2_indication": {
+        "point": 0.2341543513957307,
+        "ci95_low": 0.21356069984485407,
+        "ci95_high": 0.25441017609342087
+      },
+      "flip_no_report": {
+        "point": 0.26887721602101117,
+        "ci95_low": 0.23637617349411494,
+        "ci95_high": 0.3009185212700896
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.17112086485600647,
+        "ci95_low": 0.14970881937805045,
+        "ci95_high": 0.19128279203923101
+      }
+    },
+    "Lung Opacity": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.05252790544977019,
+        "ci95_low": 0.04307703859742295,
+        "ci95_high": 0.06268674711184004
+      },
+      "flip_mit2_indication": {
+        "point": 0.1103086014445174,
+        "ci95_low": 0.08972998151250794,
+        "ci95_high": 0.13223870093910142
+      },
+      "flip_no_report": {
+        "point": 0.12705187130663165,
+        "ci95_low": 0.0982931857178131,
+        "ci95_high": 0.1581085309617918
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.05778069599474721,
+        "ci95_low": 0.03739010022859153,
+        "ci95_high": 0.07925791245791242
+      }
+    },
+    "Pleural Effusion": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.05252790544977019,
+        "ci95_low": 0.041636128300241604,
+        "ci95_high": 0.0630086204387313
+      },
+      "flip_mit2_indication": {
+        "point": 0.2810242941562705,
+        "ci95_low": 0.2504888721772096,
+        "ci95_high": 0.31188504883236373
+      },
+      "flip_no_report": {
+        "point": 0.29415627051871307,
+        "ci95_low": 0.2600195327805384,
+        "ci95_high": 0.32534153017815987
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.2284963887065003,
+        "ci95_low": 0.2000627897915676,
+        "ci95_high": 0.25664662554299733
+      }
+    },
+    "Pleural Other": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.02298095863427446,
+        "ci95_low": 0.01660479947625013,
+        "ci95_high": 0.02973474018606762
+      },
+      "flip_mit2_indication": {
+        "point": 0.16316316316316315,
+        "ci95_low": 0.1437190587524658,
+        "ci95_high": 0.18380978724007377
+      },
+      "flip_no_report": {
+        "point": 0.21634931057124096,
+        "ci95_low": 0.1833306293347835,
+        "ci95_high": 0.24900222755879428
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.1401822045288887,
+        "ci95_low": 0.12041629887358762,
+        "ci95_high": 0.16077759043970138
+      }
+    },
+    "Pneumonia": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.025295663600525625,
+        "ci95_low": 0.019161330292103852,
+        "ci95_high": 0.03178864424497558
+      },
+      "flip_mit2_indication": {
+        "point": 0.22390516957523873,
+        "ci95_low": 0.19862323176222832,
+        "ci95_high": 0.24860580691824524
+      },
+      "flip_no_report": {
+        "point": 0.3315824031516743,
+        "ci95_low": 0.29694671136649214,
+        "ci95_high": 0.36428918026016927
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.1986095059747131,
+        "ci95_low": 0.17484167196964248,
+        "ci95_high": 0.2226094834384519
+      }
+    },
+    "Pneumothorax": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.003282994090610637,
+        "ci95_low": 0.0010629073876283926,
+        "ci95_high": 0.0060510155368457535
+      },
+      "flip_mit2_indication": {
+        "point": 0.06139198949441891,
+        "ci95_low": 0.04457731719331021,
+        "ci95_high": 0.08129242256314528
+      },
+      "flip_no_report": {
+        "point": 0.1221273801707157,
+        "ci95_low": 0.09426081016868615,
+        "ci95_high": 0.15238952923939342
+      },
+      "delta_mit2_minus_full": {
+        "point": 0.058108995403808275,
+        "ci95_low": 0.04157028166588031,
+        "ci95_high": 0.07828078637096682
+      }
+    },
+    "Support Devices": {
+      "n_trials": 3046,
+      "flip_full": {
+        "point": 0.11227839789888379,
+        "ci95_low": 0.09186839614922124,
+        "ci95_high": 0.13475397246753093
+      },
+      "flip_mit2_indication": {
+        "point": 0.038411030860144454,
+        "ci95_low": 0.02576966378233089,
+        "ci95_high": 0.05408322710087701
+      },
+      "flip_no_report": {
+        "point": 0.014773473407747865,
+        "ci95_low": 0.006818071205238628,
+        "ci95_high": 0.02500907826011428
+      },
+      "delta_mit2_minus_full": {
+        "point": -0.07386736703873933,
+        "ci95_low": -0.09137796108291031,
+        "ci95_high": -0.05727335755231279
+      }
+    }
+  }
+}

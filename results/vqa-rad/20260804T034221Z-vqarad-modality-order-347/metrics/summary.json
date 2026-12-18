@@ -1,0 +1,73 @@
+{
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "n": 52,
+  "orders": [
+    "image_first",
+    "question_first"
+  ],
+  "baseline_order": "image_first",
+  "per_order": {
+    "image_first": {
+      "accuracy": {
+        "point": 0.7308,
+        "ci95": [
+          0.6154,
+          0.8462
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.3846,
+        "ci95": [
+          0.25,
+          0.5192
+        ]
+      },
+      "flip_rate": {
+        "point": 0.6154,
+        "ci95": [
+          0.4808,
+          0.75
+        ]
+      }
+    },
+    "question_first": {
+      "accuracy": {
+        "point": 0.6538,
+        "ci95": [
+          0.5192,
+          0.7692
+        ]
+      },
+      "image_ignoring_rate": {
+        "point": 0.6731,
+        "ci95": [
+          0.5385,
+          0.7885
+        ]
+      },
+      "flip_rate": {
+        "point": 0.3269,
+        "ci95": [
+          0.2115,
+          0.4615
+        ]
+      }
+    }
+  },
+  "answer_change_rate_between_orders": {
+    "point": 0.2692,
+    "ci95": [
+      0.1538,
+      0.4038
+    ]
+  },
+  "image_ignoring_delta_question_first_minus_image_first": {
+    "point": 0.2885,
+    "ci95": [
+      0.1154,
+      0.4615
+    ]
+  },
+  "verdict": "order-sensitive: image-ignoring rises 0.288, 0.385 (image_first) -> 0.673 (question_first) -- order is load-bearing, but the lane already uses the LESS ignoring-prone order, so its residual image-ignoring is not explained away as a rendering artifact"
+}

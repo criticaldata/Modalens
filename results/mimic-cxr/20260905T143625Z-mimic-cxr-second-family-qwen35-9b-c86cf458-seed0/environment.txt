@@ -1,0 +1,10 @@
+# Captured from inside the job, 2026-09-05.
+scheduler: SLURM job 22036724, restarts 0
+partition: mit_preemptable   gres: gpu:h100:1
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB
+node: node1702
+window: 2026-09-05T14:34:40Z to 2026-09-05T15:56:46Z (this job; per-cell windows in the cell JSONs)
+repo HEAD at run time: c86cf458698227d6808dcfbbdb1be132ef498db6 (worktree /home/sebasmos/orcd/scratch/modalens-wt/family, branch exp/mimic-second-family)
+launcher: slurm/67-second-family.sh
+model cache: /home/sebasmos/orcd/pool/.huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+python 3.11.15 torch 2.10.0+cu128 transformers 5.3.0 fla False torchvision False

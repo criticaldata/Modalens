@@ -1,0 +1,25 @@
+# IN-03 #54: minimal real end-to-end config, small real subset.
+#
+# manifest is an ALREADY-BUILT real MIMIC-CXR manifest (ingest is a prerequisite, not a
+# stage this runner drives, per modalens/runner.py's own docstring); this run just proves
+# pair -> cache -> probe -> eval reproduces end-to-end from one `modalens run` command.
+seed: 0
+dataset: mimic-cxr
+manifest: /orcd/pool/005/sebasmos/modalens-runs/manifests/mimic_test.csv
+work_dir: /orcd/pool/005/sebasmos/modalens-runs/results/in03-smoke
+stages:
+  pair:
+    out: pairs.json
+  cache:
+    out: readouts.npz
+    limit: 8
+    model: google/medgemma-27b-it
+    revision: 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+    answers: [yes, no]
+    read_layer: 41
+  probe:
+    out: probe.json
+    layer: 20
+    test_fraction: 0.3
+  eval:
+    out: eval.json

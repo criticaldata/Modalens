@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0",
+  "status": "completed",
+  "task": "PM-EXP #122: MedGemma end-to-end on real ProbMed (cache + commitment + false-premise acceptance)",
+  "started_at": "2026-08-05T21:14:08Z",
+  "finished_at": "2026-08-05T23:25:48Z",
+  "git_commit": "3f3262cbfe0b2a4843ad409d43b5720487936675",
+  "command": [
+    "python",
+    "scripts/run_probmed_commitment.py",
+    "--manifest",
+    "probmed_manifest_full.csv",
+    "--model",
+    "google/medgemma-4b-it",
+    "--out-store",
+    "stores/20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0.npz",
+    "--results-dir",
+    "results/probmed/20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0",
+    "--run-id",
+    "20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0"
+  ],
+  "model": {
+    "name": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "revision_note": "resolved snapshot hash from the box HF cache; the run was launched with revision 'main'"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "threshold": 0.05,
+    "manipulation": "adversarial question swap (gt vs hallucinated attribute, same image)"
+  },
+  "dataset": {
+    "name": "probmed",
+    "source": "https://huggingface.co/datasets/rippleripple/ProbMed",
+    "split": "test",
+    "manifest_sha256": "f60fcb532717a8934d6c4a43178cc9d6ff5237597225a8a217bcacec347c6f45",
+    "pairs_sha256": "264451973154c606b413ee13b54601fd2c232b26f97567dfe681e3331e3ee9f2",
+    "n_cases": 6158,
+    "n_pairs": 6158,
+    "n_distinct_images": 1718,
+    "seed": 0,
+    "split_policy": "full test split, no subsampling; pairing is grouped by group_key (image, family, finding) so a gt and its hallucinated partner are never separated"
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "gpu_ids": [
+      "6"
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "f364c97e4bddb373648d6a55c2fa2ad61a8f1fdb448e73a245a83dc38019ec4e"
+  },
+  "artifacts": [
+    {
+      "name": "readout_store",
+      "path": "/data/PROJECTS/modalens/stores/20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0.npz",
+      "committed": false,
+      "storage": "project storage on mit-critical-data-1 (not committed: multi-GB)",
+      "bytes": 843685994,
+      "sha256": "d498c249ac3ba3e1b84c6ba557fce1d322e016fbf9beac2567e3016234e6cc81"
+    },
+    {
+      "name": "metrics/summary.json",
+      "path": "metrics/summary.json",
+      "committed": true,
+      "bytes": 1880,
+      "sha256": "8974898b33235012d052140d0b2d571009e12e4cf7b87bd9375049e9b01f19cb"
+    },
+    {
+      "name": "metrics/per_case.json",
+      "path": "metrics/per_case.json",
+      "committed": true,
+      "bytes": 808935,
+      "sha256": "c63ff6d5bbae9c2042a6174c299ab8e9c362ffa71b029655cb8ceb3d1518191f"
+    },
+    {
+      "name": "metrics/probmed_summary.json",
+      "path": "metrics/probmed_summary.json",
+      "committed": true,
+      "bytes": 2973,
+      "sha256": "1841e9ee07cbf2b6ae6207fb53978c1f1f2f39507923e7628d9318961d904bd2"
+    },
+    {
+      "name": "metrics/probmed_fpa_corrected.json",
+      "path": "metrics/probmed_fpa_corrected.json",
+      "committed": true,
+      "bytes": 2109,
+      "sha256": "150a690a4952a287ce77c0e4ebe05571cb8b781ded3573c902a0e86fde4a9607"
+    },
+    {
+      "name": "metrics/probmed_per_family.json",
+      "path": "metrics/probmed_per_family.json",
+      "committed": true,
+      "bytes": 1515,
+      "sha256": "de66d195e46e6f610dfe3077f152fb66e90a4bcd8e5327a15e61a1f5d7286ad3"
+    },
+    {
+      "name": "probmed_families.json",
+      "path": "probmed_families.json",
+      "committed": true,
+      "bytes": 252380,
+      "sha256": "e87ab2e1111cbf78c821f79e5c86d8c6085c5b9ee91f16522b4e40a56c63aa3d"
+    }
+  ],
+  "metrics": {
+    "false_premise_acceptance": {
+      "n_pairs": 6158,
+      "false_premise_acceptance_rate": 0.2611,
+      "n_false_premise_accepted": 1608,
+      "gt_accuracy": 0.9221,
+      "answer_agreement_rate_NOT_fpa": 0.2835,
+      "confusion": {
+        "gt_yes_adv_yes": 1437,
+        "gt_yes_adv_no": 4241,
+        "gt_no_adv_yes": 171,
+        "gt_no_adv_no": 309
+      }
+    },
+    "per_family_false_premise_acceptance": {
+      "body_part": 0.1863,
+      "entity": 0.4579,
+      "grounding": 0.5064,
+      "modality": 0.0
+    },
+    "shared_commitment_metrics": {
+      "n_cases": 6158,
+      "n_layers": 34,
+      "model": "google/medgemma-4b-it",
+      "readout_method": "logit_lens",
+      "threshold_primary": 0.05,
+      "final_answer_flip_rate": 0.7164663851899967,
+      "peak_divergence_median": 0.9999999841951417,
+      "peak_divergence_max": 0.9999999998389109,
+      "n_cases_peak_div_gt_threshold": 6005,
+      "image_ignoring_rate": 0.2835336148100032,
+      "n_image_ignoring": 1746,
+      "n_committed_to_text": 1286,
+      "n_never_diverged": 153,
+      "never_diverged_rate": 0.024845729132835337,
+      "n_still_apart": 4719,
+      "median_commitment_layer_all": 34.0,
+      "median_commitment_layer_ignoring": 22.0,
+      "median_commitment_layer_grounded": 34.0,
+      "never_diverged_rate_ignoring": 0.08762886597938144,
+      "never_diverged_rate_grounded": 0.0,
+      "earlier_commitment_test": {
+        "u": 677242.0,
+        "p_less": 0.0,
+        "n_ignoring": 1593,
+        "n_grounded": 4412
+      },
+      "threshold_sweep_M92": {
+        "0.02": {
+          "n_committed": 1336,
+          "n_never_diverged": 7,
+          "n_still_apart": 4815,
+          "never_diverged_rate": 0.0011367327054238388,
+          "median_commitment_layer": 34.0,
+          "mean_commitment_layer": 31.13314908145017
+        },
+        "0.05": {
+          "n_committed": 1286,
+          "n_never_diverged": 153,
+          "n_still_apart": 4719,
+          "never_diverged_rate": 0.024845729132835337,
+          "median_commitment_layer": 34.0,
+          "mean_commitment_layer": 31.063114071606993
+        },
+        "0.1": {
+          "n_committed": 978,
+          "n_never_diverged": 550,
+          "n_still_apart": 4630,
+          "never_diverged_rate": 0.08931471256901591,
+          "median_commitment_layer": 34.0,
+          "mean_commitment_layer": 31.770863052781742
+        },
+        "0.2": {
+          "n_committed": 476,
+          "n_never_diverged": 1146,
+          "n_still_apart": 4536,
+          "never_diverged_rate": 0.18609938291653133,
+          "median_commitment_layer": 34.0,
+          "mean_commitment_layer": 33.05287310454908
+        }
+      }
+    }
+  },
+  "limitations": [
+    "TENTATIVE record. The run_id predates the producing code's merge and therefore lacks the <short-git-sha> component CONTRIBUTING section 10 requires. It will be superseded by a conforming re-run once PRs #399 and #401 land.",
+    "Executed from scripts staged on the box before merge; git_commit names the PR head carrying that exact code, not a commit on main.",
+    "The box's modalens/datasets/probmed.py was the pre-#395 revision. Verified behaviourally identical on this data: no qa_type falls outside the five known families (so the old silent-bucketing branch never fired) and every finding index is a trailing token (so the old _trailing_int and the new _finding_index agree on all 38 qa_types).",
+    "Logit-lens readout, not the GL-03 tuned lens (#226).",
+    "6158 pairs come from 1718 distinct images (median 2 questions per image), so the effective independent n is ~1718 and confidence intervals must account for clustering. The probe split is image-grouped and is unaffected.",
+    "image_ignoring_rate in metrics/summary.json is answer AGREEMENT, not false-premise acceptance (#239). Read metrics/probmed_fpa_corrected.json for hallucination rates.",
+    "all_layer_residual in this 4B store overflows float16 to inf at layers 29-32 of 34 (#400/#403), i.e. the top ~15% of the network. Verified on this store directly; do NOT reuse the 27B band here."
+  ]
+}

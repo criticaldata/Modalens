@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": "20260802T135500Z-slake-dose-partition-fix",
+  "status": "completed",
+  "task": "SLAKE swap-severity dose-response with partitioned commitment (#180)",
+  "started_at": "2026-08-02T13:54:00Z",
+  "finished_at": "2026-08-02T13:55:00Z",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "severity": [
+      "pixel_mse_224",
+      "meta_location_modality_mismatch"
+    ],
+    "readout": "logit_lens",
+    "commitment": "partition_commitment (never-diverged excluded; split Spearmans for divergence vs depth)"
+  },
+  "dataset": {
+    "name": "slake",
+    "n_cases": 186
+  },
+  "environment": {
+    "compute": "cpu",
+    "cluster_run": "/data/PROJECTS/modalens/runs/20260802T135500Z-slake-dose-partition-fix/"
+  },
+  "artifacts": [
+    {
+      "name": "source_readouts",
+      "path": "/data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz",
+      "sha256": "4fbdedef4cd64a7ec56b14da33bbb4da801973fd932b70f07fc45c6793b22c4e",
+      "committed": false
+    },
+    {
+      "name": "summary",
+      "path": "metrics/summary.json",
+      "committed": true
+    }
+  ],
+  "supersedes": "20260801T161500Z-slake-dose-response-seed0",
+  "notes": [
+    "Contaminated 20260801 artifact (layer-0 trap in commitment medians) is not committed on this branch."
+  ]
+}

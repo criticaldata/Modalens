@@ -1,0 +1,385 @@
+{
+  "task": "Cohen's kappa for the image-ignoring rate on all 14 MIMIC-CXR findings, condition-specific marginals",
+  "n_findings": 14,
+  "n_per_finding": [
+    3199
+  ],
+  "pooled_observed_agreement": 0.953,
+  "kappa_min": 0.37,
+  "kappa_max": 0.9274,
+  "kappa_median": 0.8798,
+  "max_yes_rate_gap_between_conditions": 0.0191,
+  "max_gap_between_chance_forms": 0.0002,
+  "definition": {
+    "observed_agreement": "final-layer argmax equal across the concordant and discordant branches (the image-ignoring rate)",
+    "chance_expected_condition_specific": "p_c * p_d + (1 - p_c) * (1 - p_d), the yes-rates of the two branches (Cohen)",
+    "chance_expected_pooled": "p^2 + (1 - p)^2 at the pooled yes-rate",
+    "kappa": "(observed - expected) / (1 - expected), condition-specific expected"
+  },
+  "rows": [
+    {
+      "finding": "Atelectasis",
+      "store": "perfinding_atelectasis_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.8074,
+      "yes_rate_discordant": 0.8212,
+      "observed_agreement": 0.9512,
+      "chance_expected_condition_specific": 0.6975,
+      "chance_expected_pooled": 0.6976,
+      "raw_excess": 0.2537,
+      "kappa": 0.8388,
+      "kappa_pooled_marginal": 0.8387,
+      "observed_agreement_ci95": [
+        0.9421,
+        0.9601
+      ],
+      "kappa_ci95": [
+        0.8069,
+        0.8672
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Cardiomegaly",
+      "store": "perfinding_cardiomegaly_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.5055,
+      "yes_rate_discordant": 0.5167,
+      "observed_agreement": 0.9356,
+      "chance_expected_condition_specific": 0.5002,
+      "chance_expected_pooled": 0.5002,
+      "raw_excess": 0.4354,
+      "kappa": 0.8712,
+      "kappa_pooled_marginal": 0.8711,
+      "observed_agreement_ci95": [
+        0.9229,
+        0.9479
+      ],
+      "kappa_ci95": [
+        0.8448,
+        0.8956
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Consolidation",
+      "store": "perfinding_consolidation_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.3279,
+      "yes_rate_discordant": 0.3289,
+      "observed_agreement": 0.9315,
+      "chance_expected_condition_specific": 0.5589,
+      "chance_expected_pooled": 0.5589,
+      "raw_excess": 0.3726,
+      "kappa": 0.8448,
+      "kappa_pooled_marginal": 0.8448,
+      "observed_agreement_ci95": [
+        0.9187,
+        0.9436
+      ],
+      "kappa_ci95": [
+        0.8182,
+        0.8684
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Edema",
+      "store": "perfinding_edema_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.4151,
+      "yes_rate_discordant": 0.4179,
+      "observed_agreement": 0.9628,
+      "chance_expected_condition_specific": 0.5139,
+      "chance_expected_pooled": 0.5139,
+      "raw_excess": 0.4489,
+      "kappa": 0.9235,
+      "kappa_pooled_marginal": 0.9235,
+      "observed_agreement_ci95": [
+        0.9544,
+        0.971
+      ],
+      "kappa_ci95": [
+        0.9061,
+        0.9401
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Enlarged Cardiomediastinum",
+      "store": "perfinding_enlarged_cardiomediastinum_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.4445,
+      "yes_rate_discordant": 0.452,
+      "observed_agreement": 0.9512,
+      "chance_expected_condition_specific": 0.5053,
+      "chance_expected_pooled": 0.5054,
+      "raw_excess": 0.4459,
+      "kappa": 0.9014,
+      "kappa_pooled_marginal": 0.9014,
+      "observed_agreement_ci95": [
+        0.9426,
+        0.96
+      ],
+      "kappa_ci95": [
+        0.8835,
+        0.919
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Fracture",
+      "store": "perfinding_fracture_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.075,
+      "yes_rate_discordant": 0.075,
+      "observed_agreement": 0.9875,
+      "chance_expected_condition_specific": 0.8612,
+      "chance_expected_pooled": 0.8612,
+      "raw_excess": 0.1263,
+      "kappa": 0.9099,
+      "kappa_pooled_marginal": 0.9099,
+      "observed_agreement_ci95": [
+        0.9804,
+        0.9935
+      ],
+      "kappa_ci95": [
+        0.8664,
+        0.9481
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Lung Lesion",
+      "store": "perfinding_lung_lesion_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.5746,
+      "yes_rate_discordant": 0.5914,
+      "observed_agreement": 0.9143,
+      "chance_expected_condition_specific": 0.5136,
+      "chance_expected_pooled": 0.5138,
+      "raw_excess": 0.4007,
+      "kappa": 0.8239,
+      "kappa_pooled_marginal": 0.8238,
+      "observed_agreement_ci95": [
+        0.9032,
+        0.9253
+      ],
+      "kappa_ci95": [
+        0.8,
+        0.8461
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Lung Opacity",
+      "store": "perfinding_lung_opacity_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.8534,
+      "yes_rate_discordant": 0.8725,
+      "observed_agreement": 0.9603,
+      "chance_expected_condition_specific": 0.7632,
+      "chance_expected_pooled": 0.7634,
+      "raw_excess": 0.1971,
+      "kappa": 0.8323,
+      "kappa_pooled_marginal": 0.8322,
+      "observed_agreement_ci95": [
+        0.9509,
+        0.9687
+      ],
+      "kappa_ci95": [
+        0.7928,
+        0.8646
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Pleural Effusion",
+      "store": "perfinding_pleural_effusion_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.5408,
+      "yes_rate_discordant": 0.5505,
+      "observed_agreement": 0.9403,
+      "chance_expected_condition_specific": 0.5041,
+      "chance_expected_pooled": 0.5042,
+      "raw_excess": 0.4362,
+      "kappa": 0.8796,
+      "kappa_pooled_marginal": 0.8796,
+      "observed_agreement_ci95": [
+        0.9308,
+        0.9497
+      ],
+      "kappa_ci95": [
+        0.8599,
+        0.8985
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Pleural Other",
+      "store": "perfinding_pleural_other_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.4839,
+      "yes_rate_discordant": 0.492,
+      "observed_agreement": 0.9556,
+      "chance_expected_condition_specific": 0.5003,
+      "chance_expected_pooled": 0.5003,
+      "raw_excess": 0.4554,
+      "kappa": 0.9112,
+      "kappa_pooled_marginal": 0.9112,
+      "observed_agreement_ci95": [
+        0.9474,
+        0.9638
+      ],
+      "kappa_ci95": [
+        0.8945,
+        0.9273
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Pneumonia",
+      "store": "perfinding_pneumonia_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.2967,
+      "yes_rate_discordant": 0.2954,
+      "observed_agreement": 0.95,
+      "chance_expected_condition_specific": 0.5832,
+      "chance_expected_pooled": 0.5832,
+      "raw_excess": 0.3668,
+      "kappa": 0.88,
+      "kappa_pooled_marginal": 0.88,
+      "observed_agreement_ci95": [
+        0.94,
+        0.9602
+      ],
+      "kappa_ci95": [
+        0.8563,
+        0.903
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Pneumothorax",
+      "store": "perfinding_pneumothorax_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.0422,
+      "yes_rate_discordant": 0.0422,
+      "observed_agreement": 0.9919,
+      "chance_expected_condition_specific": 0.9192,
+      "chance_expected_pooled": 0.9192,
+      "raw_excess": 0.0727,
+      "kappa": 0.8995,
+      "kappa_pooled_marginal": 0.8995,
+      "observed_agreement_ci95": [
+        0.9879,
+        0.9954
+      ],
+      "kappa_ci95": [
+        0.8373,
+        0.9433
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "Support Devices",
+      "store": "perfinding_support_devices_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.9465,
+      "yes_rate_discordant": 0.9637,
+      "observed_agreement": 0.9459,
+      "chance_expected_condition_specific": 0.9142,
+      "chance_expected_pooled": 0.9143,
+      "raw_excess": 0.0318,
+      "kappa": 0.37,
+      "kappa_pooled_marginal": 0.3689,
+      "observed_agreement_ci95": [
+        0.9306,
+        0.9586
+      ],
+      "kappa_ci95": [
+        0.2714,
+        0.4512
+      ],
+      "n_patients": 293
+    },
+    {
+      "finding": "No Finding",
+      "store": "perfinding_no_finding_test_n3199_27b.npz",
+      "model": "google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "readout": "logit_lens",
+      "n": 3199,
+      "n_case_ids_in_pairs_file": 3199,
+      "yes_rate_concordant": 0.5173,
+      "yes_rate_discordant": 0.5173,
+      "observed_agreement": 0.9637,
+      "chance_expected_condition_specific": 0.5006,
+      "chance_expected_pooled": 0.5006,
+      "raw_excess": 0.4631,
+      "kappa": 0.9274,
+      "kappa_pooled_marginal": 0.9274,
+      "observed_agreement_ci95": [
+        0.9567,
+        0.9706
+      ],
+      "kappa_ci95": [
+        0.9133,
+        0.9411
+      ],
+      "n_patients": 293
+    }
+  ]
+}

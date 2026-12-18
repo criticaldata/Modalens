@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T161400Z-mimic-cxr-image-distance-7d4d7b13-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR image-swap audit: quantify how much the substituted image differs from the concordant one (SSIM and RMS pixel distance on the 896x896 array the model sees, cosine distance between MedGemma SigLIP vision-tower embeddings) on all 3,199 test pairs, and test whether report-present and report-absent answer flips track that distance, the pairing covariates and the asked finding's label change.",
+  "started_at": "2026-09-05T16:14:00Z",
+  "finished_at": "2026-09-05T16:17:58Z",
+  "git_commit": "7d4d7b13f6aa43e1317b0c4d0e0ca07b586feb70",
+  "command": [
+    "sbatch --partition=mit_preemptable --gres=gpu:h100:1 --time=01:30:00 --exclude=node3401-c1 slurm/40-image-distance.sh"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "vision_tower_mean_pooled_cosine",
+    "prompt_version": "no prompt; vision tower only (SigLIP last_hidden_state before the projector), pixel metrics on the processor's 896x896 resize",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json; flips joined from the modality-order full-cohort record (image_first store) and the cell D record",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm."
+  },
+  "environment": {
+    "hardware": "1x NVIDIA H100 80GB HBM3, 81559 MiB, mit_preemptable, node2501",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "0aa657d576eccb402b2b38249bcc2ffc1282b98949c31b872ec0762397aa0687"
+  },
+  "artifacts": [
+    {
+      "name": "per_pair.csv",
+      "path": "metrics/per_pair.csv",
+      "sha256": "97f4403309b836ad4a14b3f3b40323b5072dca453fb17d172ffd835c284a629f",
+      "size_bytes": 541653,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "cc3a2b7a25df6ea5e08f8f682e22b474ddf7e6c77998eae2f003cf7fed15e05e",
+      "size_bytes": 29622,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "0aa657d576eccb402b2b38249bcc2ffc1282b98949c31b872ec0762397aa0687",
+      "size_bytes": 566,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_pairs": 3199,
+    "n_patients": 293,
+    "n_flip_report_present": 45,
+    "n_flip_report_absent": 329,
+    "n_label_changed_pair": 2321,
+    "n_label_changed_manifest": 2354,
+    "n_same_view": 1909,
+    "frac_ssim_above_0.9": 0.0,
+    "gap_days_median": 141.0,
+    "ssim_q1": 0.4624515,
+    "ssim_median": 0.528184,
+    "ssim_q3": 0.5859099999999999,
+    "flip_rate_report_present_ssim_Q1": 0.0175,
+    "flip_rate_report_present_ssim_Q4": 0.0175,
+    "flip_rate_report_present_ssim_Q4_minus_Q1": 0.0,
+    "flip_rate_report_present_ssim_Q4_minus_Q1_ci_lo": -0.015323693469277542,
+    "flip_rate_report_present_ssim_Q4_minus_Q1_ci_hi": 0.014491312493929405,
+    "flip_rate_report_absent_ssim_Q1": 0.12125,
+    "flip_rate_report_absent_ssim_Q4": 0.07375,
+    "flip_rate_report_absent_ssim_Q4_minus_Q1": -0.0475,
+    "flip_rate_report_absent_ssim_Q4_minus_Q1_ci_lo": -0.08748497202037284,
+    "flip_rate_report_absent_ssim_Q4_minus_Q1_ci_hi": -0.008215508816163097,
+    "spearman_ssim_vs_gap_days": -0.029227708820641782,
+    "l2_rms_q1": 0.19787749999999998,
+    "l2_rms_median": 0.242536,
+    "l2_rms_q3": 0.29565050000000004,
+    "flip_rate_report_present_l2_rms_Q1": 0.01625,
+    "flip_rate_report_present_l2_rms_Q4": 0.0075,
+    "flip_rate_report_present_l2_rms_Q4_minus_Q1": -0.00875,
+    "flip_rate_report_present_l2_rms_Q4_minus_Q1_ci_lo": -0.020851960419371242,
+    "flip_rate_report_present_l2_rms_Q4_minus_Q1_ci_hi": 0.0025486154875813327,
+    "flip_rate_report_absent_l2_rms_Q1": 0.07375,
+    "flip_rate_report_absent_l2_rms_Q4": 0.1225,
+    "flip_rate_report_absent_l2_rms_Q4_minus_Q1": 0.04875,
+    "flip_rate_report_absent_l2_rms_Q4_minus_Q1_ci_lo": 0.01571503673605509,
+    "flip_rate_report_absent_l2_rms_Q4_minus_Q1_ci_hi": 0.08520744657746339,
+    "spearman_l2_rms_vs_gap_days": 0.047456788845939527,
+    "cos_dist_q1": 0.002943,
+    "cos_dist_median": 0.004176,
+    "cos_dist_q3": 0.005555,
+    "flip_rate_report_present_cos_dist_Q1": 0.011264080100125156,
+    "flip_rate_report_present_cos_dist_Q4": 0.02375,
+    "flip_rate_report_present_cos_dist_Q4_minus_Q1": 0.012485919899874845,
+    "flip_rate_report_present_cos_dist_Q4_minus_Q1_ci_lo": -0.00022792073185298175,
+    "flip_rate_report_present_cos_dist_Q4_minus_Q1_ci_hi": 0.02738343677237114,
+    "flip_rate_report_absent_cos_dist_Q1": 0.08385481852315395,
+    "flip_rate_report_absent_cos_dist_Q4": 0.14875,
+    "flip_rate_report_absent_cos_dist_Q4_minus_Q1": 0.06489518147684604,
+    "flip_rate_report_absent_cos_dist_Q4_minus_Q1_ci_lo": 0.02616720297374348,
+    "flip_rate_report_absent_cos_dist_Q4_minus_Q1_ci_hi": 0.10552669899558767,
+    "spearman_cos_dist_vs_gap_days": 0.1416853082584002,
+    "cos_dist_centered_q1": 0.3954604298520886,
+    "cos_dist_centered_median": 0.5630104537312801,
+    "cos_dist_centered_q3": 0.7450697466095711,
+    "flip_rate_report_present_cos_dist_centered_Q1": 0.00625,
+    "flip_rate_report_present_cos_dist_centered_Q4": 0.01875,
+    "flip_rate_report_present_cos_dist_centered_Q4_minus_Q1": 0.012499999999999999,
+    "flip_rate_report_present_cos_dist_centered_Q4_minus_Q1_ci_lo": 0.0010693263196973784,
+    "flip_rate_report_present_cos_dist_centered_Q4_minus_Q1_ci_hi": 0.025361490117971966,
+    "flip_rate_report_absent_cos_dist_centered_Q1": 0.085,
+    "flip_rate_report_absent_cos_dist_centered_Q4": 0.145,
+    "flip_rate_report_absent_cos_dist_centered_Q4_minus_Q1": 0.059999999999999984,
+    "flip_rate_report_absent_cos_dist_centered_Q4_minus_Q1_ci_lo": 0.025120422995853053,
+    "flip_rate_report_absent_cos_dist_centered_Q4_minus_Q1_ci_hi": 0.09508090566931145,
+    "spearman_cos_dist_centered_vs_gap_days": 0.1590029763514401,
+    "logit_intercept_coef": -2.467083360893514,
+    "logit_intercept_ci_lo": -2.7924593209638227,
+    "logit_intercept_ci_hi": -2.141707400823205,
+    "logit_z_cos_dist_coef": 0.2622857997159705,
+    "logit_z_cos_dist_ci_lo": 0.14459694116867372,
+    "logit_z_cos_dist_ci_hi": 0.37997465826326726,
+    "logit_label_changed_pair_coef": 0.3605033240055645,
+    "logit_label_changed_pair_ci_lo": 0.04601584915585122,
+    "logit_label_changed_pair_ci_hi": 0.6749907988552778,
+    "logit_report_present_coef": -2.093363623983088,
+    "logit_report_present_ci_lo": -2.435614729181703,
+    "logit_report_present_ci_hi": -1.7511125187844727
+  },
+  "limitations": [
+    "Distances are between the two images only; the report is identical across a pair by construction, so a flip under report presence has one visual cause and one textual anchor.",
+    "The embedding is the mean over 4,096 SigLIP patch tokens before the projector; the language model sees 256 projected tokens, so this is the vision tower's view, not the readout's.",
+    "The report-present flips are one finding question per case from the image_first modality-order store (45 flips), a small event count; quartile CIs are wide and the regression is driven mostly by the report-absent rows.",
+    "Time gap is only defined for same-patient pairs (3,180 of 3,199); the 19 different-patient pairs are kept in the distance distributions and dropped from the gap correlation.",
+    "SSIM is computed on the processor's 896x896 bilinear resize, not the native radiograph, because that is the array the model sees; fine detail lost in the resize is invisible to both the metric and the model."
+  ]
+}

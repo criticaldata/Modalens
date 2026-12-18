@@ -1,0 +1,3 @@
+# VQA-RAD pool relaxation (mit-critical-data-1; CPU-only, read-only over the raw release)
+Python 3.12.3
+numpy==2.5.1

@@ -1,0 +1,18 @@
+# Captured from the jobs, 2026-09-05. Quoted from $WORK/logs/crossed_22050594_{0,1}.out, the per-unit driver logs under $WORK/logs/crossed_present_*.log and sacct.
+scheduler: SLURM array 22050594, tasks 0 (job 22050602) and 1 (job 22050594), both COMPLETED, exit 0:0
+partition: mit_preemptable   gres: gpu:h100:1 per task   cpus: 8   mem: 100G
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB (one per task)
+nodes: node2803 (task 0), node2501 (task 1)
+window: 2026-09-05T15:09:03 to 2026-09-05T16:32:02 EDT (19:09:03Z to 20:32:02Z); task 0 ended 16:22:51 EDT, task 1 ran 16:21:33 to 16:32:02 EDT
+repo HEAD at run time: 40420bd (launcher and driver identical to the recorded commit fda00d8e, which changes only the summarizer)
+launcher: slurm/67-crossed-prompt.sh, four (template, arm, side) units under the present template claimed through mkdir locks, 5-case smoke per worker first
+driver: scripts/run_modality_ablation.py --question-template present --arms <full|image_only> --image-side <concordant|discordant> --n-boot 2000 --seed 0, model google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f, bf16, device_map auto
+default template passes: the readout validation's no-instruction passes under $WORK/readout-validation (SLURM 22041881 and 22041896, record 20260905T164404Z-mimic-cxr-readout-validation-f0743a6e-seed0), same driver, cohort, revision and case order
+paper's cell B: $WORK/stores/modorder_image_first_test.npz, final-layer yes/no readout, sha256 4a1a565e82b9d3ea8782f14fa5c8cde550fe86268ccfe1551d58d0fbfc2f57df
+summarizer: scripts/summarize_crossed_prompt.py --n-boot 2000 --seed 0, run on the login node
+Python 3.11.15
+numpy==2.4.6
+torch==2.10.0+cu128
+transformers==5.3.0
+accelerate==1.14.0
+safetensors==0.7.0

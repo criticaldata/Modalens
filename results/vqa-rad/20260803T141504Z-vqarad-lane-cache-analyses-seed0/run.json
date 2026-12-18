@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T141504Z-vqarad-lane-cache-analyses-seed0",
+  "status": "completed",
+  "task": "VQA-RAD experiment lane \u2014 cache-based analyses over the 52-case logit-lens pilot (#260 per-category, #253 flip audit, #258 probe learning curve, #257 stability) \u2014 re-run with swap-grouped CV (#263 review)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "commitment": "partition_commitment (#241)",
+    "probe": "5-fold swap-grouped CV (groups = the swap-group hash build_manifest stores in patient_id; the previous qid grouping was 52 singleton groups == ungrouped CV, fixed per the #263 review), out-of-fold per-layer balanced accuracy + matched shuffled-label null",
+    "pairs": "shared build_pairs, cross-case yes/no counterfactual (VR-02)"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_pairs": 52,
+    "cache_sha256": "b64f28dd1a70f3b81699131a24a0d7349ee830884eae0755757a7e2b910b71c7",
+    "note": "52-case logit-lens pilot (#124). vqarad_logit_full.npz stays on the box; hash recorded. Scale-up to the full counterfactual pool is #254."
+  },
+  "environment": {
+    "hardware": "CPU aggregation on mit-critical-data-1 (brev 8xH100); no GPU",
+    "driver": "scripts/vqarad_lane.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "source_cache": "/data/DATASETS/VQA-RAD/vqarad_logit_full.npz",
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "readout": "logit_lens",
+    "answer_labels": [
+      "yes",
+      "no"
+    ],
+    "note": "52-case logit-lens pilot; VQA-RAD cross-case swap (grounded regime). Scale-up is #254.",
+    "pooled": {
+      "n": 52,
+      "as_logits": true,
+      "flip_rate": 0.6154,
+      "image_ignoring_rate": 0.3846,
+      "n_grounded": 32,
+      "never_diverged_rate": 0.0385,
+      "median_commitment_layer_diverged_only": 62.0,
+      "probe": {
+        "oof_min": 0.35,
+        "oof_median": 0.516,
+        "oof_max": 0.691,
+        "null_median": 0.444,
+        "by_layer": [
+          0.4,
+          0.378,
+          0.416,
+          0.409,
+          0.475,
+          0.425,
+          0.384,
+          0.35,
+          0.441,
+          0.491,
+          0.675,
+          0.55,
+          0.65,
+          0.659,
+          0.675,
+          0.691,
+          0.675,
+          0.65,
+          0.494,
+          0.584,
+          0.544,
+          0.559,
+          0.512,
+          0.578,
+          0.475,
+          0.588,
+          0.547,
+          0.562,
+          0.516,
+          0.516,
+          0.5,
+          0.516,
+          0.494,
+          0.484,
+          0.556,
+          0.516,
+          0.55,
+          0.556,
+          0.541,
+          0.516,
+          0.547,
+          0.556,
+          0.588,
+          0.506,
+          0.556,
+          0.506,
+          0.556,
+          0.522,
+          0.522,
+          0.547,
+          0.456,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.634
+        ]
+      }
+    },
+    "per_body_part_260": {
+      "ABD": {
+        "n": 14,
+        "flip_rate": 0.7143,
+        "image_ignoring_rate": 0.2857,
+        "never_diverged_rate": 0.1429,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": null,
+        "underpowered": true
+      },
+      "CHEST": {
+        "n": 25,
+        "flip_rate": 0.64,
+        "image_ignoring_rate": 0.36,
+        "never_diverged_rate": 0.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": 0.378,
+        "underpowered": false
+      },
+      "HEAD": {
+        "n": 13,
+        "flip_rate": 0.4615,
+        "image_ignoring_rate": 0.5385,
+        "never_diverged_rate": 0.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": 0.679,
+        "underpowered": true
+      }
+    },
+    "per_question_type_260": {
+      "ABN": {
+        "n": 6,
+        "flip_rate": 0.6667,
+        "image_ignoring_rate": 0.3333,
+        "never_diverged_rate": 0.3333,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": null,
+        "underpowered": true
+      },
+      "MODALITY": {
+        "n": 6,
+        "flip_rate": 1.0,
+        "image_ignoring_rate": 0.0,
+        "never_diverged_rate": 0.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": null,
+        "underpowered": true
+      },
+      "PLANE": {
+        "n": 2,
+        "flip_rate": 1.0,
+        "image_ignoring_rate": 0.0,
+        "never_diverged_rate": 0.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": null,
+        "underpowered": true
+      },
+      "PRES": {
+        "n": 27,
+        "flip_rate": 0.4074,
+        "image_ignoring_rate": 0.5926,
+        "never_diverged_rate": 0.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": 0.403,
+        "underpowered": false
+      },
+      "SIZE": {
+        "n": 11,
+        "flip_rate": 0.8182,
+        "image_ignoring_rate": 0.1818,
+        "never_diverged_rate": 0.0,
+        "median_commitment_layer_diverged_only": 62.0,
+        "probe_oof_median": null,
+        "underpowered": true
+      }
+    },
+    "probe_learning_curve_258": {
+      "0.25": {
+        "n_groups": 6,
+        "n_cases": 12,
+        "oof_median": 0.65
+      },
+      "0.50": {
+        "n_groups": 13,
+        "n_cases": 26,
+        "oof_median": 0.569
+      },
+      "0.75": {
+        "n_groups": 20,
+        "n_cases": 40,
+        "oof_median": 0.646
+      },
+      "1.00": {
+        "n_groups": 26,
+        "n_cases": 52,
+        "oof_median": 0.516
+      }
+    },
+    "stability_257": {
+      "commitment_layer": {
+        "median": 62.0,
+        "iqr": [
+          62.0,
+          62.0
+        ]
+      },
+      "probe_oof_median": {
+        "median": 0.52,
+        "iqr": [
+          0.5,
+          0.55
+        ]
+      },
+      "probe_frac_above_chance": 0.633
+    }
+  },
+  "headline": "VQA-RAD stays the GROUNDED regime \u2014 flip 0.615 / image-ignoring 0.385, commitment at layer 62 (unchanged; no CV involved). The probe result does NOT survive leakage-free CV: with counterfactual partners forced into the same fold, out-of-fold balanced acc median drops 0.78 -> 0.516 (best 0.691) vs matched null 0.444, stability 0.52 (IQR 0.50-0.55, 63.3% above chance), and the learning-curve trend disappears (0.65/0.57/0.65/0.52). The earlier probe signal was the #235/#241 leakage mechanism, exactly as the #263 review predicted. Per-category flip/image-ignoring rates stand; per-category probe medians are at or near chance where computable.",
+  "limitations": [
+    "52-case logit-lens pilot; per-category groups are small (only CHEST n=25 and PRES n=27 clear the n>=20 bar). Scale-up is #254; tuned-lens re-run is #252 (blocked on GL-03 #50).",
+    "Per-category probe reported only where each class has >=5 cases.",
+    "Supersedes 20260802T190943Z, whose probe/learning-curve/stability numbers were inflated by the qid grouping bug (#263 review)."
+  ]
+}

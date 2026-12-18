@@ -1,0 +1,109 @@
+{
+  "task": "VQA-RAD model-scale ablation: MedGemma-4B vs 27B commitment depth (#342)",
+  "n": 52,
+  "pool": "the 52-case cached counterfactual pool, identical case set in both stores",
+  "depth_convention": "relative depth = commitment layer / n_layers; absolute indices are not comparable across 34 vs 62 decoder layers",
+  "commitment_statistic": "modalens.trajectory.partition_commitment -- never-diverged cases excluded and reported separately, still-apart mapped to n_layers (#241)",
+  "models": [
+    {
+      "model": "google/medgemma-4b-it",
+      "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+      "n_layers": 34,
+      "n": 52,
+      "store_sha256": "c2c99c8d7e29463793dbd225691962fa296e55227bd1b7089551f976ff2704e7",
+      "readout_is_logits": true,
+      "commitment_layer_median_absolute": 34.0,
+      "commitment_depth_relative": {
+        "point": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 52
+      },
+      "never_diverged_rate": 0.0,
+      "n_with_a_depth": 52,
+      "n_never_diverged": 0,
+      "n_still_apart": 38,
+      "n_reconverged": 14,
+      "reconverged_rate": {
+        "point": 0.2692,
+        "ci95": [
+          0.1538,
+          0.3846
+        ],
+        "n": 52
+      },
+      "median_is_saturated_at_ceiling": true,
+      "concordant_accuracy": {
+        "point": 0.75,
+        "ci95": [
+          0.6346,
+          0.8654
+        ],
+        "n": 52
+      },
+      "image_ignoring_rate": {
+        "point": 0.5,
+        "ci95": [
+          0.3654,
+          0.6346
+        ],
+        "n": 52
+      }
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "n_layers": 62,
+      "n": 52,
+      "store_sha256": "b64f28dd1a70f3b81699131a24a0d7349ee830884eae0755757a7e2b910b71c7",
+      "readout_is_logits": true,
+      "commitment_layer_median_absolute": 62.0,
+      "commitment_depth_relative": {
+        "point": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 50
+      },
+      "never_diverged_rate": 0.0385,
+      "n_with_a_depth": 50,
+      "n_never_diverged": 2,
+      "n_still_apart": 48,
+      "n_reconverged": 2,
+      "reconverged_rate": {
+        "point": 0.0385,
+        "ci95": [
+          0.0,
+          0.0962
+        ],
+        "n": 52
+      },
+      "median_is_saturated_at_ceiling": true,
+      "concordant_accuracy": {
+        "point": 0.7308,
+        "ci95": [
+          0.6154,
+          0.8462
+        ],
+        "n": 52
+      },
+      "image_ignoring_rate": {
+        "point": 0.3846,
+        "ci95": [
+          0.25,
+          0.5192
+        ],
+        "n": 52
+      }
+    }
+  ],
+  "cis_overlap": true,
+  "median_saturated_at_ceiling": [
+    "google/medgemma-4b-it",
+    "google/medgemma-27b-it"
+  ],
+  "verdict": "NOT TESTABLE as specified on this lane. The commitment median is pinned at the ceiling for google/medgemma-4b-it, google/medgemma-27b-it: most cases diverge and never reconverge (google/medgemma-4b-it 38/52 still-apart; google/medgemma-27b-it 48/52 still-apart), and partition_commitment maps those to n_layers by construction. Relative depth is therefore 1.000 vs 1.000 in both sizes for a structural reason, not because commitment lands at a shared fraction of depth. The CIs overlap, but reading that as 'a computational stage' would be reading the mapping, not the model.\n\nWhat the pool DOES separate is how often the two sizes reconverge at all: 14/52 (0.269 [0.1538, 0.3846]) at 4B against 2/52 (0.038 [0.0, 0.0962]) at 27B. The larger model commits and stays committed far more often. That is a real scale effect and it is the reportable result here; the depth comparison the issue asks for needs a pool where commitment actually reconverges."
+}

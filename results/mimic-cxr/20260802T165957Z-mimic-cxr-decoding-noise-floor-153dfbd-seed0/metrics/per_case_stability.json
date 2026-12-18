@@ -1,0 +1,2882 @@
+[
+  {
+    "case_id": "img_000879",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000879",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000879",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000879",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000879",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000879",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002441",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002441",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002441",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002441",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002441",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002441",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000586",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000586",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000586",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000586",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000586",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000586",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002819",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002819",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002819",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002819",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002819",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002819",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003166",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003166",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003166",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003166",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003166",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003166",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002074",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002074",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002074",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002074",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002074",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002074",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004450",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004450",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004450",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004450",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004450",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004450",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005677",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005677",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005677",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005677",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005677",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005677",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000229",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000229",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000229",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000229",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000229",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000229",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004093",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004093",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004093",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004093",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004093",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004093",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002112",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002112",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002112",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002112",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002112",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002112",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001191",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001191",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001191",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001191",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001191",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001191",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004315",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004315",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004315",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004315",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004315",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004315",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004323",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004323",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004323",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004323",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004323",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004323",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000695",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000695",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000695",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000695",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000695",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000695",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002908",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002908",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002908",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002908",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002908",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002908",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005002",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005002",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005002",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005002",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005002",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005002",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004317",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004317",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004317",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004317",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004317",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004317",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003702",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003702",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003702",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003702",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003702",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003702",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006164",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006164",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006164",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006164",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006164",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006164",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003444",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003444",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003444",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003444",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003444",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_003444",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004141",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004141",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004141",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004141",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004141",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004141",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006182",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006182",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006182",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_006182",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006182",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006182",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002038",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002038",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002038",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002038",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002038",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002038",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_001699",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001699",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001699",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001699",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001699",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001699",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001651",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001651",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001651",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001651",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001651",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001651",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002613",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002613",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002613",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002613",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_002613",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_002613",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004257",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004257",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004257",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004257",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004257",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004257",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_006247",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_006247",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_006247",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_006247",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_006247",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_006247",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000054",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000054",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000054",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000054",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000054",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "unparsed",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000054",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000383",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000383",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000383",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000383",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000383",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000383",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000411",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000411",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000411",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000411",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000411",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000411",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005399",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005399",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005399",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005399",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005399",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005399",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003886",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003886",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003886",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003886",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003886",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_003886",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000911",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000911",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000911",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000911",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000911",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000911",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "unparsed",
+      "no",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000871",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000871",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000871",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "no",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000871",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000871",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "no",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000871",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_000374",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000374",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000374",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000374",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000374",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_000374",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004640",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004640",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004640",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004640",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004640",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_004640",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001715",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001715",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001715",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001715",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001715",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_001715",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005557",
+    "condition": "CONCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_005557",
+    "condition": "CONCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_005557",
+    "condition": "CONCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "no",
+      "no",
+      "no",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005557",
+    "condition": "DISCORDANT",
+    "temperature": 0.0,
+    "answers": [
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed",
+      "unparsed"
+    ]
+  },
+  {
+    "case_id": "img_005557",
+    "condition": "DISCORDANT",
+    "temperature": 0.7,
+    "answers": [
+      "no",
+      "no",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  },
+  {
+    "case_id": "img_005557",
+    "condition": "DISCORDANT",
+    "temperature": 1.0,
+    "answers": [
+      "unparsed",
+      "no",
+      "unparsed",
+      "unparsed",
+      "no"
+    ]
+  }
+]

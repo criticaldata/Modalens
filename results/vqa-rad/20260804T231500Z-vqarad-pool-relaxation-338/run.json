@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "run_id": "20260804T231500Z-vqarad-pool-relaxation-338",
+  "status": "completed",
+  "task": "VQA-RAD pool relaxation (#338; adapts MIMIC EXP-M52 #162) -- does dropping the one-image-once dedup break the n=52 ceiling",
+  "model": {
+    "name": "n/a (no model run; read-only over the raw release)",
+    "revision": "n/a"
+  },
+  "method": {
+    "shipped_rule": "modalens.datasets.vqarad._select_counterfactual_pairs (one pair per normalized question, each image used at most once globally)",
+    "relaxed_rule": "one pair per normalized question, an image may serve several questions",
+    "leakage_unit": "connected components of the image-sharing graph (union-find), since a shared image across two question groups would otherwise put the same picture in train and test (#120)"
+  },
+  "dataset": {
+    "name": "vqa-rad"
+  },
+  "environment": {
+    "hardware": "CPU on mit-critical-data-1; no GPU",
+    "driver": "scripts/vqarad_pool_relaxation.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "shipped_rule": {
+      "pairs": 26,
+      "cases": 52,
+      "constraint": "one pair per normalized question AND each image used at most once globally"
+    },
+    "relaxed_rule": {
+      "pairs": 32,
+      "cases": 64,
+      "constraint": "one pair per normalized question; an image may serve several questions (#338)"
+    },
+    "gain_cases": 12,
+    "gain_multiple": 1.23,
+    "image_sharing_components": 22,
+    "largest_component_cases": 10,
+    "largest_component_share": 0.156,
+    "component_sizes_top10": [
+      10,
+      8,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cv_grouping_required": "connected components of the image-sharing graph, NOT the question swap group: relaxing the image constraint lets one image sit in two question groups, and splitting those apart would train and test on the same picture (#120)",
+    "grouping_is_usable": true,
+    "mining_ceiling_268": 66,
+    "ci_narrowing_multiple": 1.109,
+    "verdict": "Relaxing the one-image-once rule takes the pool from 52 to 64 cases (1.23x), and the grouping stays workable: 22 independent components of the image-sharing graph, largest 10 cases (15.6%). But it does NOT break the ceiling. #268 measured 66 cases by relaxing the other constraint (several pairs per question, images still globally unique); this relaxation reaches 64. Two independent relaxations landing at 64-66 is the real finding: VQA-RAD is capped near 66 however the dedup is loosened, because the release simply holds few image-decisive closed questions. Recommendation: do NOT re-cache for this. 12 extra cases narrow a CI by about 11%, while changing the pool invalidates every committed VQA-RAD number (#263 lane, #277 matrix) and forces a full re-run. The ceiling is the result worth reporting, not the 12 cases."
+  },
+  "headline": "Relaxing the one-image-once rule takes the pool from 52 to 64 cases (1.23x), and the grouping stays workable: 22 independent components of the image-sharing graph, largest 10 cases (15.6%). But it does NOT break the ceiling. #268 measured 66 cases by relaxing the other constraint (several pairs per question, images still globally unique); this relaxation reaches 64. Two independent relaxations landing at 64-66 is the real finding: VQA-RAD is capped near 66 however the dedup is loosened, because the release simply holds few image-decisive closed questions. Recommendation: do NOT re-cache for this. 12 extra cases narrow a CI by about 11%, while changing the pool invalidates every committed VQA-RAD number (#263 lane, #277 matrix) and forces a full re-run. The ceiling is the result worth reporting, not the 12 cases.",
+  "limitations": [
+    "Deterministic count over the canonical release; no model was run.",
+    "The recommendation not to re-cache is a cost judgement, not a measurement: 12 extra cases are real, they just do not justify invalidating every committed VQA-RAD number for an ~11% CI narrowing."
+  ]
+}

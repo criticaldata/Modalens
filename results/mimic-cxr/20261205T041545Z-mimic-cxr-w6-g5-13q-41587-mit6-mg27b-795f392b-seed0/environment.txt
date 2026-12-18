@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-05T04:15:45Z
+git_commit: 795f392b9ad14cc3101a46b1e4cfbe609fc249b0
+python: 3.12.14
+hardware: MIT ORCD NVIDIA B200 (mit_normal_gpu), bf16, 13 findings x 3,199 pairs = 41,587 trials
+torch: 2.13.0+cu130
+transformers: 5.16.1
+numpy: 2.3.5
+scipy: 1.18.1

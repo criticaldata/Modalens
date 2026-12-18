@@ -1,0 +1,10 @@
+host: brev-pzwlliwrl (brev mit-critical-data-1)
+gpu: NVIDIA H100 80GB HBM3 (CUDA_VISIBLE_DEVICES=7, leased via /home/nvidia/GPUS.txt)
+driver: 595.71.05
+python: 3.12.3
+torch: 2.13.0+cu130
+transformers: 5.14.1
+numpy: 2.5.1
+tuned-lens: pip-installed into /data/PROJECTS/modalens/.venv at run time
+code: main @ 757d8ca (PYTHONPATH tree /home/nvidia/MODALENS-main-757d8ca)
+hf cache: /data/.cache/huggingface (offline)

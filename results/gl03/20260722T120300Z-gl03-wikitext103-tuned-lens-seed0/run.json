@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "task": "GL-03 MedGemma tuned lens training",
+  "status": "completed",
+  "started_at": "2026-07-22T11:09:40Z",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "tuned_lens",
+    "prompt_version": "text-corpus-v1",
+    "answer_labels": [
+      "n/a-next-token"
+    ]
+  },
+  "dataset": {
+    "name": "Salesforce/wikitext",
+    "config": "wikitext-103-raw-v1",
+    "role": "lens_training_corpus_not_modalens_eval_dataset",
+    "train_split": "train",
+    "val_split": "validation",
+    "seed": 0,
+    "note": "Independent of VQA-RAD evaluation pairs",
+    "train_sha256": "cbd1d4387102f90b29d156e9f1f2171208e8f87d1be6f9da2e2a8c451112df55",
+    "val_sha256": "a0b6b3b235adeccd6841c34ed9d204d91c569737b6b2665fab7ec4c1155d0640",
+    "n_train_rows": 20000,
+    "n_val_rows": 256
+  },
+  "hyperparameters": {
+    "seq_len": 256,
+    "batch_size": 1,
+    "num_steps": 1000,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "train_limit": 20000,
+    "val_limit": 256
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3",
+    "cuda_visible_devices": "7"
+  },
+  "metrics": {
+    "best_val_kl": 233.3504224721823,
+    "best_step": 900,
+    "num_steps": 1000,
+    "wall_seconds": 1270.1542298530694
+  },
+  "limitations": [
+    "Bounded first training run for GL-03; scale steps/corpus after validation.",
+    "WikiText is a public text corpus for lens fitting, not a MODALENS dataset ownership claim."
+  ],
+  "finished_at": "2026-07-22T11:31:27Z",
+  "artifacts": [
+    {
+      "name": "best_lens",
+      "path": "/data/PROJECTS/modalens/runs/20260722T120300Z-gl03-wikitext103-tuned-lens-seed0/checkpoints/best",
+      "committed": false
+    },
+    {
+      "name": "train_metrics",
+      "path": "/data/PROJECTS/modalens/runs/20260722T120300Z-gl03-wikitext103-tuned-lens-seed0/metrics/train.jsonl",
+      "sha256": "624f9647a09ed6dd5bc22294187ea3d7015336d87e248e90847c351f82809c17",
+      "committed": false
+    }
+  ]
+}

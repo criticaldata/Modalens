@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T224605Z-mimic-cxr-attention-knockout-267-433c9e9-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR layer-swept attention knockout to image tokens (EXP-M61 #267): 16 layer shards, 500 cases each. Record reconstructed 2026-09-04; the run is arrays 19590819 and 19591005 of 2026-08-03.",
+  "started_at": "2026-08-03T22:46:05Z",
+  "finished_at": "2026-08-04T00:38:32Z",
+  "git_commit": "433c9e9315043e5ab0ee8a6b6478a6371199acea",
+  "command": [
+    "sbatch slurm/32-attention-knockout-sweep.sh   # arrays 19590819 (1 task) and 19591005 (15 tasks), 16 layer shards"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "prompt_version": "mimic-report-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR test split, read from $WORK/pairs/mimic_test.json, 500 cases per layer shard",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 500,
+    "seed": 0,
+    "split_policy": "Held-out test split; one shard per knocked-out layer, 500 cases each, 16 shards."
+  },
+  "environment": {
+    "hardware": "NVIDIA H100 80GB HBM3, one GPU per array task",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "32e58e82faf95515d717316f678c8da457415b4d4adbf4bf4888d77b94770937"
+  },
+  "artifacts": [
+    {
+      "name": "knockout_test_concordant_t0of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t0of16_n500.json",
+      "sha256": "07af937a351655ecb37ef4e8f2534978481142331fecbdb5d736cfbf506212d1",
+      "size_bytes": 180693,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t10of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t10of16_n500.json",
+      "sha256": "5bda111ad75935ceab67105c2bc4c77b723625c51c46c158923aac72a9fff642",
+      "size_bytes": 145390,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t11of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t11of16_n500.json",
+      "sha256": "5e89d9d49a97bf9077452951e3ab606658ceb7722dd1db95da9fe8e44498f9d6",
+      "size_bytes": 145348,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t12of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t12of16_n500.json",
+      "sha256": "20891ba7890f4b063970a8f7c82e7118f5e749909417fe11541b19abd62e6cd4",
+      "size_bytes": 145373,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t13of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t13of16_n500.json",
+      "sha256": "c57edc6cb5ac606626b5b727fc4cff2b246c32f57212256ea47acb7f6f19ee25",
+      "size_bytes": 145427,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t14of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t14of16_n500.json",
+      "sha256": "08fdc9fc7059c39af3158e8673b0282a466ff75556c19fe345c10cbc887c251b",
+      "size_bytes": 38725,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t15of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t15of16_n500.json",
+      "sha256": "0c4895011a80a88d28cf3415befe5d79728221c30da60229df0fc5b91cb94b5a",
+      "size_bytes": 38745,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t1of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t1of16_n500.json",
+      "sha256": "d8fe52ac74caaecd9efbf72f12db1851f295d427208b726af2359f90f38e32d3",
+      "size_bytes": 145357,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t2of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t2of16_n500.json",
+      "sha256": "3c8f1228e6911cc81e1f3fa361aae9d0497d83e2c3658c786e6e1d5286e2b668",
+      "size_bytes": 145357,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t3of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t3of16_n500.json",
+      "sha256": "9e6ee48b3ab44d03d41a3f1d1ba5669bec5a117447b2cb5bfdfd7923a0a3443e",
+      "size_bytes": 145381,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t4of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t4of16_n500.json",
+      "sha256": "8e59d7a96638d786a88521dfe20525248f7ddddf0c52280094a32233509cc986",
+      "size_bytes": 145423,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t5of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t5of16_n500.json",
+      "sha256": "39b1d9b669c096f4107a973db5ba26185a8d865978b1f0cc9b10e3d3a394343f",
+      "size_bytes": 145377,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t6of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t6of16_n500.json",
+      "sha256": "e6d62ac9a05d453f0c710ace78fdf4a986a58ee3850329a75a544db074df314b",
+      "size_bytes": 145401,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t7of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t7of16_n500.json",
+      "sha256": "f31d06e34f1d9ccc57ad9330919fbbe0f00e0235f273cb83c258ea6fd3fc2718",
+      "size_bytes": 145453,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t8of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t8of16_n500.json",
+      "sha256": "cfafe6f16144ee4ced23b464d4c80ce8db1212aab9fda1ce1910d5d6e20b7d65",
+      "size_bytes": 145408,
+      "committed": true
+    },
+    {
+      "name": "knockout_test_concordant_t9of16_n500.json",
+      "path": "metrics/knockout_test_concordant_t9of16_n500.json",
+      "sha256": "461eadc2e63a654f238b9817fb06a7bfc080019da123cda3de0cd1258a1502e8",
+      "size_bytes": 145420,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "32e58e82faf95515d717316f678c8da457415b4d4adbf4bf4888d77b94770937",
+      "size_bytes": 499,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_layer_shards": 16,
+    "n_cases_per_shard": 500,
+    "n_artifact_files": 16,
+    "n_layers_total": 62,
+    "n_layers_swept": 58,
+    "n_layers_missing": 4
+  },
+  "limitations": [
+    "Record reconstructed 2026-09-04, not written by the job. The run is real (arrays 19590819 and 19591005, all 16 tasks COMPLETED, logs retained) and the artifacts are the run's own outputs, but times, hardware and commit come from sacct and the job logs.",
+    "**git_commit names the preserved code, not the logged HEAD.** The job logs record repo HEAD as 4ef37759 (EXP-M61/#267) and environment.txt still quotes that line, but 4ef37759's committed tree cannot have produced these artifacts. At that tree scripts/run_attention_knockout_sweep.py is blob f27e5b0, which unwraps the decoder as getattr(model, 'language_model', model) and then .model; on medgemma-27b-it that lands on Gemma3Model and raises AttributeError: 'Gemma3Model' object has no attribute 'layers'. The first-pass logs (19583524, 19583602, 19582854) end on exactly that traceback, and #267's closing comment says all 16 original tasks failed at model load. The fix, reusing TunedLensReadout._unwrap_text_decoder, exists in one commit only: 433c9e9, 'wip: abstention regime sweep, preserved from the shared working tree', which committed that uncommitted edit on 2026-09-03. git_commit therefore names 433c9e9, the only committed tree whose script could have run. f27e5b0 is still the blob on main, so this experiment is not reproducible from main until the fix lands there.",
+    "433c9e9 is not a byte-exact reconstruction of the run-time tree either. It is a descendant of 4ef37759 by 13 commits and its parent 64ce78df is dated 2026-08-05, after this run, so its tree carries later work the run never saw. Within this lane the only difference from 4ef37759 is the 3-line decoder unwrap in run_attention_knockout_sweep.py.",
+    "Provenance depends on leftover branches. #439 was squash-merged, so none of 4ef37759, f09eb0ab and 433c9e9 is reachable from main. 4ef37759 and f09eb0ab resolve through exp/mimic-control-matrix-264-273 and wip/abstention-regime-sweep; 433c9e9 resolves through wip/abstention-regime-sweep alone. A routine branch cleanup would void this record's provenance, so the three SHAs should be tagged.",
+    "**Layer coverage is 58 of 62, not 62.** Layers 30, 31, 46 and 47 were never swept. The launcher's interleaved slicing assigns task 14 the layers 14/30/46 and task 15 the layers 15/31/47, but each of those two tasks recorded a single layer and exited clean, so the gap is silent in the outputs: shard t14 holds only L14 and t15 only L15, and both files are about 38.7 KB against about 145 KB for a 4-layer shard. Any depth-coverage claim from this arm holds over the 58 swept layers only.",
+    "**pairs_sha256 corrected 2026-09-05.** The record previously carried 48854516..., computed 2026-09-04 over the 14 committed per-finding files $WORK/pairs/mimic_test_<finding>.json, which this run never opened. All 16 shard artifacts record their input at run time as $WORK/pairs/mimic_test.json with sha256 35a7fd76..., which is the value the committed #266 modality-ablation record attests and the value the file on disk still hashes to. Both manifest_sha256 and pairs_sha256 now carry that run-attested hash; this lane has no separate manifest.",
+    "environment.txt is a reconstruction from the job logs and says so in its header. Its 'repo HEAD at run time' line quotes the log, so it still reads 4ef37759, which is what the job saw and not what its script came from.",
+    "Headline aggregation across the 16 shards is not committed here; this record commits the shard outputs the paper's coverage claim rests on, not a pooled statistic."
+  ]
+}

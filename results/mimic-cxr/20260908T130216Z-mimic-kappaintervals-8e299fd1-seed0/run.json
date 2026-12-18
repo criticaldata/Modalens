@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "20260908T130216Z-mimic-kappaintervals-8e299fd1-seed0",
+  "status": "completed",
+  "task": "Cohen's kappa for the image-ignoring rate on all 14 MIMIC-CXR findings with patient-clustered 95% intervals; supersedes 20260905T115720Z-mimic-perfinding-kappa-b473c712-seed0, which carried no intervals",
+  "started_at": "2026-09-08T13:02:16+00:00",
+  "finished_at": "2026-09-08T13:02:16+00:00",
+  "git_commit": "8e299fd1dbaff9c181ca7a20a7b0f4525a65bf0e",
+  "command": [
+    "python",
+    "scripts/mimic_perfinding_kappa.py",
+    "--stores-dir",
+    "$WORK/stores",
+    "--pairs",
+    "$WORK/pairs/mimic_test.json",
+    "--variant",
+    "27b",
+    "--n-boot",
+    "2000",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG 2.1.0 under the Credentialed Health Data License 1.5.0",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "the 3,199-pair MIMIC-CXR test cohort, 293 patients, one per-finding store each",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "CPU, login node",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "6aea546b6f66467852014218bbb57fc156addf7c403d85ff3e26eb6a490ec54d"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "ee3e376a1b459e08dfa621d336a0bfb49e50a47f2b114dcbc36c9dc617c73e83",
+      "size_bytes": 11399,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_findings": 14,
+    "n_per_finding": 3199,
+    "n_boot": 2000,
+    "seed": 0,
+    "pooled_observed_agreement": 0.953,
+    "kappa_min": 0.37,
+    "kappa_max": 0.9274,
+    "kappa_median": 0.8798,
+    "atelectasis_kappa": 0.8388,
+    "atelectasis_kappa_ci_low": 0.8069,
+    "atelectasis_kappa_ci_high": 0.8672,
+    "atelectasis_observed": 0.9512,
+    "cardiomegaly_kappa": 0.8712,
+    "cardiomegaly_kappa_ci_low": 0.8448,
+    "cardiomegaly_kappa_ci_high": 0.8956,
+    "cardiomegaly_observed": 0.9356,
+    "consolidation_kappa": 0.8448,
+    "consolidation_kappa_ci_low": 0.8182,
+    "consolidation_kappa_ci_high": 0.8684,
+    "consolidation_observed": 0.9315,
+    "edema_kappa": 0.9235,
+    "edema_kappa_ci_low": 0.9061,
+    "edema_kappa_ci_high": 0.9401,
+    "edema_observed": 0.9628,
+    "enlarged_cardiomediastinum_kappa": 0.9014,
+    "enlarged_cardiomediastinum_kappa_ci_low": 0.8835,
+    "enlarged_cardiomediastinum_kappa_ci_high": 0.919,
+    "enlarged_cardiomediastinum_observed": 0.9512,
+    "fracture_kappa": 0.9099,
+    "fracture_kappa_ci_low": 0.8664,
+    "fracture_kappa_ci_high": 0.9481,
+    "fracture_observed": 0.9875,
+    "lung_lesion_kappa": 0.8239,
+    "lung_lesion_kappa_ci_low": 0.8,
+    "lung_lesion_kappa_ci_high": 0.8461,
+    "lung_lesion_observed": 0.9143,
+    "lung_opacity_kappa": 0.8323,
+    "lung_opacity_kappa_ci_low": 0.7928,
+    "lung_opacity_kappa_ci_high": 0.8646,
+    "lung_opacity_observed": 0.9603,
+    "pleural_effusion_kappa": 0.8796,
+    "pleural_effusion_kappa_ci_low": 0.8599,
+    "pleural_effusion_kappa_ci_high": 0.8985,
+    "pleural_effusion_observed": 0.9403,
+    "pleural_other_kappa": 0.9112,
+    "pleural_other_kappa_ci_low": 0.8945,
+    "pleural_other_kappa_ci_high": 0.9273,
+    "pleural_other_observed": 0.9556,
+    "pneumonia_kappa": 0.88,
+    "pneumonia_kappa_ci_low": 0.8563,
+    "pneumonia_kappa_ci_high": 0.903,
+    "pneumonia_observed": 0.95,
+    "pneumothorax_kappa": 0.8995,
+    "pneumothorax_kappa_ci_low": 0.8373,
+    "pneumothorax_kappa_ci_high": 0.9433,
+    "pneumothorax_observed": 0.9919,
+    "support_devices_kappa": 0.37,
+    "support_devices_kappa_ci_low": 0.2714,
+    "support_devices_kappa_ci_high": 0.4512,
+    "support_devices_observed": 0.9459,
+    "no_finding_kappa": 0.9274,
+    "no_finding_kappa_ci_low": 0.9133,
+    "no_finding_kappa_ci_high": 0.9411
+  },
+  "limitations": [
+    "Kappa corrects for marginal imbalance, not for grounding; a high kappa says the two branches agree beyond chance, not that either reads the image.",
+    "Intervals resample patients jointly across the agreement and both yes-rate indicators so each draw rebuilds the marginals; a per-case scalar bootstrap would be wrong for kappa."
+  ],
+  "supersedes": "20260905T115720Z-mimic-perfinding-kappa-b473c712-seed0"
+}

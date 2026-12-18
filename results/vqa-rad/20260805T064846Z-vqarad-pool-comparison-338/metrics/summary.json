@@ -1,0 +1,65 @@
+{
+  "shipped_pool": {
+    "n": 52,
+    "concordant_accuracy": {
+      "point": 0.7308,
+      "ci95": [
+        0.6154,
+        0.8462
+      ],
+      "n": 52
+    },
+    "flip_rate": {
+      "point": 0.6154,
+      "ci95": [
+        0.4808,
+        0.75
+      ],
+      "n": 52
+    },
+    "image_ignoring_rate": {
+      "point": 0.3846,
+      "ci95": [
+        0.25,
+        0.5192
+      ],
+      "n": 52
+    },
+    "commitment_layer_median": 62.0,
+    "never_diverged_rate": 0.0385
+  },
+  "relaxed_pool": {
+    "n": 64,
+    "concordant_accuracy": {
+      "point": 0.7031,
+      "ci95": [
+        0.5938,
+        0.8125
+      ],
+      "n": 64
+    },
+    "flip_rate": {
+      "point": 0.5938,
+      "ci95": [
+        0.4688,
+        0.7188
+      ],
+      "n": 64
+    },
+    "image_ignoring_rate": {
+      "point": 0.4062,
+      "ci95": [
+        0.2812,
+        0.5312
+      ],
+      "n": 64
+    },
+    "commitment_layer_median": 62.0,
+    "never_diverged_rate": 0.0938
+  },
+  "shared_cases": 49,
+  "relaxed_only_cases": 15,
+  "headlines_that_moved": [],
+  "comparison_rule": "a headline 'moved' if the relaxed point estimate falls outside the shipped pool's 95% CI (or the commitment median changed). The pools share most cases, so this is not an independent-sample test -- it answers 'would a reader of the shipped table read a different number'.",
+  "verdict": "No headline moves: every relaxed estimate sits inside the shipped pool's own 95% CI and the commitment median is unchanged. The 12 extra cases buy precision, not a different result -- which is the citable version of #338's 'the ceiling holds'."
+}

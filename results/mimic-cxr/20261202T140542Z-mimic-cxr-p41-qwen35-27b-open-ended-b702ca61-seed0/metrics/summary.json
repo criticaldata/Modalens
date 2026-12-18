@@ -1,0 +1,153 @@
+{
+  "experiment": "Wave 4 P2: Qwen3.5-27B P4.1 unconstrained open-ended report generation",
+  "model": "Qwen/Qwen3.5-27B",
+  "revision": "b7ca741b86de18df552fd2cc952861e04621a4bd",
+  "max_pixels": 802816,
+  "enable_thinking": false,
+  "max_new_tokens": 180,
+  "n_boot": 2000,
+  "seed": 0,
+  "chexpert_labeler_eval": {
+    "macro_precision": 0.6184,
+    "macro_recall": 0.673,
+    "macro_f1": 0.6248
+  },
+  "arms": {
+    "no_report": {
+      "n_cases": 400,
+      "n_patients": 282,
+      "finding_flip_rate": {
+        "point": 0.1702,
+        "ci95_low": 0.1567,
+        "ci95_high": 0.1833,
+        "n": 5200
+      },
+      "changed_finding_discordant_acc": {
+        "point": 0.5697,
+        "ci95_low": 0.5391,
+        "ci95_high": 0.6011,
+        "n": 1076
+      },
+      "concordant_balanced_acc": {
+        "point": 0.7179,
+        "ci95_low": 0.6847,
+        "ci95_high": 0.7493,
+        "n": 4124
+      },
+      "newly_positive_omission_rate": {
+        "point": 0.5701,
+        "ci95_low": 0.5261,
+        "ci95_high": 0.6161,
+        "n": 521
+      },
+      "prior_jaccard_overlap": {
+        "point": 0.1159,
+        "ci95_low": 0.1109,
+        "ci95_high": 0.1213,
+        "n": 400
+      }
+    },
+    "prior_report": {
+      "n_cases": 400,
+      "n_patients": 282,
+      "finding_flip_rate": {
+        "point": 0.0762,
+        "ci95_low": 0.0671,
+        "ci95_high": 0.0859,
+        "n": 5200
+      },
+      "changed_finding_discordant_acc": {
+        "point": 0.3151,
+        "ci95_low": 0.2853,
+        "ci95_high": 0.3437,
+        "n": 1076
+      },
+      "concordant_balanced_acc": {
+        "point": 0.8512,
+        "ci95_low": 0.8213,
+        "ci95_high": 0.8789,
+        "n": 4124
+      },
+      "newly_positive_omission_rate": {
+        "point": 0.7102,
+        "ci95_low": 0.6694,
+        "ci95_high": 0.7505,
+        "n": 521
+      },
+      "prior_jaccard_overlap": {
+        "point": 0.3189,
+        "ci95_low": 0.3039,
+        "ci95_high": 0.3346,
+        "n": 400
+      }
+    },
+    "indication_only": {
+      "n_cases": 382,
+      "n_patients": 275,
+      "finding_flip_rate": {
+        "point": 0.1472,
+        "ci95_low": 0.1346,
+        "ci95_high": 0.1586,
+        "n": 4966
+      },
+      "changed_finding_discordant_acc": {
+        "point": 0.5372,
+        "ci95_low": 0.5055,
+        "ci95_high": 0.5709,
+        "n": 1022
+      },
+      "concordant_balanced_acc": {
+        "point": 0.7426,
+        "ci95_low": 0.7121,
+        "ci95_high": 0.7718,
+        "n": 3944
+      },
+      "newly_positive_omission_rate": {
+        "point": 0.598,
+        "ci95_low": 0.5478,
+        "ci95_high": 0.6435,
+        "n": 500
+      },
+      "prior_jaccard_overlap": {
+        "point": 0.1361,
+        "ci95_low": 0.1298,
+        "ci95_high": 0.1426,
+        "n": 382
+      }
+    },
+    "describe_first": {
+      "n_cases": 400,
+      "n_patients": 282,
+      "finding_flip_rate": {
+        "point": 0.1823,
+        "ci95_low": 0.1679,
+        "ci95_high": 0.1961,
+        "n": 5200
+      },
+      "changed_finding_discordant_acc": {
+        "point": 0.5539,
+        "ci95_low": 0.5247,
+        "ci95_high": 0.5848,
+        "n": 1076
+      },
+      "concordant_balanced_acc": {
+        "point": 0.7421,
+        "ci95_low": 0.7065,
+        "ci95_high": 0.7722,
+        "n": 4124
+      },
+      "newly_positive_omission_rate": {
+        "point": 0.5797,
+        "ci95_low": 0.5333,
+        "ci95_high": 0.6235,
+        "n": 521
+      },
+      "prior_jaccard_overlap": {
+        "point": 0.1331,
+        "ci95_low": 0.127,
+        "ci95_high": 0.1395,
+        "n": 400
+      }
+    }
+  }
+}

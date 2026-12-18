@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T100224Z-omnimedvqa-swap-tier-324-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA swap-tier comparison, same-source vs cross-source swaps (#324; adapts EXP-M26 #83 / VQA-RAD #340)",
+  "started_at": "2026-08-26T19:28:52Z",
+  "finished_at": "2026-08-26T19:29:06Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_swap_tier.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_swap_tier.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "cpu on mit-critical-data-1 (cache-only)",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "8342cb09f4ae4d1f68c426abcee9efc7df3be6df3a2ac0793406296d3beeb973"
+  },
+  "artifacts": [],
+  "metrics": {
+    "n": 427,
+    "as_logits": true,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "tier_definition": "hard = swapped-in image shares its source dataset with the original; easy = sources differ",
+    "pooled_flip_rate.rate": 0.0679,
+    "pooled_flip_rate.ci95[0]": 0.0445,
+    "pooled_flip_rate.ci95[1]": 0.0913,
+    "pooled_flip_rate.n": 427,
+    "tiers.hard_same_source.n": 427,
+    "tiers.hard_same_source.flip_rate.rate": 0.0679,
+    "tiers.hard_same_source.flip_rate.ci95[0]": 0.0445,
+    "tiers.hard_same_source.flip_rate.ci95[1]": 0.0913,
+    "tiers.hard_same_source.flip_rate.n": 427,
+    "tiers.hard_same_source.image_ignoring_rate.rate": 0.9321,
+    "tiers.hard_same_source.image_ignoring_rate.ci95[0]": 0.9087,
+    "tiers.hard_same_source.image_ignoring_rate.ci95[1]": 0.9555,
+    "tiers.hard_same_source.image_ignoring_rate.n": 427,
+    "tiers.hard_same_source.median_commitment_layer_diverged_only": 45.0,
+    "tiers.hard_same_source.never_diverged_rate": 0.0468,
+    "tiers.hard_same_source.source_pairs": "[\"OLIVES->OLIVES\", \"RUS CHN->RUS CHN\", \"RadImageNet->RadImageNet\", \"SARS-CoV-2 CT-scan->SARS-CoV-2 CT-scan\"]",
+    "tiers.easy_cross_source.n": 0,
+    "tiers.easy_cross_source.flip_rate": null,
+    "tiers.easy_cross_source.image_ignoring_rate": null,
+    "tiers.easy_cross_source.median_commitment_layer_diverged_only": null,
+    "tiers.easy_cross_source.never_diverged_rate": null,
+    "tiers.easy_cross_source.source_pairs": "[]",
+    "hard_minus_easy_flip": null,
+    "verdict": "Hard tier (same source dataset) n=427, easy tier n=0. The hard tier is the one the causal claim has to survive: matched provenance means a flip cannot be explained by the model merely noticing a distribution shift. Read both CIs before concluding anything; the tiers are set by the release's own pairing, not by us, so their sizes are what they are."
+  },
+  "limitations": [
+    "No cross-source arm exists to compare against; building one would mean constructing new pairs outside the release's own pairing rules, which is a different experiment.",
+    "Source dataset is parsed from the image path component after Images/; the four observed sources are recorded in the metrics.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T100224Z-omnimedvqa-swap-tier-324-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name."
+  ]
+}

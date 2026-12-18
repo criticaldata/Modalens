@@ -1,0 +1,11 @@
+# Captured from inside the job, 2026-09-18.
+scheduler: SLURM job 23044558, restarts 0
+partition: mit_preemptable   gres: gpu:h100:1   mem: 100G   time: 04:00:00
+gpu: NVIDIA H100 80GB HBM3, 81559 MiB
+node: node2641
+window: 2026-09-18T22:48:36Z to 2026-09-18T23:43:14Z (this job; per-cell windows in the cell JSONs)
+repo HEAD at run time: b12cad0b1e86a0f9badf42829a86f95967ea022d (worktree /orcd/scratch/orcd/011/sebasmos/modalens-wt/llavamed, branch exp/llava-med-family)
+launcher: slurm/74-llava-med-family.sh (ARM=llavamed)
+driver flags: --arch llava_med --answer-instruction --generate 8 --max-pixels 802816
+model cache: /home/sebasmos/orcd/pool/.huggingface/hub/models----orcd--pool--005--sebasmos--modalens-runs--hf-converted--llava-med-v1.5-mistral-7b-hf/snapshots/91bb16c122001ddc9cf1fd36ce1dae09448943a2
+python 3.11.15 torch 2.10.0+cu128 transformers 5.3.0 fla False torchvision False

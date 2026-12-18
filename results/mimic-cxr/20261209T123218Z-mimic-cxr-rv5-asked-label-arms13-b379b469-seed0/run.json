@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T123218Z-mimic-cxr-rv5-asked-label-arms13-b379b469-seed0",
+  "status": "completed",
+  "task": "Asked-finding-label pack: changed accuracy, balanced changed accuracy, unchanged accuracy and flips for every MedGemma-27B arm on the 13-question cohort, and the 400-case decoding baselines",
+  "started_at": "2026-12-09T12:32:18.130585+00:00",
+  "finished_at": "2026-12-09T12:32:23.390637+00:00",
+  "git_commit": "b379b4696b87f2fed86b37f1d78168b26f38a1ba",
+  "command": [
+    "python",
+    "scripts/run_rv5_asked_label_pack.py",
+    "arms13",
+    "--write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "generated answer parsed as yes or no (greedy 8 tokens); margins from the first-position yes and no token-family mass",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "explicit Yes/No answer instruction; existing per-trial outputs re-aggregated, no new model calls",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json (the combined manifest) split per finding into $WORK/pairs/mimic_test_<finding>.json for the 14 driver calls; every shard carries the same 3,199 pairs and 293 patients as the manifest, only the asked question differs. Per-finding sha256 values are recorded as non-committed artifacts below (pairs_<finding>).",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm; 14 CheXpert finding questions per pair give the 44,786-trial all-14 unit."
+  },
+  "environment": {
+    "hardware": "MIT ORCD CPU node, no GPU",
+    "gpu_ids": [],
+    "capture_file": "environment.txt",
+    "capture_sha256": "c3d4f5c477ed8853cb926b99df1e2ec040193ff2da494862e8f4a48864d48c88"
+  },
+  "artifacts": [
+    {
+      "name": "metrics/summary.json",
+      "path": "results/mimic-cxr/20261209T123218Z-mimic-cxr-rv5-asked-label-arms13-b379b469-seed0/metrics/summary.json",
+      "sha256": "b5a5d86c9e49d0df6e0cb2495c5ba2f8b9177ceef5353bf8ce347331aa9986fd",
+      "size_bytes": 72073,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "results/mimic-cxr/20261209T123218Z-mimic-cxr-rv5-asked-label-arms13-b379b469-seed0/inputs.sha256",
+      "sha256": "1381759a60013ded2bb528e3e6913acd98c468634389759a5fef0adb55590fd1",
+      "size_bytes": 14181,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "full_changed_acc": 0.347552,
+    "full_balanced_changed_acc": 0.3482,
+    "no_report_changed_acc": 0.54741,
+    "no_report_balanced_changed_acc": 0.548041,
+    "mit2_changed_acc": 0.526757,
+    "mit2_balanced_changed_acc": 0.524969,
+    "mit3b_changed_acc": 0.48161,
+    "mit3b_balanced_changed_acc": 0.482104,
+    "stale_prior_changed_acc": 0.36497,
+    "stale_prior_balanced_changed_acc": 0.365523,
+    "lora_full_changed_acc": 0.522457,
+    "lora_full_balanced_changed_acc": 0.523001,
+    "lora_no_report_changed_acc": 0.569154,
+    "lora_no_report_balanced_changed_acc": 0.569895,
+    "mit2_fallback_changed_acc": 0.515684,
+    "mit2_fallback_balanced_changed_acc": 0.516309,
+    "flag_full_changed_acc": 0.257146,
+    "flag_full_balanced_changed_acc": 0.202436,
+    "flag_no_report_changed_acc": 0.415568,
+    "flag_no_report_balanced_changed_acc": 0.371285,
+    "flag_mit2_changed_acc": 0.384883,
+    "flag_mit2_balanced_changed_acc": 0.345843,
+    "flag_mit3b_changed_acc": 0.36586,
+    "flag_mit3b_balanced_changed_acc": 0.319397,
+    "flag_stale_prior_changed_acc": 0.257267,
+    "flag_stale_prior_balanced_changed_acc": 0.203509,
+    "flag_lora_full_changed_acc": 0.439827,
+    "flag_lora_full_balanced_changed_acc": 0.39103,
+    "flag_lora_no_report_changed_acc": 0.555374,
+    "flag_lora_no_report_balanced_changed_acc": 0.459321,
+    "flag_mit2_fallback_changed_acc": 0.379072,
+    "flag_mit2_fallback_balanced_changed_acc": 0.338658
+  },
+  "limitations": [
+    "Labels are report-derived CheXpert labels of each study; accuracy against them is not accuracy against clinician ground truth.",
+    "The 400-case decoding baselines use a one-question design in which the stored flag already is the asked question's label; they are reported for completeness and are unchanged.",
+    "Re-analysis of saved per-trial outputs; no model was run. Aggregate statistics only, no patient, study or image identifiers are written.",
+    "Two labels for the swapped image are scored. The asked-finding label is primary. The pairs-record flag is the one the Wave 5 to Wave 7 drivers read and is kept only to reconcile with numbers already in the manuscript.",
+    "Post hoc analysis requested in review, not part of the frozen pre-specification (CONTRIBUTING section 13)."
+  ]
+}

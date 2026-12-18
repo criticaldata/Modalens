@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T064310Z-vqa-rad-preprocessing-ablation-cbed86d-seed0",
+  "status": "completed",
+  "task": "VQA-RAD image preprocessing / resolution ablation (#348; mirrors MIMIC EXP-M45 #100)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "fresh forward pass, final-token yes/no logits; binary answer space, chance 0.5",
+    "mimic_counterpart": "#100",
+    "sharding": "device_map=auto with max_memory sized from real free GPU memory; the box is shared"
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n": 52,
+    "note": "52-case pool; ceiling 64-66 whichever dedup is loosened (#268/#338)"
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1, model sharded across free cards",
+    "driver": "scripts/vqarad_preprocessing_ablation.py",
+    "capture_file": "environment.txt"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 52,
+    "sizes_px": [
+      896,
+      448,
+      224,
+      112,
+      56
+    ],
+    "reference_px": 896,
+    "ladder": [
+      {
+        "px": 896,
+        "n": 52,
+        "accuracy": {
+          "point": 0.7308,
+          "lo": 0.6154,
+          "hi": 0.8462
+        },
+        "answer_change_vs_reference": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "image_ignoring_rate": {
+          "point": 0.3846,
+          "lo": 0.25,
+          "hi": 0.5192
+        }
+      },
+      {
+        "px": 448,
+        "n": 52,
+        "accuracy": {
+          "point": 0.6923,
+          "lo": 0.5577,
+          "hi": 0.8077
+        },
+        "answer_change_vs_reference": {
+          "point": 0.0385,
+          "lo": 0.0,
+          "hi": 0.0962
+        },
+        "image_ignoring_rate": {
+          "point": 0.4615,
+          "lo": 0.3269,
+          "hi": 0.5962
+        }
+      },
+      {
+        "px": 224,
+        "n": 52,
+        "accuracy": {
+          "point": 0.6538,
+          "lo": 0.5192,
+          "hi": 0.7885
+        },
+        "answer_change_vs_reference": {
+          "point": 0.1154,
+          "lo": 0.0385,
+          "hi": 0.2115
+        },
+        "image_ignoring_rate": {
+          "point": 0.5385,
+          "lo": 0.4038,
+          "hi": 0.6731
+        }
+      },
+      {
+        "px": 112,
+        "n": 52,
+        "accuracy": {
+          "point": 0.6923,
+          "lo": 0.5577,
+          "hi": 0.8077
+        },
+        "answer_change_vs_reference": {
+          "point": 0.1923,
+          "lo": 0.0962,
+          "hi": 0.3077
+        },
+        "image_ignoring_rate": {
+          "point": 0.5385,
+          "lo": 0.4038,
+          "hi": 0.6731
+        }
+      },
+      {
+        "px": 56,
+        "n": 52,
+        "accuracy": {
+          "point": 0.5962,
+          "lo": 0.4615,
+          "hi": 0.7308
+        },
+        "answer_change_vs_reference": {
+          "point": 0.25,
+          "lo": 0.1346,
+          "hi": 0.3654
+        },
+        "image_ignoring_rate": {
+          "point": 0.7115,
+          "lo": 0.5962,
+          "hi": 0.8269
+        }
+      }
+    ],
+    "accuracy_drop_reference_minus_coarsest": {
+      "point": 0.1346,
+      "lo": 0.0,
+      "hi": 0.2692
+    },
+    "verdict": "inconclusive at n=52: accuracy drops 0.135 from 896px to 56px, but the CI [0.000, 0.269] includes zero. Neither 'resolution is load-bearing' nor 'the model reads no detail' is supported -- the ladder is directionally down and the lane cannot resolve it"
+  },
+  "headline": "inconclusive at n=52: accuracy drops 0.135 from 896px to 56px, but the CI [0.000, 0.269] includes zero. Neither 'resolution is load-bearing' nor 'the model reads no detail' is supported -- the ladder is directionally down and the lane cannot resolve it",
+  "limitations": [
+    "RE-RUN under a NEW run_id per CONTRIBUTING's immutable-run-ID rule; supersedes 20260804T034753Z-vqarad-preprocessing-ablation-348, whose metrics came off the pre-#388 double-normed readout. started_at is null because this record was reconstructed after the fact -- the run predates scripts/run_record.py, which now writes the record before the work.",
+    "RE-RUN 2026-08-05 after #382. The first version read head(norm(hidden_states[-1])), which double-norms, and concluded 'accuracy falls from 896px to 56px: resolution is load-bearing'. That conclusion is retracted -- the drop's CI now includes zero.",
+    "The verdict logic was also wrong and is fixed. It was two-way ('CI spans zero' -> 'flat'), so a bootstrap lower bound landing exactly on 0.0 flipped the headline to 'the model reads no fine detail at all' while accuracy still went 0.7308 -> 0.5962 down the ladder. With 52 paired binary differences the bootstrap is discrete enough for that to happen, and a knife-edge quantile should not pick a conclusion. Three-way now: falls / genuinely flat (under one case) / inconclusive.",
+    "The honest reading at this n: the ladder is directionally down (0.7308 at 896px to 0.5962 at 56px, and image-ignoring climbs 0.3846 -> 0.7115 alongside it) but the paired drop cannot be separated from zero. Neither 'resolution is load-bearing' nor 'the model reads no detail' is supported; this arm needs more cases than VQA-RAD has to resolve.",
+    "n=52 hard ceiling (#268/#338); read the CI width, not the point estimate."
+  ],
+  "supersedes": "20260804T034753Z-vqarad-preprocessing-ablation-348",
+  "finished_at": "2026-08-05T06:43:10Z",
+  "started_at": null
+}

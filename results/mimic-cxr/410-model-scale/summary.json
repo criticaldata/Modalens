@@ -1,0 +1,96 @@
+{
+  "task": "EXP-M56 MIMIC model-scale ablation, MedGemma-4B vs 27B (#410)",
+  "n": 3199,
+  "pool": "the 3199-case MIMIC atelectasis test cohort, identical case set in both stores",
+  "depth_convention": "relative depth = commitment layer / n_layers; absolute indices are not comparable across 34 vs 62 decoder layers",
+  "commitment_statistic": "modalens.trajectory.partition_commitment: never-diverged excluded, still-apart entered at n_layers (#241)",
+  "models": [
+    {
+      "model": "google/medgemma-4b-it",
+      "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_4b.npz",
+      "n_layers": 34,
+      "n": 3199,
+      "readout_is_logits": true,
+      "commitment_layer_median_absolute": 25.0,
+      "commitment_depth_relative": {
+        "point": 0.7353,
+        "ci95": [
+          0.7353,
+          0.7353
+        ],
+        "n": 1332
+      },
+      "n_never_diverged": 1867,
+      "n_still_apart": 442,
+      "n_reconverged": 890,
+      "reconverged_rate": {
+        "point": 0.2782,
+        "ci95": [
+          0.2629,
+          0.2938
+        ],
+        "n": 3199
+      },
+      "never_diverged_rate": 0.5836,
+      "median_is_saturated_at_ceiling": false,
+      "ceiling_sentinel_fraction": 0.1382,
+      "ceiling_sentinel_fraction_of_diverged": 0.3318,
+      "zero_sentinel_fraction": 0.5836,
+      "image_ignoring_rate": {
+        "point": 0.9344,
+        "ci95": [
+          0.9256,
+          0.9428
+        ],
+        "n": 3199
+      }
+    },
+    {
+      "model": "google/medgemma-27b-it",
+      "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+      "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_atelectasis_test_n3199_27b.npz",
+      "n_layers": 62,
+      "n": 3199,
+      "readout_is_logits": true,
+      "commitment_layer_median_absolute": 62.0,
+      "commitment_depth_relative": {
+        "point": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1230
+      },
+      "n_never_diverged": 1969,
+      "n_still_apart": 722,
+      "n_reconverged": 508,
+      "reconverged_rate": {
+        "point": 0.1588,
+        "ci95": [
+          0.146,
+          0.1713
+        ],
+        "n": 3199
+      },
+      "never_diverged_rate": 0.6155,
+      "median_is_saturated_at_ceiling": true,
+      "ceiling_sentinel_fraction": 0.2257,
+      "ceiling_sentinel_fraction_of_diverged": 0.587,
+      "zero_sentinel_fraction": 0.6155,
+      "image_ignoring_rate": {
+        "point": 0.9512,
+        "ci95": [
+          0.9434,
+          0.9584
+        ],
+        "n": 3199
+      }
+    }
+  ],
+  "cis_overlap": false,
+  "median_saturated_at_ceiling": [
+    "google/medgemma-27b-it"
+  ],
+  "verdict": "NOT TESTABLE as specified on this lane, the same outcome as #342. The commitment median is pinned at the ceiling for google/medgemma-27b-it: most cases never diverge at all (google/medgemma-4b-it 1867/3199 never-diverged; google/medgemma-27b-it 1969/3199 never-diverged); among the minority that do diverge, the direction differs by arm (google/medgemma-4b-it 442 still-apart vs 890 reconverged (more reconverge); google/medgemma-27b-it 722 still-apart vs 508 reconverged (more stay apart)), and partition_commitment maps a still-apart case to n_layers by construction, which alone is enough to pin the median. Any agreement between the two relative depths is the mapping, not the model. Sentinel fractions, which are the diagnostic rather than the exact median-equals-ceiling test: google/medgemma-4b-it 33.18% of its diverged cases at the ceiling (13.82% of all cases) and 58.36% never diverged; google/medgemma-27b-it 58.70% of its diverged cases at the ceiling (22.57% of all cases) and 61.55% never diverged. Whether a fraction-based bar should replace exact equality as the trigger is a cross-lane convention call, not this driver's to make. NOTE: google/medgemma-4b-it, google/medgemma-27b-it has a zero-width interval, meaning every bootstrap resample returned the same median. That is a discrete-median artefact, not precision; read it as 'the median is stable at this value'."
+}

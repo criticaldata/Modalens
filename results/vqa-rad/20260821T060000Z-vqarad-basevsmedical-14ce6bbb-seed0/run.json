@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "20260821T060000Z-vqarad-basevsmedical-14ce6bbb-seed0",
+  "status": "completed",
+  "task": "#341 base Gemma-3-27B vs MedGemma-27B on VQA-RAD",
+  "started_at": "2026-08-21T06:00:00Z",
+  "finished_at": "2026-08-21T06:00:00Z",
+  "git_commit": "14ce6bbbe3bebbfd2ec622aacc766983d0caa950",
+  "command": [
+    "scripts/base_vs_medical.py",
+    "--lane",
+    "vqa-rad"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "source": "/data/DATASETS/VQA-RAD",
+    "manifest_sha256": "a64422ebf49e21ff2bc4d3592aca29eddfb14a9124d4e530a2f4df1691634096",
+    "pairs_sha256": "afaad0f768fa1e505947c910dbd12a51009e7ca8a84da4eadb86767608cf3f8e",
+    "n_cases": 52,
+    "seed": 0,
+    "split_policy": "full admissible pool, no split"
+  },
+  "environment": {
+    "hardware": "brev H100 80GB (GPU 7) on mit-critical-data-1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "ab71458c586019f1dd062a7c15504f0e20508021e7e11e99860f3e8a9496a342"
+  },
+  "artifacts": [
+    {
+      "name": "pairs.json",
+      "path": "results/vqa-rad/20260821T060000Z-vqarad-basevsmedical-14ce6bbb-seed0/pairs.json",
+      "sha256": "afaad0f768fa1e505947c910dbd12a51009e7ca8a84da4eadb86767608cf3f8e",
+      "size_bytes": 11052,
+      "committed": true
+    },
+    {
+      "name": "per_case.json",
+      "path": "results/vqa-rad/20260821T060000Z-vqarad-basevsmedical-14ce6bbb-seed0/per_case.json",
+      "sha256": "9dec435a535817523b498fa396357dcb9d5c9b292d525d52e1d8180b2a19029b",
+      "size_bytes": 7186,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/vqa-rad/20260821T060000Z-vqarad-basevsmedical-14ce6bbb-seed0/summary.json",
+      "sha256": "0e63e5516fb3dde1a9f09d3f1287d3905b7ae8ac1ec7f0d02e4f46a696fa361c",
+      "size_bytes": 3060,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "image_ignoring_medical": 0.3846,
+    "image_ignoring_base": 0.7692,
+    "paired_diff": -0.3846,
+    "mcnemar_exact_p": 2e-06,
+    "confounded": false
+  },
+  "limitations": [
+    "Base arm clears the majority baseline (0.5769 > 0.5000) but its accuracy CI still covers chance; the two competence floors disagree on this lane and the result should not be quoted without saying which floor it rests on.",
+    "n=52 is the whole admissible pool; one case is ~2pp on any rate."
+  ]
+}

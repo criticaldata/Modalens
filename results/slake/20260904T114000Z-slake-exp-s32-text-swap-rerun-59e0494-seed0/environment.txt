@@ -1,0 +1,7 @@
+# GPU run completed on Brev
+# host: mit-critical-data-1
+# physical GPU: 3 (CUDA_VISIBLE_DEVICES=3; runner device cuda:0)
+# model: google/medgemma-27b-it @ 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f
+# driver: scripts/run_slake_exp_s32_text_swap.py
+# source cache: /data/PROJECTS/modalens/runs/20260724T094047Z-slake-full-logit-seed0/slake_full.npz
+readout: out.logits

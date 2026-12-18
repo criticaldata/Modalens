@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "run_id": "20260811T105315Z-mimic-nonlinear-direction-4cadae9c-seed0",
+  "status": "completed",
+  "task": "EXP-M54 #408: is weak steering an artefact of using a linear direction? Four arms at layer 20 (difference-of-means, linear-probe weights, MLP-gradient nonlinear analogue, magnitude-matched random null) over a sub-saturation scale grid.",
+  "started_at": "2026-08-11T06:53:15-04:00",
+  "finished_at": "2026-08-11T07:46:51-04:00",
+  "git_commit": "4cadae9c8781040e0844556599907f28a4c4b2cf",
+  "command": [
+    "python3",
+    "scripts/nonlinear_steering_direction.py",
+    "--train-store",
+    "$WORK/stores/mimic_train_atelectasis_resid_bf16.npz",
+    "--manifest",
+    "$WORK/manifests/mimic_train_atelectasis.csv",
+    "--pairs",
+    "$WORK/pairs/mimic_test_atelectasis.json",
+    "--test-manifest",
+    "$WORK/manifests/mimic_test_atelectasis.csv",
+    "--layer",
+    "20",
+    "--scales",
+    "0.03125",
+    "0.0625",
+    "0.125",
+    "0.25",
+    "0.5",
+    "--sample",
+    "500",
+    "--seed",
+    "0",
+    "--out",
+    "results/mimic-cxr/408-nonlinear-direction/summary.json"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "out.logits directly, uncalibrated logit lens, never head(norm(hidden_states[-1])) per #382/#388/#390",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "mimic-perfinding-v1: Report {FINDINGS+IMPRESSION} then Question: Does this chest X-ray show {finding}?",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG, atelectasis per-finding cohort, read in place under DUA",
+    "manifest_sha256": "e289dfddea1973f5b4dd9c2117c2d4f32692d76a5bb89232014cd95dfdaf5be5",
+    "pairs_sha256": "e5b6b6c4cd6f3ed5e9bb3eed4eb5872beb35d2bbb732aa8ec96d336f07efd1b5",
+    "n_cases": 500,
+    "seed": 0,
+    "split_policy": "directions fitted on the TRAIN store, steered cases drawn from the disjoint TEST pairs; probe generalisation gated on a patient-grouped held-out split of TRAIN"
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "5540b33c1c7e03a11cbfc3c7a19552a4e813fec6ce1fa4da528f2cd65e56afeb"
+  },
+  "artifacts": [
+    {
+      "name": "directions.json",
+      "path": "results/mimic-cxr/408-nonlinear-direction/directions.json",
+      "sha256": "6d76996bbb011d14f4f34dea039515805eda86a1e4af1dfb8380e7668c4272c9",
+      "size_bytes": 1641,
+      "committed": true
+    },
+    {
+      "name": "summary.json",
+      "path": "results/mimic-cxr/408-nonlinear-direction/summary.json",
+      "sha256": "aa19c86c99d87980c54bc53aac500037b2dd366a9ada59d9c66710f4a9f91b0a",
+      "size_bytes": 15742,
+      "committed": true
+    },
+    {
+      "name": "summary_coarse_grid_superseded.json",
+      "path": "results/mimic-cxr/408-nonlinear-direction/summary_coarse_grid_superseded.json",
+      "sha256": "5af52b5057a99c59ff686b425419905f41ace3a5767b56d9a2dcc3c47514e7be",
+      "size_bytes": 9830,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "layer": 20,
+    "holdout_auroc_linear": 0.6742,
+    "holdout_auroc_mlp": 0.704,
+    "best_D3_selective_readable": 0.0492,
+    "best_D1_selective_readable": 0.016,
+    "best_null_selective_readable": 0.01,
+    "D3_clears_null_readable": false,
+    "max_degradation_any_arm": 0.5096,
+    "layer20_median_residual_norm": 12373.3
+  },
+  "limitations": [
+    "NOT INTERPRETABLE on the full grid: D3's selective flip oscillates in sign, and the top two scales (0.25x, 0.5x) collapse with degradation up to 0.510, so nothing measured there is steering.",
+    "On the readable sub-grid (0.03125x to 0.125x) no direction clears the magnitude-matched random null: best D3 0.0492 against a null of 0.010, a 0.0392 margin against a required 0.05.",
+    "D3 does separate from D1 at 0.125x without collapsing, so the nonlinear direction is not worse than difference-of-means below saturation. #93's lower-bound caveat is therefore NOT retired by this run; the question is undecidable at this layer because nothing steers selectively here.",
+    "Single layer (20) and a single finding (atelectasis). Whether a better injection layer exists is #407's question.",
+    "The run-time git HEAD was echoed to a SLURM .out file in a worktree that has since been removed, so git_commit here is the commit the artifacts and scoring code are committed at, not a capture from inside the job."
+  ]
+}

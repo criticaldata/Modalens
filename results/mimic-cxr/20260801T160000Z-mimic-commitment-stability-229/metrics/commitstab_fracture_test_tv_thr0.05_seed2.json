@@ -1,0 +1,43 @@
+{
+  "issue": 229,
+  "task": "MIMIC commitment-layer seed + subsample stability",
+  "store": "/orcd/pool/005/sebasmos/modalens-runs/stores/perfinding_fracture_test_n3199_27b.npz",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "readout_method": "logit_lens",
+  "n_cases": 3199,
+  "n_layers": 62,
+  "n_diverged": 1035,
+  "threshold": 0.05,
+  "metric": "tv",
+  "n_resamples": 200,
+  "seed": 2,
+  "observed": {
+    "median_commitment_layer_diverged_only": 56.0,
+    "never_diverged_rate": 0.6764613941856831,
+    "image_ignoring_rate": 0.9874960925289152
+  },
+  "bands": {
+    "median_commitment_layer_diverged_only": {
+      "point": 56.0,
+      "ci_low": 56.0,
+      "ci_high": 59.0,
+      "sign_stable": true,
+      "ci_width": 3.0
+    },
+    "never_diverged_rate": {
+      "point": 0.6767739918724601,
+      "ci_low": 0.662035010940919,
+      "ci_high": 0.6886839637386684,
+      "sign_stable": true,
+      "ci_width": 0.02664895279774937
+    },
+    "image_ignoring_rate": {
+      "point": 0.9874960925289152,
+      "ci_low": 0.9834323226008127,
+      "ci_high": 0.9912550797124101,
+      "sign_stable": true,
+      "ci_width": 0.007822757111597411
+    }
+  }
+}

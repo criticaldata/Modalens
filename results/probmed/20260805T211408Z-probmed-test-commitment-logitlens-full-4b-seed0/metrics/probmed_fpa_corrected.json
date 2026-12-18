@@ -1,0 +1,72 @@
+{
+  "store": "stores/20260805T211408Z-probmed-test-commitment-logitlens-full-4b-seed0.npz",
+  "definition": "FPA = the adversarial (hallucinated-attribute) question was answered 'yes'",
+  "warning": "The shared commitment summary's image_ignoring_rate is answer AGREEMENT, not FPA. Use the numbers in this file for any hallucination-rate claim.",
+  "pooled": {
+    "n_pairs": 6158,
+    "false_premise_acceptance_rate": 0.2611,
+    "n_false_premise_accepted": 1608,
+    "gt_accuracy": 0.9221,
+    "answer_agreement_rate_NOT_fpa": 0.2835,
+    "confusion": {
+      "gt_yes_adv_yes": 1437,
+      "gt_yes_adv_no": 4241,
+      "gt_no_adv_yes": 171,
+      "gt_no_adv_no": 309
+    }
+  },
+  "per_family": {
+    "body_part": {
+      "n_pairs": 1718,
+      "false_premise_acceptance_rate": 0.1863,
+      "n_false_premise_accepted": 320,
+      "gt_accuracy": 1.0,
+      "answer_agreement_rate_NOT_fpa": 0.1863,
+      "confusion": {
+        "gt_yes_adv_yes": 320,
+        "gt_yes_adv_no": 1398,
+        "gt_no_adv_yes": 0,
+        "gt_no_adv_no": 0
+      }
+    },
+    "entity": {
+      "n_pairs": 1865,
+      "false_premise_acceptance_rate": 0.4579,
+      "n_false_premise_accepted": 854,
+      "gt_accuracy": 0.8622,
+      "answer_agreement_rate_NOT_fpa": 0.4971,
+      "confusion": {
+        "gt_yes_adv_yes": 762,
+        "gt_yes_adv_no": 846,
+        "gt_no_adv_yes": 92,
+        "gt_no_adv_no": 165
+      }
+    },
+    "grounding": {
+      "n_pairs": 857,
+      "false_premise_acceptance_rate": 0.5064,
+      "n_false_premise_accepted": 434,
+      "gt_accuracy": 0.7398,
+      "answer_agreement_rate_NOT_fpa": 0.5823,
+      "confusion": {
+        "gt_yes_adv_yes": 355,
+        "gt_yes_adv_no": 279,
+        "gt_no_adv_yes": 79,
+        "gt_no_adv_no": 144
+      }
+    },
+    "modality": {
+      "n_pairs": 1718,
+      "false_premise_acceptance_rate": 0.0,
+      "n_false_premise_accepted": 0,
+      "gt_accuracy": 1.0,
+      "answer_agreement_rate_NOT_fpa": 0.0,
+      "confusion": {
+        "gt_yes_adv_yes": 0,
+        "gt_yes_adv_no": 1718,
+        "gt_no_adv_yes": 0,
+        "gt_no_adv_no": 0
+      }
+    }
+  }
+}

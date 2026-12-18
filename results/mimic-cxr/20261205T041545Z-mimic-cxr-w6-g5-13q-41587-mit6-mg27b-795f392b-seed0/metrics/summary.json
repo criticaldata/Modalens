@@ -1,0 +1,663 @@
+{
+  "experiment": "Wave 6 G5 Full 13-Question 41,587-Trial MedGemma-27B + MIT-6 Evaluation",
+  "model": "google/medgemma-27b-it",
+  "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+  "eval_protocol": "13q_full",
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "consolidation",
+    "edema",
+    "enlarged_cardiomediastinum",
+    "fracture",
+    "lung_lesion",
+    "lung_opacity",
+    "pleural_effusion",
+    "pleural_other",
+    "pneumonia",
+    "pneumothorax",
+    "support_devices"
+  ],
+  "n_trials": 41587,
+  "n_patients": 293,
+  "n_boot": 2000,
+  "seed": 0,
+  "readouts": {
+    "generated": {
+      "mit6_full": {
+        "n_trials": 41587,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.27975088368961454,
+          "low": 0.2619958634937124,
+          "high": 0.29867600932867244
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2882079949372429,
+          "low": 0.26575672218414653,
+          "high": 0.3139634005465701
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.27266298342541434,
+          "low": 0.2539963612357643,
+          "high": 0.29090787477435215
+        },
+        "concordant_accuracy": {
+          "point": 0.6647990958713059,
+          "low": 0.6395467239258956,
+          "high": 0.6902596395381915
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7442802962675177,
+          "low": 0.7337186435977604,
+          "high": 0.754875355541164
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4398270224659846,
+          "low": 0.40993888198538525,
+          "high": 0.4672829696772621
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": -0.0,
+          "low": -0.0,
+          "high": 0.0
+        }
+      },
+      "mit6_no_report": {
+        "n_trials": 41587,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.2734267920263544,
+          "low": 0.2520497356577149,
+          "high": 0.2977693894212232
+        },
+        "changed_label_flip_rate": {
+          "point": 0.26600569560172976,
+          "low": 0.24136598943789692,
+          "high": 0.29301810837667497
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.279646408839779,
+          "low": 0.25746205221263035,
+          "high": 0.30346611602695356
+        },
+        "concordant_accuracy": {
+          "point": 0.4885420924808233,
+          "low": 0.45811727754498843,
+          "high": 0.5213664045108287
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6418020062108083,
+          "low": 0.6287203803793938,
+          "high": 0.655680906082067
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5553739057061492,
+          "low": 0.5235154345094853,
+          "high": 0.585944828394522
+        },
+        "delta_vs_full": {
+          "point": -0.006324091663260145,
+          "low": -0.02053374784108324,
+          "high": 0.00829112243129271
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "family": {
+      "mit6_full": {
+        "n_trials": 41587,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.28448794094308316,
+          "low": 0.2661495124593716,
+          "high": 0.3043112272133836
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2884189431494568,
+          "low": 0.26646733971082226,
+          "high": 0.3144184570287124
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.28119337016574586,
+          "low": 0.2615006628193631,
+          "high": 0.30025965046524217
+        },
+        "concordant_accuracy": {
+          "point": 0.6281049366388535,
+          "low": 0.6015945195862258,
+          "high": 0.6548193400310606
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7298537694358371,
+          "low": 0.7181251494981424,
+          "high": 0.7419185139119119
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.47036177618394687,
+          "low": 0.4398385654835487,
+          "high": 0.4987364321891739
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": -0.0,
+          "low": -0.0,
+          "high": 0.0
+        }
+      },
+      "mit6_no_report": {
+        "n_trials": 41587,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.2634958039772044,
+          "low": 0.24143490373191126,
+          "high": 0.28853519823386625
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2549309144604999,
+          "low": 0.2301757972385211,
+          "high": 0.2829874938241561
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.27067403314917127,
+          "low": 0.2476961106692012,
+          "high": 0.29549737215979777
+        },
+        "concordant_accuracy": {
+          "point": 0.46363046144227765,
+          "low": 0.43359788178168873,
+          "high": 0.4966204809683071
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6326200958794159,
+          "low": 0.6192256758968404,
+          "high": 0.6472044161185023
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5728298702668495,
+          "low": 0.5409704629450836,
+          "high": 0.603028067358864
+        },
+        "delta_vs_full": {
+          "point": -0.02099213696587876,
+          "low": -0.03473725687297558,
+          "high": -0.0061803661668775505
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    }
+  },
+  "directional_pooled_generated": {
+    "n_neg_to_pos": 14516,
+    "n_pos_to_neg": 4446,
+    "mit6_full_neg_to_pos_sensitivity": {
+      "point": 0.48291540369247726,
+      "ci95_low": 0.4383344249712615,
+      "ci95_high": 0.5273675991835363,
+      "n": 14516,
+      "n_clusters": 249
+    },
+    "mit6_no_report_neg_to_pos_sensitivity": {
+      "point": 0.6401901350234225,
+      "ci95_low": 0.5873166520830297,
+      "ci95_high": 0.6905519498475865,
+      "n": 14516,
+      "n_clusters": 249
+    },
+    "mit6_full_pos_to_neg_specificity": {
+      "point": 0.29914529914529914,
+      "ci95_low": 0.2596664438214178,
+      "ci95_high": 0.341706244144959,
+      "n": 4446,
+      "n_clusters": 270
+    }
+  },
+  "per_finding_generated": {
+    "atelectasis": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1081,
+      "n_pos_to_neg": 527,
+      "full_flip_rate": {
+        "point": 0.29477961863082214,
+        "ci95_low": 0.2710045868515518,
+        "ci95_high": 0.321228037206692,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.4921369102682701,
+        "ci95_low": 0.4330579434090523,
+        "ci95_high": 0.55,
+        "n": 1081,
+        "n_clusters": 236
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.7086031452358927,
+        "ci95_low": 0.6502258773647723,
+        "ci95_high": 0.7683203967616452,
+        "n": 1081,
+        "n_clusters": 236
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.34724857685009486,
+        "ci95_low": 0.2875209500286685,
+        "ci95_high": 0.41006554054574734,
+        "n": 527,
+        "n_clusters": 182
+      }
+    },
+    "cardiomegaly": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 990,
+      "n_pos_to_neg": 590,
+      "full_flip_rate": {
+        "point": 0.26852141294154425,
+        "ci95_low": 0.23697841551534957,
+        "ci95_high": 0.29929641540874036,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.5111111111111111,
+        "ci95_low": 0.44853264348964517,
+        "ci95_high": 0.5753146745944405,
+        "n": 990,
+        "n_clusters": 232
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.4898989898989899,
+        "ci95_low": 0.42717321924283574,
+        "ci95_high": 0.5567979054833975,
+        "n": 990,
+        "n_clusters": 232
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.28135593220338984,
+        "ci95_low": 0.22154707938764143,
+        "ci95_high": 0.34888069162302077,
+        "n": 590,
+        "n_clusters": 174
+      }
+    },
+    "consolidation": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1231,
+      "n_pos_to_neg": 150,
+      "full_flip_rate": {
+        "point": 0.350109409190372,
+        "ci95_low": 0.32310563770782713,
+        "ci95_high": 0.3773948075620282,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.49634443541835904,
+        "ci95_low": 0.4464791576288527,
+        "ci95_high": 0.5463611082223759,
+        "n": 1231,
+        "n_clusters": 246
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.7514216084484159,
+        "ci95_low": 0.693720523042228,
+        "ci95_high": 0.806622189298605,
+        "n": 1231,
+        "n_clusters": 246
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.3466666666666667,
+        "ci95_low": 0.27388535031847133,
+        "ci95_high": 0.4306569343065693,
+        "n": 150,
+        "n_clusters": 85
+      }
+    },
+    "edema": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1046,
+      "n_pos_to_neg": 442,
+      "full_flip_rate": {
+        "point": 0.2381994373241638,
+        "ci95_low": 0.20907661740830413,
+        "ci95_high": 0.26591516382778563,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.4101338432122371,
+        "ci95_low": 0.3485532870008997,
+        "ci95_high": 0.4721269424131626,
+        "n": 1046,
+        "n_clusters": 242
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.5688336520076482,
+        "ci95_low": 0.5039223626885682,
+        "ci95_high": 0.6328784958865435,
+        "n": 1046,
+        "n_clusters": 242
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.26018099547511314,
+        "ci95_low": 0.19742124317538173,
+        "ci95_high": 0.33244798086714183,
+        "n": 442,
+        "n_clusters": 139
+      }
+    },
+    "enlarged_cardiomediastinum": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1240,
+      "n_pos_to_neg": 100,
+      "full_flip_rate": {
+        "point": 0.3419818693341669,
+        "ci95_low": 0.31313064086099723,
+        "ci95_high": 0.3710972614492225,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.5435483870967742,
+        "ci95_low": 0.4849413376160545,
+        "ci95_high": 0.6015257241941118,
+        "n": 1240,
+        "n_clusters": 249
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.6112903225806452,
+        "ci95_low": 0.5443130791161797,
+        "ci95_high": 0.6757644354455897,
+        "n": 1240,
+        "n_clusters": 249
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.56,
+        "ci95_low": 0.45452441077441075,
+        "ci95_high": 0.6632702119309262,
+        "n": 100,
+        "n_clusters": 69
+      }
+    },
+    "fracture": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1247,
+      "n_pos_to_neg": 72,
+      "full_flip_rate": {
+        "point": 0.08596436386370741,
+        "ci95_low": 0.06976657925608999,
+        "ci95_high": 0.1027041006523765,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.10264635124298316,
+        "ci95_low": 0.07932480081826011,
+        "ci95_high": 0.1274360056336881,
+        "n": 1247,
+        "n_clusters": 248
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.27506014434643145,
+        "ci95_low": 0.23241358539523677,
+        "ci95_high": 0.3180730681346074,
+        "n": 1247,
+        "n_clusters": 248
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.5833333333333334,
+        "ci95_low": 0.4626865671641791,
+        "ci95_high": 0.6933387096774194,
+        "n": 72,
+        "n_clusters": 44
+      }
+    },
+    "lung_lesion": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1243,
+      "n_pos_to_neg": 99,
+      "full_flip_rate": {
+        "point": 0.25633010315723664,
+        "ci95_low": 0.23283559821111877,
+        "ci95_high": 0.28073716510723834,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.3411102172164119,
+        "ci95_low": 0.2996465915435765,
+        "ci95_high": 0.3869296657381615,
+        "n": 1243,
+        "n_clusters": 247
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.6637168141592921,
+        "ci95_low": 0.6033021754376315,
+        "ci95_high": 0.7250712015920943,
+        "n": 1243,
+        "n_clusters": 247
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.42424242424242425,
+        "ci95_low": 0.322299676607977,
+        "ci95_high": 0.5529474342928661,
+        "n": 99,
+        "n_clusters": 59
+      }
+    },
+    "lung_opacity": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 970,
+      "n_pos_to_neg": 727,
+      "full_flip_rate": {
+        "point": 0.2857142857142857,
+        "ci95_low": 0.25271786123472106,
+        "ci95_high": 0.31826588628762537,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.7206185567010309,
+        "ci95_low": 0.6625594855305467,
+        "ci95_high": 0.7765335905935978,
+        "n": 970,
+        "n_clusters": 235
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.7989690721649485,
+        "ci95_low": 0.7463256684257459,
+        "ci95_high": 0.8496898314479454,
+        "n": 970,
+        "n_clusters": 235
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.2640990371389271,
+        "ci95_low": 0.2099965233881163,
+        "ci95_high": 0.32064031187454073,
+        "n": 727,
+        "n_clusters": 199
+      }
+    },
+    "pleural_effusion": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 893,
+      "n_pos_to_neg": 663,
+      "full_flip_rate": {
+        "point": 0.257267896217568,
+        "ci95_low": 0.22398993806461748,
+        "ci95_high": 0.29257239107721716,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.6752519596864501,
+        "ci95_low": 0.6117883735928705,
+        "ci95_high": 0.7405541488071941,
+        "n": 893,
+        "n_clusters": 225
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.734602463605823,
+        "ci95_low": 0.6732148574993122,
+        "ci95_high": 0.7974530656820427,
+        "n": 893,
+        "n_clusters": 225
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.17345399698340874,
+        "ci95_low": 0.13103978016091314,
+        "ci95_high": 0.21936069917953419,
+        "n": 663,
+        "n_clusters": 160
+      }
+    },
+    "pleural_other": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1249,
+      "n_pos_to_neg": 53,
+      "full_flip_rate": {
+        "point": 0.3238512035010941,
+        "ci95_low": 0.2935774342580631,
+        "ci95_high": 0.35508021482636803,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.5148118494795837,
+        "ci95_low": 0.4556618231501733,
+        "ci95_high": 0.5715451034757688,
+        "n": 1249,
+        "n_clusters": 249
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.6805444355484388,
+        "ci95_low": 0.617646447606474,
+        "ci95_high": 0.7411342937495343,
+        "n": 1249,
+        "n_clusters": 249
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.6037735849056604,
+        "ci95_low": 0.4358974358974359,
+        "ci95_high": 0.7451146560319042,
+        "n": 53,
+        "n_clusters": 25
+      }
+    },
+    "pneumonia": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1179,
+      "n_pos_to_neg": 254,
+      "full_flip_rate": {
+        "point": 0.355423569865583,
+        "ci95_low": 0.32876266355799305,
+        "ci95_high": 0.3817223366125219,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.5241730279898219,
+        "ci95_low": 0.4711154513888889,
+        "ci95_high": 0.5751535991949797,
+        "n": 1179,
+        "n_clusters": 246
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.7591178965224766,
+        "ci95_low": 0.7044384916005149,
+        "ci95_high": 0.8087193562914218,
+        "n": 1179,
+        "n_clusters": 246
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.4881889763779528,
+        "ci95_low": 0.412243435008412,
+        "ci95_high": 0.5669333946893002,
+        "n": 254,
+        "n_clusters": 117
+      }
+    },
+    "pneumothorax": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 1235,
+      "n_pos_to_neg": 79,
+      "full_flip_rate": {
+        "point": 0.29352922788371366,
+        "ci95_low": 0.2689929906535579,
+        "ci95_high": 0.31846069887154205,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.4388663967611336,
+        "ci95_low": 0.3934915625593768,
+        "ci95_high": 0.48465105276438264,
+        "n": 1235,
+        "n_clusters": 248
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.6720647773279352,
+        "ci95_low": 0.6136242007228246,
+        "ci95_high": 0.7271287826928524,
+        "n": 1235,
+        "n_clusters": 248
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.27848101265822783,
+        "ci95_low": 0.15582129138467166,
+        "ci95_high": 0.4307692307692308,
+        "n": 79,
+        "n_clusters": 36
+      }
+    },
+    "support_devices": {
+      "n_trials": 3199,
+      "n_neg_to_pos": 912,
+      "n_pos_to_neg": 690,
+      "full_flip_rate": {
+        "point": 0.2850890903407315,
+        "ci95_low": 0.25323751287592655,
+        "ci95_high": 0.31859672607364364,
+        "n": 3199,
+        "n_clusters": 293
+      },
+      "full_neg_to_pos_sensitivity": {
+        "point": 0.6589912280701754,
+        "ci95_low": 0.6004362239448225,
+        "ci95_high": 0.7128152251221473,
+        "n": 912,
+        "n_clusters": 237
+      },
+      "no_report_neg_to_pos_sensitivity": {
+        "point": 0.6469298245614035,
+        "ci95_low": 0.5851721689740859,
+        "ci95_high": 0.7027166568742655,
+        "n": 912,
+        "n_clusters": 237
+      },
+      "full_pos_to_neg_specificity": {
+        "point": 0.27391304347826084,
+        "ci95_low": 0.2216046547103547,
+        "ci95_high": 0.3294127434667711,
+        "n": 690,
+        "n_clusters": 162
+      }
+    }
+  }
+}

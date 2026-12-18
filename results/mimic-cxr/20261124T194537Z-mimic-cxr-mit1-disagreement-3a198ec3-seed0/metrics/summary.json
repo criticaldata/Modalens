@@ -1,0 +1,1514 @@
+{
+  "experiment": "P1.1 MIT-1 Two-Pass Image-First Disagreement Flag",
+  "prespec_commit": "3a198ec3b6927c234f89003a434daa659227d27f",
+  "readout": "generated",
+  "n_boot": 2000,
+  "seed": 0,
+  "n_patients": 293,
+  "primary_13q": {
+    "n_trials": 41587,
+    "n_label_changed": 18962,
+    "n_label_unchanged": 22625,
+    "flag_rate_discordant": {
+      "n": 41587,
+      "num": 10626,
+      "point": 0.2555125399764349,
+      "low": 0.24638372676621376,
+      "high": 0.26365593303076373
+    },
+    "flag_rate_concordant_false_alarm": {
+      "n": 41587,
+      "num": 9153,
+      "point": 0.2200928174669969,
+      "low": 0.21269163357504775,
+      "high": 0.22696497636114255
+    },
+    "flag_rate_changed_sensitivity": {
+      "n": 18962,
+      "num": 4950,
+      "point": 0.2610484126147031,
+      "low": 0.24927378113368368,
+      "high": 0.27234005072469136
+    },
+    "flag_rate_unchanged_discordant_fa": {
+      "n": 22625,
+      "num": 5676,
+      "point": 0.2508729281767956,
+      "low": 0.2413894524040733,
+      "high": 0.2597404092866585
+    },
+    "anchored_error_capture_sensitivity": {
+      "n": 14086,
+      "num": 3977,
+      "point": 0.28233707227033933,
+      "low": 0.266297835994335,
+      "high": 0.2979531969661402
+    },
+    "all_full_error_capture_sensitivity": {
+      "n": 14086,
+      "num": 3977,
+      "point": 0.28233707227033933,
+      "low": 0.266297835994335,
+      "high": 0.2979531969661402
+    },
+    "silent_error_rate_baseline_changed": {
+      "n": 18962,
+      "num": 14086,
+      "point": 0.742854129311254,
+      "low": 0.7297753030162394,
+      "high": 0.7566703987425698
+    },
+    "silent_error_rate_after_mit1_changed": {
+      "n": 18962,
+      "num": 10109,
+      "point": 0.5331188693175826,
+      "low": 0.5161481188692802,
+      "high": 0.5507595053565467
+    },
+    "concordant_accuracy_full": {
+      "n": 41587,
+      "num": 29994,
+      "point": 0.7212350013225287,
+      "low": 0.7088858838049458,
+      "high": 0.7342468423881827
+    },
+    "concordant_accuracy_image_only": {
+      "n": 41587,
+      "num": 25807,
+      "point": 0.6205545002043908,
+      "low": 0.6061393678878731,
+      "high": 0.6359103279028434
+    },
+    "discordant_accuracy_full_changed": {
+      "n": 18962,
+      "num": 4876,
+      "point": 0.2571458706887459,
+      "low": 0.2433296012574302,
+      "high": 0.27022469698376056
+    },
+    "discordant_accuracy_image_only_changed": {
+      "n": 18962,
+      "num": 7880,
+      "point": 0.41556797806138596,
+      "low": 0.39903068814239107,
+      "high": 0.4318764280347152
+    },
+    "silent_error_relative_reduction": {
+      "point": 0.2823370722703393,
+      "low": 0.266297835994335,
+      "high": 0.2979531969661402
+    }
+  },
+  "sensitivity_all14": {
+    "n_trials": 44786,
+    "n_label_changed": 21283,
+    "n_label_unchanged": 23503,
+    "flag_rate_discordant": {
+      "n": 44786,
+      "num": 11947,
+      "point": 0.26675746885187335,
+      "low": 0.2575412679063757,
+      "high": 0.27519573247360557
+    },
+    "flag_rate_concordant_false_alarm": {
+      "n": 44786,
+      "num": 10181,
+      "point": 0.22732550350555977,
+      "low": 0.21943118305794362,
+      "high": 0.23427339031569805
+    },
+    "flag_rate_changed_sensitivity": {
+      "n": 21283,
+      "num": 5878,
+      "point": 0.2761828689564441,
+      "low": 0.264296590411712,
+      "high": 0.2875394915358238
+    },
+    "flag_rate_unchanged_discordant_fa": {
+      "n": 23503,
+      "num": 6069,
+      "point": 0.25822235459303067,
+      "low": 0.24858343889934306,
+      "high": 0.26695543797587595
+    },
+    "anchored_error_capture_sensitivity": {
+      "n": 15240,
+      "num": 4476,
+      "point": 0.2937007874015748,
+      "low": 0.2778343869551506,
+      "high": 0.30928067555662464
+    },
+    "all_full_error_capture_sensitivity": {
+      "n": 15240,
+      "num": 4476,
+      "point": 0.2937007874015748,
+      "low": 0.2778343869551506,
+      "high": 0.30928067555662464
+    },
+    "silent_error_rate_baseline_changed": {
+      "n": 21283,
+      "num": 15240,
+      "point": 0.7160644645961566,
+      "low": 0.7046933936275537,
+      "high": 0.7279495513265664
+    },
+    "silent_error_rate_after_mit1_changed": {
+      "n": 21283,
+      "num": 10764,
+      "point": 0.5057557675139783,
+      "low": 0.4905326869784859,
+      "high": 0.5215934217252873
+    },
+    "concordant_accuracy_full": {
+      "n": 44786,
+      "num": 31520,
+      "point": 0.7037913633724825,
+      "low": 0.6921987963454143,
+      "high": 0.7161195804116919
+    },
+    "concordant_accuracy_image_only": {
+      "n": 44786,
+      "num": 27555,
+      "point": 0.6152592327959631,
+      "low": 0.6034497222543738,
+      "high": 0.62794876570227
+    },
+    "discordant_accuracy_full_changed": {
+      "n": 21283,
+      "num": 6043,
+      "point": 0.2839355354038434,
+      "low": 0.2720504486734337,
+      "high": 0.2953066063724464
+    },
+    "discordant_accuracy_image_only_changed": {
+      "n": 21283,
+      "num": 9117,
+      "point": 0.42837006061175587,
+      "low": 0.41441677987795467,
+      "high": 0.44222865513482257
+    },
+    "silent_error_relative_reduction": {
+      "point": 0.2937007874015748,
+      "low": 0.2778343869551506,
+      "high": 0.30928067555662464
+    }
+  },
+  "per_finding": {
+    "Atelectasis": {
+      "n_trials": 3199,
+      "n_label_changed": 1608,
+      "n_label_unchanged": 1591,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 1187,
+        "point": 0.37105345420443886,
+        "low": 0.3330021231794389,
+        "high": 0.41533618043521453
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 1191,
+        "point": 0.37230384495154734,
+        "low": 0.3362605633052592,
+        "high": 0.41544131150770963
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1608,
+        "num": 531,
+        "point": 0.3302238805970149,
+        "low": 0.29126345914578794,
+        "high": 0.373315041610994
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1591,
+        "num": 656,
+        "point": 0.41231929604022627,
+        "low": 0.36573592835182095,
+        "high": 0.462405979421519
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1055,
+        "num": 522,
+        "point": 0.4947867298578199,
+        "low": 0.4428997020854022,
+        "high": 0.546437927663734
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1055,
+        "num": 522,
+        "point": 0.4947867298578199,
+        "low": 0.4428997020854022,
+        "high": 0.546437927663734
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1608,
+        "num": 1055,
+        "point": 0.6560945273631841,
+        "low": 0.6301914597972055,
+        "high": 0.6829272608012705
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1608,
+        "num": 533,
+        "point": 0.3314676616915423,
+        "low": 0.29877789780593195,
+        "high": 0.3646546967139136
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 1953,
+        "point": 0.6105032822757112,
+        "low": 0.5841081614048979,
+        "high": 0.6409940212802933
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 788,
+        "point": 0.24632697718036886,
+        "low": 0.2204867062879254,
+        "high": 0.2709897377775243
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1608,
+        "num": 553,
+        "point": 0.3439054726368159,
+        "low": 0.3170727391987296,
+        "high": 0.36980854020279447
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1608,
+        "num": 1066,
+        "point": 0.6629353233830846,
+        "low": 0.6302854004694546,
+        "high": 0.6950640465473528
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.4947867298578199,
+        "low": 0.4428997020854022,
+        "high": 0.546437927663734
+      }
+    },
+    "Cardiomegaly": {
+      "n_trials": 3199,
+      "n_label_changed": 1580,
+      "n_label_unchanged": 1619,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 788,
+        "point": 0.24632697718036886,
+        "low": 0.21733474381356913,
+        "high": 0.2754160047729043
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 689,
+        "point": 0.2153798061894342,
+        "low": 0.19096086085647032,
+        "high": 0.2406646445689432
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1580,
+        "num": 422,
+        "point": 0.2670886075949367,
+        "low": 0.23154344794016607,
+        "high": 0.30286847740454514
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1619,
+        "num": 366,
+        "point": 0.22606547251389747,
+        "low": 0.19532838057690619,
+        "high": 0.25818695489325266
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1164,
+        "num": 344,
+        "point": 0.29553264604810997,
+        "low": 0.2535498933838647,
+        "high": 0.33585283018867923
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1164,
+        "num": 344,
+        "point": 0.29553264604810997,
+        "low": 0.2535498933838647,
+        "high": 0.33585283018867923
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1580,
+        "num": 1164,
+        "point": 0.7367088607594937,
+        "low": 0.7107580130307403,
+        "high": 0.7639117496142537
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1580,
+        "num": 820,
+        "point": 0.5189873417721519,
+        "low": 0.4848659060165853,
+        "high": 0.5550831955044536
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 2379,
+        "point": 0.7436698968427634,
+        "low": 0.7147445929689309,
+        "high": 0.7722121284398676
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2054,
+        "point": 0.6420756486402001,
+        "low": 0.6086321838414194,
+        "high": 0.6752667273708121
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1580,
+        "num": 416,
+        "point": 0.26329113924050634,
+        "low": 0.2360882503857463,
+        "high": 0.2892419869692597
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1580,
+        "num": 682,
+        "point": 0.4316455696202532,
+        "low": 0.39640623043135714,
+        "high": 0.46419770120099907
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.29553264604811,
+        "low": 0.2535498933838647,
+        "high": 0.33585283018867923
+      }
+    },
+    "Consolidation": {
+      "n_trials": 3199,
+      "n_label_changed": 1381,
+      "n_label_unchanged": 1818,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 984,
+        "point": 0.30759612378868395,
+        "low": 0.2722719967482397,
+        "high": 0.3408466991718377
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 806,
+        "point": 0.251953735542357,
+        "low": 0.22295457117609627,
+        "high": 0.27877135115364743
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1381,
+        "num": 452,
+        "point": 0.3272990586531499,
+        "low": 0.28326732990929204,
+        "high": 0.3706851363950197
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1818,
+        "num": 532,
+        "point": 0.29262926292629265,
+        "low": 0.255754505070338,
+        "high": 0.326705248649865
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1183,
+        "num": 379,
+        "point": 0.32037193575655115,
+        "low": 0.27263152554530956,
+        "high": 0.3671621205735476
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1183,
+        "num": 379,
+        "point": 0.32037193575655115,
+        "low": 0.27263152554530956,
+        "high": 0.3671621205735476
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1381,
+        "num": 1183,
+        "point": 0.8566256335988415,
+        "low": 0.8296111954838878,
+        "high": 0.8838574035932255
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1381,
+        "num": 804,
+        "point": 0.5821868211440985,
+        "low": 0.535297374197179,
+        "high": 0.6309859224524283
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 2616,
+        "point": 0.8177555486089403,
+        "low": 0.7899773126150421,
+        "high": 0.8448015784150195
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2276,
+        "point": 0.7114723351047202,
+        "low": 0.6785613367893261,
+        "high": 0.748683433619445
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1381,
+        "num": 198,
+        "point": 0.14337436640115858,
+        "low": 0.11614259640677452,
+        "high": 0.1703888045161121
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1381,
+        "num": 504,
+        "point": 0.36495293265749457,
+        "low": 0.31821023736177173,
+        "high": 0.40981856332596833
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.3203719357565512,
+        "low": 0.27263152554530956,
+        "high": 0.3671621205735476
+      }
+    },
+    "Edema": {
+      "n_trials": 3199,
+      "n_label_changed": 1488,
+      "n_label_unchanged": 1711,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 1005,
+        "point": 0.31416067521100344,
+        "low": 0.28335603311743424,
+        "high": 0.345071622575931
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 699,
+        "point": 0.2185057830572054,
+        "low": 0.19595551351056684,
+        "high": 0.24143957092656226
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1488,
+        "num": 510,
+        "point": 0.34274193548387094,
+        "low": 0.30562608073955844,
+        "high": 0.37805856001983035
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1711,
+        "num": 495,
+        "point": 0.28930450029222676,
+        "low": 0.2517169225731305,
+        "high": 0.3235030304248625
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1285,
+        "num": 456,
+        "point": 0.354863813229572,
+        "low": 0.3138451882845188,
+        "high": 0.3944499322336431
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1285,
+        "num": 456,
+        "point": 0.354863813229572,
+        "low": 0.3138451882845188,
+        "high": 0.3944499322336431
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1488,
+        "num": 1285,
+        "point": 0.8635752688172043,
+        "low": 0.8402711914431096,
+        "high": 0.8873243893742201
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1488,
+        "num": 829,
+        "point": 0.5571236559139785,
+        "low": 0.5192692141411362,
+        "high": 0.5984153351003052
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 2659,
+        "point": 0.8311972491403563,
+        "low": 0.810157284893934,
+        "high": 0.8533224407273754
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2298,
+        "point": 0.7183494842138168,
+        "low": 0.6875179532695812,
+        "high": 0.7506129957429232
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1488,
+        "num": 203,
+        "point": 0.1364247311827957,
+        "low": 0.11267561062577999,
+        "high": 0.1597288085568903
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1488,
+        "num": 605,
+        "point": 0.40658602150537637,
+        "low": 0.3663358438587956,
+        "high": 0.44500556487677045
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.35486381322957194,
+        "low": 0.3138451882845188,
+        "high": 0.3944499322336431
+      }
+    },
+    "Enlarged Cardiomediastinum": {
+      "n_trials": 3199,
+      "n_label_changed": 1340,
+      "n_label_unchanged": 1859,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 833,
+        "point": 0.2603938730853392,
+        "low": 0.2291645916334661,
+        "high": 0.29250976362818465
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 735,
+        "point": 0.22975929978118162,
+        "low": 0.20159188960079846,
+        "high": 0.2567008928571428
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1340,
+        "num": 321,
+        "point": 0.23955223880597015,
+        "low": 0.2047970708429892,
+        "high": 0.2745949535504004
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1859,
+        "num": 512,
+        "point": 0.27541689080150616,
+        "low": 0.240862064111252,
+        "high": 0.30909137433702427
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 849,
+        "num": 154,
+        "point": 0.18138987043580684,
+        "low": 0.14317338825808817,
+        "high": 0.22115678484107576
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 849,
+        "num": 154,
+        "point": 0.18138987043580684,
+        "low": 0.14317338825808817,
+        "high": 0.22115678484107576
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1340,
+        "num": 849,
+        "point": 0.6335820895522388,
+        "low": 0.5770602806951738,
+        "high": 0.6925024546827795
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1340,
+        "num": 695,
+        "point": 0.5186567164179104,
+        "low": 0.46058646629862815,
+        "high": 0.5785160858832518
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 2043,
+        "point": 0.6386370740856517,
+        "low": 0.5915800184025275,
+        "high": 0.688102812159893
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2194,
+        "point": 0.6858393247889966,
+        "low": 0.6390015479876161,
+        "high": 0.732097344110505
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1340,
+        "num": 491,
+        "point": 0.3664179104477612,
+        "low": 0.30749754531722057,
+        "high": 0.4229397193048262
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1340,
+        "num": 478,
+        "point": 0.3567164179104478,
+        "low": 0.30566574672006697,
+        "high": 0.4083362676056338
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.18138987043580687,
+        "low": 0.14317338825808817,
+        "high": 0.22115678484107576
+      }
+    },
+    "Fracture": {
+      "n_trials": 3199,
+      "n_label_changed": 1319,
+      "n_label_unchanged": 1880,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 283,
+        "point": 0.08846514535792435,
+        "low": 0.06912105312913594,
+        "high": 0.11032977515080003
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 288,
+        "point": 0.09002813379180995,
+        "low": 0.07039682659127312,
+        "high": 0.11255162025850486
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1319,
+        "num": 141,
+        "point": 0.1068991660348749,
+        "low": 0.07868326539407762,
+        "high": 0.13790459293993412
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1880,
+        "num": 142,
+        "point": 0.07553191489361702,
+        "low": 0.05652266747991214,
+        "high": 0.09692581435909434
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1264,
+        "num": 98,
+        "point": 0.07753164556962025,
+        "low": 0.05612553418024299,
+        "high": 0.10240844928889425
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1264,
+        "num": 98,
+        "point": 0.07753164556962025,
+        "low": 0.05612553418024299,
+        "high": 0.10240844928889425
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1319,
+        "num": 1264,
+        "point": 0.9583017437452616,
+        "low": 0.9407033057054741,
+        "high": 0.9730834717152284
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1319,
+        "num": 1166,
+        "point": 0.8840030326004549,
+        "low": 0.8516313342768408,
+        "high": 0.9135516630221318
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 3070,
+        "point": 0.9596748984057518,
+        "low": 0.9476847368500279,
+        "high": 0.9705889475583582
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2986,
+        "point": 0.9334166927164739,
+        "low": 0.9149147504474381,
+        "high": 0.948986462276479
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1319,
+        "num": 55,
+        "point": 0.04169825625473844,
+        "low": 0.026916528284771653,
+        "high": 0.05929669429452582
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1319,
+        "num": 110,
+        "point": 0.08339651250947688,
+        "low": 0.06196467215536586,
+        "high": 0.10844461934260856
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.07753164556962026,
+        "low": 0.05612553418024299,
+        "high": 0.10240844928889425
+      }
+    },
+    "Lung Lesion": {
+      "n_trials": 3199,
+      "n_label_changed": 1342,
+      "n_label_unchanged": 1857,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 1316,
+        "point": 0.4113785557986871,
+        "low": 0.37666766367402044,
+        "high": 0.44636840955657325
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 1176,
+        "point": 0.3676148796498906,
+        "low": 0.336147128245476,
+        "high": 0.40043403550495704
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1342,
+        "num": 555,
+        "point": 0.4135618479880775,
+        "low": 0.36688139427884126,
+        "high": 0.4570677091581666
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1857,
+        "num": 761,
+        "point": 0.4098007539041465,
+        "low": 0.37577958901176217,
+        "high": 0.44456172636909225
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 880,
+        "num": 494,
+        "point": 0.5613636363636364,
+        "low": 0.4938743705516841,
+        "high": 0.6247092010229602
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 880,
+        "num": 494,
+        "point": 0.5613636363636364,
+        "low": 0.4938743705516841,
+        "high": 0.6247092010229602
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1342,
+        "num": 880,
+        "point": 0.6557377049180327,
+        "low": 0.6136517420078175,
+        "high": 0.6986366984843496
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1342,
+        "num": 386,
+        "point": 0.28763040238450077,
+        "low": 0.24132858108302419,
+        "high": 0.3390129494684566
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 1889,
+        "point": 0.5904970303219756,
+        "low": 0.5506508970088279,
+        "high": 0.6313246204895048
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 1107,
+        "point": 0.34604563926226944,
+        "low": 0.3022587996554281,
+        "high": 0.39367107141549834
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1342,
+        "num": 462,
+        "point": 0.3442622950819672,
+        "low": 0.3013633015156502,
+        "high": 0.3863482579921825
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1342,
+        "num": 895,
+        "point": 0.6669150521609538,
+        "low": 0.6132142156244306,
+        "high": 0.7163596759216938
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.5613636363636363,
+        "low": 0.4938743705516841,
+        "high": 0.6247092010229602
+      }
+    },
+    "Lung Opacity": {
+      "n_trials": 3199,
+      "n_label_changed": 1697,
+      "n_label_unchanged": 1502,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 654,
+        "point": 0.20443888715223507,
+        "low": 0.17378082082205434,
+        "high": 0.23633611627718926
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 573,
+        "point": 0.17911847452328852,
+        "low": 0.1562462577486616,
+        "high": 0.20366570221286995
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1697,
+        "num": 372,
+        "point": 0.21921037124337064,
+        "low": 0.18392100942010198,
+        "high": 0.257413561545429
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1502,
+        "num": 282,
+        "point": 0.1877496671105193,
+        "low": 0.15682351728236313,
+        "high": 0.22102756946482138
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1056,
+        "num": 333,
+        "point": 0.3153409090909091,
+        "low": 0.26673064304461946,
+        "high": 0.36507935328501634
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1056,
+        "num": 333,
+        "point": 0.3153409090909091,
+        "low": 0.26673064304461946,
+        "high": 0.36507935328501634
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1697,
+        "num": 1056,
+        "point": 0.6222746022392457,
+        "low": 0.5881329244939991,
+        "high": 0.6555222078450452
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1697,
+        "num": 723,
+        "point": 0.4260459634649381,
+        "low": 0.3906827370742465,
+        "high": 0.46293197437171074
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 1709,
+        "point": 0.5342294467020944,
+        "low": 0.5061187080797416,
+        "high": 0.5645451644480313
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 1278,
+        "point": 0.3994998437011566,
+        "low": 0.3692153489414166,
+        "high": 0.4298347865367733
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1697,
+        "num": 641,
+        "point": 0.37772539776075426,
+        "low": 0.3444777921549547,
+        "high": 0.4118670755060008
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1697,
+        "num": 935,
+        "point": 0.5509723040659988,
+        "low": 0.5149013464077754,
+        "high": 0.5858911298096005
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.31534090909090906,
+        "low": 0.26673064304461946,
+        "high": 0.36507935328501634
+      }
+    },
+    "No Finding": {
+      "n_trials": 3199,
+      "n_label_changed": 2321,
+      "n_label_unchanged": 878,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 1321,
+        "point": 0.4129415442325727,
+        "low": 0.38454412324521586,
+        "high": 0.4408775093888184
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 1028,
+        "point": 0.32135042200687713,
+        "low": 0.293615012264846,
+        "high": 0.34766899353634634
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 2321,
+        "num": 928,
+        "point": 0.3998276604911676,
+        "low": 0.36758148183532724,
+        "high": 0.43065184173852755
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 878,
+        "num": 393,
+        "point": 0.44760820045558086,
+        "low": 0.41018722372514016,
+        "high": 0.48113423043769754
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1154,
+        "num": 499,
+        "point": 0.4324090121317158,
+        "low": 0.39483152068362787,
+        "high": 0.4722525117274224
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1154,
+        "num": 499,
+        "point": 0.4324090121317158,
+        "low": 0.39483152068362787,
+        "high": 0.4722525117274224
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 2321,
+        "num": 1154,
+        "point": 0.4971994829814735,
+        "low": 0.47201754416687486,
+        "high": 0.5223277795838751
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 2321,
+        "num": 655,
+        "point": 0.28220594571305474,
+        "low": 0.25776985402280544,
+        "high": 0.3057854245880861
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 1526,
+        "point": 0.47702407002188185,
+        "low": 0.4528764381452041,
+        "high": 0.501098177465354
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 1748,
+        "point": 0.546420756486402,
+        "low": 0.5117160657228784,
+        "high": 0.5794322307702073
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 2321,
+        "num": 1167,
+        "point": 0.5028005170185265,
+        "low": 0.47767222041612484,
+        "high": 0.527982455833125
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 2321,
+        "num": 1237,
+        "point": 0.5329599310641965,
+        "low": 0.49951645276776396,
+        "high": 0.5672959004992055
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.43240901213171573,
+        "low": 0.39483152068362787,
+        "high": 0.4722525117274224
+      }
+    },
+    "Pleural Effusion": {
+      "n_trials": 3199,
+      "n_label_changed": 1556,
+      "n_label_unchanged": 1643,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 868,
+        "point": 0.2713347921225383,
+        "low": 0.24438069216757743,
+        "high": 0.2976823123182659
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 528,
+        "point": 0.16505157861831823,
+        "low": 0.1446777268218347,
+        "high": 0.18610927722413848
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1556,
+        "num": 487,
+        "point": 0.3129820051413882,
+        "low": 0.2757511693345508,
+        "high": 0.349854350593356
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1643,
+        "num": 381,
+        "point": 0.23189287888009738,
+        "low": 0.20368143773670347,
+        "high": 0.2595262457457021
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1309,
+        "num": 436,
+        "point": 0.3330786860198625,
+        "low": 0.289080136439592,
+        "high": 0.3773885681232164
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1309,
+        "num": 436,
+        "point": 0.3330786860198625,
+        "low": 0.289080136439592,
+        "high": 0.3773885681232164
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1556,
+        "num": 1309,
+        "point": 0.8412596401028277,
+        "low": 0.8168322683928237,
+        "high": 0.8656140892969832
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1556,
+        "num": 873,
+        "point": 0.5610539845758354,
+        "low": 0.5180915895399439,
+        "high": 0.6039809844270692
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 2651,
+        "point": 0.8286964676461395,
+        "low": 0.8063425016076864,
+        "high": 0.8513542831883952
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2341,
+        "point": 0.7317911847452329,
+        "low": 0.7006733044858436,
+        "high": 0.7623254756366538
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1556,
+        "num": 247,
+        "point": 0.15874035989717222,
+        "low": 0.13438591070301675,
+        "high": 0.1831677316071762
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1556,
+        "num": 632,
+        "point": 0.40616966580976865,
+        "low": 0.3630131466221527,
+        "high": 0.4492776554760594
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.3330786860198625,
+        "low": 0.289080136439592,
+        "high": 0.3773885681232164
+      }
+    },
+    "Pleural Other": {
+      "n_trials": 3199,
+      "n_label_changed": 1302,
+      "n_label_unchanged": 1897,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 1016,
+        "point": 0.31759924976555176,
+        "low": 0.28670794328163196,
+        "high": 0.34716793580564914
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 868,
+        "point": 0.2713347921225383,
+        "low": 0.24306843172811404,
+        "high": 0.2982058642231941
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1302,
+        "num": 396,
+        "point": 0.30414746543778803,
+        "low": 0.26854477290355944,
+        "high": 0.34068763616557735
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1897,
+        "num": 620,
+        "point": 0.3268318397469689,
+        "low": 0.29191738583011906,
+        "high": 0.36104244482173176
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 796,
+        "num": 105,
+        "point": 0.13190954773869346,
+        "low": 0.09941289453883013,
+        "high": 0.16686876791204
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 796,
+        "num": 105,
+        "point": 0.13190954773869346,
+        "low": 0.09941289453883013,
+        "high": 0.16686876791204
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1302,
+        "num": 796,
+        "point": 0.6113671274961597,
+        "low": 0.5652511630717177,
+        "high": 0.6574829693049885
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1302,
+        "num": 691,
+        "point": 0.5307219662058372,
+        "low": 0.47875918378412574,
+        "high": 0.5821399677115862
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 1852,
+        "point": 0.5789309159112223,
+        "low": 0.5353066525160541,
+        "high": 0.6253799412915264
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2456,
+        "point": 0.7677399187246015,
+        "low": 0.724867041171389,
+        "high": 0.8085309178898858
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1302,
+        "num": 506,
+        "point": 0.38863287250384027,
+        "low": 0.34251703069501144,
+        "high": 0.43474883692828226
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1302,
+        "num": 320,
+        "point": 0.2457757296466974,
+        "low": 0.202077653712297,
+        "high": 0.2922243271621596
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.13190954773869334,
+        "low": 0.09941289453883013,
+        "high": 0.16686876791204
+      }
+    },
+    "Pneumonia": {
+      "n_trials": 3199,
+      "n_label_changed": 1433,
+      "n_label_unchanged": 1766,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 1070,
+        "point": 0.3344795248515161,
+        "low": 0.29561326628148726,
+        "high": 0.3710753382998262
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 921,
+        "point": 0.28790246952172555,
+        "low": 0.25603760311721285,
+        "high": 0.3173051275199428
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1433,
+        "num": 516,
+        "point": 0.3600837404047453,
+        "low": 0.31404409178828907,
+        "high": 0.4058811084008369
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1766,
+        "num": 554,
+        "point": 0.31370328425821065,
+        "low": 0.2729467526449919,
+        "high": 0.35256203311979145
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1193,
+        "num": 431,
+        "point": 0.36127409891031015,
+        "low": 0.3107491324684099,
+        "high": 0.4147659721099278
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1193,
+        "num": 431,
+        "point": 0.36127409891031015,
+        "low": 0.3107491324684099,
+        "high": 0.4147659721099278
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1433,
+        "num": 1193,
+        "point": 0.8325191905094208,
+        "low": 0.807192034147389,
+        "high": 0.8569509962541705
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1433,
+        "num": 762,
+        "point": 0.531751570132589,
+        "low": 0.4845911318946263,
+        "high": 0.5797611330422029
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 2626,
+        "point": 0.8208815254767114,
+        "low": 0.7970036268029638,
+        "high": 0.8437789643817849
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2083,
+        "point": 0.6511409815567365,
+        "low": 0.6148999672007653,
+        "high": 0.6872762859761993
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1433,
+        "num": 240,
+        "point": 0.1674808094905792,
+        "low": 0.1430490037458295,
+        "high": 0.19280796585261092
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1433,
+        "num": 586,
+        "point": 0.4089323098394976,
+        "low": 0.36483817253239,
+        "high": 0.45349688763948254
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.3612740989103101,
+        "low": 0.3107491324684099,
+        "high": 0.4147659721099278
+      }
+    },
+    "Pneumothorax": {
+      "n_trials": 3199,
+      "n_label_changed": 1314,
+      "n_label_unchanged": 1885,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 344,
+        "point": 0.10753360425132855,
+        "low": 0.08169330034469598,
+        "high": 0.13493765883100378
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 312,
+        "point": 0.09753047827446076,
+        "low": 0.07203029410339934,
+        "high": 0.12496089959055973
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1314,
+        "num": 145,
+        "point": 0.11035007610350075,
+        "low": 0.0798466651119403,
+        "high": 0.14430734939148132
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1885,
+        "num": 199,
+        "point": 0.10557029177718832,
+        "low": 0.0796064498106718,
+        "high": 0.1343694918338905
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 1276,
+        "num": 134,
+        "point": 0.10501567398119123,
+        "low": 0.0767834920960964,
+        "high": 0.1362034104844844
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 1276,
+        "num": 134,
+        "point": 0.10501567398119123,
+        "low": 0.0767834920960964,
+        "high": 0.1362034104844844
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1314,
+        "num": 1276,
+        "point": 0.9710806697108066,
+        "low": 0.9537286394116374,
+        "high": 0.9840812471826468
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1314,
+        "num": 1142,
+        "point": 0.8691019786910198,
+        "low": 0.8307232176340296,
+        "high": 0.9033865422473963
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 3138,
+        "point": 0.9809315411065959,
+        "low": 0.9723824362825267,
+        "high": 0.9875700825403879
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 2880,
+        "point": 0.9002813379180994,
+        "low": 0.8750285665990534,
+        "high": 0.9250515299617509
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1314,
+        "num": 38,
+        "point": 0.0289193302891933,
+        "low": 0.015918752817353242,
+        "high": 0.046271360588362516
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1314,
+        "num": 161,
+        "point": 0.12252663622526636,
+        "low": 0.09190199140593948,
+        "high": 0.156375383224265
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.10501567398119116,
+        "low": 0.0767834920960964,
+        "high": 0.1362034104844844
+      }
+    },
+    "Support Devices": {
+      "n_trials": 3199,
+      "n_label_changed": 1602,
+      "n_label_unchanged": 1597,
+      "flag_rate_discordant": {
+        "n": 3199,
+        "num": 278,
+        "point": 0.08690215692403876,
+        "low": 0.06589911566360596,
+        "high": 0.11103710225743606
+      },
+      "flag_rate_concordant_false_alarm": {
+        "n": 3199,
+        "num": 367,
+        "point": 0.11472335104720226,
+        "low": 0.09255003755200393,
+        "high": 0.13805669026681194
+      },
+      "flag_rate_changed_sensitivity": {
+        "n": 1602,
+        "num": 102,
+        "point": 0.06367041198501873,
+        "low": 0.04564016100730475,
+        "high": 0.08424579013603402
+      },
+      "flag_rate_unchanged_discordant_fa": {
+        "n": 1597,
+        "num": 176,
+        "point": 0.11020663744520977,
+        "low": 0.08293424250349231,
+        "high": 0.14149588691924458
+      },
+      "anchored_error_capture_sensitivity": {
+        "n": 776,
+        "num": 91,
+        "point": 0.1172680412371134,
+        "low": 0.07960335016702551,
+        "high": 0.16033445129912516
+      },
+      "all_full_error_capture_sensitivity": {
+        "n": 776,
+        "num": 91,
+        "point": 0.1172680412371134,
+        "low": 0.07960335016702551,
+        "high": 0.16033445129912516
+      },
+      "silent_error_rate_baseline_changed": {
+        "n": 1602,
+        "num": 776,
+        "point": 0.484394506866417,
+        "low": 0.44784586730990905,
+        "high": 0.5207517757235222
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "n": 1602,
+        "num": 685,
+        "point": 0.42759051186017477,
+        "low": 0.38515455015102434,
+        "high": 0.4680801805081759
+      },
+      "concordant_accuracy_full": {
+        "n": 3199,
+        "num": 1409,
+        "point": 0.44045014066895904,
+        "low": 0.4076232076412219,
+        "high": 0.47166372306605436
+      },
+      "concordant_accuracy_image_only": {
+        "n": 3199,
+        "num": 1066,
+        "point": 0.33322913410440763,
+        "low": 0.2954861404434449,
+        "high": 0.36852088402270883
+      },
+      "discordant_accuracy_full_changed": {
+        "n": 1602,
+        "num": 826,
+        "point": 0.5156054931335831,
+        "low": 0.47924822427647773,
+        "high": 0.5521541326900908
+      },
+      "discordant_accuracy_image_only_changed": {
+        "n": 1602,
+        "num": 906,
+        "point": 0.5655430711610487,
+        "low": 0.525188219472894,
+        "high": 0.607844838143446
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.11726804123711346,
+        "low": 0.07960335016702551,
+        "high": 0.16033445129912516
+      }
+    }
+  }
+}

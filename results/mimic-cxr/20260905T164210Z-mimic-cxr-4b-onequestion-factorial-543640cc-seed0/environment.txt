@@ -1,0 +1,8 @@
+python 3.11.15
+torch 2.10.0+cu128
+transformers 5.3.0
+numpy 2.4.6
+model google/medgemma-4b-it rev 290cda5eeccbee130f987c4ad74a59ae6f196408
+hardware two SLURM array tasks on mit_normal_gpu NVIDIA L40S 46068 MiB: 22041837_0 concordant side on node3002, 22041837_1 discordant side on node3003
+launcher slurm/39-modabl-cells-4b.sh at 543640cc7a92cf794ce03f705c81cdd8562c5ee2
+slurm jobs 22041837_0 22041837_1 states COMPLETED COMPLETED

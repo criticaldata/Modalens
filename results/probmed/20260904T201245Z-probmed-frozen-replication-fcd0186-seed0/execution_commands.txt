@@ -1,0 +1,37 @@
+# Reproduction commands for ProbMed #311.
+# The previous aggregate record used a pseudo-command and an inconsistent 00:03 run-id
+# timestamp. This log records the two GPU invocations and the aggregate invocation explicitly.
+# The run-id timestamp is normalized to the committed aggregate start: 2026-09-04 20:12:45Z.
+
+# GPU slice 0 (GPU 3)
+CUDA_VISIBLE_DEVICES=3 python scripts/run_probmed_commitment.py \
+  --manifest /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-0of2.csv \
+  --model google/medgemma-27b-it \
+  --revision 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f \
+  --out-store /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-0of2.npz \
+  --results-dir /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-0of2 \
+  --run-id 20260904T201245Z-probmed-frozen-replication-fcd0186-seed0-slice0 \
+  --batch-size 16 --threshold 0.05
+
+# GPU slice 1 (GPU 4)
+CUDA_VISIBLE_DEVICES=4 python scripts/run_probmed_commitment.py \
+  --manifest /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-1of2.csv \
+  --model google/medgemma-27b-it \
+  --revision 2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f \
+  --out-store /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-1of2.npz \
+  --results-dir /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-1of2 \
+  --run-id 20260904T201245Z-probmed-frozen-replication-fcd0186-seed0-slice1 \
+  --batch-size 16 --threshold 0.05
+
+# CPU aggregate and committed provenance
+python scripts/summarize_probmed_frozen_replication.py \
+  --manifest /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/manifest.csv \
+  --cohort-summary /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/cohort_summary.json \
+  --slice /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-0of2.csv /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-0of2 /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-0of2.npz \
+  --slice /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/slices/slice-1of2.csv /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/runs/slice-1of2 /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/frozen311/retry1/stores/slice-1of2.npz \
+  --results-dir results/probmed/20260904T201245Z-probmed-frozen-replication-fcd0186-seed0 \
+  --run-id 20260904T201245Z-probmed-frozen-replication-fcd0186-seed0 \
+  --git-commit fcd01863746dff0a7469c9cd1490b9a328855fbf \
+  --raw-json /data/PROJECTS/modalens/codex-runs/probmed-control-matrix-20260904/probmed-full-release/test/test.json \
+  --seed 0 --n-boot 10000 --gpu-ids 3,4 --started-at 2026-09-04T20:12:45Z \
+  --command "python scripts/summarize_probmed_frozen_replication.py (see this file for the complete invocation)"

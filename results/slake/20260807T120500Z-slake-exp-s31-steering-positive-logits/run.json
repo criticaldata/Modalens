@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "20260807T120500Z-slake-exp-s31-steering-positive-logits",
+  "status": "complete_selective_ceiling_fail",
+  "task": "EXP-S31 SLAKE steering positive control (#282)",
+  "method": {
+    "arms": [
+      "answer_axis_dom",
+      "probe_direction",
+      "directional_ablation"
+    ],
+    "steer_layer": 61,
+    "layer_source": "partition_median_clamped",
+    "scale_mode": "relative_to_median_residual_norm",
+    "scales_relative": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      20.0,
+      40.0,
+      80.0
+    ],
+    "readout": "out.logits",
+    "source_store": "20260724T094047Z-slake-full-logit-seed0/slake_full.npz"
+  },
+  "dataset": {
+    "name": "slake",
+    "n_pool": 186,
+    "n_steered": 186
+  },
+  "environment": {
+    "compute": "gpu",
+    "host": "mit-critical-data-1",
+    "gpu": 1,
+    "access": "brev exec",
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "metrics": {
+    "dataset": "SLAKE",
+    "arm": "S31 steering positive control",
+    "mimic_counterpart": "#264 / EXP-M58",
+    "steer_layer": 61,
+    "answer_axis_best_flip": 0.5698924731182796,
+    "answer_axis_best_scale_rel": 80.0,
+    "answer_axis_best_degradation": 0.5075757575757576,
+    "probe_best_flip": 0.005376344086021506,
+    "ablation_best_flip": 0.6774193548387096,
+    "ceiling_fires_ge_20pct": false,
+    "status": "Yes \u2014 positive control FAILS selective ceiling; probe null is the clean result",
+    "answer_axis_best_excess_over_degradation": 0.06231671554252205,
+    "answer_axis_best_excess_scale_rel": 80.0,
+    "ceiling_fires_ge_20pct_raw_flip": true,
+    "ceiling_fires_ge_20pct_excess": false,
+    "protocol_le_8x_best_flip": 0.053763440860215055
+  },
+  "parent": "#274",
+  "supersedes": "20260804T125500Z-slake-exp-s31-steering-positive",
+  "ceiling": {
+    "preregistered_grid_max_rel": 8.0,
+    "preregistered_criterion": "raw answer-axis flip >= 0.20 at <=8x",
+    "reported_criterion": "excess_over_degradation >= 0.20",
+    "protocol_le_8x_best_raw_flip": 0.053763440860215055,
+    "best_excess_over_degradation": 0.06231671554252205,
+    "selective_ceiling_pass": false,
+    "grid_extension_post_hoc": [
+      20.0,
+      40.0,
+      80.0
+    ]
+  },
+  "finding": "Positive control does not establish a selective steering ceiling: answer-axis flips track degradation (max excess 0.062). Probe-direction null (0.5% @ 80x) is the clean result."
+}

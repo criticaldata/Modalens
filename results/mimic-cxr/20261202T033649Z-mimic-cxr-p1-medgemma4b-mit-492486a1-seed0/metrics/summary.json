@@ -1,0 +1,3510 @@
+{
+  "experiment": "Wave 4 P1: Cross-scale mitigation generalization (MedGemma-4B, 6 prespecified findings)",
+  "model": "google/medgemma-4b-it",
+  "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+  "n_cases_subset": 603,
+  "n_findings": 6,
+  "n_trials_subset": 3618,
+  "n_boot": 2000,
+  "seed": 0,
+  "medgemma27b_matched_subset_reference": {
+    "full_subset": {
+      "n_trials": 3618,
+      "format_compliance": 1.0,
+      "flip_rate": {
+        "point": 0.07186290768380321,
+        "low": 0.0600725677830941,
+        "high": 0.0840195412685778
+      },
+      "changed_label_flip_rate": {
+        "point": 0.0697928026172301,
+        "low": 0.05548500578228591,
+        "high": 0.08682541972996839
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.07399103139013453,
+        "low": 0.05843978824254642,
+        "high": 0.08948314141854907
+      },
+      "concordant_accuracy": {
+        "point": 0.6741293532338308,
+        "low": 0.655535276226044,
+        "high": 0.6924752784178188
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.7613811728395061,
+        "low": 0.7433502705158264,
+        "high": 0.7784166493570044
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.29498364231188656,
+        "low": 0.2722134406602554,
+        "high": 0.31873985359662327
+      },
+      "delta_vs_full": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "gap_recovered": {
+        "point": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "no_report_subset": {
+      "n_trials": 3618,
+      "format_compliance": 1.0,
+      "flip_rate": {
+        "point": 0.18407960199004975,
+        "low": 0.1553781147875817,
+        "high": 0.21386292441620308
+      },
+      "changed_label_flip_rate": {
+        "point": 0.19138495092693567,
+        "low": 0.15727310355207705,
+        "high": 0.2290450349301397
+      },
+      "unnecessary_flip_rate": {
+        "point": 0.1765695067264574,
+        "low": 0.1461712485663938,
+        "high": 0.2088545851851529
+      },
+      "concordant_accuracy": {
+        "point": 0.5118850193477059,
+        "low": 0.49179185425447747,
+        "high": 0.5331931016530685
+      },
+      "concordant_balanced_accuracy": {
+        "point": 0.6222384665367121,
+        "low": 0.6031701999934483,
+        "high": 0.6401347932892462
+      },
+      "changed_label_discordant_accuracy": {
+        "point": 0.5152671755725191,
+        "low": 0.47398632748862635,
+        "high": 0.5561868675585264
+      },
+      "delta_vs_full": {
+        "point": 0.11221669430624653,
+        "low": 0.0823671083942696,
+        "high": 0.14182919344810876
+      },
+      "gap_recovered": {
+        "point": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      }
+    },
+    "mit1_disagreement": {
+      "n_trials": 3618,
+      "n_label_changed": 1834,
+      "n_anchored_errors": 1293,
+      "flag_rate_discordant": {
+        "point": 0.2650635710337203,
+        "low": 0.23632487064222954,
+        "high": 0.2965487314102321
+      },
+      "flag_rate_concordant_false_alarm": {
+        "point": 0.2230514096185738,
+        "low": 0.2034039845190784,
+        "high": 0.24401931739580296
+      },
+      "flag_rate_changed_sensitivity": {
+        "point": 0.27589967284623773,
+        "low": 0.2361827264795386,
+        "high": 0.3169839722079529
+      },
+      "anchored_error_capture_sensitivity": {
+        "point": 0.3518948182521268,
+        "low": 0.2981616020596874,
+        "high": 0.406988048305424
+      },
+      "silent_error_rate_baseline_changed": {
+        "point": 0.7050163576881134,
+        "low": 0.6812601464033767,
+        "high": 0.7277865593397446
+      },
+      "silent_error_rate_after_mit1_changed": {
+        "point": 0.4569247546346783,
+        "low": 0.415539886269375,
+        "high": 0.4971855942401436
+      },
+      "silent_error_relative_reduction": {
+        "point": 0.3518948182521269,
+        "low": 0.29816160205968745,
+        "high": 0.40698804830542396
+      }
+    }
+  },
+  "readouts": {
+    "generated": {
+      "full_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.09480375898286346,
+          "low": 0.08005260664551384,
+          "high": 0.1099708407312094
+        },
+        "changed_label_flip_rate": {
+          "point": 0.0916030534351145,
+          "low": 0.07327589791569208,
+          "high": 0.11129510835792121
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.09809417040358745,
+          "low": 0.07993380905572055,
+          "high": 0.11750179871928065
+        },
+        "concordant_accuracy": {
+          "point": 0.703150912106136,
+          "low": 0.6811340210204591,
+          "high": 0.7230280797101449
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7778082358674464,
+          "low": 0.7576316363006881,
+          "high": 0.7939911623614812
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.2791712104689204,
+          "low": 0.2540751783809705,
+          "high": 0.30422375106461824
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "no_report_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.25456053067993367,
+          "low": 0.22247803435864866,
+          "high": 0.2878028904016525
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2633587786259542,
+          "low": 0.22377608955005235,
+          "high": 0.30248355084634115
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.24551569506726456,
+          "low": 0.21356523606897604,
+          "high": 0.2792145431838531
+        },
+        "concordant_accuracy": {
+          "point": 0.5765616362631288,
+          "low": 0.5524887723368078,
+          "high": 0.6009403978326484
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6661996426250811,
+          "low": 0.6453059478290947,
+          "high": 0.6858509953019843
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5250817884405671,
+          "low": 0.4819035600722958,
+          "high": 0.5660000302730838
+        },
+        "delta_vs_full": {
+          "point": 0.1597567716970702,
+          "low": 0.13189969558373182,
+          "high": 0.1880175045913682
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mit1_disagreement": {
+        "n_trials": 3618,
+        "n_label_changed": 1834,
+        "n_anchored_errors": 1322,
+        "flag_rate_discordant": {
+          "point": 0.267551133222775,
+          "low": 0.24122183325285693,
+          "high": 0.29478815439219164
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.19016030956329463,
+          "low": 0.17278569594247561,
+          "high": 0.20651521259638195
+        },
+        "flag_rate_changed_sensitivity": {
+          "point": 0.3004362050163577,
+          "low": 0.26567077183923055,
+          "high": 0.3367854703471666
+        },
+        "anchored_error_capture_sensitivity": {
+          "point": 0.3789712556732224,
+          "low": 0.3306581797089518,
+          "high": 0.43086053385536394
+        },
+        "silent_error_rate_baseline_changed": {
+          "point": 0.7208287895310797,
+          "low": 0.6957762489353818,
+          "high": 0.7459248216190295
+        },
+        "silent_error_rate_after_mit1_changed": {
+          "point": 0.44765539803707743,
+          "low": 0.407074202693726,
+          "high": 0.4897283500537213
+        },
+        "silent_error_relative_reduction": {
+          "point": 0.37897125567322243,
+          "low": 0.3306581797089518,
+          "high": 0.4308605338553639
+        }
+      },
+      "per_finding": {
+        "atelectasis": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.08291873963515754,
+              "low": 0.062305040600582194,
+              "high": 0.10606126482213439
+            },
+            "changed_label_flip_rate": {
+              "point": 0.07301587301587302,
+              "low": 0.04500888610377737,
+              "high": 0.10545531261986958
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.09375,
+              "low": 0.062309471588919405,
+              "high": 0.12867647058823528
+            },
+            "concordant_accuracy": {
+              "point": 0.6218905472636815,
+              "low": 0.5716431873211535,
+              "high": 0.6742561459476349
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7466442953020134,
+              "low": 0.7094008684405027,
+              "high": 0.7847526326312982
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3523809523809524,
+              "low": 0.3002762039660057,
+              "high": 0.41052559912854014
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.17081260364842454,
+              "low": 0.11468317957836464,
+              "high": 0.23440277182882593
+            },
+            "changed_label_flip_rate": {
+              "point": 0.17142857142857143,
+              "low": 0.10543106932522421,
+              "high": 0.24576031548087846
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.1701388888888889,
+              "low": 0.10203696572968811,
+              "high": 0.24176897321428567
+            },
+            "concordant_accuracy": {
+              "point": 0.3598673300165838,
+              "low": 0.3126803937949449,
+              "high": 0.4097364752352554
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5726354847293262,
+              "low": 0.544063749612796,
+              "high": 0.6020992991538293
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.6634920634920635,
+              "low": 0.6065537924771782,
+              "high": 0.7156557351375055
+            },
+            "delta_vs_full": {
+              "point": 0.087893864013267,
+              "low": 0.021200292055201422,
+              "high": 0.15853584525801648
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.15130434782608695,
+              "low": 0.10193950017979143,
+              "high": 0.20539560444340055
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12582781456953643,
+              "low": 0.07189491421568626,
+              "high": 0.19063930205949656
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.1794871794871795,
+              "low": 0.11946102428921107,
+              "high": 0.2438089737749723
+            },
+            "concordant_accuracy": {
+              "point": 0.3773913043478261,
+              "low": 0.33091986294851056,
+              "high": 0.42730496453900707
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5871800884362857,
+              "low": 0.5543295748640215,
+              "high": 0.6229343797228268
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.6026490066225165,
+              "low": 0.5575405643369251,
+              "high": 0.6496852816916511
+            },
+            "delta_vs_full": {
+              "point": 0.06608695652173913,
+              "low": 0.009885732147818845,
+              "high": 0.12436674741209028
+            },
+            "gap_recovered": {
+              "point": 0.7450980392156863,
+              "low": 0.34775112443778117,
+              "high": 1.13340909090909
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 0.988391376451078,
+            "flip_rate": {
+              "point": 0.087248322147651,
+              "low": 0.0667725932911355,
+              "high": 0.10897435897435898
+            },
+            "changed_label_flip_rate": {
+              "point": 0.07667731629392971,
+              "low": 0.05095425593514766,
+              "high": 0.10453075539158753
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.0989399293286219,
+              "low": 0.06666015625,
+              "high": 0.13405797101449277
+            },
+            "concordant_accuracy": {
+              "point": 0.6206322795341098,
+              "low": 0.5693556407531126,
+              "high": 0.6726587931519511
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.745538100611748,
+              "low": 0.7080562981993752,
+              "high": 0.7828805981921456
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3769968051118211,
+              "low": 0.319996632996633,
+              "high": 0.43682485717289965
+            },
+            "delta_vs_full": {
+              "point": 0.004329582512493463,
+              "low": -0.014818401106127057,
+              "high": 0.023435083296036024
+            },
+            "gap_recovered": {
+              "point": 0.049259212359123734,
+              "low": -0.28788828506130537,
+              "high": 0.3542155887791512
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 0.978441127694859,
+            "flip_rate": {
+              "point": 0.13559322033898305,
+              "low": 0.09958560799506912,
+              "high": 0.17333884297520658
+            },
+            "changed_label_flip_rate": {
+              "point": 0.11038961038961038,
+              "low": 0.0661100967390608,
+              "high": 0.15571366782006918
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.16312056737588654,
+              "low": 0.11562282121513945,
+              "high": 0.21190426840683582
+            },
+            "concordant_accuracy": {
+              "point": 0.6872909698996655,
+              "low": 0.6355295268665905,
+              "high": 0.7411167512690355
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7895173465269578,
+              "low": 0.7508935499353117,
+              "high": 0.8271996010881499
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3086816720257235,
+              "low": 0.2463741077222583,
+              "high": 0.37204923309449156
+            },
+            "delta_vs_full": {
+              "point": 0.05267448070382551,
+              "low": 0.013032669086560188,
+              "high": 0.09047564632854035
+            },
+            "gap_recovered": {
+              "point": 0.599296450271826,
+              "low": 0.14602347604926608,
+              "high": 2.3183801973509843
+            }
+          }
+        },
+        "cardiomegaly": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.087893864013267,
+              "low": 0.05502734179328769,
+              "high": 0.12335780133203376
+            },
+            "changed_label_flip_rate": {
+              "point": 0.07920792079207921,
+              "low": 0.037970694606956706,
+              "high": 0.12662445887445886
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.09666666666666666,
+              "low": 0.0573049019324091,
+              "high": 0.13533950260266048
+            },
+            "concordant_accuracy": {
+              "point": 0.736318407960199,
+              "low": 0.6705093043282911,
+              "high": 0.7950954289816919
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.775603645314423,
+              "low": 0.7330414329683823,
+              "high": 0.811468095061709
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.26732673267326734,
+              "low": 0.20445780151230908,
+              "high": 0.3273845818815331
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2504145936981758,
+              "low": 0.18722571545102304,
+              "high": 0.31121747591098836
+            },
+            "changed_label_flip_rate": {
+              "point": 0.24422442244224424,
+              "low": 0.1660604104376189,
+              "high": 0.3193606584635849
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.25666666666666665,
+              "low": 0.1895898632067449,
+              "high": 0.3263894040553907
+            },
+            "concordant_accuracy": {
+              "point": 0.593698175787728,
+              "low": 0.5295057859209257,
+              "high": 0.6572414097907492
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6870860927152318,
+              "low": 0.640692482773034,
+              "high": 0.7281541943285557
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.49834983498349833,
+              "low": 0.4069487690960397,
+              "high": 0.5860261401557286
+            },
+            "delta_vs_full": {
+              "point": 0.16252072968490883,
+              "low": 0.10862089911804543,
+              "high": 0.21658969812081882
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.23304347826086957,
+              "low": 0.1604705826109128,
+              "high": 0.3070109609751488
+            },
+            "changed_label_flip_rate": {
+              "point": 0.22525597269624573,
+              "low": 0.13961813124859054,
+              "high": 0.3185634041243459
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.24113475177304963,
+              "low": 0.1619360902255639,
+              "high": 0.3234374437443744
+            },
+            "concordant_accuracy": {
+              "point": 0.6156521739130435,
+              "low": 0.5466177222446008,
+              "high": 0.6845898430182459
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6607457898957498,
+              "low": 0.6099937079810394,
+              "high": 0.7060361478607475
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4334470989761092,
+              "low": 0.3451178701569123,
+              "high": 0.5159240284316441
+            },
+            "delta_vs_full": {
+              "point": 0.14434782608695654,
+              "low": 0.09415465289953892,
+              "high": 0.19841627986934846
+            },
+            "gap_recovered": {
+              "point": 0.8736842105263158,
+              "low": 0.5952305605786617,
+              "high": 1.1882913165266105
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 0.9867330016583747,
+            "flip_rate": {
+              "point": 0.1092436974789916,
+              "low": 0.06912912620308119,
+              "high": 0.14873127094353494
+            },
+            "changed_label_flip_rate": {
+              "point": 0.09060402684563758,
+              "low": 0.04416056583933496,
+              "high": 0.14185291821198512
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.12794612794612795,
+              "low": 0.0797249907715024,
+              "high": 0.1742468287526427
+            },
+            "concordant_accuracy": {
+              "point": 0.7290969899665551,
+              "low": 0.6625390069294663,
+              "high": 0.789572127344853
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7723873873873874,
+              "low": 0.7298556459110979,
+              "high": 0.8107930375545507
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.2684563758389262,
+              "low": 0.20160921068179133,
+              "high": 0.3363928663294178
+            },
+            "delta_vs_full": {
+              "point": 0.021349833465724596,
+              "low": 0.008717394141081202,
+              "high": 0.03715999291825797
+            },
+            "gap_recovered": {
+              "point": 0.13136683244726458,
+              "low": 0.05181070077945704,
+              "high": 0.2434298797983814
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 0.9983416252072969,
+            "flip_rate": {
+              "point": 0.19601328903654486,
+              "low": 0.13893525909871754,
+              "high": 0.2520634066634782
+            },
+            "changed_label_flip_rate": {
+              "point": 0.15894039735099338,
+              "low": 0.09120853808353808,
+              "high": 0.2293936188965274
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.23333333333333334,
+              "low": 0.16960034804325302,
+              "high": 0.2986607873629072
+            },
+            "concordant_accuracy": {
+              "point": 0.6511627906976745,
+              "low": 0.5906726665145605,
+              "high": 0.7118664872812006
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7164749262536874,
+              "low": 0.6747754790783841,
+              "high": 0.7551980999309339
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3432343234323432,
+              "low": 0.2719649470983074,
+              "high": 0.4086694036882488
+            },
+            "delta_vs_full": {
+              "point": 0.10811942502327786,
+              "low": 0.06300322070185486,
+              "high": 0.15578841745274152
+            },
+            "gap_recovered": {
+              "point": 0.6652654417248626,
+              "low": 0.47013769605274774,
+              "high": 0.8998887973640859
+            }
+          }
+        },
+        "edema": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.03980099502487562,
+              "low": 0.01999786628733997,
+              "high": 0.0634670011702281
+            },
+            "changed_label_flip_rate": {
+              "point": 0.03741496598639456,
+              "low": 0.01239258725705765,
+              "high": 0.06542056074766354
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.042071197411003236,
+              "low": 0.020403739530494278,
+              "high": 0.06887289826161298
+            },
+            "concordant_accuracy": {
+              "point": 0.8474295190713101,
+              "low": 0.7930434782608695,
+              "high": 0.8902018223879454
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8730480216038511,
+              "low": 0.8298646567561254,
+              "high": 0.9111569486324685
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.11904761904761904,
+              "low": 0.07741568914956012,
+              "high": 0.17334397163120563
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.296849087893864,
+              "low": 0.22624073908774436,
+              "high": 0.3731534128300297
+            },
+            "changed_label_flip_rate": {
+              "point": 0.3231292517006803,
+              "low": 0.24398034793814433,
+              "high": 0.4075369732135067
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.27184466019417475,
+              "low": 0.19373219373219372,
+              "high": 0.3576388888888889
+            },
+            "concordant_accuracy": {
+              "point": 0.7678275290215588,
+              "low": 0.7078221858679922,
+              "high": 0.8260040447504302
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.708025126218152,
+              "low": 0.6511408448938504,
+              "high": 0.7644636899356655
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3945578231292517,
+              "low": 0.30434146961606917,
+              "high": 0.4826598674009517
+            },
+            "delta_vs_full": {
+              "point": 0.2570480928689884,
+              "low": 0.18761709475501837,
+              "high": 0.334423507370129
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.22608695652173913,
+              "low": 0.1575349218869269,
+              "high": 0.30133472895229135
+            },
+            "changed_label_flip_rate": {
+              "point": 0.22887323943661972,
+              "low": 0.1556799023312598,
+              "high": 0.3063539960694398
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.22336769759450173,
+              "low": 0.14716949580362212,
+              "high": 0.30667918088737195
+            },
+            "concordant_accuracy": {
+              "point": 0.7739130434782608,
+              "low": 0.7242444942346576,
+              "high": 0.8275293068297656
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.681062978427279,
+              "low": 0.6195634351246315,
+              "high": 0.7362686776366292
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3380281690140845,
+              "low": 0.25277470779329514,
+              "high": 0.42122999093929314
+            },
+            "delta_vs_full": {
+              "point": 0.18608695652173912,
+              "low": 0.12014582218601032,
+              "high": 0.2609477007492575
+            },
+            "gap_recovered": {
+              "point": 0.7181208053691274,
+              "low": 0.5693430656934307,
+              "high": 0.8417804796802131
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.05140961857379768,
+              "low": 0.02847571189279732,
+              "high": 0.07862580874631613
+            },
+            "changed_label_flip_rate": {
+              "point": 0.04421768707482993,
+              "low": 0.01747835497835498,
+              "high": 0.07719197635981162
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.05825242718446602,
+              "low": 0.026159278551050404,
+              "high": 0.10159696115288215
+            },
+            "concordant_accuracy": {
+              "point": 0.8540630182421227,
+              "low": 0.8017935214626392,
+              "high": 0.8944232813607371
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8419044264412352,
+              "low": 0.7886571690424005,
+              "high": 0.8880716137914947
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.13945578231292516,
+              "low": 0.09482531760435571,
+              "high": 0.1913378251182519
+            },
+            "delta_vs_full": {
+              "point": 0.011608623548922059,
+              "low": -0.007834114135483997,
+              "high": 0.0356004257119437
+            },
+            "gap_recovered": {
+              "point": 0.045161290322580656,
+              "low": -0.03468308445728963,
+              "high": 0.13684962406015033
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 0.9950248756218906,
+            "flip_rate": {
+              "point": 0.16833333333333333,
+              "low": 0.12395274334320158,
+              "high": 0.21144176919661398
+            },
+            "changed_label_flip_rate": {
+              "point": 0.16666666666666666,
+              "low": 0.11231699201419698,
+              "high": 0.22039473684210525
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.16993464052287582,
+              "low": 0.12238591216578976,
+              "high": 0.2206478109740958
+            },
+            "concordant_accuracy": {
+              "point": 0.8186356073211315,
+              "low": 0.7653057007927138,
+              "high": 0.8630593588730299
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8283822547054894,
+              "low": 0.7861432409319217,
+              "high": 0.8676909467450032
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.21768707482993196,
+              "low": 0.15946723482112762,
+              "high": 0.27920498084291184
+            },
+            "delta_vs_full": {
+              "point": 0.12853233830845773,
+              "low": 0.09421879837696788,
+              "high": 0.1653672159083337
+            },
+            "gap_recovered": {
+              "point": 0.5000322580645162,
+              "low": 0.39668753597840545,
+              "high": 0.6363882073259063
+            }
+          }
+        },
+        "lung_opacity": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.0945273631840796,
+              "low": 0.06502594199343385,
+              "high": 0.12300729390160492
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12580645161290321,
+              "low": 0.08184508678916406,
+              "high": 0.17264450946833762
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.06143344709897611,
+              "low": 0.034722222222222224,
+              "high": 0.09124643938045217
+            },
+            "concordant_accuracy": {
+              "point": 0.6169154228855721,
+              "low": 0.5668627548899458,
+              "high": 0.6688038421955402
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7031986531986532,
+              "low": 0.6642445834193637,
+              "high": 0.7436058337048621
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3225806451612903,
+              "low": 0.2598682358240892,
+              "high": 0.3861681407135049
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2669983416252073,
+              "low": 0.2011521633282389,
+              "high": 0.33876569858712713
+            },
+            "changed_label_flip_rate": {
+              "point": 0.2806451612903226,
+              "low": 0.19214388194302112,
+              "high": 0.37459239130434774
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.2525597269624573,
+              "low": 0.1839411995809324,
+              "high": 0.3296992481203006
+            },
+            "concordant_accuracy": {
+              "point": 0.4892205638474295,
+              "low": 0.42587264495399446,
+              "high": 0.5503127811094451
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5991021324354657,
+              "low": 0.5526063489204739,
+              "high": 0.6432015852033919
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.567741935483871,
+              "low": 0.4927962175713974,
+              "high": 0.6426348181266214
+            },
+            "delta_vs_full": {
+              "point": 0.1724709784411277,
+              "low": 0.10536290875437032,
+              "high": 0.2429111731733312
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.22608695652173913,
+              "low": 0.16262828605255067,
+              "high": 0.29062488272777076
+            },
+            "changed_label_flip_rate": {
+              "point": 0.24662162162162163,
+              "low": 0.16037148324716308,
+              "high": 0.3322535991140641
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.20430107526881722,
+              "low": 0.13754292119526662,
+              "high": 0.27347025989883134
+            },
+            "concordant_accuracy": {
+              "point": 0.5026086956521739,
+              "low": 0.4444444444444444,
+              "high": 0.5639551373864535
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6169596705088869,
+              "low": 0.5724111269287827,
+              "high": 0.6609023046082609
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.5304054054054054,
+              "low": 0.44962878877226087,
+              "high": 0.6123829734452186
+            },
+            "delta_vs_full": {
+              "point": 0.13217391304347825,
+              "low": 0.07093081115840401,
+              "high": 0.19481186164964392
+            },
+            "gap_recovered": {
+              "point": 0.7524752475247524,
+              "low": 0.568542199488491,
+              "high": 0.906680412371134
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.09950248756218906,
+              "low": 0.07083948636090744,
+              "high": 0.13006227554061278
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12903225806451613,
+              "low": 0.08849202118207343,
+              "high": 0.1703734061930783
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.06825938566552901,
+              "low": 0.03985471158842889,
+              "high": 0.09956834353386076
+            },
+            "concordant_accuracy": {
+              "point": 0.6185737976782753,
+              "low": 0.5648979295665635,
+              "high": 0.6709098610994896
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.695398428731762,
+              "low": 0.6506630565904007,
+              "high": 0.7390739879660985
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.33548387096774196,
+              "low": 0.2727138246369015,
+              "high": 0.39812924383162324
+            },
+            "delta_vs_full": {
+              "point": 0.004975124378109458,
+              "low": -0.01669053396519144,
+              "high": 0.024882925974156023
+            },
+            "gap_recovered": {
+              "point": 0.028846153846153876,
+              "low": -0.12197936210131334,
+              "high": 0.15001106194690264
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.20563847429519072,
+              "low": 0.1577158457513366,
+              "high": 0.2517537580529706
+            },
+            "changed_label_flip_rate": {
+              "point": 0.23870967741935484,
+              "low": 0.17914795131150352,
+              "high": 0.29533062306930113
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.17064846416382254,
+              "low": 0.12111740586180125,
+              "high": 0.2192712463830243
+            },
+            "concordant_accuracy": {
+              "point": 0.5339966832504146,
+              "low": 0.48346244029053154,
+              "high": 0.5882352941176471
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6375982042648709,
+              "low": 0.5949227805891686,
+              "high": 0.6786103646572815
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4967741935483871,
+              "low": 0.43748557692307694,
+              "high": 0.5568531060775959
+            },
+            "delta_vs_full": {
+              "point": 0.11111111111111112,
+              "low": 0.06689276675025194,
+              "high": 0.15772535472503013
+            },
+            "gap_recovered": {
+              "point": 0.6442307692307693,
+              "low": 0.42705439814814816,
+              "high": 0.9425610228593567
+            }
+          }
+        },
+        "pleural_effusion": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.06965174129353234,
+              "low": 0.0443415398908373,
+              "high": 0.09523809523809523
+            },
+            "changed_label_flip_rate": {
+              "point": 0.06840390879478828,
+              "low": 0.03811836383860855,
+              "high": 0.09688791024431162
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.07094594594594594,
+              "low": 0.039140022432391265,
+              "high": 0.10655801942545864
+            },
+            "concordant_accuracy": {
+              "point": 0.845771144278607,
+              "low": 0.8018649177511217,
+              "high": 0.887343943177135
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8752398416437956,
+              "low": 0.8387539890999662,
+              "high": 0.9094489086310356
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.13680781758957655,
+              "low": 0.09120853808353808,
+              "high": 0.18354473729842205
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.31343283582089554,
+              "low": 0.24598403748332012,
+              "high": 0.3786532341027454
+            },
+            "changed_label_flip_rate": {
+              "point": 0.34201954397394135,
+              "low": 0.25695413332797234,
+              "high": 0.42253965432976404
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.28378378378378377,
+              "low": 0.20734935163996948,
+              "high": 0.3636525974025973
+            },
+            "concordant_accuracy": {
+              "point": 0.7213930348258707,
+              "low": 0.6588405009343511,
+              "high": 0.7796630606572565
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7295132732616034,
+              "low": 0.6695935455689673,
+              "high": 0.7836790224232584
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4788273615635179,
+              "low": 0.376625,
+              "high": 0.5677475117621602
+            },
+            "delta_vs_full": {
+              "point": 0.24378109452736318,
+              "low": 0.18816979035261608,
+              "high": 0.2987417365031161
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.29739130434782607,
+              "low": 0.23583804419646134,
+              "high": 0.36041080897477024
+            },
+            "changed_label_flip_rate": {
+              "point": 0.3277027027027027,
+              "low": 0.261288676761027,
+              "high": 0.3899768981486432
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.26523297491039427,
+              "low": 0.1944387052341598,
+              "high": 0.33617265087853304
+            },
+            "concordant_accuracy": {
+              "point": 0.7373913043478261,
+              "low": 0.6785700485758446,
+              "high": 0.7902226653691179
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7404353562005277,
+              "low": 0.6848822778455378,
+              "high": 0.7900037268506412
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.44256756756756754,
+              "low": 0.354223578145992,
+              "high": 0.5276625295508274
+            },
+            "delta_vs_full": {
+              "point": 0.22782608695652173,
+              "low": 0.17684726310426807,
+              "high": 0.28015791375055865
+            },
+            "gap_recovered": {
+              "point": 0.9225352112676055,
+              "low": 0.81678543820659,
+              "high": 1.0612244897959182
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 0.9966832504145937,
+            "flip_rate": {
+              "point": 0.07487520798668885,
+              "low": 0.04818836934376337,
+              "high": 0.10161926994906617
+            },
+            "changed_label_flip_rate": {
+              "point": 0.08143322475570032,
+              "low": 0.04878048780487805,
+              "high": 0.11378528656971763
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.06802721088435375,
+              "low": 0.03792972831765935,
+              "high": 0.09964022140221397
+            },
+            "concordant_accuracy": {
+              "point": 0.8471760797342193,
+              "low": 0.8038854464300811,
+              "high": 0.8878070655146013
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8741702459976572,
+              "low": 0.8384053155007339,
+              "high": 0.9079303116185989
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.15960912052117263,
+              "low": 0.10992810381108253,
+              "high": 0.20968626757002726
+            },
+            "delta_vs_full": {
+              "point": 0.005223466693156514,
+              "low": -0.008105579496541662,
+              "high": 0.0182426906563075
+            },
+            "gap_recovered": {
+              "point": 0.02142687357805019,
+              "low": -0.036151604965879054,
+              "high": 0.0747941324231554
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 0.9800995024875622,
+            "flip_rate": {
+              "point": 0.12521150592216582,
+              "low": 0.09128609663925664,
+              "high": 0.15771686582139924
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12871287128712872,
+              "low": 0.08680208333333334,
+              "high": 0.17102079321001468
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.12152777777777778,
+              "low": 0.08429013515220413,
+              "high": 0.1602802158220497
+            },
+            "concordant_accuracy": {
+              "point": 0.8305369127516778,
+              "low": 0.783040755782354,
+              "high": 0.8752340059130116
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8629069149264987,
+              "low": 0.8213009988062447,
+              "high": 0.9002489904741902
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.21311475409836064,
+              "low": 0.149495462884911,
+              "high": 0.2757601880877743
+            },
+            "delta_vs_full": {
+              "point": 0.055559764628633476,
+              "low": 0.03497469642808773,
+              "high": 0.07594199208297948
+            },
+            "gap_recovered": {
+              "point": 0.22790842225214958,
+              "low": 0.14872072357733676,
+              "high": 0.32189946378696965
+            }
+          }
+        },
+        "support_devices": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.19402985074626866,
+              "low": 0.14020954596975369,
+              "high": 0.25862927599945046
+            },
+            "changed_label_flip_rate": {
+              "point": 0.16393442622950818,
+              "low": 0.10595831710167511,
+              "high": 0.23774040822052322
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.22483221476510068,
+              "low": 0.1559970588235294,
+              "high": 0.30132446238773986
+            },
+            "concordant_accuracy": {
+              "point": 0.5505804311774462,
+              "low": 0.47206049109045956,
+              "high": 0.6244551043219075
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.644928487858456,
+              "low": 0.6006670362300205,
+              "high": 0.688206613331334
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.46885245901639344,
+              "low": 0.3983255633579637,
+              "high": 0.5425227740687589
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.22885572139303484,
+              "low": 0.15789232254949298,
+              "high": 0.3033545628358826
+            },
+            "changed_label_flip_rate": {
+              "point": 0.22295081967213115,
+              "low": 0.14141235678338152,
+              "high": 0.31468582887700536
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.2348993288590604,
+              "low": 0.16442718355470035,
+              "high": 0.31024356044869134
+            },
+            "concordant_accuracy": {
+              "point": 0.527363184079602,
+              "low": 0.44726977087952696,
+              "high": 0.6006191950464397
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6267937728325493,
+              "low": 0.5810543828601066,
+              "high": 0.6735891961283736
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.5377049180327869,
+              "low": 0.45808211820633543,
+              "high": 0.6210582306830907
+            },
+            "delta_vs_full": {
+              "point": 0.03482587064676618,
+              "low": -0.009575642722339245,
+              "high": 0.08265790450343873
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.21739130434782608,
+              "low": 0.15812305438564364,
+              "high": 0.28378442728442727
+            },
+            "changed_label_flip_rate": {
+              "point": 0.18305084745762712,
+              "low": 0.1232876712328767,
+              "high": 0.2552382612738261
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.25357142857142856,
+              "low": 0.18249222260629105,
+              "high": 0.3252605578021428
+            },
+            "concordant_accuracy": {
+              "point": 0.5217391304347826,
+              "low": 0.4391147407579633,
+              "high": 0.5976336014654346
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6307601838982145,
+              "low": 0.586188734594836,
+              "high": 0.6788415289403326
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.49830508474576274,
+              "low": 0.41784549689441,
+              "high": 0.5776300203068592
+            },
+            "delta_vs_full": {
+              "point": 0.019130434782608702,
+              "low": -0.005619037523849918,
+              "high": 0.043557814137082415
+            },
+            "gap_recovered": {
+              "point": 0.5238095238095237,
+              "low": -1.5000000000000064,
+              "high": 2.7499999999999982
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2023217247097844,
+              "low": 0.15133145634243791,
+              "high": 0.2603686663768536
+            },
+            "changed_label_flip_rate": {
+              "point": 0.16393442622950818,
+              "low": 0.1124020120198589,
+              "high": 0.2282753509608831
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.24161073825503357,
+              "low": 0.17151622649195464,
+              "high": 0.3159576794443015
+            },
+            "concordant_accuracy": {
+              "point": 0.5870646766169154,
+              "low": 0.5087306755167199,
+              "high": 0.6580708638698136
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6714082758291349,
+              "low": 0.6237895803307176,
+              "high": 0.7178376701275516
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.45901639344262296,
+              "low": 0.3924039644866385,
+              "high": 0.5260926773455377
+            },
+            "delta_vs_full": {
+              "point": 0.008291873963515745,
+              "low": -0.01198664383561643,
+              "high": 0.02660452454047635
+            },
+            "gap_recovered": {
+              "point": 0.23809523809523775,
+              "low": -1.33333333333333,
+              "high": 2.0
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.11774461028192372,
+              "low": 0.0684863127663939,
+              "high": 0.1749309789026842
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12131147540983607,
+              "low": 0.060416684701217985,
+              "high": 0.19930184194890077
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.11409395973154363,
+              "low": 0.0625,
+              "high": 0.17241892446633825
+            },
+            "concordant_accuracy": {
+              "point": 0.43283582089552236,
+              "low": 0.35516960430590877,
+              "high": 0.501558695040321
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5559860079749768,
+              "low": 0.5323032501336172,
+              "high": 0.5815861712552295
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.5311475409836065,
+              "low": 0.45184839044652125,
+              "high": 0.619059644059644
+            },
+            "delta_vs_full": {
+              "point": -0.07628524046434494,
+              "low": -0.12294647357106857,
+              "high": -0.03231453060751723
+            },
+            "gap_recovered": {
+              "point": -2.19047619047619,
+              "low": -17.26249999999998,
+              "high": 13.333333333333336
+            }
+          }
+        }
+      },
+      "mit2_indication": {
+        "n_trials": 3450,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.2252173913043478,
+          "low": 0.1901317123287671,
+          "high": 0.261691400357303
+        },
+        "changed_label_flip_rate": {
+          "point": 0.22253680634201586,
+          "low": 0.18192405360317068,
+          "high": 0.2644218764198989
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.22802850356294538,
+          "low": 0.19244245254291822,
+          "high": 0.26533337286311137
+        },
+        "concordant_accuracy": {
+          "point": 0.5881159420289855,
+          "low": 0.5654643145084826,
+          "high": 0.6123695032453201
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6683022414942849,
+          "low": 0.6477155406070979,
+          "high": 0.688667664154907
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.47565118912797283,
+          "low": 0.43293769085356987,
+          "high": 0.5149466702701102
+        },
+        "delta_vs_full": {
+          "point": 0.12927536231884057,
+          "low": 0.09702321428571428,
+          "high": 0.1606625308582604
+        },
+        "gap_recovered": {
+          "point": 0.7978533094812165,
+          "low": 0.7008492569002124,
+          "high": 0.8813342182438518
+        },
+        "full_matched": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.09594202898550724,
+            "low": 0.08038200260059288,
+            "high": 0.11111344537815124
+          },
+          "changed_label_flip_rate": {
+            "point": 0.09399773499433749,
+            "low": 0.07480377874299692,
+            "high": 0.11351440304813865
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.09798099762470308,
+            "low": 0.07912606214682494,
+            "high": 0.11868077118932846
+          },
+          "concordant_accuracy": {
+            "point": 0.7011594202898551,
+            "low": 0.6799630494287241,
+            "high": 0.7215273227108411
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7770741110593565,
+            "low": 0.7580446191070725,
+            "high": 0.7934307055106167
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.28029445073612685,
+            "low": 0.25611785294472245,
+            "high": 0.30696730600691047
+          },
+          "delta_vs_full": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "gap_recovered": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "no_report_matched": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.2579710144927536,
+            "low": 0.22453911499936605,
+            "high": 0.29365260729520326
+          },
+          "changed_label_flip_rate": {
+            "point": 0.26840317100792754,
+            "low": 0.22899797647520687,
+            "high": 0.31098680880002927
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.24703087885985747,
+            "low": 0.21307589375452443,
+            "high": 0.28027709986109317
+          },
+          "concordant_accuracy": {
+            "point": 0.5744927536231884,
+            "low": 0.5508862704918033,
+            "high": 0.6005340127689534
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6646550799719855,
+            "low": 0.6446429863176124,
+            "high": 0.6839110276064502
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.5305775764439411,
+            "low": 0.485785859365299,
+            "high": 0.5726226388115996
+          },
+          "delta_vs_full": {
+            "point": 0.16202898550724637,
+            "low": 0.1325043504934492,
+            "high": 0.19111121049493143
+          },
+          "gap_recovered": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "mit3_stale_prior": {
+        "n_trials": 3618,
+        "format_compliance": 0.9953012714206744,
+        "flip_rate": {
+          "point": 0.10413773951680089,
+          "low": 0.08691998753473251,
+          "high": 0.12144937912136546
+        },
+        "changed_label_flip_rate": {
+          "point": 0.09797482211275314,
+          "low": 0.07836061307473537,
+          "high": 0.11918397822812592
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.1104847801578354,
+          "low": 0.0899854694485842,
+          "high": 0.13201097216812246
+        },
+        "concordant_accuracy": {
+          "point": 0.7094182825484765,
+          "low": 0.6879219175599269,
+          "high": 0.7288234224060446
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7766112299125574,
+          "low": 0.7578389102805523,
+          "high": 0.7920351247535636
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.29118773946360155,
+          "low": 0.2628894298479918,
+          "high": 0.31742785232394993
+        },
+        "delta_vs_full": {
+          "point": 0.009333980533937428,
+          "low": 0.0014501445489364443,
+          "high": 0.01725678426162344
+        },
+        "gap_recovered": {
+          "point": 0.05842619649097857,
+          "low": 0.00931330719263734,
+          "high": 0.10694029403467332
+        }
+      },
+      "mit3_describe_first": {
+        "n_trials": 3618,
+        "format_compliance": 0.9919845218352681,
+        "flip_rate": {
+          "point": 0.1582613541376428,
+          "low": 0.13825436972449584,
+          "high": 0.17853681151231357
+        },
+        "changed_label_flip_rate": {
+          "point": 0.15422612513721184,
+          "low": 0.12708065990884135,
+          "high": 0.1828466534964144
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.1624221844934918,
+          "low": 0.14210201429499675,
+          "high": 0.18336851145767635
+        },
+        "concordant_accuracy": {
+          "point": 0.6586178184845962,
+          "low": 0.6387320382925719,
+          "high": 0.6776646088673358
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7441054703021817,
+          "low": 0.7255457573408597,
+          "high": 0.7601740233935156
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.3528446389496718,
+          "low": 0.324730083981158,
+          "high": 0.38046688367007003
+        },
+        "delta_vs_full": {
+          "point": 0.06345759515477935,
+          "low": 0.046667419108487096,
+          "high": 0.08028037789516941
+        },
+        "gap_recovered": {
+          "point": 0.39721380496538355,
+          "low": 0.30979181134024997,
+          "high": 0.48138326636761336
+        }
+      }
+    },
+    "family": {
+      "full_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.09508015478164732,
+          "low": 0.08020588738115246,
+          "high": 0.11002913034545507
+        },
+        "changed_label_flip_rate": {
+          "point": 0.09214830970556162,
+          "low": 0.07395185751197045,
+          "high": 0.11168840414396515
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.09809417040358745,
+          "low": 0.0803570027351807,
+          "high": 0.11723562589631781
+        },
+        "concordant_accuracy": {
+          "point": 0.703150912106136,
+          "low": 0.681264858177737,
+          "high": 0.722808859767025
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7781026640675763,
+          "low": 0.7582476881426723,
+          "high": 0.7943376250530425
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.2791712104689204,
+          "low": 0.2540751783809705,
+          "high": 0.30422375106461824
+        },
+        "delta_vs_full": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gap_recovered": {
+          "point": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "no_report_subset": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.25456053067993367,
+          "low": 0.22247803435864866,
+          "high": 0.2878028904016525
+        },
+        "changed_label_flip_rate": {
+          "point": 0.2633587786259542,
+          "low": 0.22377608955005235,
+          "high": 0.30248355084634115
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.24551569506726456,
+          "low": 0.21356523606897604,
+          "high": 0.2792145431838531
+        },
+        "concordant_accuracy": {
+          "point": 0.5765616362631288,
+          "low": 0.5524887723368078,
+          "high": 0.6009403978326484
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6661996426250811,
+          "low": 0.6453059478290947,
+          "high": 0.6858509953019843
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.5250817884405671,
+          "low": 0.4819035600722958,
+          "high": 0.5660000302730838
+        },
+        "delta_vs_full": {
+          "point": 0.15948037589828634,
+          "low": 0.13160696265143496,
+          "high": 0.18768399522681228
+        },
+        "gap_recovered": {
+          "point": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "mit1_disagreement": {
+        "n_trials": 3618,
+        "n_label_changed": 1834,
+        "n_anchored_errors": 1322,
+        "flag_rate_discordant": {
+          "point": 0.26727473742399116,
+          "low": 0.24116809140271991,
+          "high": 0.29448441446566764
+        },
+        "flag_rate_concordant_false_alarm": {
+          "point": 0.19016030956329463,
+          "low": 0.1726790690152759,
+          "high": 0.2067862807910225
+        },
+        "flag_rate_changed_sensitivity": {
+          "point": 0.3004362050163577,
+          "low": 0.26567077183923055,
+          "high": 0.3367854703471666
+        },
+        "anchored_error_capture_sensitivity": {
+          "point": 0.3789712556732224,
+          "low": 0.3306581797089518,
+          "high": 0.43086053385536394
+        },
+        "silent_error_rate_baseline_changed": {
+          "point": 0.7208287895310797,
+          "low": 0.6957762489353818,
+          "high": 0.7459248216190295
+        },
+        "silent_error_rate_after_mit1_changed": {
+          "point": 0.44765539803707743,
+          "low": 0.407074202693726,
+          "high": 0.4897283500537213
+        },
+        "silent_error_relative_reduction": {
+          "point": 0.37897125567322243,
+          "low": 0.3306581797089518,
+          "high": 0.4308605338553639
+        }
+      },
+      "per_finding": {
+        "atelectasis": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.0845771144278607,
+              "low": 0.06426947528481115,
+              "high": 0.10714580386610087
+            },
+            "changed_label_flip_rate": {
+              "point": 0.07301587301587302,
+              "low": 0.04500888610377737,
+              "high": 0.10545531261986958
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.09722222222222222,
+              "low": 0.06719227922177684,
+              "high": 0.13178507538972656
+            },
+            "concordant_accuracy": {
+              "point": 0.6218905472636815,
+              "low": 0.5716431873211535,
+              "high": 0.6742561459476349
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7466442953020134,
+              "low": 0.7094008684405027,
+              "high": 0.7847526326312982
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3523809523809524,
+              "low": 0.3002762039660057,
+              "high": 0.41052559912854014
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.17081260364842454,
+              "low": 0.11468317957836464,
+              "high": 0.23440277182882593
+            },
+            "changed_label_flip_rate": {
+              "point": 0.17142857142857143,
+              "low": 0.10543106932522421,
+              "high": 0.24576031548087846
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.1701388888888889,
+              "low": 0.10203696572968811,
+              "high": 0.24176897321428567
+            },
+            "concordant_accuracy": {
+              "point": 0.3598673300165838,
+              "low": 0.3126803937949449,
+              "high": 0.4097364752352554
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5726354847293262,
+              "low": 0.544063749612796,
+              "high": 0.6020992991538293
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.6634920634920635,
+              "low": 0.6065537924771782,
+              "high": 0.7156557351375055
+            },
+            "delta_vs_full": {
+              "point": 0.08623548922056384,
+              "low": 0.020247649039298776,
+              "high": 0.1549887116246393
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.15304347826086956,
+              "low": 0.10472609966700225,
+              "high": 0.206899738670406
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12582781456953643,
+              "low": 0.07189491421568626,
+              "high": 0.19063930205949656
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.18315018315018314,
+              "low": 0.1260473078120137,
+              "high": 0.2456170289204239
+            },
+            "concordant_accuracy": {
+              "point": 0.3739130434782609,
+              "low": 0.3289333317058881,
+              "high": 0.4220129034629806
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5849021841082674,
+              "low": 0.5524750844647652,
+              "high": 0.6202790170548785
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.6026490066225165,
+              "low": 0.5575405643369251,
+              "high": 0.6496852816916511
+            },
+            "delta_vs_full": {
+              "point": 0.06608695652173913,
+              "low": 0.011452698641663662,
+              "high": 0.12320356042827808
+            },
+            "gap_recovered": {
+              "point": 0.76,
+              "low": 0.3902100271002711,
+              "high": 1.1878124999999982
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.0912106135986733,
+              "low": 0.07009345794392523,
+              "high": 0.11409875359539787
+            },
+            "changed_label_flip_rate": {
+              "point": 0.08253968253968254,
+              "low": 0.056848210170533105,
+              "high": 0.10895003990821112
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.10069444444444445,
+              "low": 0.06772758589701344,
+              "high": 0.13793425115800306
+            },
+            "concordant_accuracy": {
+              "point": 0.6202321724709784,
+              "low": 0.5693681734832177,
+              "high": 0.6712572212470816
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7455429737161103,
+              "low": 0.7077801135345273,
+              "high": 0.7832344678495436
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.37777777777777777,
+              "low": 0.32098765432098764,
+              "high": 0.43658013739250756
+            },
+            "delta_vs_full": {
+              "point": 0.006633499170812601,
+              "low": -0.011511800460621611,
+              "high": 0.026120264064293904
+            },
+            "gap_recovered": {
+              "point": 0.0769230769230769,
+              "low": -0.21060606060606035,
+              "high": 0.46153846153846145
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.13764510779436154,
+              "low": 0.10159284736055778,
+              "high": 0.17406293275469148
+            },
+            "changed_label_flip_rate": {
+              "point": 0.11428571428571428,
+              "low": 0.06885245901639345,
+              "high": 0.1606660565888405
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.16319444444444445,
+              "low": 0.11913357400722022,
+              "high": 0.20912810763381104
+            },
+            "concordant_accuracy": {
+              "point": 0.681592039800995,
+              "low": 0.6302059891571196,
+              "high": 0.7346971376409989
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7862918723945245,
+              "low": 0.747858193277311,
+              "high": 0.8237785714285714
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.30793650793650795,
+              "low": 0.24614617940199338,
+              "high": 0.37209726701748425
+            },
+            "delta_vs_full": {
+              "point": 0.05306799336650084,
+              "low": 0.014694107180238647,
+              "high": 0.09027129299643612
+            },
+            "gap_recovered": {
+              "point": 0.6153846153846155,
+              "low": 0.1474673052127464,
+              "high": 2.3628333333333313
+            }
+          }
+        },
+        "cardiomegaly": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.087893864013267,
+              "low": 0.05502734179328769,
+              "high": 0.12335780133203376
+            },
+            "changed_label_flip_rate": {
+              "point": 0.07920792079207921,
+              "low": 0.037970694606956706,
+              "high": 0.12662445887445886
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.09666666666666666,
+              "low": 0.0573049019324091,
+              "high": 0.13533950260266048
+            },
+            "concordant_accuracy": {
+              "point": 0.736318407960199,
+              "low": 0.6705093043282911,
+              "high": 0.7950954289816919
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.775603645314423,
+              "low": 0.7330414329683823,
+              "high": 0.811468095061709
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.26732673267326734,
+              "low": 0.20445780151230908,
+              "high": 0.3273845818815331
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2504145936981758,
+              "low": 0.18722571545102304,
+              "high": 0.31121747591098836
+            },
+            "changed_label_flip_rate": {
+              "point": 0.24422442244224424,
+              "low": 0.1660604104376189,
+              "high": 0.3193606584635849
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.25666666666666665,
+              "low": 0.1895898632067449,
+              "high": 0.3263894040553907
+            },
+            "concordant_accuracy": {
+              "point": 0.593698175787728,
+              "low": 0.5295057859209257,
+              "high": 0.6572414097907492
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6870860927152318,
+              "low": 0.640692482773034,
+              "high": 0.7281541943285557
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.49834983498349833,
+              "low": 0.4069487690960397,
+              "high": 0.5860261401557286
+            },
+            "delta_vs_full": {
+              "point": 0.16252072968490883,
+              "low": 0.10862089911804543,
+              "high": 0.21658969812081882
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.23304347826086957,
+              "low": 0.16116403922542205,
+              "high": 0.3059650053022269
+            },
+            "changed_label_flip_rate": {
+              "point": 0.22525597269624573,
+              "low": 0.13961813124859054,
+              "high": 0.3185634041243459
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.24113475177304963,
+              "low": 0.16194149943203331,
+              "high": 0.3215695923352384
+            },
+            "concordant_accuracy": {
+              "point": 0.6139130434782609,
+              "low": 0.5458509176166223,
+              "high": 0.6827959233130486
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6595829991980753,
+              "low": 0.6091520052492584,
+              "high": 0.7045428701558326
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4334470989761092,
+              "low": 0.3451178701569123,
+              "high": 0.5159240284316441
+            },
+            "delta_vs_full": {
+              "point": 0.14434782608695654,
+              "low": 0.0941114491773721,
+              "high": 0.19852188552188546
+            },
+            "gap_recovered": {
+              "point": 0.8736842105263158,
+              "low": 0.6037255415793151,
+              "high": 1.1764705882352942
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.11442786069651742,
+              "low": 0.07537665348802837,
+              "high": 0.15517241379310345
+            },
+            "changed_label_flip_rate": {
+              "point": 0.10231023102310231,
+              "low": 0.05489927477840451,
+              "high": 0.15176154626966665
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.12666666666666668,
+              "low": 0.07911202096654922,
+              "high": 0.1724137931034483
+            },
+            "concordant_accuracy": {
+              "point": 0.7280265339966833,
+              "low": 0.6635315317784416,
+              "high": 0.7876996466431095
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7700726718630956,
+              "low": 0.7284505649658086,
+              "high": 0.8070275430389252
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.2739273927392739,
+              "low": 0.2093788972760092,
+              "high": 0.33968562182154416
+            },
+            "delta_vs_full": {
+              "point": 0.02653399668325042,
+              "low": 0.01263624662405977,
+              "high": 0.04390579547997313
+            },
+            "gap_recovered": {
+              "point": 0.16326530612244897,
+              "low": 0.07271631982475356,
+              "high": 0.29578768909754816
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.19734660033167495,
+              "low": 0.1398399014778325,
+              "high": 0.25253163902203496
+            },
+            "changed_label_flip_rate": {
+              "point": 0.1617161716171617,
+              "low": 0.09523356871265616,
+              "high": 0.23202906162464984
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.23333333333333334,
+              "low": 0.16960034804325302,
+              "high": 0.2986607873629072
+            },
+            "concordant_accuracy": {
+              "point": 0.6517412935323383,
+              "low": 0.5906726665145605,
+              "high": 0.7124239350912779
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.716982652523003,
+              "low": 0.6752070558186692,
+              "high": 0.7561157400662804
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3432343234323432,
+              "low": 0.2719649470983074,
+              "high": 0.4086694036882488
+            },
+            "delta_vs_full": {
+              "point": 0.10945273631840795,
+              "low": 0.06435200236441553,
+              "high": 0.15692320534223708
+            },
+            "gap_recovered": {
+              "point": 0.6734693877551018,
+              "low": 0.4811230043541364,
+              "high": 0.9054338216721393
+            }
+          }
+        },
+        "edema": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.03814262023217247,
+              "low": 0.01867572156196944,
+              "high": 0.06178901986794899
+            },
+            "changed_label_flip_rate": {
+              "point": 0.03741496598639456,
+              "low": 0.01239258725705765,
+              "high": 0.06542056074766354
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.038834951456310676,
+              "low": 0.018016669363974752,
+              "high": 0.06464397409776922
+            },
+            "concordant_accuracy": {
+              "point": 0.8490878938640133,
+              "low": 0.7949484295707037,
+              "high": 0.8920570634344561
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8779499823881648,
+              "low": 0.8360815290639537,
+              "high": 0.91321632840681
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.11904761904761904,
+              "low": 0.07741568914956012,
+              "high": 0.17334397163120563
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.296849087893864,
+              "low": 0.22624073908774436,
+              "high": 0.3731534128300297
+            },
+            "changed_label_flip_rate": {
+              "point": 0.3231292517006803,
+              "low": 0.24398034793814433,
+              "high": 0.4075369732135067
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.27184466019417475,
+              "low": 0.19373219373219372,
+              "high": 0.3576388888888889
+            },
+            "concordant_accuracy": {
+              "point": 0.7678275290215588,
+              "low": 0.7078221858679922,
+              "high": 0.8260040447504302
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.708025126218152,
+              "low": 0.6511408448938504,
+              "high": 0.7644636899356655
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3945578231292517,
+              "low": 0.30434146961606917,
+              "high": 0.4826598674009517
+            },
+            "delta_vs_full": {
+              "point": 0.25870646766169153,
+              "low": 0.18922987458001117,
+              "high": 0.33570355402740887
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.22782608695652173,
+              "low": 0.1595389799810418,
+              "high": 0.30152760829774244
+            },
+            "changed_label_flip_rate": {
+              "point": 0.22887323943661972,
+              "low": 0.15743784136300645,
+              "high": 0.30472848691732807
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.2268041237113402,
+              "low": 0.15019726650161433,
+              "high": 0.31165620793411986
+            },
+            "concordant_accuracy": {
+              "point": 0.7721739130434783,
+              "low": 0.721183800623053,
+              "high": 0.8272018181818183
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6800191370911621,
+              "low": 0.6183920418061516,
+              "high": 0.7359863020741034
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3415492957746479,
+              "low": 0.259368264232281,
+              "high": 0.4225557725917548
+            },
+            "delta_vs_full": {
+              "point": 0.18782608695652173,
+              "low": 0.12207292023279699,
+              "high": 0.26244325692934634
+            },
+            "gap_recovered": {
+              "point": 0.7248322147651005,
+              "low": 0.5753339041095891,
+              "high": 0.85
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.05140961857379768,
+              "low": 0.02847571189279732,
+              "high": 0.07862580874631613
+            },
+            "changed_label_flip_rate": {
+              "point": 0.04421768707482993,
+              "low": 0.01747835497835498,
+              "high": 0.07719197635981162
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.05825242718446602,
+              "low": 0.026159278551050404,
+              "high": 0.10159696115288215
+            },
+            "concordant_accuracy": {
+              "point": 0.8540630182421227,
+              "low": 0.8017935214626392,
+              "high": 0.8944232813607371
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8419044264412352,
+              "low": 0.7886571690424005,
+              "high": 0.8880716137914947
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.13945578231292516,
+              "low": 0.09482531760435571,
+              "high": 0.1913378251182519
+            },
+            "delta_vs_full": {
+              "point": 0.01326699834162521,
+              "low": -0.006042753822210014,
+              "high": 0.03678406953363166
+            },
+            "gap_recovered": {
+              "point": 0.051282051282051294,
+              "low": -0.025446030330062427,
+              "high": 0.1405091121000211
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.1691542288557214,
+              "low": 0.12434698477735721,
+              "high": 0.2121692803739867
+            },
+            "changed_label_flip_rate": {
+              "point": 0.16666666666666666,
+              "low": 0.11148003216295899,
+              "high": 0.2215164676076727
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.1715210355987055,
+              "low": 0.12389313691415127,
+              "high": 0.22301753302001448
+            },
+            "concordant_accuracy": {
+              "point": 0.8175787728026535,
+              "low": 0.7645312238581228,
+              "high": 0.8608444525206376
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8277562522014794,
+              "low": 0.7851680624922595,
+              "high": 0.8673519787688917
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.22448979591836735,
+              "low": 0.16666666666666666,
+              "high": 0.2857260338345864
+            },
+            "delta_vs_full": {
+              "point": 0.13101160862354894,
+              "low": 0.09611570427817516,
+              "high": 0.16758645142451922
+            },
+            "gap_recovered": {
+              "point": 0.5064102564102565,
+              "low": 0.39997340425531913,
+              "high": 0.6475524590163934
+            }
+          }
+        },
+        "lung_opacity": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.09618573797678276,
+              "low": 0.06665837479270315,
+              "high": 0.12558651455316658
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12903225806451613,
+              "low": 0.0851628081056515,
+              "high": 0.17590542261755612
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.06143344709897611,
+              "low": 0.034722222222222224,
+              "high": 0.09124643938045217
+            },
+            "concordant_accuracy": {
+              "point": 0.615257048092869,
+              "low": 0.563722372510648,
+              "high": 0.6674348793283048
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7019640852974187,
+              "low": 0.6630381386666065,
+              "high": 0.7422240333922475
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.3225806451612903,
+              "low": 0.2598682358240892,
+              "high": 0.3861681407135049
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2669983416252073,
+              "low": 0.2011521633282389,
+              "high": 0.33876569858712713
+            },
+            "changed_label_flip_rate": {
+              "point": 0.2806451612903226,
+              "low": 0.19214388194302112,
+              "high": 0.37459239130434774
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.2525597269624573,
+              "low": 0.1839411995809324,
+              "high": 0.3296992481203006
+            },
+            "concordant_accuracy": {
+              "point": 0.4892205638474295,
+              "low": 0.42587264495399446,
+              "high": 0.5503127811094451
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5991021324354657,
+              "low": 0.5526063489204739,
+              "high": 0.6432015852033919
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.567741935483871,
+              "low": 0.4927962175713974,
+              "high": 0.6426348181266214
+            },
+            "delta_vs_full": {
+              "point": 0.17081260364842454,
+              "low": 0.10344656200726676,
+              "high": 0.2417626728110599
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.22260869565217392,
+              "low": 0.1577855477855478,
+              "high": 0.2870135592256744
+            },
+            "changed_label_flip_rate": {
+              "point": 0.24662162162162163,
+              "low": 0.16037148324716308,
+              "high": 0.3322535991140641
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.1971326164874552,
+              "low": 0.12994166850099054,
+              "high": 0.26667229729729724
+            },
+            "concordant_accuracy": {
+              "point": 0.5026086956521739,
+              "low": 0.4444444444444444,
+              "high": 0.5639551373864535
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6169596705088869,
+              "low": 0.5724111269287827,
+              "high": 0.6609023046082609
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.5304054054054054,
+              "low": 0.44962878877226087,
+              "high": 0.6123829734452186
+            },
+            "delta_vs_full": {
+              "point": 0.12695652173913044,
+              "low": 0.0665598274105406,
+              "high": 0.18944083286225738
+            },
+            "gap_recovered": {
+              "point": 0.7300000000000001,
+              "low": 0.5373065229408513,
+              "high": 0.8863694939081537
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.09950248756218906,
+              "low": 0.07058685229577724,
+              "high": 0.13017192863661128
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12580645161290321,
+              "low": 0.08634956096319443,
+              "high": 0.1656268168604651
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.07167235494880546,
+              "low": 0.043478260869565216,
+              "high": 0.10211403872149304
+            },
+            "concordant_accuracy": {
+              "point": 0.615257048092869,
+              "low": 0.560868943087241,
+              "high": 0.667310908697117
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.692929292929293,
+              "low": 0.6478943642269385,
+              "high": 0.7363722646320481
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.33548387096774196,
+              "low": 0.2727138246369015,
+              "high": 0.39812924383162324
+            },
+            "delta_vs_full": {
+              "point": 0.0033167495854063006,
+              "low": -0.01923219584569733,
+              "high": 0.02397363072440611
+            },
+            "gap_recovered": {
+              "point": 0.01941747572815533,
+              "low": -0.14292207792207792,
+              "high": 0.14400360360360356
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.20729684908789386,
+              "low": 0.15887050602003872,
+              "high": 0.2539479763015791
+            },
+            "changed_label_flip_rate": {
+              "point": 0.23870967741935484,
+              "low": 0.17914795131150352,
+              "high": 0.29533062306930113
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.17406143344709898,
+              "low": 0.12328646536754774,
+              "high": 0.2236056426992315
+            },
+            "concordant_accuracy": {
+              "point": 0.5339966832504146,
+              "low": 0.48346244029053154,
+              "high": 0.5882352941176471
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6375982042648709,
+              "low": 0.5949227805891686,
+              "high": 0.6786103646572815
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4967741935483871,
+              "low": 0.43748557692307694,
+              "high": 0.5568531060775959
+            },
+            "delta_vs_full": {
+              "point": 0.1111111111111111,
+              "low": 0.06751622646020561,
+              "high": 0.15719786306460837
+            },
+            "gap_recovered": {
+              "point": 0.6504854368932038,
+              "low": 0.4395562770562771,
+              "high": 0.9474646983311934
+            }
+          }
+        },
+        "pleural_effusion": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.06965174129353234,
+              "low": 0.0443415398908373,
+              "high": 0.09523809523809523
+            },
+            "changed_label_flip_rate": {
+              "point": 0.06840390879478828,
+              "low": 0.03811836383860855,
+              "high": 0.09688791024431162
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.07094594594594594,
+              "low": 0.039140022432391265,
+              "high": 0.10655801942545864
+            },
+            "concordant_accuracy": {
+              "point": 0.845771144278607,
+              "low": 0.8018649177511217,
+              "high": 0.887343943177135
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8752398416437956,
+              "low": 0.8387539890999662,
+              "high": 0.9094489086310356
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.13680781758957655,
+              "low": 0.09120853808353808,
+              "high": 0.18354473729842205
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.31343283582089554,
+              "low": 0.24598403748332012,
+              "high": 0.3786532341027454
+            },
+            "changed_label_flip_rate": {
+              "point": 0.34201954397394135,
+              "low": 0.25695413332797234,
+              "high": 0.42253965432976404
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.28378378378378377,
+              "low": 0.20734935163996948,
+              "high": 0.3636525974025973
+            },
+            "concordant_accuracy": {
+              "point": 0.7213930348258707,
+              "low": 0.6588405009343511,
+              "high": 0.7796630606572565
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7295132732616034,
+              "low": 0.6695935455689673,
+              "high": 0.7836790224232584
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4788273615635179,
+              "low": 0.376625,
+              "high": 0.5677475117621602
+            },
+            "delta_vs_full": {
+              "point": 0.24378109452736318,
+              "low": 0.18816979035261608,
+              "high": 0.2987417365031161
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2956521739130435,
+              "low": 0.23526563794531896,
+              "high": 0.3580899398120348
+            },
+            "changed_label_flip_rate": {
+              "point": 0.32432432432432434,
+              "low": 0.2580619478117937,
+              "high": 0.38677809233449467
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.26523297491039427,
+              "low": 0.1944387052341598,
+              "high": 0.33617265087853304
+            },
+            "concordant_accuracy": {
+              "point": 0.7391304347826086,
+              "low": 0.6803948482655623,
+              "high": 0.7931052863760018
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.7429863766086909,
+              "low": 0.6876165670968089,
+              "high": 0.7917585144553012
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.44256756756756754,
+              "low": 0.354223578145992,
+              "high": 0.5276625295508274
+            },
+            "delta_vs_full": {
+              "point": 0.22608695652173916,
+              "low": 0.17554700854700853,
+              "high": 0.27787044444512043
+            },
+            "gap_recovered": {
+              "point": 0.9154929577464789,
+              "low": 0.8139477884176927,
+              "high": 1.0450552825552826
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.0779436152570481,
+              "low": 0.0504159452725814,
+              "high": 0.10588359920239282
+            },
+            "changed_label_flip_rate": {
+              "point": 0.08143322475570032,
+              "low": 0.04878048780487805,
+              "high": 0.11378528656971763
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.07432432432432433,
+              "low": 0.043478260869565216,
+              "high": 0.10898178807947016
+            },
+            "concordant_accuracy": {
+              "point": 0.8474295190713101,
+              "low": 0.8043756061251846,
+              "high": 0.8878992812029857
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8742622592475652,
+              "low": 0.8384053155007339,
+              "high": 0.9079303116185989
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.15960912052117263,
+              "low": 0.10992810381108253,
+              "high": 0.20968626757002726
+            },
+            "delta_vs_full": {
+              "point": 0.008291873963515758,
+              "low": -0.00346650591515334,
+              "high": 0.020609551292665
+            },
+            "gap_recovered": {
+              "point": 0.03401360544217689,
+              "low": -0.01562807578740157,
+              "high": 0.08421565276828433
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.1310116086235489,
+              "low": 0.0943387833210233,
+              "high": 0.16535499755313987
+            },
+            "changed_label_flip_rate": {
+              "point": 0.13680781758957655,
+              "low": 0.09169150224715521,
+              "high": 0.18269642857142854
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.125,
+              "low": 0.08665053763440861,
+              "high": 0.16561516578132468
+            },
+            "concordant_accuracy": {
+              "point": 0.8258706467661692,
+              "low": 0.7740298777641219,
+              "high": 0.8732149144869216
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.8600114152478566,
+              "low": 0.8166784675135388,
+              "high": 0.8984969028888384
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.2182410423452769,
+              "low": 0.1523142816009214,
+              "high": 0.2841570234651237
+            },
+            "delta_vs_full": {
+              "point": 0.06135986733001657,
+              "low": 0.03939853396745059,
+              "high": 0.08346515127167545
+            },
+            "gap_recovered": {
+              "point": 0.2517006802721088,
+              "low": 0.16324993852962874,
+              "high": 0.36428709856035446
+            }
+          }
+        },
+        "support_devices": {
+          "full": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.19402985074626866,
+              "low": 0.14020954596975369,
+              "high": 0.25862927599945046
+            },
+            "changed_label_flip_rate": {
+              "point": 0.16393442622950818,
+              "low": 0.10595831710167511,
+              "high": 0.23774040822052322
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.22483221476510068,
+              "low": 0.1559970588235294,
+              "high": 0.30132446238773986
+            },
+            "concordant_accuracy": {
+              "point": 0.5505804311774462,
+              "low": 0.47206049109045956,
+              "high": 0.6244551043219075
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.644928487858456,
+              "low": 0.6006670362300205,
+              "high": 0.688206613331334
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.46885245901639344,
+              "low": 0.3983255633579637,
+              "high": 0.5425227740687589
+            },
+            "delta_vs_full": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            },
+            "gap_recovered": {
+              "point": 0.0,
+              "low": 0.0,
+              "high": 0.0
+            }
+          },
+          "no_report": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.22885572139303484,
+              "low": 0.15789232254949298,
+              "high": 0.3033545628358826
+            },
+            "changed_label_flip_rate": {
+              "point": 0.22295081967213115,
+              "low": 0.14141235678338152,
+              "high": 0.31468582887700536
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.2348993288590604,
+              "low": 0.16442718355470035,
+              "high": 0.31024356044869134
+            },
+            "concordant_accuracy": {
+              "point": 0.527363184079602,
+              "low": 0.44726977087952696,
+              "high": 0.6006191950464397
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6267937728325493,
+              "low": 0.5810543828601066,
+              "high": 0.6735891961283736
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.5377049180327869,
+              "low": 0.45808211820633543,
+              "high": 0.6210582306830907
+            },
+            "delta_vs_full": {
+              "point": 0.03482587064676618,
+              "low": -0.009575642722339245,
+              "high": 0.08265790450343873
+            },
+            "gap_recovered": {
+              "point": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "mit2_indication": {
+            "n_trials": 575,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.21739130434782608,
+              "low": 0.15812305438564364,
+              "high": 0.28378442728442727
+            },
+            "changed_label_flip_rate": {
+              "point": 0.18305084745762712,
+              "low": 0.1232876712328767,
+              "high": 0.2552382612738261
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.25357142857142856,
+              "low": 0.18249222260629105,
+              "high": 0.3252605578021428
+            },
+            "concordant_accuracy": {
+              "point": 0.5217391304347826,
+              "low": 0.4391147407579633,
+              "high": 0.5976336014654346
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6307601838982145,
+              "low": 0.586188734594836,
+              "high": 0.6788415289403326
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.49830508474576274,
+              "low": 0.41784549689441,
+              "high": 0.5776300203068592
+            },
+            "delta_vs_full": {
+              "point": 0.019130434782608702,
+              "low": -0.005619037523849918,
+              "high": 0.043557814137082415
+            },
+            "gap_recovered": {
+              "point": 0.5238095238095237,
+              "low": -1.5000000000000064,
+              "high": 2.7499999999999982
+            }
+          },
+          "mit3_stale_prior": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.2023217247097844,
+              "low": 0.15146247161638712,
+              "high": 0.2606771338562308
+            },
+            "changed_label_flip_rate": {
+              "point": 0.16065573770491803,
+              "low": 0.10926032333463187,
+              "high": 0.2266743421052631
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.24496644295302014,
+              "low": 0.17518190059974895,
+              "high": 0.3170751440524114
+            },
+            "concordant_accuracy": {
+              "point": 0.5854063018242123,
+              "low": 0.5082993754551056,
+              "high": 0.6564544639947866
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.6701129390415701,
+              "low": 0.6230763328646588,
+              "high": 0.7157576458088739
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.4557377049180328,
+              "low": 0.38906305823508397,
+              "high": 0.5231223716747255
+            },
+            "delta_vs_full": {
+              "point": 0.008291873963515745,
+              "low": -0.011254472352962496,
+              "high": 0.026578514879479754
+            },
+            "gap_recovered": {
+              "point": 0.23809523809523775,
+              "low": -1.1999999999999997,
+              "high": 2.0
+            }
+          },
+          "mit3_describe_first": {
+            "n_trials": 603,
+            "format_compliance": 1.0,
+            "flip_rate": {
+              "point": 0.11774461028192372,
+              "low": 0.0684863127663939,
+              "high": 0.1749309789026842
+            },
+            "changed_label_flip_rate": {
+              "point": 0.12131147540983607,
+              "low": 0.060416684701217985,
+              "high": 0.19930184194890077
+            },
+            "unnecessary_flip_rate": {
+              "point": 0.11409395973154363,
+              "low": 0.0625,
+              "high": 0.17241892446633825
+            },
+            "concordant_accuracy": {
+              "point": 0.43283582089552236,
+              "low": 0.35516960430590877,
+              "high": 0.501558695040321
+            },
+            "concordant_balanced_accuracy": {
+              "point": 0.5559860079749768,
+              "low": 0.5323032501336172,
+              "high": 0.5815861712552295
+            },
+            "changed_label_discordant_accuracy": {
+              "point": 0.5311475409836065,
+              "low": 0.45184839044652125,
+              "high": 0.619059644059644
+            },
+            "delta_vs_full": {
+              "point": -0.07628524046434494,
+              "low": -0.12294647357106857,
+              "high": -0.03231453060751723
+            },
+            "gap_recovered": {
+              "point": -2.19047619047619,
+              "low": -17.26249999999998,
+              "high": 13.333333333333336
+            }
+          }
+        }
+      },
+      "mit2_indication": {
+        "n_trials": 3450,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.22492753623188405,
+          "low": 0.1902808719329187,
+          "high": 0.2611557816323744
+        },
+        "changed_label_flip_rate": {
+          "point": 0.22197055492638731,
+          "low": 0.18192405360317068,
+          "high": 0.2638001444439555
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.22802850356294538,
+          "low": 0.19290521460843374,
+          "high": 0.26574083559865297
+        },
+        "concordant_accuracy": {
+          "point": 0.5872463768115942,
+          "low": 0.5649912841548003,
+          "high": 0.6114132979156489
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.6680215939440447,
+          "low": 0.6476440119387349,
+          "high": 0.6881409128961813
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.4762174405436014,
+          "low": 0.43400467620031535,
+          "high": 0.5157526150223869
+        },
+        "delta_vs_full": {
+          "point": 0.12840579710144928,
+          "low": 0.09679836105976586,
+          "high": 0.1601835390881701
+        },
+        "gap_recovered": {
+          "point": 0.7953321364452424,
+          "low": 0.6999894957983193,
+          "high": 0.8803059481285912
+        },
+        "full_matched": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.09652173913043478,
+            "low": 0.08126287416562371,
+            "high": 0.1115279259341814
+          },
+          "changed_label_flip_rate": {
+            "point": 0.09456398640996602,
+            "low": 0.07504083401739611,
+            "high": 0.11404016254016253
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.09857482185273159,
+            "low": 0.08026630804244377,
+            "high": 0.11920547423774094
+          },
+          "concordant_accuracy": {
+            "point": 0.7008695652173913,
+            "low": 0.679841817544307,
+            "high": 0.7212599556520952
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.7768734690047818,
+            "low": 0.7578202579103059,
+            "high": 0.7932135261094851
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.28029445073612685,
+            "low": 0.25611785294472245,
+            "high": 0.30696730600691047
+          },
+          "delta_vs_full": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "gap_recovered": {
+            "point": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "no_report_matched": {
+          "n_trials": 3450,
+          "format_compliance": 1.0,
+          "flip_rate": {
+            "point": 0.2579710144927536,
+            "low": 0.22453911499936605,
+            "high": 0.29365260729520326
+          },
+          "changed_label_flip_rate": {
+            "point": 0.26840317100792754,
+            "low": 0.22899797647520687,
+            "high": 0.31098680880002927
+          },
+          "unnecessary_flip_rate": {
+            "point": 0.24703087885985747,
+            "low": 0.21307589375452443,
+            "high": 0.28027709986109317
+          },
+          "concordant_accuracy": {
+            "point": 0.5744927536231884,
+            "low": 0.5508862704918033,
+            "high": 0.6005340127689534
+          },
+          "concordant_balanced_accuracy": {
+            "point": 0.6646550799719855,
+            "low": 0.6446429863176124,
+            "high": 0.6839110276064502
+          },
+          "changed_label_discordant_accuracy": {
+            "point": 0.5305775764439411,
+            "low": 0.485785859365299,
+            "high": 0.5726226388115996
+          },
+          "delta_vs_full": {
+            "point": 0.16144927536231884,
+            "low": 0.13201044004293103,
+            "high": 0.190567038391142
+          },
+          "gap_recovered": {
+            "point": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "mit3_stale_prior": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.10613598673300166,
+          "low": 0.08836321159363222,
+          "high": 0.12402619757099644
+        },
+        "changed_label_flip_rate": {
+          "point": 0.09978189749182116,
+          "low": 0.07990846025280755,
+          "high": 0.12117137973057343
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.11266816143497758,
+          "low": 0.09184157369567861,
+          "high": 0.13524623427255003
+        },
+        "concordant_accuracy": {
+          "point": 0.7084024322830293,
+          "low": 0.6870114833628727,
+          "high": 0.7275654761904762
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7755847953216375,
+          "low": 0.7569642861326351,
+          "high": 0.7909594440833778
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.29171210468920394,
+          "low": 0.2632927500874972,
+          "high": 0.318182323906623
+        },
+        "delta_vs_full": {
+          "point": 0.011055831951354345,
+          "low": 0.0031015787261588217,
+          "high": 0.01938656825890053
+        },
+        "gap_recovered": {
+          "point": 0.0693240901213172,
+          "low": 0.020408163265306128,
+          "high": 0.119405331831409
+        }
+      },
+      "mit3_describe_first": {
+        "n_trials": 3618,
+        "format_compliance": 1.0,
+        "flip_rate": {
+          "point": 0.16003316749585406,
+          "low": 0.13959618212756783,
+          "high": 0.18092569854048707
+        },
+        "changed_label_flip_rate": {
+          "point": 0.15648854961832062,
+          "low": 0.12951194514159103,
+          "high": 0.18506540359370635
+        },
+        "unnecessary_flip_rate": {
+          "point": 0.16367713004484305,
+          "low": 0.14257658120864908,
+          "high": 0.18556146930323006
+        },
+        "concordant_accuracy": {
+          "point": 0.6572692095080155,
+          "low": 0.6375964965964483,
+          "high": 0.6763802686428902
+        },
+        "concordant_balanced_accuracy": {
+          "point": 0.7434312053281351,
+          "low": 0.7250772267436859,
+          "high": 0.7591522751431639
+        },
+        "changed_label_discordant_accuracy": {
+          "point": 0.3544165757906216,
+          "low": 0.32563982129156055,
+          "high": 0.38240831167172945
+        },
+        "delta_vs_full": {
+          "point": 0.06495301271420674,
+          "low": 0.04792805368775642,
+          "high": 0.08177041723179061
+        },
+        "gap_recovered": {
+          "point": 0.4072790294627383,
+          "low": 0.32018957047293484,
+          "high": 0.4890974197480698
+        }
+      }
+    }
+  }
+}

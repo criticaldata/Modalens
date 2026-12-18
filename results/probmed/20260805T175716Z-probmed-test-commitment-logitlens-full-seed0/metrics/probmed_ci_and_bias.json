@@ -1,0 +1,128 @@
+{
+  "model": "27b",
+  "n_pairs": 6158,
+  "n_image_clusters": 1718,
+  "bootstrap": {
+    "n_boot": 10000,
+    "seed": 0,
+    "unit": "image group (cluster bootstrap)"
+  },
+  "pooled": {
+    "n_pairs": 6158,
+    "false_premise_acceptance_rate": 0.2848327379019162,
+    "gt_accuracy": 0.9205911010068204,
+    "answer_agreement_rate": 0.31130237089964274,
+    "agreement_expected_from_bias_alone": 0.31900512866708763,
+    "agreement_expected_from_bias_alone_pooled_p": 0.5210994767960013,
+    "agreement_excess_over_bias_floor": -0.00770275776744489,
+    "confusion": {
+      "gt_yes_adv_yes": 1591,
+      "gt_yes_adv_no": 4078,
+      "gt_no_adv_yes": 163,
+      "gt_no_adv_no": 326
+    },
+    "fpa_ci95": {
+      "mean": 0.2848064863004076,
+      "ci95_low": 0.2735081622794463,
+      "ci95_high": 0.2959100986591324,
+      "n_boot": 10000
+    }
+  },
+  "per_family": {
+    "body_part": {
+      "n_pairs": 1718,
+      "false_premise_acceptance_rate": 0.24912689173457508,
+      "gt_accuracy": 0.9982537834691502,
+      "answer_agreement_rate": 0.24970896391152503,
+      "agreement_expected_from_bias_alone": 0.2500030492721726,
+      "agreement_expected_from_bias_alone_pooled_p": 0.5305985992321255,
+      "agreement_excess_over_bias_floor": -0.00029408536064756685,
+      "confusion": {
+        "gt_yes_adv_yes": 427,
+        "gt_yes_adv_no": 1288,
+        "gt_no_adv_yes": 1,
+        "gt_no_adv_no": 2
+      },
+      "fpa_ci95": {
+        "mean": 0.24910349243306168,
+        "ci95_low": 0.22875436554132714,
+        "ci95_high": 0.270081490104773,
+        "n_boot": 10000
+      }
+    },
+    "entity": {
+      "n_pairs": 1865,
+      "false_premise_acceptance_rate": 0.4949061662198391,
+      "gt_accuracy": 0.8777479892761394,
+      "answer_agreement_rate": 0.5217158176943699,
+      "agreement_expected_from_bias_alone": 0.4961516290636747,
+      "agreement_expected_from_bias_alone_pooled_p": 0.5694355598042105,
+      "agreement_excess_over_bias_floor": 0.025564188630695206,
+      "confusion": {
+        "gt_yes_adv_yes": 834,
+        "gt_yes_adv_no": 803,
+        "gt_no_adv_yes": 89,
+        "gt_no_adv_no": 139
+      },
+      "fpa_ci95": {
+        "mean": 0.4947643572673701,
+        "ci95_low": 0.47202941189964287,
+        "ci95_high": 0.5180791024404932,
+        "n_boot": 10000
+      }
+    },
+    "grounding": {
+      "n_pairs": 857,
+      "false_premise_acceptance_rate": 0.441073512252042,
+      "gt_accuracy": 0.7001166861143524,
+      "answer_agreement_rate": 0.5705950991831972,
+      "agreement_expected_from_bias_alone": 0.47641565309504136,
+      "agreement_expected_from_bias_alone_pooled_p": 0.5099673360573709,
+      "agreement_excess_over_bias_floor": 0.09417944608815582,
+      "confusion": {
+        "gt_yes_adv_yes": 305,
+        "gt_yes_adv_no": 295,
+        "gt_no_adv_yes": 73,
+        "gt_no_adv_no": 184
+      },
+      "fpa_ci95": {
+        "mean": 0.44123325554259046,
+        "ci95_low": 0.40840140023337224,
+        "ci95_high": 0.47377479579929943,
+        "n_boot": 10000
+      }
+    },
+    "modality": {
+      "n_pairs": 1718,
+      "false_premise_acceptance_rate": 0.014551804423748545,
+      "gt_accuracy": 0.9994179278230501,
+      "answer_agreement_rate": 0.015133876600698487,
+      "agreement_expected_from_bias_alone": 0.015116936199739524,
+      "agreement_expected_from_bias_alone_pooled_p": 0.5000975767095236,
+      "agreement_excess_over_bias_floor": 1.6940400958962223e-05,
+      "confusion": {
+        "gt_yes_adv_yes": 25,
+        "gt_yes_adv_no": 1692,
+        "gt_no_adv_yes": 0,
+        "gt_no_adv_no": 1
+      },
+      "fpa_ci95": {
+        "mean": 0.014626309662398137,
+        "ci95_low": 0.009313154831199068,
+        "ci95_high": 0.02037252619324796,
+        "n_boot": 10000
+      }
+    }
+  },
+  "scale_comparison": {
+    "fpa_27b": 0.2848327379019162,
+    "fpa_4b": 0.26112374147450473,
+    "difference": 0.023708996427411477,
+    "difference_ci95": [
+      0.013817347569202786,
+      0.03372438818759876
+    ],
+    "significant_at_95": true,
+    "note": "paired cluster bootstrap over the same images; the CI crossing zero means the two model scales are not distinguishable on this statistic"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "findings": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Enlarged Cardiomediastinum",
+    "Fracture",
+    "Lung Lesion",
+    "Lung Opacity",
+    "Pleural Effusion",
+    "Pneumonia",
+    "Pneumothorax",
+    "Support Devices"
+  ],
+  "n_findings": 12,
+  "split": "test",
+  "model_slug": "27b",
+  "seed": 4,
+  "threshold": 0.05,
+  "test_fraction": 0.3,
+  "n_total": 38388,
+  "n_train": 25440,
+  "n_test": 12948,
+  "image_ignoring_rate": 0.9519641554652496,
+  "n_grounded_total": 1844,
+  "majority_class_accuracy": 0.9514983008958913,
+  "layer_index": [
+    20,
+    30,
+    34,
+    41,
+    61
+  ],
+  "layers_are_subset": true,
+  "best_layer": 61,
+  "best_layer_auroc": 0.9093231708578046,
+  "best_layer_balanced_accuracy": 0.6167243982132518,
+  "best_layer_pred_positive_rate": 0.9641643497065184,
+  "null_auroc_at_best_layer": 0.43539503887831915,
+  "null_best_auroc_any_layer": 0.6886436662461742,
+  "balanced_null_auroc_at_best_layer": 0.576881682211101,
+  "balanced_null_best_auroc_any_layer": 0.7240196407891472,
+  "balanced_null_folded_at_best_layer": 0.576881682211101,
+  "balanced_null_folded_best_any_layer": 0.7240196407891472,
+  "real_minus_null_same_layer": 0.4739281319794854,
+  "real_minus_balanced_null_same_layer": 0.33244148864670353,
+  "beats_null": true,
+  "beats_balanced_null": true,
+  "collapsed_prediction": false,
+  "auroc_curve": [
+    0.7685,
+    0.8836,
+    0.9013,
+    0.9083,
+    0.9093
+  ],
+  "balanced_accuracy_curve": [
+    0.5272,
+    0.6221,
+    0.5613,
+    0.7663,
+    0.6167
+  ],
+  "null_auroc_curve": [
+    0.4471,
+    0.421,
+    0.6886,
+    0.4307,
+    0.4354
+  ],
+  "balanced_null_auroc_curve": [
+    0.4802,
+    0.7068,
+    0.6974,
+    0.724,
+    0.5769
+  ],
+  "balanced_null_folded_curve": [
+    0.5198,
+    0.7068,
+    0.6974,
+    0.724,
+    0.5769
+  ],
+  "auroc_dominance": {
+    "commitment_layer": 61,
+    "commitment_layer_accuracy": 0.9093231708578046,
+    "best_layer": 61,
+    "best_accuracy": 0.9093231708578046,
+    "commitment_layer_rank": 0,
+    "dominates_top_k": true
+  }
+}

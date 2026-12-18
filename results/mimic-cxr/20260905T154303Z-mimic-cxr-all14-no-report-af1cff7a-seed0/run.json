@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "run_id": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+  "status": "completed",
+  "task": "MIMIC-CXR image-swap audit with the report removed on the all-14-findings unit: 3,199 pairs x 14 CheXpert finding questions x both images, image first, MedGemma-27B; the report-absent half of the report-presence factorial (the report-present half is the headline 44,786-trial cache).",
+  "started_at": "2026-09-05T12:07:48Z",
+  "finished_at": "2026-09-05T15:42:07Z",
+  "git_commit": "af1cff7ec61a1d5329132c8a71de42cd5dea6dab",
+  "command": [
+    "sbatch",
+    "--array=0",
+    "slurm/38-all14-no-report.sh",
+    "&&",
+    "sbatch",
+    "--partition=mit_normal_gpu",
+    "--gres=gpu:h200:1",
+    "--time=05:50:00",
+    "--array=1",
+    "slurm/38-all14-no-report.sh",
+    "&&",
+    "python",
+    "scripts/summarize_all14_no_report.py",
+    "summarize",
+    "--out-dir",
+    "results/mimic-cxr/20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0",
+    "--n-boot",
+    "10000",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "image + 'Question: <question>'; the report is dropped and the image is the substituted one",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "MIMIC-CXR via $WORK/pairs/mimic_test.json",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "Held-out test split, 3,199 pairs over 293 patients, identical pair set to every other MIMIC arm."
+  },
+  "environment": {
+    "hardware": "two SLURM workers: 22030500_1 on mit_normal_gpu NVIDIA H200 (node3200, 12:07 to 15:24 UTC), 22030499_0 on mit_preemptable NVIDIA H100 (node3009, 12:14 to 15:42 UTC); findings claimed through per-finding locks",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "6e1aa3ef0fb83edd216a56bde08cb04970169e91f50f9070645765100511ac72"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "20260905T154303Z-mimic-cxr-all14-no-report-af1cff7a-seed0/metrics/summary.json",
+      "sha256": "4a6b7112a1d04247e0164df7e39fdef48dfbb541829252aabf7a6d0dec7c0983",
+      "size_bytes": 16867,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_trials": 44786,
+    "n_pairs": 3199,
+    "n_findings": 14,
+    "n_patients": 293,
+    "n_boot": 10000,
+    "flip_rate_report_absent": 0.17067833698030635,
+    "flip_rate_report_present": 0.0470012950475595,
+    "paired_difference_absent_minus_present": 0.12367704193274684,
+    "ratio_absent_over_present": 3.6313539192399054,
+    "ratio_ci95_low": 3.3547047182642245,
+    "ratio_ci95_high": 3.9433440585009136,
+    "n_flipped_absent": 7644,
+    "n_flipped_present": 2105,
+    "n_flipped_both": 554,
+    "concordant_micro_accuracy_report_absent": 0.5042870539900862,
+    "concordant_balanced_accuracy_report_absent": 0.6651337448902817,
+    "concordant_micro_accuracy_report_present": 0.6481713035323539,
+    "concordant_balanced_accuracy_report_present": 0.7173679585733146,
+    "majority_baseline_micro": 0.7963426070647077,
+    "verdict": "Removing the report from the same 44,786 trials raises the answer-flip rate from 4.70% to 17.07%, a paired difference of 12.4 points, ratio 3.6."
+  },
+  "limitations": [
+    "Per-case outputs (14 JSON and npz files, about 45 MB) live under $WORK/all14-no-report and are not committed; the record commits the summary only. Regenerable from the launcher and the committed pair files.",
+    "The two workers ran on different GPU models (H200 and H100); the readout is greedy and deterministic per model, so this does not change the argmax.",
+    "The ratio confidence interval was computed from the per-trial flips after the summarizer ran (10,000 patient draws, seed 0) and added to summary.json and metrics.",
+    "The report-absent prompt is the image followed by 'Question: <finding question>'; the report-present half is the existing headline cache with 'Report: <report>' before the question. Nothing else differs.",
+    "Discordant-readout accuracies in summary.json are scored against the pairs-record discordant answer (the coarse flag), not the asked-finding manifest label; the flip rate does not depend on labels."
+  ]
+}

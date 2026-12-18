@@ -1,0 +1,4 @@
+# ProbMed #308 CPU-only analysis of existing 27B readout store
+# Python 3.12.3
+# Hardware: CPU post-processing
+# Finished: 2026-09-04T09:31:41Z

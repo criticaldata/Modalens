@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "run_id": "20260812T095057Z-omnimedvqa-answer-order-332-b826c70d-seed0",
+  "status": "completed",
+  "task": "OmniMedVQA answer-order / option-position sensitivity (#332; MCQ analogue of EXP-M42 #97)",
+  "started_at": "2026-08-26T19:36:49Z",
+  "finished_at": "2026-08-26T19:40:37Z",
+  "git_commit": "b826c70d890931d1555ff20142858dfb5a6ace76",
+  "command": [
+    "PYTHONPATH=<tree> python scripts/omnimedvqa_answer_order.py"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "scripts/omnimedvqa_answer_order.py",
+    "prompt_version": "omnimedvqa-mcq-v1 (letter system prompt, text before image)",
+    "answer_labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "dataset": {
+    "name": "omnimedvqa",
+    "source": "OmniMedVQA release, read in place at /data/PROJECTS/modalens/data/omnimedvqa/extracted/OmniMedVQA",
+    "manifest_sha256": "1c35730408285b5044c5a90bf435a6b9d9262aee1f237ebd35b0a319d8143d36",
+    "pairs_sha256": "56912b9449053dd3bcc2dc0c41d3bd0ca285a3f01d63e66eb64da7f7c959c9a2",
+    "n_cases": 427,
+    "seed": 0,
+    "split_policy": "427-pair admissible release (#296); no split"
+  },
+  "environment": {
+    "hardware": "brev H100 (GPU 7) on mit-critical-data-1; offline HF cache",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "ea50f7cb14147d41c2a71a8d1188ff4fab87ced06008ca70e0f8c8e6fe810fc5"
+  },
+  "artifacts": [],
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "n": 427,
+    "source_cache": "/data/PROJECTS/modalens/stores/omnimedvqa_27b_lanerender.npz",
+    "chance_pooled": 0.4783,
+    "option_counts.2": 390,
+    "option_counts.4": 37,
+    "per_rotation": "[{\"rotation\": 0, \"n\": 427, \"accuracy\": {\"point\": 0.5761, \"ci95\": [0.5293, 0.623]}, \"image_ignoring_rate\": {\"point\": 0.9321, \"ci95\": [0.9063, 0.9555]}}, {\"rotation\": 1, \"n\": 427, \"accuracy\": {\"point\": 0.5269, \"ci95\": [0.4801, 0.5738]}, \"image_ignoring_rate\": {\"point\": 0.9485, \"ci95\": [0.9251, 0.9672]}}, {\"rotation\": 2, \"n\": 37, \"accuracy\": {\"point\": 0.3243, \"ci95\": [0.1892, 0.4865]}, \"image_ignorin",
+    "accuracy_band.min": 0.3243,
+    "accuracy_band.max": 0.7027,
+    "accuracy_band.spread": 0.3784,
+    "image_ignoring_band.min": 0.8108,
+    "image_ignoring_band.max": 0.9485,
+    "image_ignoring_band.spread": 0.1377,
+    "content_stable_across_all_rotations.point": 0.6792,
+    "content_stable_across_all_rotations.ci95[0]": 0.6323,
+    "content_stable_across_all_rotations.ci95[1]": 0.7214,
+    "predicted_position_share.0": 0.3168,
+    "predicted_position_share.1": 0.5679,
+    "predicted_position_share.2": 0.07,
+    "predicted_position_share.3": 0.0453,
+    "verdict": "accuracy band 0.324-0.703 (spread 0.378), image-ignoring band 0.811-0.949, and the predicted content survives every rotation on 67.9% of cases. Position shares {'0': 0.3168, '1': 0.5679, '2': 0.07, '3': 0.0453} against a position-blind uniform; the lane's baseline (rotation 0) sits inside the band, so read the band width, not any single cell, as the option-position sensitivity."
+  },
+  "limitations": [
+    "Rotation cells beyond index 1 pool only the 37 four-option cases; read those at CI width.",
+    "390/427 admissible pairs carry TWO options, so per-case chance is 1/2 for 91% of the pool and pooled chance is 0.478 -- the lane's standing '4-way MCQ, chance 0.25' framing does not describe most of the release. Flagged for its own issue; existing bundles that quote 0.25 need a caveat.",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "Regenerated on 2026-08-26/27 from the committed driver at b826c70d on mit-critical-data-1; the summary reproduced the previously committed one exactly. started_at/finished_at are the wall-clock bounds of that run. pairs_sha256 is over the deterministically constructed pair list (this lane builds pairs in memory, not from a file); manifest_sha256 is the rebuilt manifest, which is byte-identical across rebuilds (#457).",
+    "run_id was '20260812T095057Z-omnimedvqa-answer-order-332-seed0' before this regeneration; the git-sha segment the naming convention requires was missing. The results/ directory keeps its original name.",
+    "Chance framing (#432): this record reads its rates against a 4-way chance of 0.25, which is wrong for 91% of the pool. Of the 427 admissible pairs 390 carry two options and 37 carry four, so per-case chance is 1/k and pooled chance is 0.478337. Every raw accuracy and rate here is unchanged and still correct as measured; only the baseline they are read against moves."
+  ]
+}

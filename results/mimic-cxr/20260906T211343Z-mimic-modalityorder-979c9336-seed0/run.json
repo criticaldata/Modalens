@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_id": "20260906T211343Z-mimic-modalityorder-979c9336-seed0",
+  "status": "completed",
+  "task": "Modality order on the all-14 headline unit: image-swap flip rate under both text-block orders and both report conditions, 44,786 trials on identical case ids, patient-clustered bootstrap over 293 patients",
+  "started_at": "2026-09-06T17:13:43-04:00",
+  "finished_at": "2026-09-06T20:31:31-04:00",
+  "git_commit": "979c9336dda46a7ed3c9f8a475dd765d27620e02",
+  "command": [
+    "sbatch",
+    "slurm/42-all14-modality-order.sh",
+    "&&",
+    "python",
+    "scripts/analyze_all14_modality_order.py",
+    "--n-boot",
+    "10000",
+    "--seed",
+    "0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "logit_lens",
+    "lens_checkpoint": null,
+    "lens_checkpoint_sha256": null,
+    "prompt_version": "vqa-image-question-v1",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr",
+    "source": "PhysioNet MIMIC-CXR-JPG 2.1.0 under the Credentialed Health Data License 1.5.0",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 3199,
+    "seed": 0,
+    "split_policy": "the 3,199-pair MIMIC-CXR test cohort, 293 patients, the same cases and substitutes as the headline all-14 run",
+    "split": "test",
+    "pairing_tiers": {
+      "same_patient": 3180,
+      "different_label": 19,
+      "random": 0
+    }
+  },
+  "environment": {
+    "hardware": "MIT ORCD SLURM, billing=8,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=100G,node=1; billing=8,cpu=8,gres/gpu:h200=1,gres/gpu=1,mem=100G,node=1",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "3f0e0837efed43ffa0107e7df25a5e117582b5f8802dce3fcea140894f8cdb78"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "c169322384fa55543ff4cb99c1e93bbb19631c5937c0dd657c7e743265109647",
+      "size_bytes": 4580,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "if_present_flip_rate": 0.0470012950475595,
+    "if_present_ci_low": 0.043518323348617695,
+    "if_present_ci_high": 0.050591213922477875,
+    "if_present_n_flipped": 2105,
+    "if_absent_flip_rate": 0.17067833698030635,
+    "if_absent_ci_low": 0.15783547875033496,
+    "if_absent_ci_high": 0.18393647301786836,
+    "if_absent_n_flipped": 7644,
+    "tf_present_flip_rate": 0.04905550841780914,
+    "tf_present_ci_low": 0.04619351834021107,
+    "tf_present_ci_high": 0.05199018445975192,
+    "tf_present_n_flipped": 2197,
+    "tf_absent_flip_rate": 0.1274505425802706,
+    "tf_absent_ci_low": 0.11762422034374169,
+    "tf_absent_ci_high": 0.1376163968657657,
+    "tf_absent_n_flipped": 5708,
+    "order_effect_report_present": 0.0020542133702496357,
+    "order_effect_report_present_ci_low": -0.0011997240756767803,
+    "order_effect_report_present_ci_high": 0.005211772647894935,
+    "order_effect_report_absent": -0.04322779440003574,
+    "order_effect_report_absent_ci_low": -0.05383362834068227,
+    "order_effect_report_absent_ci_high": -0.03289899179269258,
+    "report_effect_image_first": 0.12367704193274684,
+    "report_effect_image_first_ci_low": 0.11190933126315829,
+    "report_effect_image_first_ci_high": 0.1356860269045584,
+    "report_effect_text_first": 0.07839503416246146,
+    "report_effect_text_first_ci_low": 0.06884714323368304,
+    "report_effect_text_first_ci_high": 0.08818735697767642,
+    "n_trials": 44786,
+    "n_patients": 293,
+    "n_findings": 14
+  },
+  "limitations": [
+    "The pooled order effect with the report absent is a net of large offsetting per-finding effects, not a uniform shift: text first lowers the report-absent flip rate on nine of the 14 findings and raises it on five, over a range from -21.7 to +14.3 points. Support devices moves from flipping on no trial under image first to 8.07% under text first.",
+    "Five findings collapse to a near-constant yes without the report under image first (yes rate 97.8% to 100%), so their report-absent flip rate is at or near zero and the order contrast there is measured against a degenerate arm.",
+    "One order pair per case and one substitute per case; no rerun under a second seed, so the order contrast carries no resampling variance beyond the patient bootstrap."
+  ]
+}

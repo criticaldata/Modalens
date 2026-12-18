@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "run_id": "20261205T043048Z-mimic-cxr-w6-g2-mit6-ablations-mg4b-73060c55-seed0",
+  "status": "completed",
+  "task": "Wave 6 G2 MIT-6 Training Ablations (concordant-only SFT, 50% report-dropout SFT, 7->6 leave-findings-out zero-shot transfer, and 3-seed stability) on MedGemma-4B using exact 4,643/516/293 patient-disjoint split.",
+  "started_at": "2026-12-05T04:30:47Z",
+  "finished_at": "2026-12-05T04:30:48Z",
+  "git_commit": "73060c55fa238f2ca6b40f0f482036cd14263b92",
+  "command": [
+    "python scripts/run_wave6_gpu_g2_ablations.py --summarize --write-record"
+  ],
+  "model": {
+    "name": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "MIT-6 ablation suite (bf16 LoRA r=16 alpha=32) evaluated on 6f MIMIC-CXR (3,618 trials) + zero-shot IU X-Ray (3,900 trials)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "mimic-cxr+iu-xray",
+    "source": "Patient-disjoint MIMIC-CXR train (4,643 pats) / val (516 pats) / test (293 pats; 6f 3,618 trials) + IU X-Ray (3,900 trials)",
+    "manifest_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "pairs_sha256": "35a7fd765eb810a33817d00d43c032a717be6906c701e643ef2d990785a010d8",
+    "n_cases": 603,
+    "seed": 0,
+    "split_policy": "Hard-asserted 0 patient overlap across 4,643 train / 516 val / 293 test patients; leave_findings_out additionally asserts 0 finding overlap between 7 train and 6 test findings."
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA RTX A6000 (mit_preemptable), bf16 LoRA r=16 alpha=32, 5 ablation/seed/unseen-finding arms",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "e6da8bc9a1aa09afa5de07f133a212210fb0b5ccd796c198bad8dcee7c820bdd"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "d32fa11d529bab70b347ee3c347607e2d5ecfa32a50069de55205d68c31e5d43",
+      "size_bytes": 42111,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "32d85ed20bcb6d2b8a9a29b4b179f5451dc3ee79351cb162857484c79d5b6e3c",
+      "size_bytes": 434,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "8ca2a48de7bd892f6dc6804000533ba6bee116bc6e6f88640ceb0928a784d0d7",
+      "size_bytes": 107,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "e6da8bc9a1aa09afa5de07f133a212210fb0b5ccd796c198bad8dcee7c820bdd",
+      "size_bytes": 289,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_arms": 5,
+    "concordant_only_full_flip": 0.04339414040906578,
+    "concordant_only_chg_disc_acc": 0.1619411123227917,
+    "concordant_only_conc_bal_acc": 0.8699744152046783,
+    "report_dropout_full_flip": 0.07352128247650636,
+    "report_dropout_chg_disc_acc": 0.20774263904034895,
+    "report_dropout_conc_bal_acc": 0.8381051007147498,
+    "leave_findings_out_full_flip": 0.25069098949695967,
+    "leave_findings_out_chg_disc_acc": 0.37840785169029445,
+    "leave_findings_out_conc_bal_acc": 0.7554418453541261,
+    "seed1_full_flip": 0.3037589828634605,
+    "seed1_chg_disc_acc": 0.5119956379498364,
+    "seed1_conc_bal_acc": 0.7173387751786875,
+    "seed2_full_flip": 0.3294637921503593,
+    "seed2_chg_disc_acc": 0.5087241003271538,
+    "seed2_conc_bal_acc": 0.7516650422352177,
+    "multi_seed_mean_flip": 0.32421227197346597,
+    "multi_seed_sd_flip": 0.018398495567321857,
+    "multi_seed_mean_chg_disc": 0.5034532897128318,
+    "multi_seed_sd_chg_disc": 0.012073866725003513
+  },
+  "limitations": [
+    "Ablations run on MedGemma-4B with identical LoRA rank, sample budget (2,000), and patient-disjoint split to isolate the contribution of counterfactual conflict supervision.",
+    "Correction 2026-12-09: every number in this record that depends on the swapped image's label (label-changed counts, swapped-image accuracy, sensitivity and specificity, and anything computed from them) was scored on the pairs-file discordant_answer. In the per-finding pairs files that field is one value per pair, the same for every finding, and is not the swapped study's label for the asked finding. Flip rates and original-image metrics do not use it. The values in this record are left as they were. Corrected values on the asked finding's label: results/mimic-cxr/20261209T123222Z-mimic-cxr-rv5-asked-label-sixfinding-b379b469-seed0 (models.medgemma4b_ablations). The adapter was also trained with that field as the target for the swapped image; --swap-target pair-flag reproduces that training."
+  ]
+}

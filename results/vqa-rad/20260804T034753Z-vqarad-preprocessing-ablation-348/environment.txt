@@ -1,0 +1,5 @@
+# VQA-RAD image preprocessing / resolution ablation (#348; mirrors MIMIC EXP-M45 #100) (mit-critical-data-1, brev H100s, sharded; offline HF cache)
+Python 3.12.3
+numpy==2.5.1
+torch==2.13.0
+transformers==5.14.1

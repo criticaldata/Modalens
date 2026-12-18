@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "20261125T183231Z-iuxray-mitigation-transfer-2097afc7-seed0",
+  "status": "completed",
+  "task": "External-cohort mitigation transfer (C10) on IU X-Ray (300 Open-i reports x 13 questions = 3,900 trials): MedGemma-27B evaluated under MIT-2 (INDICATION-only, 296/300 retained fail-closed), MIT-3a (stale-prior prompt), and MIT-3b (two-step describe-first), compared directly against +R and -R with 2,000-rep report-clustered bootstrap 95% CIs.",
+  "started_at": "2026-11-25T18:32:31Z",
+  "finished_at": "2026-11-25T18:32:34Z",
+  "git_commit": "2097afc7c86c92ed272ad820df6cbf99ec91b15a",
+  "command": [
+    "sbatch slurm/85-wave3-iuxray-mit.sh",
+    "python scripts/run_wave3_iuxray_mit.py --summarize --dir work/modalens-runs/wave3/iuxray --write-record --n-boot 2000 --seed 0"
+  ],
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "readout": "forced_choice_argmax",
+    "prompt_version": "IU X-Ray 13-question mitigation transfer with 'Answer with exactly Yes or No.' greedy 8 tokens: MIT-2 (Open-i XML INDICATION only), MIT-3a (stale-prior epistemic prefix), MIT-3b (two-step describe-first)",
+    "answer_labels": [
+      "yes",
+      "no"
+    ]
+  },
+  "dataset": {
+    "name": "iu-xray",
+    "source": "Indiana University chest X-ray collection via NLM Open-i (work/modalens-runs/iu-xray/pairs/iuxray.json)",
+    "manifest_sha256": "825ba5c57a5a3308765fe7a21942c14971c465bec0687b4c021c7e86883be1c8",
+    "pairs_sha256": "825ba5c57a5a3308765fe7a21942c14971c465bec0687b4c021c7e86883be1c8",
+    "n_cases": 300,
+    "seed": 0,
+    "split_policy": "300 Open-i reports x 13 finding questions (random-tier frontal swap); MIT-2 retains 296/300 reports with non-empty INDICATION fail-closed"
+  },
+  "environment": {
+    "hardware": "MIT ORCD NVIDIA B200 (mit_normal_gpu, job 30487807), bfloat16",
+    "gpu_ids": [
+      0
+    ],
+    "capture_file": "environment.txt",
+    "capture_sha256": "1170243bd5a868c8b0f6a0bf8a3e860c4b83b465c052551f11110a341f52f097"
+  },
+  "artifacts": [
+    {
+      "name": "summary.json",
+      "path": "metrics/summary.json",
+      "sha256": "949a7b11c2d61b19c56f354eb478ddfc6a780e0ecb4f8c646799e77329d5d8ad",
+      "size_bytes": 22997,
+      "committed": true
+    },
+    {
+      "name": "tables.tex",
+      "path": "metrics/tables.tex",
+      "sha256": "2c6138601ded83acb110754a047d100e16da51edf7234aac6450a06bc1a365db",
+      "size_bytes": 534,
+      "committed": true
+    },
+    {
+      "name": "inputs.sha256",
+      "path": "inputs.sha256",
+      "sha256": "d2f5997073732d10e9e80cce463cd094f9714627639747242b5271d60ecce1a2",
+      "size_bytes": 704,
+      "committed": true
+    },
+    {
+      "name": "environment.txt",
+      "path": "environment.txt",
+      "sha256": "1170243bd5a868c8b0f6a0bf8a3e860c4b83b465c052551f11110a341f52f097",
+      "size_bytes": 166,
+      "committed": true
+    }
+  ],
+  "metrics": {
+    "n_reports_total": 300,
+    "n_trials_total": 3900,
+    "n_boot": 2000,
+    "seed": 0,
+    "full_flip": 0.04666666666666667,
+    "no_report_flip": 0.16282051282051282,
+    "mit2_indication_flip": 0.15690866510538642,
+    "mit2_indication_flip_ci95_low": 0.1416688328567715,
+    "mit2_indication_flip_ci95_high": 0.1724418630220736,
+    "mit2_indication_gap_recovered": 0.9500776254506225,
+    "mit3_stale_prior_flip": 0.061923583662714096,
+    "mit3_stale_prior_flip_ci95_low": 0.052851590162879034,
+    "mit3_stale_prior_flip_ci95_high": 0.07238594510769791,
+    "mit3_stale_prior_gap_recovered": 0.13135094102557388,
+    "mit3_describe_first_flip": 0.10942327497425335,
+    "mit3_describe_first_flip_ci95_low": 0.09123618607041892,
+    "mit3_describe_first_flip_ci95_high": 0.12895815394016832,
+    "mit3_describe_first_gap_recovered": 0.5402886807937924
+  },
+  "limitations": [
+    "IU X-Ray carries no CheXpert ground-truth labels, so mitigation transfer is evaluated via image-swap flip rate and gap recovery relative to +R and -R.",
+    "MIT-2 drops 4/300 IU X-Ray reports lacking a non-empty XML INDICATION field fail-closed and compares against +R/-R on the identical 296-report subset."
+  ]
+}

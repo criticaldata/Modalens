@@ -1,0 +1,6 @@
+# VQA-RAD relaxed-pool headline comparison, 52-case vs 64-case (#338 fold-in / #380 review)
+# (mit-critical-data-1, brev H100s; cache built offline, comparison is CPU-only)
+Python 3.12.3
+numpy==2.5.1
+torch==2.13.0
+transformers==5.14.1

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "20260805T170451Z-vqa-rad-steering-81f0673-seed0",
+  "status": "completed",
+  "task": "VQA-RAD DOM steering (#248) + random-direction null (CT-01 #251 part 2)",
+  "model": {
+    "name": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+  },
+  "method": {
+    "intervention": "real forward-pass hook adds scale*direction to the last-token residual at the layer",
+    "layer": 40,
+    "recipe_layer_degenerate": 61,
+    "direction": "difference_of_means(grounded - ignoring); random null magnitude-matched",
+    "note": "the ignoring-commitment recipe clamps to layer 61 (grounded cases never reconverge) where the direction is negligible; cached float16 residuals also overflow at ~50-56. Steer at layer 40 (deepest reliable strong direction, dom_norm 3483 ~ OmniMedVQA's 3800 at layer 45)."
+  },
+  "dataset": {
+    "name": "vqa-rad",
+    "n_pairs": 52,
+    "n_ignoring": 20
+  },
+  "environment": {
+    "hardware": "brev H100s on mit-critical-data-1; the re-run was sharded across free cards before the GPU-7 lease convention landed",
+    "driver": "scripts/vqarad_steering.py"
+  },
+  "metrics": {
+    "model": "google/medgemma-27b-it",
+    "revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "layer": 40,
+    "recipe_layer_degenerate": 61,
+    "n": 52,
+    "n_ignoring": 20,
+    "n_correct_baseline": 38,
+    "dom_norm": 3482.91,
+    "baseline_accuracy": 0.7308,
+    "steering_diff_of_means": [
+      {
+        "scale": 1.0,
+        "flip_among_ignoring": 0.05,
+        "degradation": 0.0
+      },
+      {
+        "scale": 2.0,
+        "flip_among_ignoring": 0.1,
+        "degradation": 0.0
+      },
+      {
+        "scale": 4.0,
+        "flip_among_ignoring": 0.1,
+        "degradation": 0.0789
+      }
+    ],
+    "null_random_direction": [
+      {
+        "scale": 1.0,
+        "flip_among_ignoring": 0.0,
+        "degradation": 0.0263
+      },
+      {
+        "scale": 2.0,
+        "flip_among_ignoring": 0.1,
+        "degradation": 0.0263
+      },
+      {
+        "scale": 4.0,
+        "flip_among_ignoring": 0.05,
+        "degradation": 0.0526
+      }
+    ]
+  },
+  "headline": "RETRACTED AND RESTATED. The steering control does NOT hold. On the fixed readout the magnitude-matched random null matches the diff-of-means direction exactly at scale 2 (0.10 vs 0.10, 2/20 cases each), and the gap at the other two scales is a single case out of 20 (scale 1: 1 vs 0; scale 4: 2 vs 1). At n_ignoring=20 that is not a detectable effect. The earlier 'weak-but-real IV result' with the null staying below the direction was an artefact of the double-normed readout (#382).",
+  "limitations": [
+    "RE-RUN under a NEW run_id per CONTRIBUTING's immutable-run-ID rule; supersedes 20260802T210902Z-vqarad-steering-248-seed0, whose metrics were produced by the pre-#388 double-normed readout. started_at is null because this record was reconstructed after the fact -- the run predates scripts/run_record.py, which now writes the record before the work.",
+    "RE-RUN 2026-08-06 on the fixed readout (#382/#388/PR #390). The committed version read head(norm(hidden_states[-1])), which double-norms on Gemma3. Its baseline_accuracy was 0.6538 -- exactly the pre-fix value seen across this lane; the corrected readout gives 0.7308.",
+    "The retracted claim was: 'the \"look at image\" direction flips 10% of ignoring cases (2/20) at all scales vs the random null's 0-5%. The random null stays below DOM, so the steering control holds.' Post-fix the null reaches the direction at scale 2 and trails by one case elsewhere.",
+    "Consistent with #345, which sweeps every layer at much larger perturbations (multiples of the residual norm, ~62,742 at layer 40, versus this arm's multiples of the direction norm, 3,483) and also finds the direction indistinguishable from the null at layer 40. Two independent scale regimes now agree that this lane has no reliable directional specificity at layer 40.",
+    "n_ignoring=20 is the binding constraint: one case is 5 percentage points, so no separation of this size was ever resolvable here. Read this as 'not detectable at n=20', not as a proven null."
+  ],
+  "supersedes": "20260802T210902Z-vqarad-steering-248-seed0",
+  "finished_at": "2026-08-05T17:04:51Z",
+  "started_at": null,
+  "git_commit": "81f0673d1d73d52214d00944046840892245c2b6"
+}
