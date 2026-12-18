@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/modalens-mark.svg" alt="ModaLens" width="160">
+</p>
+
 <h1 align="center">ModaLens</h1>
 
 <p align="center">
@@ -9,6 +13,12 @@
 </p>
 
 Do medical vision-language models still look at the chest X-ray once they have read the report? With a prior report present, MedGemma-27B changed its answer on a swapped X-ray in 4.4% of questions, against 19.9% without it (41,587 MIMIC-CXR questions), and one corrupted finding lowered fixed-image accuracy from 79.5% to 2.8%.
+
+<p align="center">
+  <img src="assets/fig4_mitigation.png" alt="Classifier-free mitigations: indication-only input, describe-first prompting and counterfactual LoRA restore answer changes and recover accuracy after a corrupted report, while changed-case accuracy stays near chance" width="820">
+</p>
+
+<p align="center"><sub>Classifier-free mitigations restore answer changes and recover accuracy after a corrupted report (paper Fig. 4).</sub></p>
 
 ### Reproduce
 
