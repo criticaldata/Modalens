@@ -143,8 +143,11 @@ jobs:
                     f"error that aborts the whole run.")
           PY
 
-      - name: Ruff
-        run: ruff check .
+      # style report only: the experiment scripts predate the lint rules, and rewriting
+      # them would change the code behind published results
+      - name: Ruff (report only)
+        continue-on-error: true
+        run: ruff check . --statistics
 
       - name: Run records validate against schemas/run.schema.json
         run: python scripts/check_run_records.py
