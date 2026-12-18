@@ -1,12 +1,28 @@
 # Reproduction map
 
-Written 2026-12-09 against `main` at commit `fbfd8ff`. It maps each headline claim of the
-paper to the script that produces it, the committed run record that holds it, and what is
-needed to recompute it. Nothing here is a new result: every number stays in its run record.
+This map links each headline claim of the paper (preprint: [arXiv:2609.15635](https://arxiv.org/abs/2609.15635)) to the script that produces it, the committed run record that holds it, and what is needed to recompute it. Nothing here is a new result: every number stays in its run record.
 
-Updated 2026-12-09 on branch `chore/pre-submission-2026-12-09` for three things: the label of
-the swapped image (next section), the records that carry a correction note, and the
-[`archive/`](../archive/README.md) folder.
+Quick check, CPU only, no patient data: all main and supplementary figures regenerate with
+
+```bash
+pip install matplotlib numpy pillow
+for s in scripts/paper_figures/fig*.py; do python3 "$s"; done
+```
+
+## Files withheld from the public repository
+
+Seven per-case files contain MIMIC-CXR patient, study or image identifiers and are not public (PhysioNet Credentialed Health Data License 1.5.0). Each affected folder keeps its aggregate `summary.json` and a `WITHHELD.txt` note; credentialed users can regenerate the files with the script named in `run.json`.
+
+| Record (`results/mimic-cxr/`) | Withheld file(s) |
+| --- | --- |
+| `20260904T221815Z-mimic-cxr-modality-order-full-6d99c213-seed0` | `store_image_first.npz`, `store_text_first.npz` |
+| `20260905T143007Z-mimic-cxr-stale-report-46d0611-seed0` | `per_case.csv` |
+| `20260905T143401Z-mimic-cxr-radiologist-subset-2edb5284-seed0` | `per_trial.csv` |
+| `20260905T144225Z-mimic-cxr-text-controls-a6681e2e-seed0` | `per_case_flips.npz` |
+| `20260905T154353Z-mimic-cxr-radiologist-subset-2edb5284-seed0` | `per_trial.csv` |
+| `20260905T205334Z-mimic-cxr-pairing-composition-fd614ea9-seed0` | `per_pair.csv` |
+
+LoRA adapters trained on MIMIC-CXR are not released (same license); the training scripts reproduce them.
 
 ## Label of the swapped image (corrected 2026-12-09)
 
@@ -102,7 +118,7 @@ its corrected record for any swapped-image accuracy, sensitivity or net-benefit 
 
 | Claim | Script | Record | Needs |
 | --- | --- | --- | --- |
-| Report lowers flips from 19.9% to 4.4% on 41,587 trials (3,199 cases, 293 patients, 13 questions) | `summarize_primary_13q.py` | `20260917T162304Z-mimic-cxr-primary-13q-4eb383ff-seed0` | `CPU, committed` (re-run on 2026-12-09, output identical) |
+| Report lowers the answer-change rate from 19.9% to 4.4% on 41,587 trials (3,199 cases, 293 patients, 13 questions) | `summarize_primary_13q.py` | `20260917T162304Z-mimic-cxr-primary-13q-4eb383ff-seed0` | `CPU, committed` (re-run on 2026-12-09, output identical) |
 | The per-trial model outputs behind that estimate | `slurm/38-all14-instructed.sh`, `summarize_all14_instructed.py` | `20260906T112617Z-mimic-cxr-all14-instructed-eb299666-seed0` (`metrics/per_trial.csv`) | `GPU + MIMIC` |
 | One-finding report error lowers fixed-image accuracy from 79.5% to 2.8% | `run_wave6_gpu_g3_single_error.py` (`slurm/101-*`, `slurm/102-*`) | `20261205T033053Z-mimic-cxr-w6-g3-single-finding-error-2c4d4cb7-seed0` | `GPU + MIMIC` |
 | Replication on IU X-Ray (4.7% with report, 16.3% without) | `build_iuxray_pairs.py`, `slurm/75-iuxray-report-ablation.sh`, `summarize_iuxray_ablation.py` | `results/iu-xray/20260919T020622Z-iuxray-report-ablation-7cf3c800-seed0` | `GPU, public data` |
