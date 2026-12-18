@@ -43,7 +43,7 @@ The primary estimate in `/tmp/p13/metrics/summary.json` should match `results/mi
 
 ## Models
 
-All six evaluated models are open-weight on Hugging Face:
+All six evaluated models are open-weight on Hugging Face, grouped with the paper in the [ModaLens collection](https://huggingface.co/collections/MITCriticalData/modalens-6b25acce807821f34b8459dc):
 [MedGemma-27B](https://huggingface.co/google/medgemma-27b-it),
 [MedGemma-4B](https://huggingface.co/google/medgemma-4b-it),
 [Qwen3.5-27B](https://huggingface.co/Qwen/Qwen3.5-27B),
